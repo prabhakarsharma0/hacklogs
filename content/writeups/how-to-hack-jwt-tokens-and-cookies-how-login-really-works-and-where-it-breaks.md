@@ -1,6 +1,5 @@
 ---
-title: "How to Hack JWT Tokens and Cookies: How Login Really Works (And Where It
-  Breaks)"
+title: "How to Hack JWT Tokens and Cookies: How Login Really Works "
 category: Web Security
 difficulty: Medium
 date: 2026-11-29T10:17:00.000+05:30
