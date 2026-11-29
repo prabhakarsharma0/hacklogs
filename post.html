@@ -253,11 +253,10 @@
         const x=line.match(/^([A-Za-z0-9_-]+):\s*(.*?)\s*$/);
         if(x){
           let v=x[2];
-          // FIX: Clean up quotes properly
-          if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'"))) {
-             v = v.slice(1,-1);
-          } else if (v.startsWith('"')) {
-             v = v.slice(1);
+          // FIX: Properly remove quotes from start and end
+          v = v.trim();
+          if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
+             v = v.slice(1, -1);
           }
           meta[x[1].toLowerCase()]=v;
         }
