@@ -45,7 +45,7 @@
     .layout{display:grid;grid-template-columns:minmax(0,var(--measure)) 220px;justify-content:center;align-items:start;gap:clamp(30px,6vw,82px)}
     .article{min-width:0}
     .meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:14px;color:var(--muted);font:10px var(--mono);letter-spacing:.09em;text-transform:uppercase}.meta .category{color:var(--cyan)}.meta .difficulty{color:#e8c987}.meta .sep{color:#626a82}
-    .article h1{max-width:100%;margin:0 0 14px;font-size:clamp(32px, 5vw, 54px);line-height:1.1;letter-spacing:-.045em;text-wrap:balance;overflow-wrap:break-word;word-wrap:break-word;hyphens:auto;}
+    .article h1{max-width:100%;margin:0 0 14px;font-size:clamp(32px, 5vw, 54px);line-height:1.1;letter-spacing:-.045em;text-wrap:balance;overflow-wrap:break-word;word-wrap:break-word;}
     .dek{max-width:64ch;margin:0 0 22px;color:#b5bacb;font-size:14px;line-height:1.8}.byline{display:flex;align-items:center;gap:11px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.avatar{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(108,229,212,.33);border-radius:12px;background:linear-gradient(135deg,rgba(108,229,212,.12),rgba(169,155,255,.16));color:var(--cyan);font:10px var(--mono)}.byline strong{display:block;color:var(--ink);font-size:11px}.byline small{color:var(--quiet);font-size:10px}.tools{margin-left:auto}.tool{min-height:37px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);color:var(--muted);cursor:pointer;font-size:10px}.tool:hover{border-color:rgba(108,229,212,.5);color:var(--cyan)}
 
     /* ===== CLEAN AD SPACING ===== */
@@ -253,7 +253,12 @@
         const x=line.match(/^([A-Za-z0-9_-]+):\s*(.*?)\s*$/);
         if(x){
           let v=x[2];
-          if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'")))v=v.slice(1,-1);
+          // FIX: Clean up quotes properly
+          if((v.startsWith('"')&&v.endsWith('"'))||(v.startsWith("'")&&v.endsWith("'"))) {
+             v = v.slice(1,-1);
+          } else if (v.startsWith('"')) {
+             v = v.slice(1);
+          }
           meta[x[1].toLowerCase()]=v;
         }
       }
