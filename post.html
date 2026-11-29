@@ -8,13 +8,13 @@
   <!-- Favicon -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23080a12'/><text x='50' y='50' font-family='monospace' font-size='50' fill='%236ce5d4' text-anchor='middle' dominant-baseline='central'>H/</text></svg>">
   
-  <!-- Default SEO (will be updated by JS) -->
+  <!-- Default SEO -->
   <title>Writeup | HackLogs</title>
   <meta name="description" content="A HackLogs bug bounty writeup with methodology, testing notes, impact, and defensive takeaways.">
   <meta name="author" content="Prabhakar Sharma">
   <link rel="canonical" href="https://hacklogs.pages.dev/">
 
-  <!-- Open Graph (updated dynamically) -->
+  <!-- Open Graph -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="HackLogs">
   <meta property="og:title" content="Writeup | HackLogs">
@@ -40,7 +40,7 @@
     *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:90px}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 5%,rgba(80,74,164,.17),transparent 38rem),var(--bg);color:var(--ink);font-family:var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}a{color:inherit}button{font:inherit}:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
     #field-canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.45}.shell,.footer{position:relative;z-index:1}.skip{position:fixed;z-index:99;top:12px;left:12px;padding:10px 14px;border-radius:8px;background:var(--cyan);color:#07120f;transform:translateY(-160%)}.skip:focus{transform:translateY(0)}.progress{position:fixed;inset:0 0 auto;height:2px;z-index:70}.progress span{display:block;width:0;height:100%;background:linear-gradient(90deg,var(--violet),var(--cyan))}
     .header{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line);background:rgba(8,10,18,.8);backdrop-filter:blur(16px)}.nav{width:min(1120px,calc(100% - 40px));height:68px;margin:auto;display:flex;align-items:center;justify-content:space-between}.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;letter-spacing:-.04em}.mark{width:32px;height:32px;display:grid;place-items:center;border:1px solid rgba(169,155,255,.5);border-radius:9px;color:var(--violet);font:11px var(--mono)}.navlinks{display:flex;align-items:center;gap:20px}.navlinks a{color:var(--muted);font-size:12px;text-decoration:none}.navlinks a:hover{color:var(--cyan)}.shell{width:min(1120px,calc(100% - 40px));margin:auto;padding:48px 0 80px}.crumb{margin:0 0 30px;color:var(--quiet);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase}.crumb a{color:var(--muted);text-decoration:none}.crumb a:hover{color:var(--cyan)}
-    .layout{display:grid;grid-template-columns:minmax(0,var(--measure)) 220px;justify-content:center;align-items:start;gap:clamp(30px,6vw,82px)}.article{min-width:0}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:14px;color:var(--muted);font:10px var(--mono);letter-spacing:.09em;text-transform:uppercase}.meta .category{color:var(--cyan)}.meta .difficulty{color:#e8c987}.meta .sep{color:#626a82}.article h1{max-width:26ch;margin:0 0 14px;font-size:clamp(28px,4.4vw,52px);line-height:1.1;letter-spacing:-.045em;text-wrap:balance}.dek{max-width:64ch;margin:0 0 22px;color:#b5bacb;font-size:14px;line-height:1.8}.byline{display:flex;align-items:center;gap:11px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.avatar{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(108,229,212,.33);border-radius:12px;background:linear-gradient(135deg,rgba(108,229,212,.12),rgba(169,155,255,.16));color:var(--cyan);font:10px var(--mono)}.byline strong{display:block;color:var(--ink);font-size:11px}.byline small{color:var(--quiet);font-size:10px}.tools{margin-left:auto}.tool{min-height:37px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);color:var(--muted);cursor:pointer;font-size:10px}.tool:hover{border-color:rgba(108,229,212,.5);color:var(--cyan)}
+    .layout{display:grid;grid-template-columns:minmax(0,var(--measure)) 220px;justify-content:center;align-items:start;gap:clamp(30px,6vw,82px)}.article{min-width:0}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:14px;color:var(--muted);font:10px var(--mono);letter-spacing:.09em;text-transform:uppercase}.meta .category{color:var(--cyan)}.meta .difficulty{color:#e8c987}.meta .sep{color:#626a82}.article h1{max-width:100%;margin:0 0 14px;font-size:clamp(32px, 5vw, 54px);line-height:1.1;letter-spacing:-.045em;text-wrap:balance}.dek{max-width:64ch;margin:0 0 22px;color:#b5bacb;font-size:14px;line-height:1.8}.byline{display:flex;align-items:center;gap:11px;padding:15px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}.avatar{width:37px;height:37px;display:grid;place-items:center;border:1px solid rgba(108,229,212,.33);border-radius:12px;background:linear-gradient(135deg,rgba(108,229,212,.12),rgba(169,155,255,.16));color:var(--cyan);font:10px var(--mono)}.byline strong{display:block;color:var(--ink);font-size:11px}.byline small{color:var(--quiet);font-size:10px}.tools{margin-left:auto}.tool{min-height:37px;padding:0 12px;border:1px solid var(--line);border-radius:7px;background:rgba(255,255,255,.025);color:var(--muted);cursor:pointer;font-size:10px}.tool:hover{border-color:rgba(108,229,212,.5);color:var(--cyan)}
 
     /* ===== FIXED AD SPACING ===== */
     .adslot{
@@ -267,16 +267,10 @@
 
     function updateSEO(title,description,file){
       document.title=title+' | HackLogs';
-      
-      // Meta description
       const metaDesc=document.querySelector('meta[name="description"]');
       if(metaDesc)metaDesc.content=description.slice(0,160);
-      
-      // Canonical
       const canonical=document.querySelector('link[rel="canonical"]');
       if(canonical)canonical.href=`https://hacklogs.pages.dev/post.html?file=${encodeURIComponent(file)}`;
-      
-      // Open Graph
       const setMeta=(prop,value)=>{
         let el=document.querySelector(`meta[property="${prop}"]`);
         if(el)el.content=value;
@@ -284,8 +278,6 @@
       setMeta('og:title',title+' | HackLogs');
       setMeta('og:description',description.slice(0,200));
       setMeta('og:url',`https://hacklogs.pages.dev/post.html?file=${encodeURIComponent(file)}`);
-      
-      // Twitter
       const setTwitter=(name,value)=>{
         let el=document.querySelector(`meta[name="${name}"]`);
         if(el)el.content=value;
@@ -295,10 +287,8 @@
     }
 
     function injectBlogPostingSchema(title,description,datePublished){
-      // Remove old schema if any
       const old=document.getElementById('blogposting-schema');
       if(old)old.remove();
-      
       const script=document.createElement('script');
       script.type='application/ld+json';
       script.id='blogposting-schema';
@@ -349,28 +339,29 @@
     }
 
     function copyButtons(){
-  bodyEl.querySelectorAll('pre').forEach(pre=>{
-    const wrap=document.createElement('div');
-    wrap.className='codewrap';
-    pre.parentNode.insertBefore(wrap,pre);
-    wrap.appendChild(pre);
-    const b=document.createElement('button');
-    b.className='copy';
-    b.type='button';
-    b.textContent='Copy';
-    b.addEventListener('click',async()=>{
-      try{
-        await navigator.clipboard.writeText(pre.querySelector('code')?.innerText||pre.innerText);
-        b.textContent='Copied';
-        setTimeout(()=>b.textContent='Copy',1300);
-      }catch{
-        b.textContent='Select code';
-        setTimeout(()=>b.textContent='Copy',1500);
-      }
-    });
-    wrap.append(b);
-  });
-}
+      bodyEl.querySelectorAll('pre').forEach(pre=>{
+        const wrap=document.createElement('div');
+        wrap.className='codewrap';
+        pre.parentNode.insertBefore(wrap,pre);
+        wrap.appendChild(pre);
+        const b=document.createElement('button');
+        b.className='copy';
+        b.type='button';
+        b.textContent='Copy';
+        b.addEventListener('click',async()=>{
+          try{
+            await navigator.clipboard.writeText(pre.querySelector('code')?.innerText||pre.innerText);
+            b.textContent='Copied';
+            setTimeout(()=>b.textContent='Copy',1300);
+          }catch{
+            b.textContent='Select code';
+            setTimeout(()=>b.textContent='Copy',1500);
+          }
+        });
+        wrap.append(b);
+      });
+    }
+
     function watchAd(slotId,contentId){
       const slot=document.getElementById(slotId);
       const content=document.getElementById(contentId);
@@ -406,7 +397,6 @@
         
         titleEl.textContent=title;
         
-        // Update SEO
         updateSEO(title,summary,file);
         injectBlogPostingSchema(title,summary,meta.date);
         
@@ -415,7 +405,6 @@
           descEl.hidden=false;
         }
         
-        // Meta line
         metaEl.replaceChildren();
         const add=(text,cls='')=>{
           if(metaEl.childNodes.length){
@@ -456,7 +445,6 @@
       }
     }
 
-    // Share button
     document.getElementById('share-button').addEventListener('click',async e=>{
       const b=e.currentTarget;
       try{
@@ -474,7 +462,6 @@
       }
     });
 
-    // Progress bar
     function progress(){
       const max=document.documentElement.scrollHeight-innerHeight;
       const p=max>0?scrollY/max*100:0;
@@ -484,7 +471,6 @@
     addEventListener('resize',progress);
     progress();
 
-    // Ads
     watchAd('top-ad-slot','top-ad-content');
     watchAd('bottom-ad-slot','bottom-ad-content');
 
