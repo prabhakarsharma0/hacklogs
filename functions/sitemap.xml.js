@@ -1,6 +1,4 @@
 export async function onRequest(context) {
-  const { request } = context;
-
   const OWNER = "prabhakarsharma0";
   const REPO = "hacklogs";
   const BRANCH = "main";
@@ -8,11 +6,11 @@ export async function onRequest(context) {
 
   try {
     const apiUrl = `https://api.github.com/repos/${OWNER}/${REPO}/contents/${WRITEUPS_PATH}?ref=${BRANCH}`;
-    
+
     const response = await fetch(apiUrl, {
       headers: {
         "Accept": "application/vnd.github+json",
-        "User-Agent": "HackLogs-Sitemap"
+        "User-Agent": "HackLogs-Sitemap-Generator"
       }
     });
 
@@ -21,69 +19,64 @@ export async function onRequest(context) {
     }
 
     const files = await response.json();
-    
+
     const mdFiles = Array.isArray(files)
       ? files.filter(f => f.type === "file" && f.name.toLowerCase().endsWith(".md"))
       : [];
 
-    const urls = [
-      {
-        loc: "https://hacklogs.pages.dev/",
-        changefreq: "weekly",
-        priority: "1.0",
-        lastmod: new Date().toISOString().split("T")[0]
-      }
-    ];
+    // Start building XML
+    let xml = `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://hacklogs.pages.dev/</loc>
+    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+`;
 
-    mdFiles.forEach(file => {
-      const encodedFileName = encodeURIComponent(file.name);
-      urls.push({
-        loc: `https://hacklogs.pages.dev/post.html?file=${encodedFileName}`,
-        changefreq: "monthly",
-        priority: "0.8",
-        lastmod: new Date().toISOString().split("T")[0]
-      });
-    });
+    // Add each writeup (correct tag order)
+    for (const file of mdFiles) {
+      const lastmod = file.updated_at
+        ? file.updated_at.split("T")[0]
+        : new Date().toISOString().split("T")[0];
 
-    // Sort alphabetically for consistent output
-    urls.sort((a, b) => a.loc.localeCompare(b.loc));
-
-    let xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n`;
-
-    urls.forEach(url => {
-      xml += `  <url>\n`;
-      xml += `    <loc>${url.loc}</loc>\n`;
-      xml += `    <changefreq>${url.changefreq}</changefreq>\n`;
-      xml += `    <priority>${url.priority}</priority>\n`;
-      xml += `    <lastmod>${url.lastmod}</lastmod>\n`;
-      xml += `  </url>\n`;
-    });
+      xml += `  <url>
+    <loc>https://hacklogs.pages.dev/post.html?file=${encodeURIComponent(file.name)}</loc>
+    <lastmod>${lastmod}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+`;
+    }
 
     xml += `</urlset>`;
 
     return new Response(xml, {
+      status: 200,
       headers: {
-        "Content-Type": "application/xml",
-        "Cache-Control": "public, max-age=3600"
+        "Content-Type": "application/xml; charset=utf-8",
+        "Cache-Control": "public, max-age=1800"
       }
     });
 
   } catch (error) {
-    console.error("Sitemap generation failed:", error);
+    console.error("Sitemap error:", error);
 
+    // Minimal valid fallback
     const fallback = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hacklogs.pages.dev/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
-    <lastmod>${new Date().toISOString().split("T")[0]}</lastmod>
   </url>
 </urlset>`;
 
     return new Response(fallback, {
+      status: 200,
       headers: {
-        "Content-Type": "application/xml"
+        "Content-Type": "application/xml; charset=utf-8"
       }
     });
   }
