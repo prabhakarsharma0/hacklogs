@@ -1,9 +1,8 @@
+
 User-agent: *
 Allow: /
 
-# Sitemap
-Sitemap: https://hacklogs.pages.dev/sitemap.xml
+Sitemap: https://hacklogs.com/sitemap.xml
 
-# Disallow admin
 Disallow: /admin/
 Disallow: /api/
