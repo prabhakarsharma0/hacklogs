@@ -21,9 +21,67 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+
+      - name: Setup Pages
+        uses: actions/configure-pages@v5
+
+      - name: Generate sitemap automatically
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          from urllib.parse import quote
+          from xml.sax.saxutils import escape
+          from datetime import date
+          import subprocess
+
+          base = "https://hacklogs.com"
+          folder = Path("content/writeups")
+          files = sorted(folder.glob("*.md"))
+
+          today = date.today().isoformat()
+
+          urls = [
+              f"""  <url>
+              <loc>{base}/</loc>
+              <lastmod>{today}</lastmod>
+              <priority>1.0</priority>
+          </url>"""
+          ]
+
+          for file in files:
+              path = file.as_posix()
+
+              result = subprocess.run(
+                  ["git", "log", "-1", "--format=%cs", "--", path],
+                  capture_output=True,
+                  text=True
+              )
+
+              lastmod = result.stdout.strip() or today
+              filename = quote(file.name, safe="")
+              loc = f"{base}/post.html?file={filename}"
+
+              urls.append(f"""  <url>
+              <loc>{escape(loc)}</loc>
+              <lastmod>{lastmod}</lastmod>
+              <priority>0.8</priority>
+          </url>""")
+
+          xml = (
+              '<?xml version="1.0" encoding="UTF-8"?>\n'
+              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+              + "\n".join(urls)
+              + "\n</urlset>\n"
+          )
+
+          Path("sitemap.xml").write_text(xml, encoding="utf-8")
+
+          print(f"Sitemap generated with {len(files)} writeups.")
+          PY
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
