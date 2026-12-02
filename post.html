@@ -7,7 +7,6 @@
   <meta name="theme-color" content="#080a12">
   <title>HackLogs — Writeup</title>
   <meta name="description" content="Practical security research and bug bounty writeups.">
-
   <link rel="icon" href="/favicon.svg">
 
   <style>
@@ -47,7 +46,7 @@
 
     .wrap {
       width: min(900px, calc(100% - 36px));
-      margin: auto;
+      margin-inline: auto;
     }
 
     header {
@@ -95,7 +94,63 @@
 
     .back:hover { color: var(--cyan); }
 
-    main { padding: 55px 0 80px; }
+    main { padding: 38px 0 75px; }
+
+    /* Advertisement layout */
+    .ad-section {
+      width: 100%;
+      margin: 0 auto 38px;
+      text-align: center;
+    }
+
+    .ad-label {
+      margin: 0 0 9px;
+      color: var(--quiet);
+      font: 9px var(--mono);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .ad-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      width: 100%;
+      max-width: 100%;
+      min-height: 0;
+      overflow: hidden;
+      margin-inline: auto;
+    }
+
+    .ad-box iframe {
+      display: block;
+      max-width: 100%;
+      border: 0;
+    }
+
+    .mobile-ad { display: none; }
+    .desktop-ad { display: flex; }
+
+    .top-ad {
+      margin-bottom: 42px;
+    }
+
+    .bottom-ad {
+      margin-top: 48px;
+      padding-top: 28px;
+      border-top: 1px solid var(--line);
+    }
+
+    .native-ad-box {
+      min-height: 0;
+      width: 100%;
+      max-width: 100%;
+      overflow: hidden;
+    }
+
+    .ad-section.ad-empty {
+      display: none;
+    }
 
     .article-header {
       padding-bottom: 28px;
@@ -273,11 +328,27 @@
       font-size: 10px;
     }
 
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media(max-width:760px) {
+      .desktop-ad { display: none; }
+      .mobile-ad { display: flex; }
+      .top-ad { margin-bottom: 32px; }
+      .bottom-ad { margin-top: 38px; }
+    }
+
     @media(max-width:600px) {
-      main { padding-top: 35px; }
+      main { padding-top: 28px; }
       .article { font-size: 13px; }
       .article pre { padding: 13px; }
       .meta { gap: 8px; }
+      .footer-inner {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
@@ -298,6 +369,14 @@
 </header>
 
 <main class="wrap">
+
+  <!-- TOP BANNER AD -->
+  <section class="ad-section top-ad" id="top-ad-section" aria-label="Advertisement">
+    <p class="ad-label">Advertisement</p>
+
+    <div class="ad-box desktop-ad" id="desktop-banner"></div>
+    <div class="ad-box mobile-ad" id="mobile-banner"></div>
+  </section>
 
   <div id="loading" class="status">
     <strong>Loading writeup...</strong>
@@ -324,12 +403,23 @@
 
   </article>
 
+  <!-- BOTTOM NATIVE BANNER AD -->
+  <section class="ad-section bottom-ad" id="bottom-ad-section" aria-label="Advertisement">
+    <p class="ad-label">Advertisement</p>
+
+    <div class="native-ad-box" id="native-ad">
+      <script async fetchpriority="high" data-cfasync="false"
+        src="https://bauval.org/21/c3b599486a806364dfa16421d2339fcf"></script>
+      <div id="container-c3b599486a806364dfa16421d2339fcf"></div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
-  <div class="wrap">
-    © <span id="year"></span> HackLogs · Prabhakar Sharma
-    <span style="float:right">Test only with permission.</span>
+  <div class="wrap footer-inner">
+    <span>© <span id="year"></span> HackLogs · Prabhakar Sharma</span>
+    <span>Test only with permission.</span>
   </div>
 </footer>
 
@@ -356,6 +446,113 @@
 
   document.getElementById('year').textContent =
     new Date().getFullYear();
+
+  // --------------------------------
+  // ADSTERRA BANNER LOADER
+  // --------------------------------
+
+  function loadBanner(container, key, width, height) {
+    if (!container || container.dataset.loaded) return;
+
+    container.dataset.loaded = 'true';
+
+    const options = document.createElement('script');
+    options.textContent =
+      `atOptions = {
+        'key': '${key}',
+        'format': 'iframe',
+        'height': ${height},
+        'width': ${width},
+        'params': {}
+      };`;
+
+    const script = document.createElement('script');
+    script.src = `https://bauval.org/22/${key}`;
+    script.async = true;
+    script.setAttribute('data-cfasync', 'false');
+
+    container.append(options, script);
+  }
+
+  const desktopBanner = document.getElementById('desktop-banner');
+  const mobileBanner = document.getElementById('mobile-banner');
+
+  const isMobile = window.matchMedia('(max-width: 760px)').matches;
+
+  if (isMobile) {
+    loadBanner(
+      mobileBanner,
+      '079de4a3033a22360eed61baedb9ff3c',
+      320,
+      50
+    );
+  } else {
+    loadBanner(
+      desktopBanner,
+      '089a57b15cb49772909e5fa111cbeabf',
+      728,
+      90
+    );
+  }
+
+  // Hide banner area if the ad does not render.
+  const topAdSection = document.getElementById('top-ad-section');
+  const activeBanner = isMobile ? mobileBanner : desktopBanner;
+
+  const bannerObserver = new MutationObserver(() => {
+    if (activeBanner.querySelector('iframe')) {
+      bannerObserver.disconnect();
+    }
+  });
+
+  bannerObserver.observe(activeBanner, {
+    childList: true,
+    subtree: true
+  });
+
+  setTimeout(() => {
+    if (!activeBanner.querySelector('iframe')) {
+      topAdSection.classList.add('ad-empty');
+    }
+    bannerObserver.disconnect();
+  }, 15000);
+
+  // --------------------------------
+  // NATIVE AD VISIBILITY
+  // --------------------------------
+
+  const nativeSection = document.getElementById('bottom-ad-section');
+  const nativeContainer = document.getElementById('native-ad');
+
+  const nativeObserver = new MutationObserver(() => {
+    if (
+      nativeContainer.querySelector('iframe, ins, img') ||
+      nativeContainer.children.length > 2
+    ) {
+      nativeObserver.disconnect();
+    }
+  });
+
+  nativeObserver.observe(nativeContainer, {
+    childList: true,
+    subtree: true
+  });
+
+  setTimeout(() => {
+    const hasNativeContent =
+      nativeContainer.querySelector('iframe, ins, img') ||
+      nativeContainer.children.length > 2;
+
+    if (!hasNativeContent) {
+      nativeSection.classList.add('ad-empty');
+    }
+
+    nativeObserver.disconnect();
+  }, 20000);
+
+  // --------------------------------
+  // WRITEUP LOADER
+  // --------------------------------
 
   function showError(message) {
     loading.hidden = false;
