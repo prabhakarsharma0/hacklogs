@@ -14,6 +14,7 @@
       color-scheme: dark;
       --bg: #080a12;
       --panel: #101421;
+      --panel-2: #141a2a;
       --ink: #f0f1f7;
       --muted: #a1a6b8;
       --quiet: #737a91;
@@ -28,7 +29,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 90px;
+      scroll-padding-top: 95px;
     }
 
     body {
@@ -45,15 +46,15 @@
     a { color: inherit; }
 
     .wrap {
-      width: min(900px, calc(100% - 36px));
+      width: min(1120px, calc(100% - 40px));
       margin-inline: auto;
     }
 
     header {
       position: sticky;
       top: 0;
-      z-index: 10;
-      background: rgba(8,10,18,.91);
+      z-index: 20;
+      background: rgba(8,10,18,.92);
       backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--line);
     }
@@ -96,10 +97,11 @@
 
     main { padding: 38px 0 75px; }
 
-    /* Advertisement layout */
+    /* Advertisement */
+
     .ad-section {
       width: 100%;
-      margin: 0 auto 38px;
+      margin-inline: auto;
       text-align: center;
     }
 
@@ -123,39 +125,35 @@
     }
 
     .ad-box iframe {
-      display: block;
       max-width: 100%;
       border: 0;
     }
 
-    .mobile-ad { display: none; }
     .desktop-ad { display: flex; }
+    .mobile-ad { display: none; }
 
     .top-ad {
-      margin-bottom: 42px;
+      margin-bottom: 45px;
     }
 
     .bottom-ad {
-      margin-top: 48px;
-      padding-top: 28px;
+      margin-top: 55px;
+      padding-top: 30px;
       border-top: 1px solid var(--line);
     }
 
     .native-ad-box {
-      min-height: 0;
       width: 100%;
       max-width: 100%;
       overflow: hidden;
     }
 
-    .ad-section.ad-empty {
-      display: none;
-    }
+    /* Article header */
 
     .article-header {
       padding-bottom: 28px;
       border-bottom: 1px solid var(--line);
-      margin-bottom: 35px;
+      margin-bottom: 32px;
     }
 
     .eyebrow {
@@ -167,13 +165,14 @@
 
     h1 {
       margin: 18px 0;
-      font-size: clamp(30px, 6vw, 49px);
+      font-size: clamp(30px, 5vw, 49px);
       line-height: 1.13;
       letter-spacing: -.055em;
       overflow-wrap: anywhere;
     }
 
     .description {
+      max-width: 780px;
       color: var(--muted);
       font-size: 14px;
       line-height: 1.8;
@@ -182,7 +181,8 @@
     .meta {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
+      align-items: center;
+      gap: 11px;
       margin-top: 22px;
       color: var(--quiet);
       font: 10px var(--mono);
@@ -190,10 +190,43 @@
 
     .category { color: var(--cyan); }
 
+    .meta-dot { color: #555d73; }
+
+    .share-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      margin-left: auto;
+      padding: 9px 13px;
+      border: 1px solid var(--line);
+      border-radius: 7px;
+      background: rgba(169,155,255,.06);
+      color: var(--violet);
+      font: 11px var(--mono);
+      cursor: pointer;
+      transition: .2s ease;
+    }
+
+    .share-button:hover {
+      border-color: var(--violet);
+      background: rgba(169,155,255,.12);
+    }
+
+    /* Article and table of contents */
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 235px;
+      align-items: start;
+      gap: 42px;
+    }
+
     .article {
+      min-width: 0;
       color: #c4c8d6;
       font-size: 14px;
-      line-height: 1.85;
+      line-height: 1.9;
       overflow-wrap: anywhere;
     }
 
@@ -204,15 +237,26 @@
       color: var(--ink);
       line-height: 1.3;
       letter-spacing: -.035em;
-      margin: 35px 0 15px;
+      scroll-margin-top: 95px;
     }
 
     .article h1 { font-size: 30px; }
-    .article h2 { font-size: 25px; }
-    .article h3 { font-size: 20px; }
-    .article h4 { font-size: 17px; }
+    .article h2 {
+      font-size: 25px;
+      margin: 42px 0 16px;
+    }
 
-    .article p { margin: 15px 0; }
+    .article h3 {
+      font-size: 20px;
+      margin: 32px 0 13px;
+    }
+
+    .article h4 {
+      font-size: 17px;
+      margin: 25px 0 12px;
+    }
+
+    .article p { margin: 16px 0; }
 
     .article a {
       color: var(--cyan);
@@ -292,6 +336,96 @@
       margin: 30px 0;
     }
 
+    /* Desktop TOC */
+
+    .toc-sidebar {
+      position: sticky;
+      top: 90px;
+      padding: 19px 16px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(16,20,33,.78);
+    }
+
+    .toc-title {
+      margin: 0 0 15px;
+      color: var(--ink);
+      font: 11px var(--mono);
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+
+    .toc-list {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      max-height: calc(100vh - 180px);
+      overflow-y: auto;
+    }
+
+    .toc-link {
+      display: block;
+      padding: 7px 9px;
+      border-left: 2px solid transparent;
+      border-radius: 0 5px 5px 0;
+      color: var(--muted);
+      font-size: 11px;
+      line-height: 1.5;
+      text-decoration: none;
+      transition: .2s ease;
+    }
+
+    .toc-link:hover,
+    .toc-link.active {
+      border-left-color: var(--violet);
+      background: rgba(169,155,255,.08);
+      color: var(--violet);
+    }
+
+    .toc-link.level-3 { padding-left: 19px; }
+    .toc-link.level-4 { padding-left: 29px; }
+
+    .toc-empty {
+      color: var(--quiet);
+      font-size: 11px;
+      line-height: 1.6;
+    }
+
+    /* Mobile TOC */
+
+    .mobile-toc {
+      display: none;
+      margin-bottom: 25px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel);
+    }
+
+    .mobile-toc summary {
+      padding: 14px 16px;
+      color: var(--violet);
+      font: 11px var(--mono);
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .mobile-toc summary::-webkit-details-marker { display: none; }
+
+    .mobile-toc summary::after {
+      content: "+";
+      float: right;
+      color: var(--muted);
+    }
+
+    .mobile-toc[open] summary::after { content: "−"; }
+
+    .mobile-toc .toc-list {
+      padding: 0 12px 13px;
+      max-height: 300px;
+    }
+
+    /* Loading and error */
+
     .status {
       padding: 30px;
       border: 1px solid var(--line);
@@ -334,11 +468,26 @@
       gap: 12px;
     }
 
-    @media(max-width:760px) {
+    @media(max-width:850px) {
+      .article-layout {
+        grid-template-columns: minmax(0, 1fr) 205px;
+        gap: 25px;
+      }
+    }
+
+    @media(max-width:700px) {
+      .wrap { width: min(100% - 30px, 600px); }
+
+      .article-layout { display: block; }
+
+      .toc-sidebar { display: none; }
+      .mobile-toc { display: block; }
+
       .desktop-ad { display: none; }
       .mobile-ad { display: flex; }
+
       .top-ad { margin-bottom: 32px; }
-      .bottom-ad { margin-top: 38px; }
+      .bottom-ad { margin-top: 40px; }
     }
 
     @media(max-width:600px) {
@@ -346,9 +495,8 @@
       .article { font-size: 13px; }
       .article pre { padding: 13px; }
       .meta { gap: 8px; }
-      .footer-inner {
-        flex-direction: column;
-      }
+      .share-button { margin-left: 0; }
+      .footer-inner { flex-direction: column; }
     }
   </style>
 </head>
@@ -362,18 +510,15 @@
       <span>HackLogs</span>
     </a>
 
-    <a class="back" href="/">
-      ← Back to writeups
-    </a>
+    <a class="back" href="/">← Back to writeups</a>
   </div>
 </header>
 
 <main class="wrap">
 
   <!-- TOP BANNER AD -->
-  <section class="ad-section top-ad" id="top-ad-section" aria-label="Advertisement">
+  <section class="ad-section top-ad" aria-label="Advertisement">
     <p class="ad-label">Advertisement</p>
-
     <div class="ad-box desktop-ad" id="desktop-banner"></div>
     <div class="ad-box mobile-ad" id="mobile-banner"></div>
   </section>
@@ -394,17 +539,44 @@
 
       <div class="meta">
         <span class="category" id="category"></span>
+        <span class="meta-dot">·</span>
         <span id="date"></span>
+        <span class="meta-dot">·</span>
         <span id="difficulty"></span>
+        <span class="meta-dot">·</span>
+        <span id="reading-time">Calculating reading time...</span>
+
+        <button class="share-button" id="share-button" type="button">
+          <span aria-hidden="true">↗</span>
+          <span id="share-label">Share</span>
+        </button>
       </div>
     </div>
 
-    <div class="article" id="body"></div>
+    <!-- Mobile TOC -->
+    <details class="mobile-toc" id="mobile-toc">
+      <summary>ON THIS PAGE</summary>
+      <nav class="toc-list" id="mobile-toc-list" aria-label="Table of contents"></nav>
+    </details>
+
+    <div class="article-layout">
+
+      <div class="article" id="body"></div>
+
+      <!-- Desktop TOC -->
+      <aside class="toc-sidebar" id="toc-sidebar">
+        <h2 class="toc-title">On this page</h2>
+        <nav class="toc-list" id="toc-list" aria-label="Table of contents">
+          <span class="toc-empty">Preparing contents...</span>
+        </nav>
+      </aside>
+
+    </div>
 
   </article>
 
   <!-- BOTTOM NATIVE BANNER AD -->
-  <section class="ad-section bottom-ad" id="bottom-ad-section" aria-label="Advertisement">
+  <section class="ad-section bottom-ad" aria-label="Advertisement">
     <p class="ad-label">Advertisement</p>
 
     <div class="native-ad-box" id="native-ad">
@@ -448,7 +620,7 @@
     new Date().getFullYear();
 
   // --------------------------------
-  // ADSTERRA BANNER LOADER
+  // ADSTERRA BANNER
   // --------------------------------
 
   function loadBanner(container, key, width, height) {
@@ -457,6 +629,7 @@
     container.dataset.loaded = 'true';
 
     const options = document.createElement('script');
+
     options.textContent =
       `atOptions = {
         'key': '${key}',
@@ -468,90 +641,210 @@
 
     const script = document.createElement('script');
     script.src = `https://bauval.org/22/${key}`;
-    script.async = true;
     script.setAttribute('data-cfasync', 'false');
 
-    container.append(options, script);
+    container.appendChild(options);
+    container.appendChild(script);
   }
 
-  const desktopBanner = document.getElementById('desktop-banner');
-  const mobileBanner = document.getElementById('mobile-banner');
-
-  const isMobile = window.matchMedia('(max-width: 760px)').matches;
+  const isMobile = window.matchMedia('(max-width: 700px)').matches;
 
   if (isMobile) {
     loadBanner(
-      mobileBanner,
+      document.getElementById('mobile-banner'),
       '079de4a3033a22360eed61baedb9ff3c',
       320,
       50
     );
   } else {
     loadBanner(
-      desktopBanner,
+      document.getElementById('desktop-banner'),
       '089a57b15cb49772909e5fa111cbeabf',
       728,
       90
     );
   }
 
-  // Hide banner area if the ad does not render.
-  const topAdSection = document.getElementById('top-ad-section');
-  const activeBanner = isMobile ? mobileBanner : desktopBanner;
-
-  const bannerObserver = new MutationObserver(() => {
-    if (activeBanner.querySelector('iframe')) {
-      bannerObserver.disconnect();
-    }
-  });
-
-  bannerObserver.observe(activeBanner, {
-    childList: true,
-    subtree: true
-  });
-
-  setTimeout(() => {
-    if (!activeBanner.querySelector('iframe')) {
-      topAdSection.classList.add('ad-empty');
-    }
-    bannerObserver.disconnect();
-  }, 15000);
-
   // --------------------------------
-  // NATIVE AD VISIBILITY
+  // SHARE BUTTON
   // --------------------------------
 
-  const nativeSection = document.getElementById('bottom-ad-section');
-  const nativeContainer = document.getElementById('native-ad');
+  const shareButton = document.getElementById('share-button');
+  const shareLabel = document.getElementById('share-label');
 
-  const nativeObserver = new MutationObserver(() => {
-    if (
-      nativeContainer.querySelector('iframe, ins, img') ||
-      nativeContainer.children.length > 2
-    ) {
-      nativeObserver.disconnect();
+  shareButton.addEventListener('click', async () => {
+    const shareData = {
+      title: document.title,
+      text: descriptionEl.textContent || 'Read this research writeup on HackLogs.',
+      url: window.location.href
+    };
+
+    try {
+      if (navigator.share) {
+        await navigator.share(shareData);
+      } else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(shareData.url);
+        shareLabel.textContent = 'Link copied!';
+
+        setTimeout(() => {
+          shareLabel.textContent = 'Share';
+        }, 2000);
+      } else {
+        const input = document.createElement('textarea');
+        input.value = shareData.url;
+        input.style.position = 'fixed';
+        input.style.opacity = '0';
+        document.body.appendChild(input);
+        input.select();
+
+        const copied = document.execCommand('copy');
+        input.remove();
+
+        shareLabel.textContent = copied ? 'Link copied!' : 'Copy failed';
+
+        setTimeout(() => {
+          shareLabel.textContent = 'Share';
+        }, 2000);
+      }
+    } catch (error) {
+      if (error.name !== 'AbortError') {
+        console.error('Share failed:', error);
+        shareLabel.textContent = 'Share failed';
+
+        setTimeout(() => {
+          shareLabel.textContent = 'Share';
+        }, 2000);
+      }
     }
   });
-
-  nativeObserver.observe(nativeContainer, {
-    childList: true,
-    subtree: true
-  });
-
-  setTimeout(() => {
-    const hasNativeContent =
-      nativeContainer.querySelector('iframe, ins, img') ||
-      nativeContainer.children.length > 2;
-
-    if (!hasNativeContent) {
-      nativeSection.classList.add('ad-empty');
-    }
-
-    nativeObserver.disconnect();
-  }, 20000);
 
   // --------------------------------
-  // WRITEUP LOADER
+  // READING TIME
+  // --------------------------------
+
+  function calculateReadingTime(text) {
+    const words = text
+      .replace(/```[\s\S]*?```/g, ' ')
+      .replace(/`[^`]*`/g, ' ')
+      .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')
+      .replace(/\[[^\]]*\]\([^)]*\)/g, ' ')
+      .replace(/[#>*_~|]/g, ' ')
+      .trim()
+      .split(/\s+/)
+      .filter(Boolean).length;
+
+    const minutes = Math.max(1, Math.ceil(words / 200));
+
+    document.getElementById('reading-time').textContent =
+      `${minutes} min read`;
+  }
+
+  // --------------------------------
+  // TABLE OF CONTENTS
+  // --------------------------------
+
+  function slugify(text) {
+    return text
+      .toLowerCase()
+      .trim()
+      .replace(/[^\w\s-]/g, '')
+      .replace(/\s+/g, '-')
+      .replace(/-+/g, '-');
+  }
+
+  function buildTableOfContents() {
+    const headings = bodyEl.querySelectorAll('h2, h3, h4');
+
+    const desktopList = document.getElementById('toc-list');
+    const mobileList = document.getElementById('mobile-toc-list');
+    const sidebar = document.getElementById('toc-sidebar');
+    const mobileToc = document.getElementById('mobile-toc');
+
+    desktopList.replaceChildren();
+    mobileList.replaceChildren();
+
+    if (!headings.length) {
+      sidebar.hidden = true;
+      mobileToc.hidden = true;
+      return;
+    }
+
+    sidebar.hidden = false;
+    mobileToc.hidden = false;
+
+    const usedIds = new Set();
+
+    headings.forEach((heading, index) => {
+      let baseId = heading.id || slugify(heading.textContent) || `section-${index + 1}`;
+      let id = baseId;
+      let count = 2;
+
+      while (usedIds.has(id) || document.getElementById(id)) {
+        id = `${baseId}-${count++}`;
+      }
+
+      usedIds.add(id);
+      heading.id = id;
+
+      const createLink = () => {
+        const link = document.createElement('a');
+        link.className = `toc-link level-${heading.tagName.substring(1)}`;
+        link.href = `#${id}`;
+        link.textContent = heading.textContent;
+
+        link.addEventListener('click', event => {
+          event.preventDefault();
+
+          heading.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+
+          history.replaceState(null, '', `#${id}`);
+
+          document.querySelectorAll('.toc-link').forEach(item => {
+            item.classList.remove('active');
+          });
+
+          document.querySelectorAll(`.toc-link[href="#${CSS.escape(id)}"]`)
+            .forEach(item => item.classList.add('active'));
+
+          mobileToc.open = false;
+        });
+
+        return link;
+      };
+
+      desktopList.appendChild(createLink());
+      mobileList.appendChild(createLink());
+    });
+
+    // Highlight the heading currently being read.
+    if ('IntersectionObserver' in window) {
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+
+          const activeId = entry.target.id;
+
+          document.querySelectorAll('.toc-link').forEach(link => {
+            link.classList.toggle(
+              'active',
+              link.getAttribute('href') === `#${activeId}`
+            );
+          });
+        });
+      }, {
+        rootMargin: '-100px 0px -70% 0px',
+        threshold: 0
+      });
+
+      headings.forEach(heading => observer.observe(heading));
+    }
+  }
+
+  // --------------------------------
+  // ERROR HANDLING
   // --------------------------------
 
   function showError(message) {
@@ -571,6 +864,10 @@
 
     loading.append(heading, detail, button);
   }
+
+  // --------------------------------
+  // MARKDOWN FRONTMATTER
+  // --------------------------------
 
   function parseMarkdownFile(text) {
     const match = text.match(
@@ -598,6 +895,10 @@
     return { meta, markdown };
   }
 
+  // --------------------------------
+  // MARKDOWN RENDERING
+  // --------------------------------
+
   function renderMarkdown(markdown) {
     if (!window.marked || !window.DOMPurify) {
       throw new Error(
@@ -616,6 +917,10 @@
       USE_PROFILES: { html: true }
     });
   }
+
+  // --------------------------------
+  // FETCH MARKDOWN FROM GITHUB
+  // --------------------------------
 
   async function fetchMarkdown(file) {
     const encoded = encodeURIComponent(file);
@@ -653,6 +958,10 @@
 
     throw lastError || new Error('Could not fetch Markdown file.');
   }
+
+  // --------------------------------
+  // LOAD WRITEUP
+  // --------------------------------
 
   async function loadWriteup() {
     loading.hidden = false;
@@ -700,8 +1009,24 @@
 
       bodyEl.innerHTML = renderMarkdown(markdown);
 
+      calculateReadingTime(markdown);
+      buildTableOfContents();
+
       loading.hidden = true;
       content.hidden = false;
+
+      // Handle direct links to a heading.
+      if (window.location.hash) {
+        setTimeout(() => {
+          const target = document.getElementById(
+            decodeURIComponent(window.location.hash.slice(1))
+          );
+
+          if (target) {
+            target.scrollIntoView({ block: 'start' });
+          }
+        }, 100);
+      }
 
     } catch (error) {
       console.error('Writeup loading error:', error);
