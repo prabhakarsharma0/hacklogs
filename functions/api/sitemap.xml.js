@@ -32,7 +32,7 @@ export async function onRequest(context) {
     // Build sitemap XML
     const urls = [
       {
-        loc: "https://hacklogs.pages.dev/",
+        loc: "https://www.hacklogs.com/",
         changefreq: "weekly",
         priority: "1.0"
       }
@@ -41,7 +41,7 @@ export async function onRequest(context) {
     // Add each writeup
     mdFiles.forEach(file => {
       urls.push({
-        loc: `https://hacklogs.pages.dev/post.html?file=${encodeURIComponent(file.name)}`,
+        loc: `https://www.hacklogs.com/post.html?file=${encodeURIComponent(file.name)}`,
         changefreq: "monthly",
         priority: "0.8",
         // lastmod optional - GitHub API se mil sakta hai agar chahiye
@@ -86,7 +86,7 @@ export async function onRequest(context) {
     const fallback = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://hacklogs.pages.dev/</loc>
+    <loc>https://www.hacklogs.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
