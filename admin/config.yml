@@ -2,7 +2,7 @@ backend:
   name: github
   repo: prabhakarsharma0/hacklogs
   branch: main
-  base_url: https://www.hacklogs.com
+  base_url: https://hacklogs.pages.dev
   auth_endpoint: /api/auth
   # ... baaki same rahega
 
