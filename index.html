@@ -15,7 +15,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#080a12">
-  <meta name="description" content="Practical bug bounty playbooks, recon pivots, and responsible testing notes by Prabhakar Sharma.">
+  <meta name="description" content="Practical bug bounty playbooks, web security research, and responsible testing guides by Prabhakar Sharma.">
+  <link rel="canonical" href="https://www.hacklogs.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="HackLogs — Bug Bounty Playbooks & Security Writeups">
+  <meta property="og:description" content="Practical bug bounty playbooks, web security research, and responsible testing guides.">
+  <meta property="og:url" content="https://www.hacklogs.com/">
+  <meta name="twitter:card" content="summary">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"HackLogs","url":"https://www.hacklogs.com/","description":"Practical bug bounty playbooks and security research by Prabhakar Sharma.","publisher":{"@type":"Person","name":"Prabhakar Sharma"}}</script>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 
   <title>HackLogs — Bug Bounty Playbooks & Writeups</title>
@@ -809,6 +816,12 @@
       text-decoration:none;
     }
 
+
+.policy-links{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center}
+.policy-links a{color:var(--muted);text-decoration:none}
+.policy-links a:hover{color:var(--cyan)}
+@media(max-width:600px){.policy-links{gap:9px 13px}}
+
     /* RESPONSIVE */
 
     @media(max-width:760px){
@@ -1161,6 +1174,14 @@
     <div class="wrap footer-in">
       <span>© <span id="year"></span> HackLogs · Prabhakar Sharma</span>
       <span>Test only with permission.</span>
+<nav class="policy-links" aria-label="Site policies">
+  <a href="/about.html">About</a>
+  <a href="/contact.html">Contact</a>
+  <a href="/privacy-policy.html">Privacy</a>
+  <a href="/terms.html">Terms</a>
+  <a href="/disclaimer.html">Disclaimer</a>
+  <a href="/editorial-policy.html">Editorial Policy</a>
+</nav>
     </div>
   </footer>
 
