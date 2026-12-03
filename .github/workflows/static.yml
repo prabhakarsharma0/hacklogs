@@ -44,23 +44,12 @@ jobs:
 
           today = date.today().isoformat()
 
-          static_pages = [
-              "",
-              "about.html",
-              "contact.html",
-              "privacy-policy.html",
-              "terms.html",
-              "disclaimer.html",
-              "editorial-policy.html",
-          ]
-
           urls = [
               f"""  <url>
-              <loc>{base}/{page}</loc>
+              <loc>{base}/</loc>
               <lastmod>{today}</lastmod>
-              <priority>{'1.0' if not page else '0.5'}</priority>
+              <priority>1.0</priority>
           </url>"""
-              for page in static_pages
           ]
 
           for file in files:
