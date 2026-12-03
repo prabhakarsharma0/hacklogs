@@ -38,7 +38,7 @@ jobs:
           from datetime import date
           import subprocess
 
-          base = "https://hacklogs.com"
+          base = "https://www.hacklogs.com"
           folder = Path("content/writeups")
           files = sorted(folder.glob("*.md"))
 
