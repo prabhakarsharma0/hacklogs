@@ -10,6 +10,15 @@ This post explains SSRF from zero, using a real-world target that most tutorials
 
 > **Rule:** everything below runs on your own computer. Do not point any of these techniques at a real website unless cloud/infrastructure testing is explicitly allowed by that program's scope.
 
+## Research brief
+
+- **Problem:** A server-side URL-fetching feature may allow a user-controlled destination to reach internal services that should not be exposed through that feature.
+- **Hypothesis:** If destination validation and network egress controls are missing, a URL-fetching endpoint may retrieve internal-only resources, including a simulated cloud metadata endpoint.
+- **Scope:** The article's demonstration uses a local lab and fake credentials. Do not direct these requests at real infrastructure unless the program explicitly authorizes that testing.
+- **Validation signal:** Show that the local vulnerable fetcher can reach the simulated internal endpoint, then repeat after the destination and network protections are applied.
+- **Expected security property:** The application should restrict destinations, block loopback/link-local/private and other disallowed address ranges as appropriate, validate resolved addresses and redirects, and apply network-level egress controls.
+
+
 ## First, what is SSRF?
 
 **SSRF** stands for **Server-Side Request Forgery**. In plain words: it's when a website feature makes a web request *on your behalf*, and you can control, fully or partly, *where that request goes*.
