@@ -1,5 +1,7 @@
 ---
-title: "How to Hack JWT Tokens and Cookies: How Login Really Works "
+title: "JWT and Cookie Security Testing: How Authentication Breaks"
+description: "Understand JWT and cookie security testing through a local authentication lab covering token validation, expiry, signing secrets and cookie protections."
+focus_keyword: "JWT and cookie security testing"
 category: Web Security
 difficulty: Medium
 date: 2026-11-29T10:17:00.000+05:30
