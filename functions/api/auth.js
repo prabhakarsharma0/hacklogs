@@ -1,5 +1,5 @@
-const CMS_ORIGIN = "https://www.hacklogs.com";
-const CALLBACK_URL = `${CMS_ORIGIN}/api/callback`;
+const OAUTH_ORIGIN = "https://hacklogs.pages.dev";
+const CALLBACK_URL = `${OAUTH_ORIGIN}/api/callback`;
 const STATE_COOKIE = "__Host-hacklogs-oauth-state";
 
 function response(message, status = 400) {
@@ -27,8 +27,8 @@ export async function onRequest({ request, env }) {
     const requestUrl = new URL(request.url);
 
     // Prevent host-header manipulation and keep the OAuth callback canonical.
-    if (requestUrl.hostname !== "www.hacklogs.com") {
-      return response("Use https://www.hacklogs.com/admin/ to sign in.", 400);
+    if (requestUrl.hostname !== "hacklogs.pages.dev") {
+      return response("Invalid OAuth service host.", 400);
     }
 
     const stateBytes = crypto.getRandomValues(new Uint8Array(32));
