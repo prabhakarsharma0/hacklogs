@@ -1,5 +1,7 @@
 ---
-title: How to Find Real Bugs in Android Apps Without a Decompiler
+title: "Android App Security Testing: Find Bugs Without a Decompiler"
+description: "Learn practical Android app security testing without a decompiler. Explore APK inspection, hardcoded secrets, exported components and safe validation steps."
+focus_keyword: "Android app security testing"
 category: Mobile Security
 difficulty: Easy
 date: 2026-12-04T09:51:00.000+05:30
