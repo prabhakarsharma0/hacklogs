@@ -1511,12 +1511,11 @@
   
     
     /* FEATURED INVESTIGATIONS */
-    .featured-section{padding:12px 0 76px}
-    .featured-heading{align-items:end;margin-bottom:24px}
-    .featured-heading h2{font:normal clamp(34px,4.5vw,48px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:#f0e6d3}
-    .featured-heading>p{font-size:15px;line-height:1.8;color:#c9bba5}
-    .featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-    .featured-card{position:relative;min-width:0;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:23px;border:1px solid rgba(215,183,127,.28);border-radius:5px;background:linear-gradient(145deg,rgba(92,61,39,.38),rgba(29,21,15,.88));color:#f0e6d3;text-decoration:none;overflow:hidden;transition:transform .22s,border-color .22s,background .22s}
+    .featured-section{padding:8px 0 58px;min-width:0}
+    .featured-heading{align-items:end;margin-bottom:18px}
+    .featured-heading h2{font:normal clamp(32px,4vw,46px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:#f0e6d3}
+    .featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;min-width:0}
+    .featured-card{position:relative;min-width:0;min-height:220px;display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:20px;border:1px solid rgba(215,183,127,.28);border-radius:5px;background:linear-gradient(145deg,rgba(92,61,39,.38),rgba(29,21,15,.88));color:#f0e6d3;text-decoration:none;overflow:hidden;overflow-wrap:anywhere;transition:transform .22s,border-color .22s,background .22s}
     .featured-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(215,183,127,.10);pointer-events:none}
     .featured-card:hover{transform:translateY(-5px);border-color:#c79b62;background:linear-gradient(145deg,rgba(111,73,45,.48),rgba(29,21,15,.95))}
     .featured-meta{position:relative;display:flex;flex-wrap:wrap;gap:8px;color:#b49b78;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
@@ -1528,11 +1527,21 @@
     .featured-all{display:inline-flex;gap:10px;align-items:center;margin-top:22px;color:#e0bd83;font-size:14px;font-weight:700;text-decoration:none}
     .featured-all:hover{color:#f0d4a2}
     .featured-loading{grid-column:1/-1;padding:26px;border:1px dashed rgba(215,183,127,.28);color:#c9bba5;font-size:15px}
-    @media(max-width:900px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-card:last-child{grid-column:1/-1}}
-    @media(max-width:600px){.featured-section{padding:4px 0 54px}.featured-heading{align-items:flex-start}.featured-heading>p{font-size:14px}.featured-grid{grid-template-columns:minmax(0,1fr);gap:12px}.featured-card,.featured-card:last-child{grid-column:auto;min-height:220px;padding:21px}.featured-card h3{font-size:25px}.featured-card p{font-size:14px}}
+    @media(max-width:900px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:600px){.featured-section{padding:4px 0 46px}.featured-heading{align-items:flex-start}.featured-grid{grid-template-columns:minmax(0,1fr);gap:10px}.featured-card{grid-column:auto;min-height:0;padding:18px;gap:16px}.featured-card h3{font-size:23px}.featured-card p{font-size:14px}.featured-foot{flex-wrap:wrap}}
 
   
     
+    /* EDGE / NARROW VIEWPORT SAFETY */
+    .methodology,.method-policy-note,.featured-section,.featured-grid,.featured-card{min-width:0;max-width:100%}
+    .method-policy-note span,.method-policy-note a,.featured-card h3,.featured-card p{overflow-wrap:anywhere}
+    @media(max-width:760px){
+      .featured-section{padding-top:4px}
+      .featured-heading{margin-bottom:14px}
+      .featured-grid{grid-template-columns:minmax(0,1fr)}
+      .featured-card{min-height:0}
+    }
+
     /* BROWSE BY VULNERABILITY & ATTACK SURFACE */
     .vulnerability-section{padding:10px 0 76px}
     .vulnerability-heading{align-items:end;margin-bottom:24px}
@@ -1563,14 +1572,13 @@
     .method-principles>div{padding:20px;border:1px solid rgba(215,183,127,.22);background:linear-gradient(145deg,rgba(84,57,37,.25),rgba(29,21,15,.48))}
     .method-principles b{display:block;margin-bottom:9px;color:#e0bd83;font:normal 19px Georgia,"Times New Roman",serif}
     .method-principles p{margin:0;color:#c9bba5;font-size:14px;line-height:1.8}
-    .method-policy-note{margin-top:22px;padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:22px;border:1px solid rgba(215,183,127,.25);background:linear-gradient(110deg,rgba(84,57,37,.2),rgba(29,21,15,.32))}
-    .method-policy-note p{margin:0;display:grid;gap:6px;max-width:650px}
-    .method-policy-note b{color:#ead7b5;font:normal 18px Georgia,"Times New Roman",serif}
-    .method-policy-note span{color:#c9bba5;font-size:13px;line-height:1.75}
-    .method-policy-note a{flex:0 0 auto;color:#e0bd83;text-decoration:none;font-size:12px;letter-spacing:.04em}
+    .method-policy-note{margin-top:18px;padding:13px 0 0;display:flex;align-items:flex-start;justify-content:space-between;gap:18px;border-top:1px solid rgba(215,183,127,.2);background:none}
+    .method-policy-note p{margin:0;display:grid;gap:4px;max-width:720px}
+    .method-policy-note b{color:#ead7b5;font:normal 16px Georgia,"Times New Roman",serif}
+    .method-policy-note span{color:#c9bba5;font-size:12px;line-height:1.65}
+    .method-policy-note a{flex:0 0 auto;color:#e0bd83;text-decoration:none;font-size:12px;letter-spacing:.02em}
     .method-policy-note a:hover{color:#f1d49e;text-decoration:underline}
-
-    @media(max-width:760px){.methodology{padding-top:38px;padding-bottom:48px}.method-intro>p:last-child{font-size:15px}.method-list>div{min-height:0;padding:17px 12px;grid-template-columns:32px minmax(0,1fr)}.method-list>div>b{font-size:19px}.method-list>div>small{font-size:14px}.method-principles{grid-template-columns:1fr;gap:10px}.method-principles>div{padding:17px}.method-policy-note{align-items:flex-start;flex-direction:column;gap:12px;padding:17px}}
+    @media(max-width:760px){.method-policy-note{flex-direction:column;gap:7px}.method-policy-note p{max-width:none}.method-policy-note a{max-width:100%;line-height:1.5}}
 
   </style>
 </head>
@@ -1677,7 +1685,6 @@
           <p class="kicker">Selected field investigations</p>
           <h2>Featured writeups.</h2>
         </div>
-        <p>Start with these recent investigations. Each one follows the evidence, explains the testing approach and shares the lesson.</p>
       </div>
       <div class="featured-grid" id="featured-posts" aria-live="polite">
         <div class="featured-loading">Loading featured investigations…</div>
