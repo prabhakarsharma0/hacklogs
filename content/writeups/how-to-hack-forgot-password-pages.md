@@ -1,5 +1,7 @@
 ---
-title: How to Hack Forgot Password Pages
+title: "Password Reset Vulnerabilities: How Forgot Password Flows Fail"
+description: "Learn to assess password reset security, including account enumeration, weak reset tokens and recovery-flow mistakes using a controlled lab."
+focus_keyword: "password reset vulnerabilities"
 category: Web Security
 difficulty: Easy
 date: 2026-11-30T08:33:00.000+05:30
