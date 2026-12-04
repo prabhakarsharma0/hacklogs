@@ -1,16 +1,14 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  
-<!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S5T1M15MJ4"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-S5T1M15MJ4');
-</script>
+  <!-- Google Analytics 4 -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-S5T1M15MJ4"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-S5T1M15MJ4');
+  </script>
 
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -142,9 +140,7 @@
     .desktop-ad { display: flex; }
     .mobile-ad { display: none; }
 
-    .top-ad {
-      margin-bottom: 45px;
-    }
+    .top-ad { margin-bottom: 45px; }
 
     .bottom-ad {
       margin-top: 55px;
@@ -199,7 +195,6 @@
     }
 
     .category { color: var(--cyan); }
-
     .meta-dot { color: #555d73; }
 
     .share-button {
@@ -251,6 +246,7 @@
     }
 
     .article h1 { font-size: 30px; }
+
     .article h2 {
       font-size: 25px;
       margin: 42px 0 16px;
@@ -487,15 +483,11 @@
 
     @media(max-width:700px) {
       .wrap { width: min(100% - 30px, 600px); }
-
       .article-layout { display: block; }
-
       .toc-sidebar { display: none; }
       .mobile-toc { display: block; }
-
       .desktop-ad { display: none; }
       .mobile-ad { display: flex; }
-
       .top-ad { margin-bottom: 32px; }
       .bottom-ad { margin-top: 40px; }
     }
@@ -630,7 +622,7 @@
     new Date().getFullYear();
 
   // --------------------------------
-  // ADSTERRA BANNER
+  // AD BANNERS
   // --------------------------------
 
   function loadBanner(container, key, width, height) {
@@ -829,7 +821,6 @@
       mobileList.appendChild(createLink());
     });
 
-    // Highlight the heading currently being read.
     if ('IntersectionObserver' in window) {
       const observer = new IntersectionObserver(entries => {
         entries.forEach(entry => {
@@ -980,7 +971,12 @@
     loading.textContent = 'Loading writeup from GitHub...';
 
     const params = new URLSearchParams(window.location.search);
-    const file = params.get('file');
+
+    // Clean URLs use the filename injected by the GitHub Actions workflow.
+    // Old post.html?file=... links remain supported.
+    const file =
+      window.HACKLOGS_WRITEUP_FILE ||
+      params.get('file');
 
     if (!file) {
       showError('No writeup filename was provided in the URL.');
@@ -1007,11 +1003,70 @@
 
       const title = meta.title || fallbackTitle;
 
+      const articleSlug = file
+        .replace(/\.md$/i, '')
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '');
+
+      const canonicalUrl = `https://hacklogs.com/${articleSlug}/`;
+
       document.title = `${title} — HackLogs`;
 
+      // Canonical URL
+      let canonicalLink = document.querySelector('link[rel="canonical"]');
+
+      if (!canonicalLink) {
+        canonicalLink = document.createElement('link');
+        canonicalLink.rel = 'canonical';
+        document.head.appendChild(canonicalLink);
+      }
+
+      canonicalLink.href = canonicalUrl;
+
+      // Dynamic description
+      const descriptionText =
+        meta.description ||
+        'Practical security research and testing notes.';
+
+      const descriptionMeta =
+        document.querySelector('meta[name="description"]');
+
+      if (descriptionMeta) {
+        descriptionMeta.content = descriptionText;
+      }
+
+      // Open Graph metadata
+      function setOpenGraph(property, value) {
+        let element = document.querySelector(
+          `meta[property="${property}"]`
+        );
+
+        if (!element) {
+          element = document.createElement('meta');
+          element.setAttribute('property', property);
+          document.head.appendChild(element);
+        }
+
+        element.setAttribute('content', value);
+      }
+
+      setOpenGraph('og:type', 'article');
+      setOpenGraph('og:title', document.title);
+      setOpenGraph('og:description', descriptionText);
+      setOpenGraph('og:url', canonicalUrl);
+
+      // Convert old query URLs into clean URLs.
+      if (params.has('file')) {
+        history.replaceState(
+          null,
+          '',
+          `/${articleSlug}/${window.location.hash}`
+        );
+      }
+
       titleEl.textContent = title;
-      descriptionEl.textContent =
-        meta.description || 'Practical security research and testing notes.';
+      descriptionEl.textContent = descriptionText;
 
       categoryEl.textContent = meta.category || 'General';
       dateEl.textContent = meta.date || 'Research notes';
@@ -1025,7 +1080,7 @@
       loading.hidden = true;
       content.hidden = false;
 
-      // Handle direct links to a heading.
+      // Handle direct links to article headings.
       if (window.location.hash) {
         setTimeout(() => {
           const target = document.getElementById(
