@@ -31,13 +31,53 @@ p,li{color:var(--muted)}
 footer{border-top:1px solid var(--line);padding:25px 15px;text-align:center;color:var(--muted);font-size:13px}
 .footlinks{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin-bottom:12px}
 @media(max-width:600px){main{margin:25px auto}.nav{padding:15px}nav{gap:11px}}
+
+/* HACKLOGS SHARED THEME — matched to index.html bookshelf homepage */
+:root{color-scheme:dark;--bg:#0b0d0a;--ink:#f0f1f7;--muted:#a1a6b8;--quiet:#737a91;--line:rgba(226,235,208,.14);--violet:#c7f36b;--cyan:#c7f36b;--pink:#e8b86d;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--sans:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 70% 5%,rgba(158,190,84,.13),transparent 36rem),#0b0d0a!important;color:var(--ink)!important;font-family:var(--sans)!important;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+a:hover{color:var(--cyan)}
+button,input,select{font:inherit}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
+.site-header,.header{position:sticky;top:0;z-index:30;border-bottom:1px solid var(--line)!important;background:rgba(11,13,10,.92)!important;backdrop-filter:blur(14px)}
+.site-nav,.wrap.nav{width:min(1120px,calc(100% - 36px));height:64px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.site-brand,.brand{display:flex;align-items:center;gap:10px;color:var(--ink)!important;text-decoration:none;font-size:15px;font-weight:800;letter-spacing:-.04em}
+.site-mark,.mark{width:31px;height:31px;display:grid;place-items:center;border:1px solid rgba(199,243,107,.5);border-radius:9px;color:var(--violet);font:11px var(--mono)}
+.site-links,.navlinks{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.site-links a,.navlinks a{color:var(--muted)!important;font:12px var(--sans);text-decoration:none}
+.site-links a:hover,.navlinks a:hover{color:var(--cyan)!important}
+main{width:min(900px,calc(100% - 36px));margin:48px auto!important;padding:0 0 50px!important}
+main article:not(.article){padding:clamp(23px,4.5vw,44px)!important;border:1px solid var(--line)!important;border-radius:12px!important;background:linear-gradient(145deg,rgba(24,28,22,.94),rgba(13,16,12,.96))!important;box-shadow:0 18px 48px rgba(0,0,0,.22)}
+h1,h2,h3,h4{color:var(--ink)!important;font-family:var(--sans)!important;letter-spacing:-.045em}
+h1{line-height:1.08}
+p,li{color:var(--muted)}
+strong,b{color:var(--ink)}
+.eyebrow,.updated{color:var(--cyan)!important;font-family:var(--mono)}
+a:not(.site-brand):not(.brand){text-underline-offset:3px}
+main article a,.article a{color:var(--cyan)}
+.contact-link{background:rgba(199,243,107,.045)!important;border:1px solid var(--line)!important;border-radius:8px!important}
+.site-footer,.footer{border-top:1px solid var(--line)!important;background:transparent!important;color:var(--quiet)!important;font:10px var(--sans)!important;text-align:left!important;padding:0!important}
+.site-footer-inner,.footer-in{width:min(1120px,calc(100% - 36px));margin:0 auto;padding:16px 0;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.site-footer a,.footer a,.policy-links a{color:var(--muted)!important;text-decoration:none}
+.site-footer a:hover,.footer a:hover,.policy-links a:hover{color:var(--cyan)!important}
+.site-footer-links,.policy-links{display:flex;flex-wrap:wrap;align-items:center;gap:9px 16px}
+@media(max-width:760px){.site-nav,.wrap.nav{height:auto;min-height:64px;padding:12px 0;align-items:flex-start;flex-direction:column}.site-links,.navlinks{gap:8px 15px}main{margin:25px auto!important}.site-footer-inner,.footer-in{align-items:flex-start;flex-direction:column}}
+
 </style>
 </head>
 <body>
-<header><div class="nav">
-<a class="brand" href="/">HACK<span>LOGS</span></a>
-<nav><a href="/">Home</a><a href="/about.html">About</a><a href="/contact.html">Contact</a></nav>
-</div></header>
+<header class="header">
+  <div class="wrap nav">
+    <a class="brand" href="/"><span class="mark">H/</span><span>HackLogs</span></a>
+    <nav class="navlinks" aria-label="Navigation">
+      <a href="/#writeups">Playbooks</a>
+      <a href="/about.html">About</a>
+      <a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+    </nav>
+  </div>
+</header>
 <main><article>
 <div class="eyebrow">Your Privacy Matters</div>
 <h1>Privacy Policy</h1>
@@ -65,13 +105,17 @@ footer{border-top:1px solid var(--line);padding:25px 15px;text-align:center;colo
 <h2>9. Contact</h2>
 <p>For privacy-related questions, contact us through <a href="https://github.com/prabhakarsharma0" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
 </article></main>
-<footer>
-<div class="footlinks">
-<a href="/about.html">About</a><a href="/contact.html">Contact</a>
-<a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms</a>
-<a href="/disclaimer.html">Disclaimer</a><a href="/editorial-policy.html">Editorial Policy</a>
-</div>
-© 2026 HackLogs. All rights reserved.
+<footer class="footer">
+  <div class="wrap footer-in">
+    <span>© <span id="year"></span> HackLogs · Prabhakar Sharma</span>
+    <span>Test only with permission.</span>
+    <nav class="policy-links" aria-label="Site policies">
+      <a href="/about.html">About</a><a href="/contact.html">Contact</a>
+      <a href="/privacy-policy.html">Privacy</a><a href="/terms.html">Terms</a>
+      <a href="/disclaimer.html">Disclaimer</a><a href="/editorial-policy.html">Editorial Policy</a>
+    </nav>
+  </div>
 </footer>
+<script>const yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();</script>
 </body>
 </html>
