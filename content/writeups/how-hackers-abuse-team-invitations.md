@@ -1,5 +1,7 @@
 ---
-title: How Hackers Abuse Team Invitations
+title: "Team Invitation Vulnerabilities: Role Escalation and Reusable Links"
+description: "Explore common team invitation security flaws, including client-controlled roles and reusable invite links, with a local lab and practical remediation steps."
+focus_keyword: "team invitation vulnerabilities"
 category: Web Security
 difficulty: Easy
 date: 2026-12-01T07:16:00.000+05:30
