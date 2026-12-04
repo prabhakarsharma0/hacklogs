@@ -10,6 +10,15 @@ This post has two parts. First, you will build a tiny password reset system your
 
 > **Rule:** Everything in Part 1 runs on your own computer. Part 2 only uses accounts that belong to you. Never test on another person's account without permission.
 
+## Research brief
+
+- **Problem:** Password-reset endpoints can disclose whether an account exists, issue predictable tokens, or fail to enforce token lifecycle rules.
+- **Hypothesis:** Differences in responses or weak reset-token handling may expose account information or allow an unauthorized password reset.
+- **Scope:** The vulnerable reset API and sample users are a local teaching lab. Live testing is limited to accounts the tester owns and targets where the program explicitly permits authentication testing.
+- **Validation signal:** Compare responses for known and unknown lab addresses, inspect the generated token behaviour, and verify whether invalid, expired, or already-used tokens are rejected.
+- **Expected security property:** Responses should not reveal account existence, and reset tokens should be unpredictable, short-lived, single-use, and bound to the intended account.
+
+
 ## How "Forgot Password" works
 
 1. You type your email into the "Forgot Password" box.
