@@ -1,5 +1,7 @@
 ---
-title: I Hacked an Application… and What I Found Was Worse Than Expected.
+title: "SQL Injection in Web Applications: Lessons from an Authorized Assessment"
+description: "Review an authorized web application assessment describing a suspected SQL injection path, reported database exposure, evidence limitations and remediation lessons."
+focus_keyword: "SQL injection in web applications"
 category: Web Security
 difficulty: Medium
 date: 2026-11-27T10:12:00.000+05:30
