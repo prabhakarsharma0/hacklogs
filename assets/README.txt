@@ -1,0 +1,1 @@
+Place hacklogs-og.png in this folder. The site and article pages reference /assets/hacklogs-og.png for social sharing previews. The required image is 1200 x 630 pixels.
