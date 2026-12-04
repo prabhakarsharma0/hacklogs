@@ -25,51 +25,139 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
-      - name: Generate sitemap automatically
+      - name: Generate clean article URLs and sitemap
         run: |
           python - <<'PY'
           from pathlib import Path
-          from urllib.parse import quote
-          from xml.sax.saxutils import escape
           from datetime import date
+          from xml.sax.saxutils import escape
           import subprocess
+          import re
+          import json
+          import html
 
-          base = "https://www.hacklogs.com"
-          folder = Path("content/writeups")
-          files = sorted(folder.glob("*.md"))
+          BASE = "https://hacklogs.com"
+          SOURCE = Path("content/writeups")
+          TEMPLATE = Path("post.html")
 
+          def make_slug(filename):
+              name = Path(filename).stem.lower()
+              return re.sub(r"[^a-z0-9]+", "-", name).strip("-")
+
+          def get_frontmatter(text):
+              match = re.match(
+                  r"^---\s*\r?\n(.*?)\r?\n---\s*(?:\r?\n|$)",
+                  text,
+                  re.S
+              )
+
+              meta = {}
+
+              if match:
+                  for line in match.group(1).splitlines():
+                      item = re.match(
+                          r"^([A-Za-z0-9_-]+):\s*(.*?)\s*$",
+                          line
+                      )
+                      if item:
+                          meta[item.group(1).lower()] = (
+                              item.group(2).strip().strip("'\"")
+                          )
+
+              return meta
+
+          if not SOURCE.exists():
+              raise SystemExit("Writeups folder not found.")
+
+          if not TEMPLATE.exists():
+              raise SystemExit("post.html template not found.")
+
+          template = TEMPLATE.read_text(encoding="utf-8")
+          files = sorted(SOURCE.glob("*.md"))
           today = date.today().isoformat()
 
           urls = [
               f"""  <url>
-              <loc>{base}/</loc>
+              <loc>{BASE}/</loc>
               <lastmod>{today}</lastmod>
               <priority>1.0</priority>
           </url>"""
           ]
 
+          used_slugs = set()
+
           for file in files:
-              path = file.as_posix()
+              slug = make_slug(file.name)
+
+              if not slug:
+                  raise SystemExit(f"Invalid article slug: {file.name}")
+
+              if slug in used_slugs:
+                  raise SystemExit(f"Duplicate article slug: {slug}")
+
+              used_slugs.add(slug)
+
+              content = file.read_text(encoding="utf-8")
+              meta = get_frontmatter(content)
+
+              title = meta.get("title") or file.stem.replace("-", " ")
+              description = meta.get("description") or (
+                  "Practical security research and bug bounty writeup on HackLogs."
+              )
+
+              canonical = f"{BASE}/{slug}/"
+
+              page = template.replace(
+                  "<title>HackLogs — Writeup</title>",
+                  f"<title>{html.escape(title)} — HackLogs</title>"
+              )
+
+              page = page.replace(
+                  '<meta name="description" content="Practical security research and bug bounty writeups.">',
+                  f'<meta name="description" content="{html.escape(description, quote=True)}">'
+              )
+
+              injection = f"""
+          <link rel="canonical" href="{canonical}">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="{html.escape(title, quote=True)}">
+          <meta property="og:description" content="{html.escape(description, quote=True)}">
+          <meta property="og:url" content="{canonical}">
+          <script>
+            window.HACKLOGS_WRITEUP_FILE = {json.dumps(file.name)};
+          </script>
+          """
+
+              if "</head>" not in page:
+                  raise SystemExit("Could not find closing head in post.html")
+
+              page = page.replace("</head>", injection + "\n</head>", 1)
+
+              output = Path(slug) / "index.html"
+              output.parent.mkdir(parents=True, exist_ok=True)
+              output.write_text(page, encoding="utf-8")
 
               result = subprocess.run(
-                  ["git", "log", "-1", "--format=%cs", "--", path],
+                  ["git", "log", "-1", "--format=%cs", "--", file.as_posix()],
                   capture_output=True,
                   text=True
               )
 
               lastmod = result.stdout.strip() or today
-              filename = quote(file.name, safe="")
-              loc = f"{base}/post.html?file={filename}"
 
               urls.append(f"""  <url>
-              <loc>{escape(loc)}</loc>
+              <loc>{escape(canonical)}</loc>
               <lastmod>{lastmod}</lastmod>
               <priority>0.8</priority>
           </url>""")
+
+              print(f"Generated: {canonical}")
 
           xml = (
               '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -80,7 +168,8 @@ jobs:
 
           Path("sitemap.xml").write_text(xml, encoding="utf-8")
 
-          print(f"Sitemap generated with {len(files)} writeups.")
+          print(f"\nGenerated {len(files)} clean article URLs.")
+          print("Sitemap generated successfully.")
           PY
 
       - name: Upload artifact
