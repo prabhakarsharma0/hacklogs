@@ -17,7 +17,7 @@ jobs:
           cat > payload.json <<'JSON'
           {
             "host": "hacklogs.com",
-            "key": "${INDEXNOW_KEY}",
+            "key": "c8695078c8944c7fb92ef1a23de12197",
             "keyLocation": "https://hacklogs.com/c8695078c8944c7fb92ef1a23de12197.txt",
             "urlList": [
               "https://hacklogs.com/",
