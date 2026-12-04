@@ -1550,6 +1550,21 @@
     @media(max-width:560px){.vulnerability-section{padding:4px 0 54px}.vulnerability-heading{align-items:flex-start}.vulnerability-heading>p{font-size:14px}.vulnerability-grid{grid-template-columns:1fr 1fr;gap:9px}.vulnerability-chip{min-height:96px;padding:14px 12px}.vulnerability-chip strong{font-size:16px}.vulnerability-chip span{font-size:9px}}
     @media(max-width:360px){.vulnerability-grid{grid-template-columns:1fr}}
 
+  
+    
+    /* DETAILED RESEARCH METHODOLOGY */
+    .methodology{padding-top:58px;padding-bottom:70px}
+    .method-intro>p:last-child{max-width:650px;font-size:16px;line-height:1.9;color:#c9bba5}
+    .method-list>div{min-height:112px;padding:19px 20px;display:grid;grid-template-columns:42px minmax(0,1fr);column-gap:14px;row-gap:7px;align-content:center;border-bottom:1px solid rgba(215,183,127,.2)}
+    .method-list>div>span{grid-row:1/3;color:#d7b77f;font:12px var(--mono);padding-top:3px}
+    .method-list>div>b{font:normal 21px/1.3 Georgia,"Times New Roman",serif;color:#f0e6d3}
+    .method-list>div>small{font:14px/1.75 var(--sans);color:#c9bba5}
+    .method-principles{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:28px}
+    .method-principles>div{padding:20px;border:1px solid rgba(215,183,127,.22);background:linear-gradient(145deg,rgba(84,57,37,.25),rgba(29,21,15,.48))}
+    .method-principles b{display:block;margin-bottom:9px;color:#e0bd83;font:normal 19px Georgia,"Times New Roman",serif}
+    .method-principles p{margin:0;color:#c9bba5;font-size:14px;line-height:1.8}
+    @media(max-width:760px){.methodology{padding-top:38px;padding-bottom:48px}.method-intro>p:last-child{font-size:15px}.method-list>div{min-height:0;padding:17px 12px;grid-template-columns:32px minmax(0,1fr)}.method-list>div>b{font-size:19px}.method-list>div>small{font-size:14px}.method-principles{grid-template-columns:1fr;gap:10px}.method-principles>div{padding:17px}}
+
   </style>
 </head>
 
@@ -1626,13 +1641,19 @@
       <div class="method-intro">
         <p class="kicker">Inside the investigation</p>
         <h2>Every finding<br>starts with a <em>question.</em></h2>
-        <p>Good security research is more than running tools. It is a repeatable process of observation, reasoning, controlled testing and clear evidence.</p>
+        <p>Good security research is more than running tools. It is a repeatable process of observation, reasoning, controlled testing and clear evidence. Each note aims to show not only what was observed, but how the question was approached and what the evidence actually supports.</p>
       </div>
       <div class="method-list">
-        <div><span>01</span><b>Problem identified</b><small>What behaviour looks unusual?</small></div>
-        <div><span>02</span><b>Hypothesis formed</b><small>What could explain the behaviour?</small></div>
-        <div><span>03</span><b>Controlled validation</b><small>Can the assumption be safely reproduced?</small></div>
-        <div><span>04</span><b>Evidence & findings</b><small>What is proven, and what is the impact?</small></div>
+        <div><span>01</span><b>Define scope & observe</b><small>Understand the feature, intended behaviour, user roles and trust boundaries. Only assess systems where testing is authorised.</small></div>
+        <div><span>02</span><b>Build a hypothesis</b><small>Identify an unexpected behaviour and form a testable explanation. Separate assumptions from facts before choosing a test.</small></div>
+        <div><span>03</span><b>Validate carefully</b><small>Use controlled, minimal tests within the permitted scope. Re-check the behaviour and avoid unnecessary access, disruption or data exposure.</small></div>
+        <div><span>04</span><b>Document evidence</b><small>Record the steps, observable result, limitations and potential impact. Report only what can be supported and follow responsible disclosure rules.</small></div>
+      </div>
+      <!-- METHODOLOGY WORKFLOW DETAIL -->
+      <div class="method-principles">
+        <div><b>Scope first</b><p>Permission and program rules define what may be tested. If scope is unclear, stop and clarify.</p></div>
+        <div><b>Evidence over assumptions</b><p>A tool alert or unusual response is a lead, not proof. Findings need reproducible, relevant evidence.</p></div>
+        <div><b>Responsible by design</b><p>Use the least intrusive validation that answers the question. Protect user data and avoid harmful testing.</p></div>
       </div>
     </section>
 
