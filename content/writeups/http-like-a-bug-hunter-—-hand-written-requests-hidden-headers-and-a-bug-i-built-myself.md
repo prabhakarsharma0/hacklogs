@@ -1,6 +1,7 @@
 ---
-title: HTTP Like a Bug Hunter — Hand-Written Requests, Hidden Headers and a Bug
-  I Built Myself
+title: "HTTP Request Analysis for Bug Bounty: Headers, Methods and Trust"
+description: "Learn HTTP request analysis for bug bounty testing by editing raw requests, comparing responses, examining headers and validating trust assumptions in a local lab."
+focus_keyword: "HTTP request analysis for bug bounty"
 category: Web Security
 difficulty: Easy
 date: 2026-11-28T13:30:00.000+05:30
