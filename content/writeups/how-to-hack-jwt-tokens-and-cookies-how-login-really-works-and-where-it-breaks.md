@@ -358,6 +358,26 @@ Missing `HttpOnly` turns any XSS bug on the site into instant session theft. Mis
 4. **Evidence:** request/response pair, with the forged token shown.
 5. **Fix:** reject `alg: none` explicitly; pin the expected algorithm server-side; never trust `alg` from the token to choose the verification method.
 
+## Evidence to preserve
+
+For a local lab or authorized test account, preserve:
+
+- The original token's header and claims with signatures and personal data redacted.
+- The exact controlled claim or algorithm change and the corresponding server response.
+- The expected and observed behaviour for expired, modified and logged-out tokens.
+- The `Set-Cookie` response headers showing `HttpOnly`, `Secure` and `SameSite` attributes, with cookie values removed.
+
+A decoded JWT is not proof of a vulnerability. The important evidence is what the server accepts and what authorization it grants.
+
+## Remediation checklist
+
+- Pin the accepted signing algorithm in server configuration; reject `alg: none` and algorithm/key-type confusion.
+- Verify signatures, issuer, audience, expiry and not-before claims, and enforce authorization from trusted server-side state.
+- Use strong, randomly generated signing keys; rotate them safely and never expose private signing material to clients.
+- Keep access tokens short-lived and define a revocation/session strategy for logout, account recovery and privilege changes.
+- Set session cookies with `HttpOnly`, `Secure` and an appropriate `SameSite` policy; use CSRF protections where the application flow requires them.
+- Avoid storing sensitive personal data or unnecessary authorization details in token claims.
+
 ## Takeaway
 
 JWT security is not about the token format, it's about whether the server actually does the three boring checks: verify the signature with a fixed algorithm, enforce a strong secret, and compare `exp` against the clock. Every attack above is really the same habit from basic HTTP testing: **change one thing, send it, read the response carefully.**
