@@ -1,78 +1,179 @@
-function renderBody(status, content) {
-    const html = `
-    <script>
-      const receiveMessage = (message) => {
-        window.opener.postMessage(
-          'authorization:github:${status}:${JSON.stringify(content)}',
-          message.origin
-        );
-        window.removeEventListener("message", receiveMessage, false);
-      }
-      window.addEventListener("message", receiveMessage, false);
-      window.opener.postMessage("authorizing:github", "*");
-    </script>
-    `;
-    const blob = new Blob([html]);
-    return blob;
+const CMS_ORIGIN = "https://www.hacklogs.com";
+const STATE_COOKIE = "__Host-hacklogs-oauth-state";
+
+function clearStateCookie() {
+  return `${STATE_COOKIE}=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Lax`;
 }
 
-export async function onRequest(context) {
-    const {
-        request, // same as existing Worker API
-        env, // same as existing Worker API
-        params, // if filename includes [id] or [[path]]
-        waitUntil, // same as ctx.waitUntil in existing Worker API
-        next, // used for middleware or to fetch assets
-        data, // arbitrary space for passing data between middlewares
-    } = context;
+function secureHtmlResponse(html, status = 200) {
+  return new Response(html, {
+    status,
+    headers: {
+      "Content-Type": "text/html; charset=UTF-8",
+      "Cache-Control": "no-store",
+      "Pragma": "no-cache",
+      "Referrer-Policy": "no-referrer",
+      "X-Content-Type-Options": "nosniff",
+      "X-Frame-Options": "DENY",
+      "Content-Security-Policy": "default-src 'none'; script-src 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'",
+      "Set-Cookie": clearStateCookie(),
+    },
+  });
+}
 
-    const client_id = env.GITHUB_CLIENT_ID;
-    const client_secret = env.GITHUB_CLIENT_SECRET;
-
-    try {
-        const url = new URL(request.url);
-        const code = url.searchParams.get('code');
-        const response = await fetch(
-            'https://github.com/login/oauth/access_token',
-            {
-                method: 'POST',
-                headers: {
-                    'content-type': 'application/json',
-                    'user-agent': 'cloudflare-functions-github-oauth-login-demo',
-                    'accept': 'application/json',
-                },
-                body: JSON.stringify({ client_id, client_secret, code }),
-            },
-        );
-        const result = await response.json();
-        if (result.error) {
-            return new Response(renderBody('error', result), {
-                headers: {
-                    'content-type': 'text/html;charset=UTF-8',
-                },
-                status: 401 
-            });
-        }
-        const token = result.access_token;
-        const provider = 'github';
-        const responseBody = renderBody('success', {
-            token,
-            provider,
-        });
-        return new Response(responseBody, { 
-            headers: {
-                'content-type': 'text/html;charset=UTF-8',
-            },
-            status: 200 
-        });
-
-    } catch (error) {
-        console.error(error);
-        return new Response(error.message, {
-            headers: {
-                'content-type': 'text/html;charset=UTF-8',
-            },
-            status: 500,
-        });
+function getCookie(request, name) {
+  const cookieHeader = request.headers.get("Cookie") || "";
+  for (const part of cookieHeader.split(";")) {
+    const separator = part.indexOf("=");
+    if (separator < 0) continue;
+    if (part.slice(0, separator).trim() === name) {
+      return part.slice(separator + 1).trim();
     }
+  }
+  return "";
+}
+
+function constantTimeEqual(left, right) {
+  if (typeof left !== "string" || typeof right !== "string") return false;
+  let mismatch = left.length ^ right.length;
+  const length = Math.max(left.length, right.length);
+  for (let i = 0; i < length; i++) {
+    mismatch |= (left.charCodeAt(i) || 0) ^ (right.charCodeAt(i) || 0);
+  }
+  return mismatch === 0;
+}
+
+function renderBody(status, payload) {
+  // JSON is embedded in a script block; escape "<" to prevent HTML/script injection.
+  const safePayload = JSON.stringify(payload).replace(/</g, "\\u003c");
+  const safeStatus = status === "success" ? "success" : "error";
+
+  return `<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HackLogs GitHub Sign-in</title>
+</head>
+<body>
+  <p id="status">Completing secure GitHub sign-in…</p>
+  <script>
+    (() => {
+      const CMS_ORIGIN = ${JSON.stringify(CMS_ORIGIN)};
+      const status = ${JSON.stringify(safeStatus)};
+      const payload = ${safePayload};
+      const opener = window.opener;
+      const statusElement = document.getElementById("status");
+
+      if (!opener) {
+        statusElement.textContent = "Sign-in window closed. Return to HackLogs and try again.";
+        return;
+      }
+
+      const receiveMessage = (event) => {
+        if (event.source !== opener || event.origin !== CMS_ORIGIN) return;
+
+        window.removeEventListener("message", receiveMessage, false);
+        opener.postMessage(
+          "authorization:github:" + status + ":" + JSON.stringify(payload),
+          CMS_ORIGIN
+        );
+        statusElement.textContent =
+          status === "success" ? "GitHub sign-in complete. You can close this window." :
+          "GitHub sign-in failed. Return to HackLogs and try again.";
+        window.close();
+      };
+
+      window.addEventListener("message", receiveMessage, false);
+      opener.postMessage("authorizing:github", CMS_ORIGIN);
+    })();
+  </script>
+</body>
+</html>`;
+}
+
+export async function onRequest({ request, env }) {
+  if (request.method !== "GET") {
+    return secureHtmlResponse("Method not allowed.", 405);
+  }
+
+  try {
+    const url = new URL(request.url);
+
+    if (url.hostname !== "www.hacklogs.com") {
+      return secureHtmlResponse("Invalid OAuth callback host.", 400);
+    }
+
+    const returnedState = url.searchParams.get("state") || "";
+    const savedState = getCookie(request, STATE_COOKIE);
+
+    if (
+      !/^[a-f0-9]{64}$/.test(returnedState) ||
+      !/^[a-f0-9]{64}$/.test(savedState) ||
+      !constantTimeEqual(returnedState, savedState)
+    ) {
+      return secureHtmlResponse(
+        "Sign-in could not be verified. Close this window and try again.",
+        400
+      );
+    }
+
+    const githubError = url.searchParams.get("error");
+    if (githubError) {
+      return secureHtmlResponse(
+        renderBody("error", { message: "GitHub authorization was not completed." }),
+        401
+      );
+    }
+
+    const code = url.searchParams.get("code");
+    if (!code || code.length > 2048 || !env.GITHUB_CLIENT_ID || !env.GITHUB_CLIENT_SECRET) {
+      return secureHtmlResponse(
+        renderBody("error", { message: "GitHub sign-in is not configured correctly." }),
+        400
+      );
+    }
+
+    const tokenResponse = await fetch("https://github.com/login/oauth/access_token", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "User-Agent": "HackLogs-Decap-CMS",
+      },
+      body: JSON.stringify({
+        client_id: env.GITHUB_CLIENT_ID,
+        client_secret: env.GITHUB_CLIENT_SECRET,
+        code,
+        redirect_uri: `${CMS_ORIGIN}/api/callback`,
+      }),
+    });
+
+    if (!tokenResponse.ok) {
+      return secureHtmlResponse(
+        renderBody("error", { message: "GitHub token exchange failed. Please try again." }),
+        502
+      );
+    }
+
+    const result = await tokenResponse.json();
+    if (!result.access_token || result.error) {
+      return secureHtmlResponse(
+        renderBody("error", { message: "GitHub did not approve the sign-in." }),
+        401
+      );
+    }
+
+    return secureHtmlResponse(
+      renderBody("success", {
+        token: result.access_token,
+        provider: "github",
+      })
+    );
+  } catch {
+    return secureHtmlResponse(
+      renderBody("error", { message: "Unexpected sign-in error. Please try again." }),
+      500
+    );
+  }
 }
