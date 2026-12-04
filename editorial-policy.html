@@ -285,23 +285,43 @@ footer a,.footer a,.site-footer a,.footlinks a{
 <main><article>
 <div class="eyebrow">How We Publish</div>
 <h1>Editorial Policy</h1>
-<p class="updated">Last updated: December 3, 2026</p>
+<p class="updated">Last updated: December 4, 2026</p>
 <p>HackLogs aims to publish clear, responsible and useful cybersecurity learning material. This policy explains the standards we follow when preparing and maintaining website content.</p>
 <h2>1. Content Standards</h2>
 <p>Articles should be relevant to cybersecurity, application security, bug bounty learning, security research or defensive awareness. Explanations should be understandable, technically useful and free from unsupported claims.</p>
 <h2>2. Accuracy and Context</h2>
 <p>Writers should make reasonable efforts to verify technical details, commands, references and conclusions. Articles should clearly identify whether examples come from a CTF, training lab, controlled demonstration, public research or an authorized assessment.</p>
 <p>Simulated exercises must not be presented as real-world security findings.</p>
-<h2>3. Ethical Boundaries</h2>
+<h2>3. Research Writeup Structure</h2>
+<p>Where the subject allows, technical writeups should use a consistent research-report structure so readers can understand not only the conclusion, but also how it was reached. A writeup may include:</p>
+<ul>
+<li><strong>Problem or research question:</strong> describe the behaviour or security property being examined.</li>
+<li><strong>Hypothesis:</strong> state what may be happening and why, without presenting an assumption as a fact.</li>
+<li><strong>Scope and environment:</strong> identify whether the work uses a local lab, synthetic data, a CTF, a public test service or an authorized target. State relevant boundaries.</li>
+<li><strong>Testing approach:</strong> explain the controlled checks performed, changing one relevant factor at a time where practical.</li>
+<li><strong>Evidence and observations:</strong> distinguish observed output from interpretation. Include redacted commands, requests, screenshots or logs when safe and useful.</li>
+<li><strong>Impact:</strong> explain realistic consequences and prerequisites. Do not exaggerate severity or imply compromise that was not demonstrated.</li>
+<li><strong>Remediation:</strong> provide actionable defensive guidance connected to the weakness discussed.</li>
+<li><strong>Limitations:</strong> disclose what was not tested, what could not be independently verified and any important constraints.</li>
+</ul>
+<p>This structure is a guide, not a requirement to force every article into identical headings. Conceptual explainers and tool tutorials may use a question, testing approach, evidence to collect and defensive outcome instead of claiming a vulnerability was found.</p>
+<h2>4. Evidence, Labs and Real Assessments</h2>
+<p>Every article should make the origin of its examples clear. Local demonstrations, intentionally vulnerable applications, synthetic accounts, placeholder secrets and sample terminal output must be labelled as illustrative. They must not be described as proof of a weakness in a real application.</p>
+<p>For authorized assessments, publish only information that can be shared safely and lawfully. Remove target identifiers, credentials, personal information, tokens and confidential records. If public evidence is omitted for confidentiality, say so; do not invent screenshots, payloads, test results or verification details to fill the gap.</p>
+<p>A lead is not automatically a confirmed vulnerability. For example, a visible API key, an exported Android component, a response-time difference or an unusual HTTP status needs context and appropriate validation before a security conclusion is made.</p>
+<h2>5. Impact and Remediation</h2>
+<p>Impact statements should be tied to the behaviour actually demonstrated and should explain any assumptions or prerequisites. Avoid unsupported severity labels, CVSS scores, claims of data theft or claims of account compromise.</p>
+<p>Recommendations should address the underlying cause, not merely hide a symptom. Where relevant, explain secure design choices, server-side authorization, input handling, secrets management, logging, monitoring and safe recovery steps.</p>
+<h2>6. Ethical Boundaries</h2>
 <p>Content should promote authorized and responsible testing. Practical guidance should emphasize permission, scope, safe data handling and responsible disclosure where relevant.</p>
-<h2>4. Sources and Attribution</h2>
+<h2>7. Sources and Attribution</h2>
 <p>External sources, tools and research should be credited where appropriate. Quoted or adapted material should be clearly attributed and used responsibly.</p>
-<h2>5. Corrections and Updates</h2>
+<h2>8. Corrections and Updates</h2>
 <p>Cybersecurity information can become outdated. If you find an error, broken reference or unclear explanation, contact the maintainer through <a href="https://github.com/prabhakarsharma0" target="_blank" rel="noopener noreferrer">GitHub</a> and include the relevant article URL.</p>
 <p>Material corrections and significant updates may be reflected in the article.</p>
-<h2>6. Editorial Independence</h2>
+<h2>9. Editorial Independence</h2>
 <p>Advertising does not determine our technical conclusions or editorial decisions. Any sponsored or promotional content, if published, should be clearly identified.</p>
-<h2>7. Contact</h2>
+<h2>10. Contact</h2>
 <p>For editorial feedback and corrections, visit our <a href="/contact.html">Contact page</a>.</p>
 </article></main>
 <footer class="footer">
