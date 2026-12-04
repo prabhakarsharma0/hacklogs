@@ -322,6 +322,26 @@ diff <(curl -s URL_A) <(curl -s URL_B)
 curl -sL -o /dev/null -w '%{num_redirects} %{url_effective}\n' URL
 ```
 
+## Evidence to preserve
+
+For the local lab or an authorized target, record:
+
+- The baseline request and the single header, parameter, method or content type changed.
+- The paired responses, including status, relevant headers and a redacted body diff.
+- Repeated measurements where timing is relevant; note caching, redirects and other environmental factors.
+- For the Host-header lab, the generated reset URL before and after the controlled header change.
+
+Do not include live session cookies, reset tokens, authorization headers or other secrets in shared evidence. An unusual response is an observation, not automatically a confirmed vulnerability.
+
+## Remediation checklist
+
+- Build security-sensitive absolute URLs from a configured canonical origin, not arbitrary `Host` or `X-Forwarded-Host` values.
+- Trust forwarded headers only from explicitly configured reverse proxies, and have those proxies overwrite untrusted client-supplied values.
+- Normalize and validate request inputs consistently across the proxy, application server and framework.
+- Apply authorization checks to every supported HTTP method and route; do not rely on the UI hiding an action.
+- Enforce explicit content-type handling and reject ambiguous or unexpected request formats where they create security risk.
+- Set secure cookie attributes and appropriate response security headers based on the application's requirements.
+
 ## Takeaway
 
 HTTP is just text that the **client controls**: path, parameters, headers, cookies, body, even the `Host`. A bug appears when the server trusts any of it too much. Today's habit: *change one thing, measure, diff.*
