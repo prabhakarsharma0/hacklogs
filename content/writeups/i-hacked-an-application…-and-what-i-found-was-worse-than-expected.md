@@ -14,6 +14,16 @@ Real-world security testing is slow, methodical, and all about understanding how
 
 Recently, during an **authorized web application security assessment**, I experienced exactly that.
 
+## Assessment brief
+
+- **Reported issue:** The article describes an SQL injection observation followed by access to a database table containing plaintext passwords.
+- **Initial hypothesis:** An input parameter may have reached a database query without safe parameterization.
+- **Scope:** The narrative states that the assessment was authorized. The target identity and sensitive details are intentionally omitted; this publication does not include the original request/response evidence, test environment, or database records.
+- **Reported validation:** The author states that SQL injection was confirmed and that plaintext credentials were observed during the authorized assessment. The underlying evidence is not reproduced in this public write-up, so readers cannot independently reproduce or verify the specific target finding from this article alone.
+- **Security property:** Database queries should use parameterized statements, and passwords must be stored with an appropriate password-hashing function such as Argon2id, bcrypt, or scrypt.
+
+> **Evidence and confidentiality note:** This is an anonymized first-person assessment account, not a reproducible lab. No credentials, personal data, target identifiers, or exploit payloads are published.
+
 At first, everything looked perfectly normal.
 
 But the deeper I went…
@@ -177,6 +187,13 @@ One bug opens the door.
 Another bug makes the impact catastrophic.
 
 As security professionals, our responsibility isn’t just to find vulnerabilities.
+
+
+## Evidence limitations
+
+This account intentionally omits the target name, raw HTTP requests and responses, database schema, screenshots, and all sensitive records. Those omissions protect confidentiality, but they also mean this article is not independently reproducible and does not provide enough public evidence to assess the exact injection point, affected records, or scope of exposure.
+
+The impact described is the potential consequence of the reported weaknesses; it should not be read as proof that credentials were used against other services or that accounts were compromised. In a formal report, preserve redacted request/response evidence, document the authorized scope and minimal validation steps, and notify the owner through its approved disclosure channel. Never publish plaintext credentials or test them on other services.
 
 ## 🔒 Disclaimer
 
