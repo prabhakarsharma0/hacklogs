@@ -282,6 +282,26 @@ Use this on any forgot-password page, lab or (your own accounts on a) real progr
 - [ ] Does the token still work after you've already used it once?
 - [ ] Is there a limit on how many times you can request a reset? (Try it five times in a row with your own account.)
 
+## Evidence to preserve
+
+Using only accounts and inboxes you own, record:
+
+- The reset-request and response pairs for a registered address and a deliberately unregistered test address.
+- Status codes, response wording, response sizes and repeated timing measurements; avoid drawing conclusions from a single timing sample.
+- Redacted reset-token format comparisons across your own accounts, without publishing usable tokens.
+- Whether a token expires, becomes invalid after use, and is bound to the account and reset request that created it.
+
+Do not request resets for other people's accounts or attempt to use tokens that do not belong to you.
+
+## Remediation checklist
+
+- Return a consistent message and broadly consistent processing path for registered and unregistered addresses.
+- Generate reset tokens with a cryptographically secure random generator; store a hash of each token server-side where practical.
+- Bind each token to one account and one purpose, give it a short expiry, and invalidate it after successful use or a newer reset request.
+- Rate-limit requests and verification attempts, and monitor abuse without revealing whether an account exists.
+- After a password change, invalidate relevant sessions or provide a clear session-revocation choice; notify the account owner through a trusted channel.
+- Never place reset tokens in logs, analytics, referrer-leaking pages or public error messages.
+
 ## Takeaway
 
 You don't need fancy tools to find this class of bug. You need to send the same kind of request twice, change one small thing, and read the answer carefully, the message, the status code, and even the time it took. That one habit is the foundation of almost all bug bounty hunting.
