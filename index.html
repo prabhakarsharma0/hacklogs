@@ -1531,6 +1531,25 @@
     @media(max-width:900px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-card:last-child{grid-column:1/-1}}
     @media(max-width:600px){.featured-section{padding:4px 0 54px}.featured-heading{align-items:flex-start}.featured-heading>p{font-size:14px}.featured-grid{grid-template-columns:minmax(0,1fr);gap:12px}.featured-card,.featured-card:last-child{grid-column:auto;min-height:220px;padding:21px}.featured-card h3{font-size:25px}.featured-card p{font-size:14px}}
 
+  
+    
+    /* BROWSE BY VULNERABILITY & ATTACK SURFACE */
+    .vulnerability-section{padding:10px 0 76px}
+    .vulnerability-heading{align-items:end;margin-bottom:24px}
+    .vulnerability-heading h2{font:normal clamp(34px,4.5vw,48px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:#f0e6d3}
+    .vulnerability-heading>p{font-size:15px;line-height:1.8;color:#c9bba5}
+    .vulnerability-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+    .vulnerability-chip{min-width:0;min-height:104px;display:flex;flex-direction:column;justify-content:space-between;gap:15px;padding:17px 18px;text-align:left;border:1px solid rgba(215,183,127,.27);border-radius:4px;background:linear-gradient(145deg,rgba(84,57,37,.38),rgba(29,21,15,.78));color:#f0e6d3;cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+    .vulnerability-chip:hover,.vulnerability-chip:focus-visible{transform:translateY(-3px);border-color:#d7b77f;background:linear-gradient(145deg,rgba(111,73,45,.48),rgba(29,21,15,.92));outline:none}
+    .vulnerability-chip[aria-pressed="true"]{border-color:#d7b77f;box-shadow:inset 0 0 0 1px rgba(215,183,127,.25)}
+    .vulnerability-chip strong{font:normal 19px/1.25 Georgia,"Times New Roman",serif;color:#f0e6d3}
+    .vulnerability-chip span{display:flex;justify-content:space-between;align-items:center;gap:8px;color:#bda786;font:10px var(--mono);letter-spacing:.07em;text-transform:uppercase}
+    .vulnerability-chip .topic-count{color:#e0bd83;font-size:11px}
+    .vulnerability-note{margin:15px 0 0;color:#9e8a70;font:11px/1.7 var(--mono);letter-spacing:.04em}
+    @media(max-width:900px){.vulnerability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+    @media(max-width:560px){.vulnerability-section{padding:4px 0 54px}.vulnerability-heading{align-items:flex-start}.vulnerability-heading>p{font-size:14px}.vulnerability-grid{grid-template-columns:1fr 1fr;gap:9px}.vulnerability-chip{min-height:96px;padding:14px 12px}.vulnerability-chip strong{font-size:16px}.vulnerability-chip span{font-size:9px}}
+    @media(max-width:360px){.vulnerability-grid{grid-template-columns:1fr}}
+
   </style>
 </head>
 
@@ -1631,6 +1650,22 @@
         <div class="featured-loading">Loading featured investigations…</div>
       </div>
       <a class="featured-all" href="#writeups">Explore all research notes <span aria-hidden="true">↗</span></a>
+    </section>
+
+
+    <!-- BROWSE BY VULNERABILITY -->
+    <section class="wrap vulnerability-section" id="vulnerability-topics">
+      <div class="section-head vulnerability-heading">
+        <div>
+          <p class="kicker">Explore the attack surface</p>
+          <h2>Browse by vulnerability.</h2>
+        </div>
+        <p>Jump into a focused area of security research. Choose a topic to filter the investigation archive below.</p>
+      </div>
+      <div class="vulnerability-grid" id="vulnerability-filters" aria-label="Browse research by vulnerability and attack surface">
+        <div class="vulnerability-loading">Loading research topics…</div>
+      </div>
+      <p class="vulnerability-note">Topics reflect investigations currently published in the HackLogs archive.</p>
     </section>
 
     <!-- PLAYBOOK ARCHIVE -->
@@ -1827,6 +1862,7 @@
 
     const postsEl = document.getElementById('posts');
     const featuredEl = document.getElementById('featured-posts');
+    const vulnerabilityEl = document.getElementById('vulnerability-filters');
     const filtersEl = document.getElementById('filters');
     const searchEl = document.getElementById('search');
     const countEl = document.getElementById('list-count');
@@ -2180,6 +2216,48 @@
 
     /* DRAW WRITEUP CARDS */
 
+    const vulnerabilityTopics = [
+      { label: 'SSRF', query: 'ssrf', terms: ['ssrf'] },
+      { label: 'JWT & session security', query: 'jwt', terms: ['jwt', 'cookie'] },
+      { label: 'Password reset flows', query: 'forgot password', terms: ['forgot password', 'password reset'] },
+      { label: 'Account merging', query: 'account merging', terms: ['account merging', 'account merge'] },
+      { label: 'Invitation flows', query: 'invitation', terms: ['invitation', 'team invitation'] },
+      { label: 'HTTP request testing', query: 'http', terms: ['http', 'request'] },
+      { label: 'Android app security', query: 'android', terms: ['android', 'mobile'] }
+    ];
+
+    function drawVulnerabilityTopics() {
+      if (!vulnerabilityEl) return;
+      vulnerabilityEl.replaceChildren();
+      vulnerabilityTopics.forEach(topic => {
+        const matches = posts.filter(p => {
+          const haystack = `${p.title} ${p.category} ${p.excerpt} ${p.file}`.toLowerCase();
+          return topic.terms.some(term => haystack.includes(term));
+        }).length;
+        const button = el('button', 'vulnerability-chip');
+        button.type = 'button';
+        button.setAttribute('aria-pressed', String(searchEl.value.trim().toLowerCase() === topic.query));
+        button.append(
+          el('strong', '', topic.label),
+          (() => {
+            const meta = el('span', '');
+            meta.append(document.createTextNode('Explore topic'), el('b', 'topic-count', String(matches).padStart(2, '0')));
+            return meta;
+          })()
+        );
+        button.addEventListener('click', () => {
+          category = 'all';
+          currentPage = 1;
+          searchEl.value = topic.query;
+          drawFilters();
+          drawPosts();
+          drawVulnerabilityTopics();
+          document.getElementById('writeups').scrollIntoView({behavior: 'smooth', block: 'start'});
+        });
+        vulnerabilityEl.append(button);
+      });
+    }
+
     function drawFeatured() {
       if (!featuredEl) return;
       featuredEl.replaceChildren();
@@ -2392,6 +2470,7 @@
         drawFilters();
         drawPosts();
         drawFeatured();
+        drawVulnerabilityTopics();
       }
 
       try {
@@ -2492,6 +2571,7 @@
 
       currentPage = 1;
       drawPosts();
+      drawVulnerabilityTopics();
     });
 
     sortEl.addEventListener('change', () => {
