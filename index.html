@@ -1353,6 +1353,83 @@
       .book-shelf{scroll-behavior:auto!important}
     }
 
+  
+    
+    /* MOBILE BOOKSHELF: SHOW COMPLETE BOOKS ON SMALL SCREENS */
+    @media(max-width:760px){
+      .library-hero{min-height:0;padding:24px 0 18px}
+      .book-shelf{
+        display:grid;
+        grid-template-columns:repeat(3,minmax(0,120px));
+        justify-content:center;
+        align-items:end;
+        grid-auto-rows:220px;
+        gap:24px 14px;
+        min-height:0;
+        height:auto;
+        padding:14px 8px 20px;
+        overflow:visible;
+        scroll-snap-type:none;
+        cursor:default;
+        touch-action:pan-y;
+        background:repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 211px,
+          #8a6240 211px,
+          #4c2f1e 222px,
+          transparent 223px,
+          transparent 244px
+        );
+      }
+      .volume{
+        width:100%;
+        min-width:0;
+        height:210px;
+        flex:none;
+        padding:14px 9px 12px;
+        scroll-snap-align:none;
+      }
+      .volume-one{height:210px}
+      .volume-two{height:194px}
+      .volume-three{height:218px}
+      .volume-four{height:202px}
+      .volume-five{height:196px}
+      .vol-title{font-size:13px}
+      .vol-subtitle{font-size:6px}
+      .vol-imprint{font-size:5px}
+      .shelf-plank{display:none}
+      .library-controls{justify-content:center;padding-top:2px}
+      .library-controls span:first-child,
+      .library-controls span:nth-child(2){display:none}
+    }
+    @media(max-width:480px){
+      .library-hero{min-height:0;padding-top:18px}
+      .book-shelf{
+        grid-template-columns:repeat(2,minmax(0,120px));
+        grid-auto-rows:204px;
+        gap:22px 18px;
+        padding:12px 6px 18px;
+        background:repeating-linear-gradient(
+          to bottom,
+          transparent 0,
+          transparent 196px,
+          #8a6240 196px,
+          #4c2f1e 207px,
+          transparent 208px,
+          transparent 226px
+        );
+      }
+      .volume{height:194px;padding:12px 8px 10px}
+      .volume-one{height:198px}
+      .volume-two{height:184px}
+      .volume-three{height:202px}
+      .volume-four{height:190px}
+      .volume-five{height:186px}
+      .vol-title{font-size:12px}
+      .library-caption,.library-controls{font-size:6px}
+    }
+
   </style>
 </head>
 
