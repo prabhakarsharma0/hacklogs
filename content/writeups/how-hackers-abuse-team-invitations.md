@@ -227,6 +227,25 @@ Once this feature is on your radar, keep pulling the thread:
 - Can you invite an email that's already a member of a *different* role, and does that quietly change their existing role?
 - Is there a limit on how many invites one admin can send? (If not, it's a spam/abuse vector, not just a logic bug.)
 
+## Evidence to preserve
+
+For an authorized test using accounts you control, keep a minimal, redacted record of:
+
+- The invite-creation request and response, including the role selected by the inviter.
+- The acceptance request and response, showing whether the server used the stored invite role or a client-supplied value.
+- The resulting role and membership state for your test account, before and after acceptance.
+- A second acceptance attempt and the server response, to show whether the invite was single-use.
+
+Do not include live invite tokens, other users' email addresses, workspace data or credentials in a public report.
+
+## Remediation checklist
+
+- Derive the granted role from the server-side invitation record; ignore or reject role changes supplied during acceptance.
+- Bind each invitation to its intended recipient and workspace, and verify those values server-side.
+- Make invitation tokens random, short-lived, revocable and single-use; mark them consumed atomically on acceptance.
+- Re-check authorization when an invite is created, accepted, revoked or used to change an existing membership.
+- Rate-limit invitation creation and acceptance, and log security-relevant changes without recording raw tokens.
+
 ## Takeaway
 
 The best bugs aren't always about clever payloads. Often they're about a form field that simply shouldn't exist, like a `role` the client gets to pick for itself. Every time you see a feature that moves someone from "outsider" to "insider" (invites, join links, account merges), ask one question: **what is actually stopping anyone else from doing the same thing?**
