@@ -1,5 +1,10 @@
-const CMS_ORIGIN = "https://www.hacklogs.com";
+const ALLOWED_CMS_ORIGINS = new Set([
+  "https://hacklogs.com",
+  "https://www.hacklogs.com",
+]);
+const OAUTH_HOST = "www.hacklogs.com";
 const STATE_COOKIE = "__Host-hacklogs-oauth-state";
+const ALLOWED_GITHUB_LOGIN = "prabhakarsharma0";
 
 function clearStateCookie() {
   return `${STATE_COOKIE}=; Max-Age=0; Path=/; Secure; HttpOnly; SameSite=Lax`;
@@ -44,7 +49,6 @@ function constantTimeEqual(left, right) {
 }
 
 function renderBody(status, payload) {
-  // JSON is embedded in a script block; escape "<" to prevent HTML/script injection.
   const safePayload = JSON.stringify(payload).replace(/</g, "\\u003c");
   const safeStatus = status === "success" ? "success" : "error";
 
@@ -59,7 +63,7 @@ function renderBody(status, payload) {
   <p id="status">Completing secure GitHub sign-in…</p>
   <script>
     (() => {
-      const CMS_ORIGIN = ${JSON.stringify(CMS_ORIGIN)};
+      const allowedOrigins = new Set(${JSON.stringify(Array.from(ALLOWED_CMS_ORIGINS))});
       const status = ${JSON.stringify(safeStatus)};
       const payload = ${safePayload};
       const opener = window.opener;
@@ -71,12 +75,12 @@ function renderBody(status, payload) {
       }
 
       const receiveMessage = (event) => {
-        if (event.source !== opener || event.origin !== CMS_ORIGIN) return;
+        if (event.source !== opener || !allowedOrigins.has(event.origin)) return;
 
         window.removeEventListener("message", receiveMessage, false);
         opener.postMessage(
           "authorization:github:" + status + ":" + JSON.stringify(payload),
-          CMS_ORIGIN
+          event.origin
         );
         statusElement.textContent =
           status === "success" ? "GitHub sign-in complete. You can close this window." :
@@ -85,7 +89,8 @@ function renderBody(status, payload) {
       };
 
       window.addEventListener("message", receiveMessage, false);
-      opener.postMessage("authorizing:github", CMS_ORIGIN);
+      // This initial handshake contains no credentials.
+      opener.postMessage("authorizing:github", "*");
     })();
   </script>
 </body>
@@ -100,7 +105,7 @@ export async function onRequest({ request, env }) {
   try {
     const url = new URL(request.url);
 
-    if (url.hostname !== "www.hacklogs.com") {
+    if (url.hostname !== OAUTH_HOST) {
       return secureHtmlResponse("Invalid OAuth callback host.", 400);
     }
 
@@ -118,8 +123,7 @@ export async function onRequest({ request, env }) {
       );
     }
 
-    const githubError = url.searchParams.get("error");
-    if (githubError) {
+    if (url.searchParams.has("error")) {
       return secureHtmlResponse(
         renderBody("error", { message: "GitHub authorization was not completed." }),
         401
@@ -145,7 +149,7 @@ export async function onRequest({ request, env }) {
         client_id: env.GITHUB_CLIENT_ID,
         client_secret: env.GITHUB_CLIENT_SECRET,
         code,
-        redirect_uri: `${CMS_ORIGIN}/api/callback`,
+        redirect_uri: `https://${OAUTH_HOST}/api/callback`,
       }),
     });
 
@@ -161,6 +165,30 @@ export async function onRequest({ request, env }) {
       return secureHtmlResponse(
         renderBody("error", { message: "GitHub did not approve the sign-in." }),
         401
+      );
+    }
+
+    const userResponse = await fetch("https://api.github.com/user", {
+      headers: {
+        "Accept": "application/vnd.github+json",
+        "Authorization": `Bearer ${result.access_token}`,
+        "X-GitHub-Api-Version": "2022-11-28",
+        "User-Agent": "HackLogs-Decap-CMS",
+      },
+    });
+
+    if (!userResponse.ok) {
+      return secureHtmlResponse(
+        renderBody("error", { message: "Unable to verify the GitHub account." }),
+        401
+      );
+    }
+
+    const githubUser = await userResponse.json();
+    if (githubUser.login !== ALLOWED_GITHUB_LOGIN) {
+      return secureHtmlResponse(
+        renderBody("error", { message: "This GitHub account is not authorized to manage HackLogs." }),
+        403
       );
     }
 
