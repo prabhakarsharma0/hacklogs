@@ -1,5 +1,7 @@
 ---
-title: Why Account Merging Breaks Security
+title: "Account Merging Vulnerabilities: How They Can Break Security"
+description: "Understand account merging vulnerabilities, identity verification risks and how weak merge flows can expose accounts. Includes a controlled lab and remediation guidance."
+focus_keyword: "account merging vulnerabilities"
 category: Web Security
 difficulty: Easy
 date: 2026-12-03T10:04:00.000+05:30
