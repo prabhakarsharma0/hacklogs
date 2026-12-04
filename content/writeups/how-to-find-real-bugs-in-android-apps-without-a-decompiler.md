@@ -177,6 +177,26 @@ Most beginners open a security course, see words like "Frida," "Jadx," "Ghidra,"
 - [ ] A redacted screenshot or terminal output, never a secret value shown in full in your report.
 - [ ] Suggested fix: rotate any exposed server-side secrets immediately; move configuration to a backend the app calls at runtime instead of embedding keys client-side; set `android:exported="false"` (or add an explicit `android:permission`) on every component that doesn't need to be launched by other apps.
 
+## Evidence to preserve
+
+For an authorized app assessment, capture:
+
+- The app version, package name and source of the APK, plus its SHA-256 hash.
+- The relevant file path and a short, redacted excerpt showing the candidate string; never publish the full credential.
+- The manifest component name, its exported state, required permission and intent filters.
+- On an owned test device or emulator, the exact component launch result and whether a protected action or data was actually accessible.
+
+Keep demo output clearly labelled as synthetic. A string match or exported flag by itself is not proof of impact.
+
+## Remediation checklist
+
+- Keep server-side credentials out of APKs. If a real secret is exposed, revoke or rotate it and review its use; moving a value into another client-side resource does not make it secret.
+- Treat mobile API keys as public client configuration and enforce authorization through backend controls and correctly configured service rules.
+- Set non-public Android components to `android:exported="false"` where possible.
+- For components that must be exported, enforce permissions and authentication/authorization inside the component, not only through the app's navigation flow.
+- Validate all incoming intents and treat their extras, URIs and caller-provided data as untrusted.
+- Add automated manifest and secret-scanning checks to the release process, then review findings to reduce false positives.
+
 ## Takeaway
 
 Mobile security has a reputation for needing heavy tools, and that reputation is doing beginners a disservice. Before reaching for a decompiler, reach for `unzip`, `strings`, `grep`, and one manifest dump. Most apps have never had anyone look that closely, and that's exactly where the bugs are still sitting.
