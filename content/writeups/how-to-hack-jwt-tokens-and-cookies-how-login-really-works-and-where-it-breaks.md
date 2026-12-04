@@ -12,6 +12,15 @@ Every command below ran against a real server. The outputs are copy-pasted from 
 
 > **Scope:** everything in this post runs on `127.0.0.1`, a server I wrote myself. Use this methodology only on your own labs or on bug bounty targets where authentication testing is explicitly in scope.
 
+## Research brief
+
+- **Problem:** Authentication weaknesses can arise when a server accepts an invalid JWT signature, weak signing secrets, incorrect expiry handling, or insecure session-cookie settings.
+- **Hypothesis:** If token verification or session controls are incomplete, a modified or expired credential may be treated as authenticated.
+- **Scope:** The article states that its deliberately weak authentication server runs on `127.0.0.1`. Only use these checks in your own lab or where authentication testing is explicitly authorized.
+- **Validation signal:** For each lab attack, compare the server's response before and after the relevant verification or cookie control is fixed.
+- **Expected security property:** The server must verify an allowed signing algorithm and signature, enforce expiry and relevant claims, and set session cookies with appropriate security attributes.
+
+
 ## How login actually works (30 seconds)
 
 There are two common ways a server remembers you after login:
