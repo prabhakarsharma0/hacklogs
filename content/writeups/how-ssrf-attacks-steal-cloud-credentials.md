@@ -247,6 +247,26 @@ You should never try to reach another company's actual internal infrastructure. 
 4. **Evidence:** the request and response showing an internal address was reached.
 5. **Fix:** block all requests to private, loopback, and link-local IP ranges server-side; use an allowlist of permitted destinations where possible; enable IMDSv2 (or the cloud provider's equivalent) so the metadata service itself requires an extra token.
 
+## Evidence to preserve
+
+For an approved lab or explicitly in-scope test, record:
+
+- The exact URL submitted to the fetch feature, with sensitive query values redacted.
+- The request and response showing the application made a server-side request to the controlled internal test service.
+- The controlled service's access log and a timestamp that correlate with the test.
+- The response status, relevant headers and any error behaviour, without copying secrets or unrelated internal data.
+
+A timing difference alone is only a lead. Do not access real cloud metadata or credentials unless the program explicitly authorizes that exact test.
+
+## Remediation checklist
+
+- Prefer an allowlist of required schemes, hostnames and ports; reject arbitrary destinations when the feature does not need them.
+- Resolve hostnames and validate every resulting IPv4 and IPv6 address against loopback, private, link-local, multicast and other prohibited ranges.
+- Re-check destinations after redirects and DNS resolution to reduce redirect and DNS-rebinding bypasses.
+- Enforce outbound network controls so application workloads cannot reach sensitive internal services by default.
+- Protect cloud metadata endpoints with the provider's recommended controls, such as IMDSv2 where applicable, and use least-privilege workload identities.
+- Return safe errors and avoid reflecting internal response bodies to users.
+
 ## Takeaway
 
 SSRF isn't about breaking into a server from the outside, it's about tricking a server into making a request **for you**, to somewhere it was never meant to reach. The most ordinary-looking feature, a box that just takes a URL, is often the exact feature that has never been tested this way.
