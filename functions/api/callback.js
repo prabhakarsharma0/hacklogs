@@ -2,7 +2,7 @@ const ALLOWED_CMS_ORIGINS = new Set([
   "https://hacklogs.com",
   "https://www.hacklogs.com",
 ]);
-const OAUTH_HOST = "www.hacklogs.com";
+const OAUTH_HOST = "hacklogs.pages.dev";
 const STATE_COOKIE = "__Host-hacklogs-oauth-state";
 const ALLOWED_GITHUB_LOGIN = "prabhakarsharma0";
 
