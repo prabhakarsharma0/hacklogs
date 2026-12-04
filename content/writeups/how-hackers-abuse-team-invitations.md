@@ -10,6 +10,15 @@ This post has two parts. First, you build a tiny invite system yourself and brea
 
 > **Rule:** Part 1 runs entirely on your own computer. Part 2 only uses accounts and workspaces that belong to you. Never use another person's invite link or account.
 
+## Research brief
+
+- **Problem:** Invitation acceptance may trust client-supplied identity or role data, or allow an invitation token to be reused.
+- **Hypothesis:** If the server does not bind an invite token to the invited identity and intended role, and does not enforce one-time use, an unintended user may join or obtain excess permissions.
+- **Scope:** The article's deliberately vulnerable invite API runs locally. Real-program checks are described for accounts and workspaces owned by the tester.
+- **Validation signal:** Compare the invite's intended email and role with the accepted identity and assigned role; then check whether the same token can be accepted again.
+- **Expected security property:** The server enforces the invited identity and server-selected role, and consumes an invite token after successful acceptance.
+
+
 ## How team invites normally work
 
 1. An admin invites a teammate by typing their email.
