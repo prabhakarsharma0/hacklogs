@@ -2189,7 +2189,7 @@
         return;
       }
       selected.forEach((p, index) => {
-        const articleSlug = slug(p.file.replace(/\\.md$/i, ''));
+        const articleSlug = slug(p.file.replace(/\.md$/i, ''));
         const a = el('a', 'featured-card');
         a.href = `/${articleSlug}/`;
         const meta = el('div', 'featured-meta');
