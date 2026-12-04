@@ -1575,6 +1575,31 @@
     .method-principles b{display:block;margin-bottom:9px;color:#e0bd83;font:normal 19px Georgia,"Times New Roman",serif}
     .method-principles p{margin:0;color:#c9bba5;font-size:14px;line-height:1.8}
 
+    /* MOBILE FIX: keep methodology principle cards separated */
+    @media(max-width:760px){
+      .methodology .method-principles{
+        display:grid;
+        grid-template-columns:minmax(0,1fr);
+        gap:12px;
+        margin-top:22px;
+      }
+      .methodology .method-principles>div{
+        display:block;
+        min-width:0;
+        width:100%;
+        padding:17px;
+        box-sizing:border-box;
+        border:1px solid rgba(215,183,127,.22);
+        border-radius:4px;
+        background:linear-gradient(145deg,rgba(84,57,37,.25),rgba(29,21,15,.48));
+      }
+      .methodology .method-principles p{
+        margin:0;
+        line-height:1.75;
+        overflow-wrap:anywhere;
+      }
+    }
+
   </style>
 </head>
 
@@ -2580,6 +2605,7 @@
         drawFilters();
         drawPosts();
         drawFeatured();
+        drawVulnerabilityTopics();
 
       } catch (error) {
 
