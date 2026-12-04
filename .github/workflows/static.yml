@@ -38,7 +38,6 @@ jobs:
           from pathlib import Path
           from datetime import date
           from xml.sax.saxutils import escape
-          from urllib.parse import quote
           import subprocess
           import re
           import html
@@ -47,6 +46,15 @@ jobs:
           BASE = "https://hacklogs.com"
           WRITEUPS = Path("content/writeups")
           TEMPLATE = Path("post.html")
+
+          STATIC_PAGES = [
+              "about.html",
+              "contact.html",
+              "privacy-policy.html",
+              "terms.html",
+              "disclaimer.html",
+              "editorial-policy.html"
+          ]
 
           if not WRITEUPS.is_dir():
               raise SystemExit("ERROR: content/writeups folder not found")
@@ -82,6 +90,22 @@ jobs:
 
               return metadata
 
+          def get_lastmod(path, today):
+              result = subprocess.run(
+                  [
+                      "git",
+                      "log",
+                      "-1",
+                      "--format=%cs",
+                      "--",
+                      str(path)
+                  ],
+                  capture_output=True,
+                  text=True
+              )
+
+              return result.stdout.strip() or today
+
           template = TEMPLATE.read_text(encoding="utf-8")
           files = sorted(WRITEUPS.glob("*.md"))
           today = date.today().isoformat()
@@ -92,6 +116,7 @@ jobs:
           used_slugs = set()
           sitemap_urls = []
 
+          # Homepage
           sitemap_urls.append(f"""
             <url>
               <loc>{BASE}/</loc>
@@ -100,6 +125,29 @@ jobs:
             </url>
           """)
 
+          # Static website pages
+          for page_name in STATIC_PAGES:
+              page_path = Path(page_name)
+
+              if not page_path.is_file():
+                  raise SystemExit(
+                      f"ERROR: Static page not found: {page_name}"
+                  )
+
+              canonical = f"{BASE}/{page_name}"
+              lastmod = get_lastmod(page_path, today)
+
+              sitemap_urls.append(f"""
+            <url>
+              <loc>{escape(canonical)}</loc>
+              <lastmod>{lastmod}</lastmod>
+              <priority>0.6</priority>
+            </url>
+          """)
+
+              print(f"Added static page: {canonical}")
+
+          # Generate clean article pages
           for file in files:
               slug = make_slug(file.name)
 
@@ -171,20 +219,7 @@ jobs:
               output_file = output_dir / "index.html"
               output_file.write_text(page, encoding="utf-8")
 
-              result = subprocess.run(
-                  [
-                      "git",
-                      "log",
-                      "-1",
-                      "--format=%cs",
-                      "--",
-                      file.as_posix()
-                  ],
-                  capture_output=True,
-                  text=True
-              )
-
-              lastmod = result.stdout.strip() or today
+              lastmod = get_lastmod(file, today)
 
               sitemap_urls.append(f"""
             <url>
@@ -196,6 +231,7 @@ jobs:
 
               print(f"Generated: {canonical}")
 
+          # Write sitemap
           xml = (
               '<?xml version="1.0" encoding="UTF-8"?>\n'
               '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
@@ -206,7 +242,8 @@ jobs:
           Path("sitemap.xml").write_text(xml, encoding="utf-8")
 
           print(f"\nSUCCESS: Generated {len(files)} article pages.")
-          print("SUCCESS: Sitemap generated.")
+          print(f"SUCCESS: Added {len(STATIC_PAGES)} static pages.")
+          print(f"SUCCESS: Sitemap contains {len(sitemap_urls)} URLs.")
 
           PY
 
