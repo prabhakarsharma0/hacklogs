@@ -189,6 +189,27 @@ Another bug makes the impact catastrophic.
 As security professionals, our responsibility isn’t just to find vulnerabilities.
 
 
+## Evidence to preserve in a confidential report
+
+For an authorized assessment, the private report should retain enough redacted evidence for the owner to reproduce and triage the issue:
+
+- The affected endpoint and parameter, with the relevant request and response.
+- The minimal, non-destructive validation steps and the observed database behaviour.
+- Evidence that the exposed values were stored as plaintext, using synthetic or redacted samples rather than publishing actual passwords.
+- The affected data categories, access boundaries and test limitations, without copying unnecessary records.
+- The time of testing, authorization reference and disclosure contact or ticket.
+
+The public article intentionally omits these artifacts. Their absence must not be filled with invented payloads, screenshots or test output.
+
+## Remediation checklist
+
+- Replace dynamically constructed SQL with parameterized queries or prepared statements; use safe query APIs consistently.
+- Give the application database account only the permissions required for its function, and separate read/write privileges where practical.
+- Store passwords with a modern, adaptive password-hashing algorithm such as Argon2id, bcrypt or scrypt, using a unique salt per password.
+- If plaintext passwords were exposed, treat them as compromised: coordinate a reset, invalidate relevant sessions, notify affected users as appropriate and investigate access logs.
+- Review secrets and sensitive data in logs, backups and downstream systems, and follow the organization's incident-response and notification process.
+- Add regression tests for the injection point and review similar query patterns across the codebase.
+
 ## Evidence limitations
 
 This account intentionally omits the target name, raw HTTP requests and responses, database schema, screenshots, and all sensitive records. Those omissions protect confidentiality, but they also mean this article is not independently reproducible and does not provide enough public evidence to assess the exact injection point, affected records, or scope of exposure.
