@@ -14,6 +14,16 @@ unzip app.apk -d extracted
 
 Everything below starts from that one command.
 
+## Research brief
+
+- **Problem:** Android packages can expose sensitive strings or declare components that other apps can launch. Neither observation alone proves an exploitable vulnerability.
+- **Hypothesis:** Reviewing an APK's readable strings and manifest may reveal embedded credentials or exported components whose access controls deserve validation.
+- **Scope:** The sample output below is synthetic training data. It is not a scan of a real banking application and does not establish that any real app contains these issues.
+- **Validation signal:** A candidate secret must be verified only through a minimal, authorized, non-destructive check. An exported component must be tested on an owned or explicitly in-scope app/device, then checked for an actual sensitive action or data exposure.
+- **Expected security property:** Client packages should not contain server-side secrets, and exported components should enforce authorization independently of app navigation.
+
+> **Evidence distinction:** The commands demonstrate how to identify leads. The sample values and package names are placeholders, not confirmed findings.
+
 ---
 
 ## Technique 1: Hardcoded secrets (the fastest bounty in mobile)
@@ -170,3 +180,11 @@ Most beginners open a security course, see words like "Frida," "Jadx," "Ghidra,"
 ## Takeaway
 
 Mobile security has a reputation for needing heavy tools, and that reputation is doing beginners a disservice. Before reaching for a decompiler, reach for `unzip`, `strings`, `grep`, and one manifest dump. Most apps have never had anyone look that closely, and that's exactly where the bugs are still sitting.
+
+
+## Limitations and safe interpretation
+
+- `strings` output can contain harmless identifiers, public client configuration, test values, or false positives. A Firebase API key is not automatically a secret or a vulnerability; assess the associated rules and permissions within scope.
+- `android:exported="true"` is not inherently a flaw. Launchability, required permissions, authentication, and the component's actual behaviour determine the risk.
+- The examples use synthetic names and demo credentials. No live secret, real application, or real-world impact is demonstrated here.
+- Never test credentials against third-party services or launch components on apps outside your authorization. Redact secrets and user data from evidence.
