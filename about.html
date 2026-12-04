@@ -420,30 +420,51 @@ footer a,.footer a,.site-footer a,.footlinks a{
 </header>
 <main>
 <article>
-<div class="eyebrow">About Us</div>
+<div class="eyebrow">Independent Security Research & Learning</div>
 <h1>About HackLogs</h1>
-<p><strong>HackLogs</strong> is a cybersecurity learning and research platform created to make practical security knowledge easier to understand and apply.</p>
-<p>We share educational writeups, reconnaissance methodologies, vulnerability research notes and lessons from security labs and authorized testing. Our goal is to explain technical concepts clearly and help readers develop responsible cybersecurity skills.</p>
-<h2>What You Will Find Here</h2>
+<p><strong>HackLogs</strong> is an independent cybersecurity research and learning platform maintained by Prabhakar Sharma. It documents practical investigations, technical learning, and observations about how web applications behave—especially around trust boundaries, user flows, and security assumptions.</p>
+<p>This is a personal platform, not a security company, agency, or team. The purpose is to make security concepts easier to follow by showing the reasoning behind a test, the evidence observed, and the limits of what can be concluded.</p>
+
+<h2>Research Focus</h2>
+<p>HackLogs focuses on understanding application behaviour rather than collecting tool output. Topics include:</p>
 <ul>
-<li>Cybersecurity and bug bounty learning writeups.</li>
-<li>Web application security and reconnaissance techniques.</li>
-<li>CTF and controlled security lab walkthroughs.</li>
-<li>Security awareness and defensive security guidance.</li>
-<li>Practical technical explanations and research notes.</li>
+<li><strong>Web application security:</strong> authentication, session handling, account recovery, invitations, and other multi-step application flows.</li>
+<li><strong>Reconnaissance and attack surface:</strong> mapping exposed functionality, understanding application structure, and identifying areas for closer review.</li>
+<li><strong>Request analysis:</strong> inspecting HTTP requests and responses, parameters, headers, cookies, and application state changes.</li>
+<li><strong>Vulnerability research:</strong> developing testable hypotheses, validating behaviour in authorized environments, and documenting evidence carefully.</li>
+<li><strong>Security learning:</strong> controlled labs, CTF exercises, defensive concepts, and practical notes explaining the underlying ideas.</li>
 </ul>
-<h2>Our Mission</h2>
-<p>Our mission is to make cybersecurity learning more practical, accessible and understandable. We believe in sharing knowledge responsibly and encouraging ethical security research.</p>
-<h2>Our Principles</h2>
+
+<h2>How a Research Note Is Built</h2>
+<p>Each investigation should follow a clear line of reasoning. The exact steps depend on the application and permitted scope, but the general approach is:</p>
+<ol>
+<li><strong>Understand the feature.</strong> Identify intended behaviour, relevant user roles, application states, and trust boundaries before testing.</li>
+<li><strong>Form a hypothesis.</strong> Describe what might behave unexpectedly, why it could happen, and what observable result would support or reject the idea.</li>
+<li><strong>Validate carefully.</strong> Use controlled, minimal tests in an environment where testing is explicitly allowed. Compare expected behaviour with the actual response.</li>
+<li><strong>Review the evidence.</strong> Re-check the observation, consider alternative explanations, and avoid treating assumptions as confirmed findings.</li>
+<li><strong>Document the result.</strong> Explain context, reproducible steps where appropriate, observed impact, limitations, and relevant defensive lessons.</li>
+</ol>
+
+<h2>Technical Areas & Tools</h2>
+<p>The platform draws on an AI & Data Science academic background alongside ongoing hands-on cybersecurity learning. Areas of study include Python, machine learning, LLMs and agentic workflows, as well as web application security, reconnaissance, and VAPT fundamentals.</p>
+<p>Tools used in the learning and testing workflow include Burp Suite for HTTP traffic inspection, Nmap for network discovery, and Wireshark for packet analysis. Tools support investigation; their output alone does not prove that a vulnerability exists.</p>
+
+<h2>Evidence, Accuracy & Limitations</h2>
 <ul>
-<li>Accuracy and clarity in technical explanations.</li>
-<li>Responsible disclosure and ethical testing.</li>
-<li>Respect for privacy and digital security.</li>
-<li>Continuous learning and improvement.</li>
+<li>Technical claims should be supported by an observable result or a clearly identified source.</li>
+<li>Learning exercises, lab demonstrations, and independently verified findings should not be presented as the same thing.</li>
+<li>Potential impact should be explained without exaggeration.</li>
+<li>Where a test is incomplete or a conclusion is uncertain, that limitation should be stated.</li>
+<li>Writeups are educational material and do not guarantee that the same behaviour exists in another application.</li>
 </ul>
-<h2>Who Runs HackLogs?</h2>
-<p>HackLogs is maintained by its founder and editor, Prabhakar Sharma. The platform is independently maintained and focuses on cybersecurity education and research.</p>
-<p>Explore our <a href="/">latest writeups</a> or <a href="/contact.html">contact us</a> with feedback and suggestions.</p>
+
+<h2>Responsible Testing</h2>
+<p>All testing must stay within explicit authorization, program scope, and applicable rules. Do not use these notes to access accounts or data without permission, disrupt services, or test systems outside an approved environment. If a genuine issue is identified, follow the affected organization’s responsible disclosure process.</p>
+
+<h2>Who Maintains HackLogs?</h2>
+<p>HackLogs is independently maintained by <strong>Prabhakar Sharma</strong>, a B.Tech graduate in Artificial Intelligence & Data Science. The platform reflects an ongoing learning and research journey across AI engineering and application security. It does not claim a team of researchers or imply professional testing experience that has not been established.</p>
+
+<p>Explore the <a href="/#writeups">published writeups and playbooks</a>, read the <a href="/editorial-policy.html">editorial policy</a>, or <a href="/contact.html">get in touch</a> with feedback or corrections.</p>
 </article>
 </main>
 <footer class="footer">
@@ -458,7 +479,7 @@ footer a,.footer a,.site-footer a,.footlinks a{
   </div>
 </footer>
 <script>const yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();</script>
-<script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+
 </body>
 </html>
 
