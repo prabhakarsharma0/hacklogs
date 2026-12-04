@@ -1498,6 +1498,34 @@
       .cyber-hero *, .cyber-hero *::before,.cyber-hero *::after{animation:none!important;scroll-behavior:auto!important}
     }
 
+  
+/* HACKLOGS / IMMERSIVE CYBER WORLD */
+.hl-world{position:relative;isolation:isolate;min-height:calc(100svh - 64px);height:780px;max-height:1000px;overflow:hidden;background:#050a10;color:#e9f7fb;border-bottom:1px solid rgba(92,226,232,.22)}
+#hacklogs-world{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2}
+.hl-world:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,10,17,.97) 0%,rgba(4,10,17,.88) 30%,rgba(4,10,17,.26) 67%,rgba(4,10,17,.1) 100%),linear-gradient(0deg,rgba(4,10,17,.88),transparent 26%,transparent 75%,rgba(4,10,17,.35);pointer-events:none}
+.hl-world-grain{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
+.hl-world-head{position:absolute;z-index:2;top:0;left:0;right:0;height:74px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(131,220,225,.14);font:9px var(--mono);letter-spacing:.13em;color:#8ba5b2}
+.hl-world-brand{display:flex;align-items:center;gap:11px;color:#effcff;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.18em}
+.hl-brand-mark{display:grid;place-items:center;width:31px;height:31px;border:1px solid #64e4e0;color:#73f4e8;font:11px var(--mono);box-shadow:0 0 20px #38c9c522}
+.hl-world-status{display:flex;align-items:center;gap:9px}.hl-world-status i,.hud-live{color:#73f4b1;font-style:normal}.hl-world-status i{width:6px;height:6px;border-radius:50%;background:#73f4b1;box-shadow:0 0 12px #73f4b1;animation:hlBlink 1.4s infinite}
+.hl-world-index b{color:#4ed9df;margin:0 7px}
+.hl-world-copy{position:absolute;z-index:2;left:clamp(24px,10vw,150px);top:50%;width:min(570px,48vw);transform:translateY(-43%);pointer-events:none}
+.hl-world-kicker{font:10px var(--mono);letter-spacing:.18em;color:#70e5df;margin:0 0 27px;animation:hlRise .9s both}.hl-world-kicker span{color:#a2b9c2;margin-right:12px}
+.hl-world-copy h1{font-size:clamp(54px,7.5vw,108px);line-height:.91;letter-spacing:-.085em;font-weight:650;margin:0 0 25px;color:#f2fbff;text-shadow:0 5px 45px #0008;animation:hlRise 1s .12s both}
+.hl-world-copy h1 em{font-style:normal;color:#70e8df;text-shadow:0 0 40px #38d6cf55}
+.hl-world-copy>p:not(.hl-world-kicker){max-width:430px;color:#9cb3bd;font-size:14px;line-height:1.9;animation:hlRise 1s .22s both}
+.hl-world-actions{display:flex;align-items:center;gap:25px;margin-top:32px;pointer-events:auto;animation:hlRise 1s .32s both}
+.hl-world-primary{display:inline-flex;align-items:center;gap:22px;padding:15px 18px;background:#75e8df;color:#061216;text-decoration:none;font:10px var(--mono);font-weight:800;letter-spacing:.1em;transition:transform .25s,box-shadow .25s}
+.hl-world-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px #55e4db44}
+.hl-world-primary span{font-size:16px}.hl-world-secondary{color:#b3cbd0;text-decoration:none;font:9px var(--mono);letter-spacing:.1em}.hl-world-secondary:hover{color:#70e8df}
+.hl-world-hud{position:absolute;z-index:2;bottom:110px;display:grid;gap:7px;font:8px var(--mono);letter-spacing:.13em;color:#63838e}.hl-world-hud b{color:#b8d2d8;font-size:9px;font-weight:500}.hl-world-hud small{font-size:7px;color:#49636d}.hud-left{left:clamp(24px,5vw,76px)}.hud-right{right:clamp(24px,5vw,76px);text-align:right}
+.hl-world-bottom{position:absolute;z-index:2;left:clamp(24px,5vw,76px);right:clamp(24px,5vw,76px);bottom:25px;display:flex;align-items:center;justify-content:space-between;padding-top:17px;border-top:1px solid #83dce122;color:#6f8994;font:8px var(--mono);letter-spacing:.13em}
+.hl-world-bottom a{color:#b4d0d5;text-decoration:none}.hl-world-bottom a b{color:#70e8df;margin-left:9px;font-size:14px}
+.hl-world-scroll{position:absolute;z-index:2;bottom:0;left:50%;height:40px;width:1px;background:#5b8790;overflow:hidden}.hl-world-scroll i{display:block;height:50%;width:100%;background:#70e8df;animation:hlScroll 1.8s ease-in-out infinite}
+@keyframes hlBlink{50%{opacity:.25}}@keyframes hlRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes hlScroll{0%{transform:translateY(-100%)}100%{transform:translateY(220%)}}
+@media(max-width:760px){.hl-world{height:760px;min-height:calc(100svh - 60px);max-height:900px}.hl-world-head{height:62px;padding:0 18px}.hl-world-status{display:none}.hl-world-index{font-size:7px}.hl-world-copy{top:42%;left:24px;width:calc(100% - 48px);transform:translateY(-25%)}.hl-world-copy h1{font-size:clamp(54px,13vw,82px)}.hl-world-copy>p:not(.hl-world-kicker){max-width:340px;font-size:12px}.hl-world-kicker{font-size:8px;margin-bottom:20px}.hl-world-actions{gap:16px;flex-wrap:wrap}.hl-world-primary{font-size:8px;padding:14px}.hl-world-secondary{font-size:8px}.hl-world-hud{bottom:100px}.hud-right{display:none}.hl-world-bottom{font-size:7px;left:18px;right:18px;bottom:20px}.hl-world-bottom span:last-child{display:none}.hl-world-scroll{display:none}}
+@media(prefers-reduced-motion:reduce){.hl-world *{animation:none!important;transition:none!important}}
+
   </style>
 </head>
 
@@ -1524,57 +1552,21 @@
 
     <!-- HERO -->
 
-    <section class="cyber-hero" id="top">
-      <canvas class="cyber-canvas" id="cyber-canvas" aria-hidden="true"></canvas>
-      <div class="cyber-grid" aria-hidden="true"></div>
-      <div class="cyber-vignette" aria-hidden="true"></div>
-      <div class="cyber-topline">
-        <span><i class="live-dot"></i> HACKLOGS / SECURITY RESEARCH</span>
-        <span class="topline-right">INDEPENDENT FIELD JOURNAL <b>●</b> EST. 2026</span>
-      </div>
-
-      <div class="cyber-hero-inner">
-        <div class="cyber-copy">
-          <p class="cyber-eyebrow"><span>01</span> THE INVESTIGATION STARTS HERE</p>
-          <h1>Think like an<br>attacker.<br><em>Verify like a defender.</em></h1>
-          <p class="cyber-lead">A hands-on cybersecurity research journal exploring web security, reconnaissance, vulnerabilities, digital forensics and the systems behind them.</p>
-          <div class="cyber-actions">
-            <a class="cyber-btn cyber-btn-primary" href="#writeups">Explore research <span>↘</span></a>
-            <a class="cyber-btn cyber-btn-ghost" href="#methodology">Our testing approach <span>↗</span></a>
-          </div>
-          <div class="cyber-hero-meta">
-            <span><b>01</b> OBSERVE</span>
-            <span><b>02</b> INVESTIGATE</span>
-            <span><b>03</b> VALIDATE</span>
-          </div>
-        </div>
-
-        <div class="cyber-visual" aria-label="Animated cybersecurity network visualization">
-          <div class="visual-label visual-label-top"><span>LIVE SIMULATION</span><b>NETWORK / 0x01</b></div>
-          <div class="visual-orbit orbit-a"></div>
-          <div class="visual-orbit orbit-b"></div>
-          <div class="visual-core"><span class="core-cross">+</span><b>H/</b><small>ATTACK SURFACE</small></div>
-          <div class="node node-a"><i></i><span>WEB APP</span><b>01</b></div>
-          <div class="node node-b"><i></i><span>API GATEWAY</span><b>02</b></div>
-          <div class="node node-c"><i></i><span>AUTH LAYER</span><b>03</b></div>
-          <div class="node node-d"><i></i><span>DATA STORE</span><b>04</b></div>
-          <div class="visual-scan"></div>
-          <div class="visual-readout"><span>THREAT MAP</span><b>● MAPPING</b><small>TRACE ROUTE / ANALYSE / VERIFY</small></div>
-          <div class="visual-coordinates">LATENCY 024ms<br>ENCRYPTION AES-256<br>MODE AUTHORIZED TESTING</div>
-          <svg class="network-lines" viewBox="0 0 600 500" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M300 245 L130 125 L80 270 L210 385 L300 245 L470 125 L520 275 L390 385 L300 245 M130 125 L470 125 M80 270 L520 275 M210 385 L390 385" />
-            <path class="network-pulse" d="M300 245 L130 125 L80 270 L210 385 L300 245 L470 125 L520 275 L390 385 L300 245" />
-          </svg>
-          <div class="visual-label visual-label-bottom"><span>FIG 01 / SURFACE MAPPING</span><b>HACKLOGS LAB</b></div>
-        </div>
-      </div>
-
-      <div class="cyber-bottomline">
-        <span>RESEARCH JOURNAL / VOL. 01</span>
-        <a href="#mission">SCROLL TO EXPLORE <span>↓</span></a>
-        <span class="bottom-coordinate">SECURITY IS A PROCESS, NOT A CHECKBOX.</span>
-      </div>
-    </section>
+    <section class="hl-world" id="top" aria-label="HackLogs cybersecurity research environment">
+  <canvas id="hacklogs-world" aria-hidden="true"></canvas>
+  <div class="hl-world-grain" aria-hidden="true"></div>
+  <header class="hl-world-head"><a href="/" class="hl-world-brand"><span class="hl-brand-mark">H/</span> HACKLOGS</a><span class="hl-world-status"><i></i> INDEPENDENT SECURITY RESEARCH</span><span class="hl-world-index">WORLD 01 <b>—</b> ATTACK SURFACE</span></header>
+  <div class="hl-world-copy">
+    <p class="hl-world-kicker"><span>01 / 05</span> DIGITAL INVESTIGATION ENVIRONMENT</p>
+    <h1>Every system<br>leaves a <em>trace.</em></h1>
+    <p>Explore the layers behind modern applications. Map the surface. Follow the evidence. Validate what you find.</p>
+    <div class="hl-world-actions"><a href="#writeups" class="hl-world-primary">ENTER THE RESEARCH VAULT <span>↘</span></a><a href="#methodology" class="hl-world-secondary">OUR APPROACH ↗</a></div>
+  </div>
+  <div class="hl-world-hud hud-left"><span>SCAN ENGINE</span><b>ACTIVE / PASSIVE</b><small>AUTHORIZED TESTING ONLY</small></div>
+  <div class="hl-world-hud hud-right"><span>NETWORK TELEMETRY</span><b class="hud-live">● STREAMING</b><small id="hl-coordinate">NODE 04 · 0x7A91</small></div>
+  <div class="hl-world-bottom"><span>HACKLOGS / FIELD JOURNAL</span><a href="#mission">SCROLL TO DESCEND <b>↓</b></a><span>OBSERVE · INVESTIGATE · VERIFY</span></div>
+  <div class="hl-world-scroll" aria-hidden="true"><i></i></div>
+</section>
 
     <!-- MISSION -->
 
@@ -2673,5 +2665,69 @@
   })();
   </script>
 
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(() => {
+ const canvas=document.getElementById('hacklogs-world'); if(!canvas)return;
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ let renderer,scene,camera,raf=0,mouseX=0,mouseY=0,scroll=0,clock=new THREE.Clock();
+ try{
+  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));
+  renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;
+  renderer.toneMapping=THREE.ACESFilmicToneMapping;
+  renderer.toneMappingExposure=1.18;
+  scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x06111a,.035);
+  camera=new THREE.PerspectiveCamera(42,canvas.clientWidth/canvas.clientHeight,.1,180);
+  camera.position.set(0,3.3,19);
+  scene.add(new THREE.HemisphereLight(0x9defff,0x071018,1.45));
+  const key=new THREE.PointLight(0x31d9d1,95,38);key.position.set(0,7,3);scene.add(key);
+  const blue=new THREE.PointLight(0x1768a5,80,35);blue.position.set(-9,3,-5);scene.add(blue);
+  const green=new THREE.PointLight(0x5effb1,38,24);green.position.set(8,2,-4);scene.add(green);
+  const floor=new THREE.Mesh(new THREE.PlaneGeometry(90,90,1,1),new THREE.MeshStandardMaterial({color:0x07131b,metalness:.72,roughness:.48}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.1;scene.add(floor);
+  const grid=new THREE.GridHelper(80,64,0x1b8d94,0x12323d);grid.position.y=-3.08;grid.material.transparent=true;grid.material.opacity=.42;scene.add(grid);
+  const world=new THREE.Group();scene.add(world);
+  const cyanMat=new THREE.MeshStandardMaterial({color:0x42d9d2,emissive:0x0b7778,emissiveIntensity:1.8,metalness:.5,roughness:.25});
+  const darkMat=new THREE.MeshStandardMaterial({color:0x142630,metalness:.82,roughness:.25});
+  const glassMat=new THREE.MeshPhysicalMaterial({color:0x0c3543,metalness:.55,roughness:.18,transparent:true,opacity:.7,transmission:.18});
+  function box(w,h,d,mat,x,y,z,parent=world){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);return m}
+  // Tall server monoliths, with lit rack slots and status lights.
+  for(let k=0;k<9;k++){
+   const x=(k-4)*2.35, z=-3.5-(k%3)*1.6, h=4.4+(k%3)*.55;
+   box(1.28,h,.9,darkMat,x,-.85+h/2,z);
+   box(1.18,.045,.94,cyanMat,x,-.82+h,z);
+   for(let r=0;r<7;r++){
+    box(.94,.32,.035,glassMat,x,-2.45+r*.49,z+.48);
+    for(let q=0;q<3;q++){const led=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),q===0?cyanMat:darkMat);led.position.set(x-.34+q*.34,-2.34+r*.49,z+.53);world.add(led)}
+   }
+  }
+  // Central holographic network sphere.
+  const core=new THREE.Group();core.position.set(0,1.0,-1.2);world.add(core);
+  const sphere=new THREE.Mesh(new THREE.IcosahedronGeometry(2.25,2),new THREE.MeshPhysicalMaterial({color:0x0a6d79,emissive:0x063f50,emissiveIntensity:1.4,metalness:.42,roughness:.23,wireframe:true,transparent:true,opacity:.76}));core.add(sphere);
+  const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(1.65,1),new THREE.MeshBasicMaterial({color:0x72f5e8,wireframe:true,transparent:true,opacity:.17}));core.add(inner);
+  const ringMat=new THREE.MeshBasicMaterial({color:0x53e8dc,transparent:true,opacity:.8});
+  for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.65+i*.24,.012,6,180),ringMat);ring.rotation.set(i*.75, i*1.1, i*.4);core.add(ring)}
+  // Orbital paths and moving signal packets.
+  const packetGeo=new THREE.SphereGeometry(.055,10,10),packets=[];
+  for(let i=0;i<42;i++){const p=new THREE.Mesh(packetGeo,i%4===0?new THREE.MeshBasicMaterial({color:0x9dffb6}):new THREE.MeshBasicMaterial({color:0x58e7ed}));world.add(p);packets.push({mesh:p,a:Math.random()*Math.PI*2,r:3.2+Math.random()*5.5,y:-1+Math.random()*5,s:.16+Math.random()*.28})}
+  // Suspended data columns and laser-like connections.
+  const lineMat=new THREE.LineBasicMaterial({color:0x37c9d1,transparent:true,opacity:.4});
+  for(let i=0;i<28;i++){const a=new THREE.Vector3((Math.random()-.5)*22,-2.7+Math.random()*6,-9-Math.random()*10);const b=new THREE.Vector3(a.x+(Math.random()-.5)*5,a.y+Math.random()*3,-2+Math.random()*2);const g=new THREE.BufferGeometry().setFromPoints([a,b]);const line=new THREE.Line(g,lineMat);world.add(line)}
+  // Foreground diagnostic panels.
+  for(let i=0;i<5;i++){const x=-8.5+i*4.2;const panel=box(1.45,2.1,.12,glassMat,x,-.25,2.3);panel.rotation.y=(i-2)*-.12;const edge=box(1.35,.025,.04,cyanMat,x,.72,2.22);edge.rotation.y=(i-2)*-.12}
+  const starsGeo=new THREE.BufferGeometry(),positions=new Float32Array(850*3);
+  for(let i=0;i<850;i++){positions[i*3]=(Math.random()-.5)*55;positions[i*3+1]=(Math.random()-.5)*27;positions[i*3+2]=-5-Math.random()*45}
+  starsGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const stars=new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0x76dce1,size:.035,transparent:true,opacity:.6}));scene.add(stars);
+  const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);
+  addEventListener('pointermove',e=>{mouseX=(e.clientX/innerWidth-.5)*2;mouseY=(e.clientY/innerHeight-.5)*2},{passive:true});
+  addEventListener('scroll',()=>{scroll=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))},{passive:true});
+  const animate=()=>{raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();core.rotation.y=t*.12;core.rotation.x=Math.sin(t*.18)*.12;inner.rotation.y=-t*.2;inner.rotation.x=t*.13;world.rotation.y=mouseX*.055+scroll*.12;world.rotation.x=-mouseY*.025;camera.position.x+=(mouseX*1.05-camera.position.x)*.018;camera.position.y+=(3.3-mouseY*.55-camera.position.y)*.018;camera.position.z=19-scroll*2.4;camera.lookAt(0,.2,-1.5);packets.forEach(p=>{p.a+=p.s*.008;p.mesh.position.set(Math.cos(p.a)*p.r,p.y+Math.sin(p.a*1.7)*.6,-1.5+Math.sin(p.a)*p.r*.68)});stars.rotation.y=t*.002;renderer.render(scene,camera)};
+  if(reduced){renderer.render(scene,camera)}else animate();
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf)cancelAnimationFrame(raf);else if(!document.hidden&&!reduced)animate()});
+ }catch(err){console.error('HackLogs 3D scene failed to initialize:',err);canvas.style.display='none'}
+})();
+</script>
 </body>
 </html>
