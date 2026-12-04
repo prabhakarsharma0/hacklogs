@@ -959,6 +959,171 @@
       .post-card{transition:none}
       .ring,.tile{animation:none}
     }
+
+    /* HACKLOGS EDITORIAL INVESTIGATION DESK */
+    :root{
+      --bg:#151411;
+      --ink:#f3eee3;
+      --muted:#b6ad9e;
+      --quiet:#82796d;
+      --line:rgba(243,238,227,.16);
+      --violet:#e0a064;
+      --cyan:#e0a064;
+      --pink:#b94c38;
+      --mono:"SFMono-Regular",Consolas,monospace;
+      --sans:Georgia,"Times New Roman",serif;
+      --accent:#e0a064;
+      --paper:#e9e0d1;
+    }
+    body{
+      background:
+        radial-gradient(ellipse at 85% 7%,rgba(185,76,56,.10),transparent 32rem),
+        #151411;
+      font-family:Arial,Helvetica,sans-serif;
+    }
+    .wrap{width:min(1240px,calc(100% - 52px))}
+    .header{background:rgba(21,20,17,.94);border-bottom:1px solid var(--line)}
+    .nav{height:74px}
+    .brand{font-family:Georgia,serif;font-size:19px;letter-spacing:-.06em}
+    .mark{width:36px;height:36px;border-radius:2px;border:1px solid var(--accent);color:var(--accent);font-size:12px}
+    .navlinks{gap:26px}
+    .navlinks a{font-size:11px;letter-spacing:.04em;text-transform:uppercase}
+    .navlinks a:hover{color:var(--accent)}
+    .hero.editorial-hero{
+      grid-template-columns:1.08fr .92fr;
+      gap:7%;
+      min-height:570px;
+      padding:78px 0 58px;
+      align-items:center;
+    }
+    .eyebrow{color:var(--accent);font-size:9px;letter-spacing:.16em}
+    .pulse{width:6px;height:6px;border-radius:0;background:var(--accent);box-shadow:none;transform:rotate(45deg)}
+    .hero-index{margin:26px 0 0;color:var(--quiet);font:10px var(--mono);letter-spacing:.16em}
+    h1{
+      max-width:740px;margin:16px 0 22px;
+      font-family:Georgia,"Times New Roman",serif;
+      font-size:clamp(54px,7.7vw,104px);
+      font-weight:400;line-height:.91;letter-spacing:-.075em;
+    }
+    h1 span{color:var(--accent);font-style:italic;text-shadow:none}
+    .lead{max-width:560px;color:#c0b7a9;font-size:14px;line-height:1.9}
+    .actions{gap:12px;margin-top:28px}
+    .btn{min-height:46px;padding:0 17px;border-radius:2px;font-size:10px;letter-spacing:.04em;text-transform:uppercase}
+    .btn-primary{background:var(--accent);color:#17130f}
+    .btn:hover{border-color:var(--accent)}
+    .hero-footnote{display:flex;flex-wrap:wrap;gap:18px;margin-top:36px;padding-top:14px;border-top:1px solid var(--line);color:var(--quiet);font:8px var(--mono);letter-spacing:.1em}
+    .art.case-desk{
+      display:block;min-height:430px;padding:24px 27px;
+      background:var(--paper);color:#211d18;
+      border:1px solid rgba(255,255,255,.2);border-radius:0;
+      box-shadow:14px 14px 0 rgba(224,160,100,.17);
+      transform:rotate(1.2deg);
+    }
+    .case-top,.case-bottom{display:flex;justify-content:space-between;gap:12px;font:9px var(--mono);letter-spacing:.12em}
+    .case-top{padding-bottom:15px;border-bottom:1px solid rgba(33,29,24,.25)}
+    .case-stamp{
+      width:76px;height:76px;display:grid;place-content:center;
+      margin:25px 0 20px;border:2px solid #b94c38;border-radius:50%;
+      color:#b94c38;text-align:center;font: bold 13px/1.05 var(--mono);
+      transform:rotate(-12deg)
+    }
+    .case-rule{height:1px;background:rgba(33,29,24,.25)}
+    .case-label{margin:20px 0 8px;color:#8b5a37;font:9px var(--mono);letter-spacing:.15em}
+    .case-desk h2{margin:0 0 24px;font:normal clamp(31px,4vw,48px)/.98 Georgia,serif;letter-spacing:-.06em}
+    .case-desk h2 em{color:#a44c35}
+    .case-steps{border-top:1px solid rgba(33,29,24,.25)}
+    .case-steps div{display:grid;grid-template-columns:35px 1fr 20px;align-items:center;padding:11px 0;border-bottom:1px solid rgba(33,29,24,.18)}
+    .case-steps b{color:#a44c35;font:10px var(--mono)}
+    .case-steps span{font:13px Georgia,serif}
+    .case-steps i{font-style:normal}
+    .case-bottom{margin-top:20px;color:#786d5f}
+    .mission{
+      grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:12px auto 90px;
+      border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+      border-radius:0;background:transparent;box-shadow:none;
+    }
+    .mission div{padding:22px 25px 22px 0;background:transparent}
+    .mission div+div{padding-left:25px;border-left:1px solid var(--line)}
+    .mission div:hover{background:transparent}
+    .mission b{font:normal 19px Georgia,serif;letter-spacing:-.03em}
+    .mission em{color:var(--accent);font:9px var(--mono)}
+    .mission span{display:block;max-width:280px;color:var(--muted);font-size:11px;line-height:1.7}
+    .methodology{display:grid;grid-template-columns:.9fr 1.1fr;gap:10%;padding:0 0 100px}
+    .method-intro h2{margin:0;font:normal clamp(36px,5vw,58px)/.98 Georgia,serif;letter-spacing:-.06em}
+    .method-intro h2 em{color:var(--accent)}
+    .method-intro>p:last-child{max-width:380px;color:var(--muted);font-size:12px;line-height:1.8}
+    .method-list{border-top:1px solid var(--line)}
+    .method-list>div{display:grid;grid-template-columns:42px 1fr;column-gap:14px;padding:17px 0;border-bottom:1px solid var(--line)}
+    .method-list span{grid-row:span 2;color:var(--accent);font:10px var(--mono)}
+    .method-list b{font:normal 17px Georgia,serif}
+    .method-list small{margin-top:5px;color:var(--muted);font-size:10px}
+    .archive{padding:0 0 90px}
+    .section-head{padding-top:26px;border-top:1px solid var(--line);margin-bottom:28px}
+    .kicker{color:var(--accent);font-size:9px;letter-spacing:.16em}
+    .section-head h2{font:normal clamp(34px,5vw,58px)/1 Georgia,serif;letter-spacing:-.06em}
+    .section-head p{color:var(--muted);font-size:11px}
+    .archive-grid{grid-template-columns:205px minmax(0,1fr);gap:30px}
+    .filters-panel{padding:18px 14px;border:1px solid var(--line);border-radius:0;background:rgba(255,255,255,.02)}
+    .filter-label{color:var(--accent)}
+    .filter{border-radius:0;font-size:10px}
+    .filter:hover,.filter.active{border-color:rgba(224,160,100,.25);background:rgba(224,160,100,.09)}
+    .search,.sort-select{border-radius:0;background:#1c1a16;border-color:var(--line)}
+    .search:focus{border-color:var(--accent)}
+    .list-head{padding-bottom:12px;border-bottom:1px solid var(--line)}
+    .list-head h3{font:normal 19px Georgia,serif}
+    .posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 18px}
+    .post-card{
+      min-height:215px;padding:19px 18px 16px;border:0;border-top:1px solid var(--line);
+      border-radius:0;background:transparent;transition:background .2s,transform .2s;
+    }
+    .post-card:nth-child(1){grid-column:1/-1;min-height:270px;padding:26px 28px;background:rgba(224,160,100,.07);border:1px solid rgba(224,160,100,.32)}
+    .post-card:hover{transform:translateY(-2px);border-color:var(--accent);background:rgba(224,160,100,.06)}
+    .post-meta{font-size:8px}
+    .post-meta .cat{color:var(--accent)}
+    .post-card h4{font:normal 22px/1.2 Georgia,serif;letter-spacing:-.035em}
+    .post-card:nth-child(1) h4{max-width:760px;font-size:clamp(27px,4vw,43px)}
+    .post-card p{max-width:620px;color:var(--muted);font-size:11px}
+    .post-foot{border-color:var(--line)}
+    .read{color:var(--accent)}
+    .page-btn{border-radius:0;background:transparent}
+    .page-btn.active{border-color:var(--accent);background:rgba(224,160,100,.12);color:var(--accent)}
+    .about{padding:45px 0 75px}
+    .about-card{grid-template-columns:260px 1fr;gap:42px;padding:30px 0;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;background:transparent}
+    .profile{border-color:var(--line)}
+    .avatar{border-radius:0;border-color:var(--accent);color:var(--accent);background:transparent}
+    .linkedin{border-radius:0;border-color:var(--accent);color:var(--accent)}
+    .about-copy h3{font:normal clamp(27px,4vw,43px)/1.05 Georgia,serif;letter-spacing:-.05em}
+    .about-copy p{color:var(--muted);font-size:11px;line-height:1.85}
+    .tags span{border-radius:0}
+    .footer{border-color:var(--line)}
+    .footer-in{align-items:center;flex-wrap:wrap;padding:20px 0}
+    @media(max-width:760px){
+      .wrap{width:min(100% - 34px,620px)}
+      .hero.editorial-hero{grid-template-columns:1fr;gap:35px;padding:52px 0 38px}
+      h1{font-size:clamp(54px,14vw,78px)}
+      .art.case-desk{width:min(100%,440px);min-height:400px;margin:0 auto;transform:rotate(.5deg)}
+      .hero-footnote{gap:10px}
+      .mission{grid-template-columns:1fr;margin:15px auto 65px}
+      .mission div,.mission div+div{padding:16px 0;border-left:0}
+      .mission div+div{border-top:1px solid var(--line)}
+      .methodology{grid-template-columns:1fr;gap:25px;padding-bottom:70px}
+      .archive-grid{grid-template-columns:1fr}
+      .posts{grid-template-columns:1fr}
+      .post-card:nth-child(1){grid-column:auto;min-height:220px;padding:20px}
+      .about-card{grid-template-columns:1fr;gap:20px}
+      .profile{padding:0 0 18px;border-right:0;border-bottom:1px solid var(--line)}
+      .navlinks{gap:13px}
+      .navlinks a{font-size:9px}
+    }
+    @media(max-width:420px){
+      .navlinks a:last-child{display:none}
+      .hero-footnote{font-size:7px}
+      .art.case-desk{padding:20px;min-height:380px}
+    }
+    @media(prefers-reduced-motion:reduce){
+      *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+    }
+
   </style>
 </head>
 
@@ -985,56 +1150,53 @@
 
     <!-- HERO -->
 
-    <section class="wrap hero">
+    <section class="wrap hero editorial-hero">
       <div class="hero-copy">
-        <div class="eyebrow">
-          <span class="pulse"></span>
-          Cybersecurity research notes
-        </div>
-
-        <h1>Beyond vulnerability scanning.<br>Into <span>security research.</span></h1>
-
-        <p class="lead">
-          HackLogs documents practical security testing, vulnerability analysis, technical investigations, and responsible security findings. Explore the process behind the test—not just the final result.
-        </p>
-
+        <div class="eyebrow"><span class="pulse"></span> Independent security research · Field notes</div>
+        <p class="hero-index">RESEARCH JOURNAL / VOL. 01</p>
+        <h1>Look closer.<br>Find what <span>others miss.</span></h1>
+        <p class="lead">HackLogs is a digital investigation desk for practical cybersecurity research. Follow the question, the test, the evidence and the lesson — not just a vulnerability headline.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#writeups">Explore research ↓</a>
-          <a class="btn" href="#about">About the author</a>
+          <a class="btn btn-primary" href="#writeups">Explore the investigations <span aria-hidden="true">↘</span></a>
+          <a class="btn" href="#methodology">How research is done</a>
         </div>
+        <div class="hero-footnote"><span>01 / RESEARCH</span><span>02 / VALIDATION</span><span>03 / RESPONSIBLE DISCLOSURE</span></div>
       </div>
 
-      <div class="art" aria-hidden="true">
-        <div class="glow"></div>
-        <div class="ring"></div>
-        <div class="ring inner"></div>
-
-        <div class="tile">
-          <div class="tile-dots"><i></i><i></i><i></i></div>
-          <div class="tile-line"></div>
-          <div class="tile-line short"></div>
-          <div class="tile-line"></div>
-          <span class="tile-label">RESEARCH → VALIDATE → REPORT</span>
+      <div class="art case-desk" aria-label="A sample HackLogs investigation file">
+        <div class="case-top"><span>HACKLOGS / CASE FILE</span><span>HL—001</span></div>
+        <div class="case-stamp">FIELD<br>NOTES</div>
+        <div class="case-rule"></div>
+        <p class="case-label">INVESTIGATION STATUS</p>
+        <h2>Question<br><em>before conclusion.</em></h2>
+        <div class="case-steps">
+          <div><b>01</b><span>Observe the surface</span><i>↗</i></div>
+          <div><b>02</b><span>Form a hypothesis</span><i>↗</i></div>
+          <div><b>03</b><span>Validate with evidence</span><i>↗</i></div>
         </div>
+        <div class="case-bottom"><span>METHOD OVER HYPE</span><span>H/ — 2026</span></div>
       </div>
     </section>
 
     <!-- MISSION -->
 
     <section class="wrap mission">
-      <div>
-        <b><em>01</em>Recon pivots</b>
-        <span>Turn an asset into a better testing hypothesis.</span>
-      </div>
+      <div><b><em>01 /</em> Observe</b><span>Map the surface. Understand the feature, users and trust boundaries.</span></div>
+      <div><b><em>02 /</em> Investigate</b><span>Ask better questions. Test assumptions and follow unexpected behaviour.</span></div>
+      <div><b><em>03 /</em> Verify</b><span>Keep evidence, confirm impact and communicate findings responsibly.</span></div>
+    </section>
 
-      <div>
-        <b><em>02</em>Less-obvious paths</b>
-        <span>Explore overlooked flows, roles, and trust boundaries.</span>
+    <section class="wrap methodology" id="methodology">
+      <div class="method-intro">
+        <p class="kicker">Inside the investigation</p>
+        <h2>Every finding<br>starts with a <em>question.</em></h2>
+        <p>Good security research is more than running tools. It is a repeatable process of observation, reasoning, controlled testing and clear evidence.</p>
       </div>
-
-      <div>
-        <b><em>03</em>Useful outcomes</b>
-        <span>Understand impact and report responsibly.</span>
+      <div class="method-list">
+        <div><span>01</span><b>Problem identified</b><small>What behaviour looks unusual?</small></div>
+        <div><span>02</span><b>Hypothesis formed</b><small>What could explain the behaviour?</small></div>
+        <div><span>03</span><b>Controlled validation</b><small>Can the assumption be safely reproduced?</small></div>
+        <div><span>04</span><b>Evidence & findings</b><small>What is proven, and what is the impact?</small></div>
       </div>
     </section>
 
@@ -1044,12 +1206,12 @@
 
       <div class="section-head">
         <div>
-          <p class="kicker">The research archive</p>
-          <h2>Security writeups</h2>
+          <p class="kicker">The investigation archive / 01—∞</p>
+          <h2>Research, recorded.</h2>
         </div>
 
         <p>
-          Practical security testing, vulnerability analysis, reconnaissance, and lessons from responsible research.
+          Browse field notes, technical breakdowns and security investigations. Each entry documents the approach and the evidence behind it.
         </p>
       </div>
 
