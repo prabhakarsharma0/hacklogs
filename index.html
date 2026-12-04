@@ -1124,6 +1124,123 @@
       *,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
     }
 
+  
+    /* WORKSHOP CODEX SHELF-INSPIRED HACKLOGS LIBRARY */
+    :root{
+      color-scheme:dark;
+      --bg:#17130f;--ink:#f0e6d3;--muted:#b8a990;--quiet:#8b7962;
+      --line:rgba(229,207,169,.2);--violet:#c79b62;--cyan:#d7b77f;--pink:#8d3f35;
+      --accent:#c79b62;--paper:#e8dcc5;--wood:#3b2519;
+      --mono:"SFMono-Regular",Consolas,monospace;
+      --sans:Arial,Helvetica,sans-serif;
+    }
+    body{
+      background:
+        radial-gradient(ellipse at 72% 12%,rgba(176,119,57,.2),transparent 34rem),
+        radial-gradient(ellipse at 12% 52%,rgba(111,54,36,.13),transparent 30rem),
+        #17130f;color:var(--ink);font-family:Arial,Helvetica,sans-serif;
+    }
+    .header{background:rgba(23,19,15,.92);border-color:var(--line)}
+    .brand{font-family:Georgia,serif;font-size:19px}
+    .mark{border-radius:3px;border-color:#c79b62;color:#e0bd83}
+    .navlinks a:hover{color:#e0bd83}
+    .hero.editorial-hero{grid-template-columns:.9fr 1.1fr;gap:3%;min-height:650px;padding:72px 0 58px}
+    .eyebrow,.kicker,.hero-index{color:#d2a66c}
+    .pulse{background:#d2a66c;box-shadow:0 0 12px rgba(210,166,108,.65)}
+    h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;letter-spacing:-.07em;font-size:clamp(52px,6.5vw,86px)}
+    h1 span{color:#d7b77f;font-style:italic;text-shadow:none}
+    .lead{color:#c9bba5;font-size:14px;line-height:1.9}
+    .btn{border-radius:3px;border-color:rgba(215,183,127,.35)}
+    .btn-primary{background:#c79b62;color:#1e160f}
+    .btn:hover{border-color:#e0bd83}
+    .hero-footnote{border-color:var(--line);color:#8f7e68}
+    .library-hero{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:470px;padding:28px 0 20px;perspective:1200px}
+    .library-glow{position:absolute;inset:12% 4% 20%;background:radial-gradient(ellipse,rgba(196,139,75,.24),rgba(87,46,28,.1) 45%,transparent 72%);filter:blur(22px);pointer-events:none}
+    .library-caption,.library-controls{position:relative;z-index:2;display:flex;justify-content:space-between;gap:12px;color:#b49b78;font:8px var(--mono);letter-spacing:.14em}
+    .library-caption{padding:0 8px 20px}
+    .book-shelf{position:relative;z-index:1;display:flex;align-items:flex-end;gap:7px;min-height:310px;padding:18px 20px 25px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;cursor:grab;touch-action:pan-y;transform-style:preserve-3d;perspective:1000px}
+    .book-shelf::-webkit-scrollbar{display:none}
+    .book-shelf.is-dragging{cursor:grabbing;scroll-behavior:auto}
+    .volume{
+      position:relative;flex:0 0 112px;height:260px;padding:18px 13px 15px;
+      display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+      overflow:hidden;border:1px solid rgba(255,225,174,.36);border-radius:5px 8px 3px 3px;
+      color:#ead7b5;text-align:center;cursor:pointer;
+      box-shadow:inset 5px 0 9px rgba(0,0,0,.28),inset -2px 0 4px rgba(255,255,255,.12),8px 13px 18px rgba(0,0,0,.42);
+      transform:rotateY(-7deg) translateZ(0);transform-origin:left center;transition:transform .28s,filter .28s,box-shadow .28s;
+      background-color:#573b2c;
+    }
+    .volume:before{content:"";position:absolute;inset:9px 7px;border:1px solid rgba(237,210,164,.28);pointer-events:none}
+    .volume:after{content:"";position:absolute;left:15px;right:15px;top:44px;height:1px;background:rgba(238,211,166,.35);box-shadow:0 158px rgba(238,211,166,.3)}
+    .volume:hover,.volume:focus-visible{transform:translateY(-13px) rotateY(-3deg);filter:brightness(1.18);box-shadow:inset 5px 0 9px rgba(0,0,0,.25),0 22px 28px rgba(0,0,0,.5)}
+    .volume-one{height:275px;background:linear-gradient(90deg,#302018,#68452d 18%,#795638 52%,#4a2e20)}
+    .volume-two{height:248px;background:linear-gradient(90deg,#20251f,#40503a 18%,#536047 52%,#2c3528)}
+    .volume-three{height:288px;background:linear-gradient(90deg,#292321,#55413b 18%,#72574a 52%,#3a2a26)}
+    .volume-four{height:264px;background:linear-gradient(90deg,#29202a,#56384b 18%,#69465a 52%,#382533)}
+    .volume-five{height:250px;background:linear-gradient(90deg,#20242b,#39434d 18%,#53606a 52%,#2a333b)}
+    .vol-spine-mark{font:italic 19px Georgia,serif;color:#e9c994}
+    .vol-number{font:8px var(--mono);letter-spacing:.18em;color:#e3c99f}
+    .vol-title{font:normal 17px/1.08 Georgia,serif;letter-spacing:.04em;text-shadow:0 2px 4px rgba(0,0,0,.45)}
+    .vol-subtitle{font:7px var(--mono);letter-spacing:.09em;color:#e0c9a6}
+    .vol-imprint{font:6px var(--mono);letter-spacing:.13em;color:rgba(241,220,187,.75)}
+    .shelf-plank{position:relative;height:18px;margin:-3px 0 17px;border:1px solid #7a5436;border-radius:2px;background:linear-gradient(180deg,#8a6240,#4c2f1e 48%,#24170f);box-shadow:0 13px 20px rgba(0,0,0,.5),inset 0 2px rgba(255,220,169,.2)}
+    .library-controls{padding:0 8px;color:#90795d;font-size:7px}
+    .mission{border-color:var(--line)}
+    .mission div{background:transparent}
+    .mission b{font-family:Georgia,serif;font-size:19px}
+    .mission em{color:#d2a66c}
+    .methodology{padding-bottom:90px}
+    .method-intro h2,.section-head h2,.about-copy h3{font-family:Georgia,"Times New Roman",serif;font-weight:400}
+    .method-intro h2 em{color:#d7b77f}
+    .method-list>div{border-color:var(--line)}
+    .method-list span{color:#d2a66c}
+    .archive{padding-bottom:90px}
+    .section-head{border-color:var(--line)}
+    .section-head h2{font-size:clamp(34px,5vw,58px)}
+    .archive-grid{gap:26px}
+    .filters-panel{border-color:var(--line);border-radius:4px;background:rgba(232,220,197,.035)}
+    .filter:hover,.filter.active{border-color:rgba(215,183,127,.25);background:rgba(215,183,127,.09)}
+    .search,.sort-select{border-radius:3px;background:#211a14;border-color:var(--line)}
+    .search:focus{border-color:#d7b77f}
+    .post-card{border-radius:3px;background:rgba(232,220,197,.025)}
+    .post-card:nth-child(1){background:rgba(199,155,98,.08);border-color:rgba(199,155,98,.35)}
+    .post-card:hover{border-color:#c79b62;background:rgba(199,155,98,.08)}
+    .post-meta .cat,.read{color:#d7b77f}
+    .post-foot{border-color:var(--line)}
+    .page-btn{border-radius:3px;background:#211a14}
+    .page-btn.active{border-color:#c79b62;background:rgba(199,155,98,.12);color:#e0bd83}
+    .about-card{border-color:var(--line);background:transparent}
+    .avatar,.linkedin{border-color:#c79b62;color:#e0bd83}
+    .tags span{border-color:var(--line)}
+    .footer{border-color:var(--line)}
+    .volume-dialog{width:min(520px,calc(100% - 28px));padding:0;border:1px solid #b48a58;border-radius:5px;background:transparent;color:#282016;box-shadow:0 25px 100px rgba(0,0,0,.65)}
+    .volume-dialog::backdrop{background:rgba(8,6,4,.78);backdrop-filter:blur(5px)}
+    .dialog-paper{position:relative;padding:35px;background:linear-gradient(135deg,#f0e5d0,#d9c7a8);color:#2a2118}
+    .dialog-close{position:absolute;top:13px;right:15px;border:0;background:transparent;color:#3c2b1b;font-size:27px;cursor:pointer}
+    .dialog-kicker{margin:0 0 14px;color:#96643c;font:9px var(--mono);letter-spacing:.16em}
+    .dialog-paper h2{margin:0 0 13px;font:normal clamp(28px,5vw,42px)/1.05 Georgia,serif;letter-spacing:-.04em}
+    .dialog-paper>p:not(.dialog-kicker){color:#5f4b35;font-size:13px;line-height:1.8}
+    .dialog-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+    .dialog-dismiss{color:#4c3824;border-color:rgba(60,43,27,.3)}
+    @media(max-width:760px){
+      .hero.editorial-hero{grid-template-columns:1fr;gap:24px;padding:48px 0 38px}
+      .library-hero{min-height:390px;margin-inline:-7px}
+      .book-shelf{min-height:270px;padding-inline:12px}
+      .volume{flex-basis:96px;height:225px;padding:15px 10px}
+      .volume-one{height:240px}.volume-three{height:250px}.volume-four{height:235px}
+      .vol-title{font-size:14px}
+      .library-caption,.library-controls{font-size:7px}
+      .methodology{grid-template-columns:1fr;gap:25px;padding-bottom:65px}
+      .mission{grid-template-columns:1fr}
+      .mission div,.mission div+div{padding:15px 0;border-left:0}
+      .mission div+div{border-top:1px solid var(--line)}
+      .archive-grid{grid-template-columns:1fr}
+      .posts{grid-template-columns:1fr}
+      .post-card:nth-child(1){grid-column:auto}
+      .about-card{grid-template-columns:1fr}
+    }
+    @media(prefers-reduced-motion:reduce){.volume{transition:none}}
+
   </style>
 </head>
 
@@ -1163,18 +1280,28 @@
         <div class="hero-footnote"><span>01 / RESEARCH</span><span>02 / VALIDATION</span><span>03 / RESPONSIBLE DISCLOSURE</span></div>
       </div>
 
-      <div class="art case-desk" aria-label="A sample HackLogs investigation file">
-        <div class="case-top"><span>HACKLOGS / CASE FILE</span><span>HL—001</span></div>
-        <div class="case-stamp">FIELD<br>NOTES</div>
-        <div class="case-rule"></div>
-        <p class="case-label">INVESTIGATION STATUS</p>
-        <h2>Question<br><em>before conclusion.</em></h2>
-        <div class="case-steps">
-          <div><b>01</b><span>Observe the surface</span><i>↗</i></div>
-          <div><b>02</b><span>Form a hypothesis</span><i>↗</i></div>
-          <div><b>03</b><span>Validate with evidence</span><i>↗</i></div>
+      <div class="art library-hero" aria-label="Interactive shelf of HackLogs research volumes">
+        <div class="library-glow"></div>
+        <div class="library-caption"><span>THE HACKLOGS COLLECTION</span><span>VOL. 001—005</span></div>
+        <div class="book-shelf" id="hero-shelf" tabindex="0" aria-label="Drag or scroll to explore research volumes">
+          <button class="volume volume-one" type="button" data-title="Web Security Field Manual" data-kicker="VOLUME 01 / WEB SECURITY" data-copy="Explore application behaviour, authentication, authorization, input handling and the trust boundaries that shape web security testing." data-tone="Web security">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">01</span><span class="vol-title">WEB<br>SECURITY</span><span class="vol-subtitle">FIELD MANUAL</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-two" type="button" data-title="Mobile Application Notes" data-kicker="VOLUME 02 / MOBILE SECURITY" data-copy="A practical collection for examining Android application structure, API behaviour, local data handling and mobile attack surfaces." data-tone="Mobile security">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">02</span><span class="vol-title">MOBILE<br>SECURITY</span><span class="vol-subtitle">FIELD NOTES</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-three" type="button" data-title="Reconnaissance Ledger" data-kicker="VOLUME 03 / RECON" data-copy="Document assets, map exposed surfaces and turn reconnaissance observations into testable hypotheses. Use only within authorized scope." data-tone="Reconnaissance">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">03</span><span class="vol-title">RECON<br>LEDGER</span><span class="vol-subtitle">SURFACE MAPPING</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-four" type="button" data-title="Bug Hunter's Notebook" data-kicker="VOLUME 04 / BUG BOUNTY" data-copy="A structured approach to finding, validating and clearly documenting security issues without overstating impact." data-tone="Bug bounty">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">04</span><span class="vol-title">BUG HUNTER'S<br>NOTEBOOK</span><span class="vol-subtitle">TEST · VERIFY · REPORT</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-five" type="button" data-title="AI & Emerging Systems" data-kicker="VOLUME 05 / AI SECURITY" data-copy="Investigate how AI-enabled applications handle prompts, data boundaries, tool permissions and application-level trust." data-tone="AI security">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">05</span><span class="vol-title">AI SYSTEMS</span><span class="vol-subtitle">EMERGING SURFACES</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
         </div>
-        <div class="case-bottom"><span>METHOD OVER HYPE</span><span>H/ — 2026</span></div>
+        <div class="shelf-plank"></div>
+        <div class="library-controls"><span>DRAG TO EXPLORE THE SHELF</span><span>↔</span><span>SELECT A VOLUME TO OPEN</span></div>
       </div>
     </section>
 
@@ -1349,6 +1476,20 @@
     </section>
 
   </main>
+
+
+  <dialog class="volume-dialog" id="volume-dialog" aria-labelledby="volume-dialog-title">
+    <div class="dialog-paper">
+      <button class="dialog-close" type="button" aria-label="Close preview">×</button>
+      <p class="dialog-kicker" id="volume-dialog-kicker">HACKLOGS / RESEARCH VOLUME</p>
+      <h2 id="volume-dialog-title">Research volume</h2>
+      <p id="volume-dialog-copy"></p>
+      <div class="dialog-actions">
+        <a class="btn btn-primary" href="#writeups" id="volume-dialog-link">Explore writeups ↗</a>
+        <button class="btn dialog-dismiss" type="button">Close preview</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- FOOTER -->
 
@@ -2026,6 +2167,59 @@
       currentPage = 1;
       drawPosts();
     });
+
+
+    /* INTERACTIVE RESEARCH BOOKSHELF */
+    const shelf = document.getElementById('hero-shelf');
+    const volumeDialog = document.getElementById('volume-dialog');
+    if (shelf && volumeDialog) {
+      let pointerDown = false;
+      let dragged = false;
+      let startX = 0;
+      let startScroll = 0;
+
+      shelf.addEventListener('pointerdown', event => {
+        if (event.target.closest('.volume')) return;
+        pointerDown = true;
+        dragged = false;
+        startX = event.clientX;
+        startScroll = shelf.scrollLeft;
+        shelf.classList.add('is-dragging');
+        shelf.setPointerCapture(event.pointerId);
+      });
+
+      shelf.addEventListener('pointermove', event => {
+        if (!pointerDown) return;
+        const delta = event.clientX - startX;
+        if (Math.abs(delta) > 5) dragged = true;
+        shelf.scrollLeft = startScroll - delta;
+      });
+
+      const stopShelfDrag = () => {
+        pointerDown = false;
+        shelf.classList.remove('is-dragging');
+      };
+      shelf.addEventListener('pointerup', stopShelfDrag);
+      shelf.addEventListener('pointercancel', stopShelfDrag);
+      shelf.addEventListener('lostpointercapture', stopShelfDrag);
+
+      shelf.querySelectorAll('.volume').forEach(book => {
+        book.addEventListener('click', () => {
+          if (dragged) return;
+          document.getElementById('volume-dialog-kicker').textContent = book.dataset.kicker;
+          document.getElementById('volume-dialog-title').textContent = book.dataset.title;
+          document.getElementById('volume-dialog-copy').textContent = book.dataset.copy;
+          volumeDialog.showModal();
+        });
+      });
+
+      volumeDialog.querySelector('.dialog-close').addEventListener('click', () => volumeDialog.close());
+      volumeDialog.querySelector('.dialog-dismiss').addEventListener('click', () => volumeDialog.close());
+      volumeDialog.addEventListener('click', event => {
+        if (event.target === volumeDialog) volumeDialog.close();
+      });
+      document.getElementById('volume-dialog-link').addEventListener('click', () => volumeDialog.close());
+    }
 
     /* INITIALIZE */
 
