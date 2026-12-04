@@ -204,6 +204,26 @@ You already know the trick from earlier posts in this series: **test with two ac
 4. **Evidence:** the request/response pair showing the merge succeeding with no confirmation step.
 5. **Fix:** require a confirmation step the target account must actively approve (a code emailed to them, a click from their logged-in session, etc.), never complete a merge from one side alone.
 
+## Evidence to preserve
+
+In a permitted test using two accounts you own, keep a redacted record of:
+
+- The merge request initiated from account A and the server response.
+- Whether account B received and completed an explicit approval step.
+- The account state before and after the merge, using only synthetic or your own data.
+- The server response when approval is missing, invalid, expired or already used.
+
+Do not publish email addresses, approval codes, session cookies, personal data or another user's account information.
+
+## Remediation checklist
+
+- Require explicit approval from both accounts before transferring data, roles, subscriptions or entitlements.
+- Bind approval to the exact source account, target account and merge request; do not rely on an email address supplied by the initiating user.
+- Use cryptographically secure, short-lived, single-use approval tokens and consume them atomically.
+- Re-authenticate or require recent authentication for sensitive account changes, and notify both account owners.
+- Make the merge operation transactional, prevent replay and duplicate processing, and maintain an auditable event record.
+- Define conflict handling and recovery behaviour so partial merges cannot leave accounts in an inconsistent state.
+
 ## Limitations of this demonstration
 
 This is a minimal in-memory teaching example. It does not implement production-grade identity, email delivery, code expiry, rate limiting, replay protection, transaction handling, or audit logging. The confirmation-code branch illustrates the need for target-side approval; it should not be copied into production as-is. A real implementation needs securely generated, short-lived, single-use approval bound to the exact merge request and both accounts.
