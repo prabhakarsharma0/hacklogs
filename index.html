@@ -1353,179 +1353,6 @@
       .book-shelf{scroll-behavior:auto!important}
     }
 
-  
-    /* HACKLOGS CYBER INVESTIGATION EXPERIENCE */
-    :root{
-      --cy-bg:#050910;
-      --cy-panel:#0a1420;
-      --cy-line:rgba(99,218,231,.18);
-      --cy-cyan:#63dae7;
-      --cy-green:#a8f36b;
-      --cy-muted:#8b9aaa;
-      --cy-mono:ui-monospace,SFMono-Regular,Consolas,monospace;
-    }
-    body{
-      background:#050910;
-      background-image:radial-gradient(ellipse at 50% -10%,rgba(28,113,145,.18),transparent 52rem);
-    }
-    .header{
-      background:rgba(5,9,16,.86);
-      border-bottom-color:rgba(99,218,231,.14);
-    }
-    .mark{border-color:rgba(99,218,231,.5);color:var(--cy-cyan);background:rgba(99,218,231,.05)}
-    .navlinks a:hover{color:var(--cy-cyan)}
-    .cyber-hero{
-      min-height:min(790px,calc(100svh - 64px));
-      position:relative;
-      isolation:isolate;
-      overflow:hidden;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-between;
-      padding:22px max(24px,calc((100vw - 1160px)/2)) 20px;
-      background:
-        radial-gradient(ellipse at 75% 48%,rgba(0,137,163,.13),transparent 38%),
-        linear-gradient(180deg,#07111b 0%,#050910 100%);
-      border-bottom:1px solid rgba(99,218,231,.18);
-    }
-    .cyber-canvas,.cyber-grid,.cyber-vignette{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-    .cyber-canvas{z-index:-3;opacity:.8}
-    .cyber-grid{
-      z-index:-2;opacity:.25;
-      background-image:linear-gradient(rgba(79,168,190,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(79,168,190,.12) 1px,transparent 1px);
-      background-size:54px 54px;
-      mask-image:linear-gradient(90deg,transparent,#000 18%,#000 85%,transparent);
-    }
-    .cyber-vignette{z-index:-1;background:radial-gradient(ellipse at center,transparent 25%,rgba(3,7,13,.55) 100%)}
-    .cyber-topline,.cyber-bottomline{display:flex;align-items:center;justify-content:space-between;gap:18px;color:#78909e;font:9px var(--cy-mono);letter-spacing:.12em}
-    .cyber-topline{position:relative;z-index:2;padding-bottom:14px;border-bottom:1px solid rgba(99,218,231,.15)}
-    .cyber-topline>span:first-child{display:flex;align-items:center;gap:9px;color:#b8cbd3}
-    .live-dot{width:7px;height:7px;border-radius:50%;background:#a8f36b;box-shadow:0 0 12px #a8f36b;animation:cyPulse 1.8s ease-in-out infinite}
-    .topline-right b{color:var(--cy-green);font-size:8px;margin:0 7px}
-    .cyber-hero-inner{width:min(1160px,100%);margin:auto;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:34px;padding:48px 0 54px}
-    .cyber-copy{position:relative;z-index:2;max-width:600px}
-    .cyber-eyebrow{display:flex;align-items:center;gap:12px;margin:0 0 24px;color:var(--cy-cyan);font:10px var(--cy-mono);letter-spacing:.16em}
-    .cyber-eyebrow span{display:grid;place-items:center;width:27px;height:27px;border:1px solid rgba(99,218,231,.35);border-radius:50%;font-size:9px}
-    .cyber-copy h1{margin:0;color:#edf7fb;font-size:clamp(46px,6.5vw,82px);line-height:.99;letter-spacing:-.075em}
-    .cyber-copy h1 em{color:var(--cy-cyan);font-style:normal;text-shadow:0 0 35px rgba(99,218,231,.18)}
-    .cyber-lead{max-width:510px;margin:25px 0 0;color:#9baeba;font-size:14px;line-height:1.85}
-    .cyber-actions{display:flex;flex-wrap:wrap;gap:11px;margin-top:28px}
-    .cyber-btn{min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:24px;padding:0 16px;border:1px solid rgba(99,218,231,.28);border-radius:4px;text-decoration:none;font-size:11px;font-weight:750;transition:transform .2s,border-color .2s,background .2s}
-    .cyber-btn:hover{transform:translateY(-2px);border-color:var(--cy-cyan)}
-    .cyber-btn-primary{background:var(--cy-cyan);color:#031017;border-color:var(--cy-cyan)}
-    .cyber-btn-primary:hover{background:#8cecf3}
-    .cyber-btn-ghost{color:#c5d5dc;background:rgba(6,17,26,.45)}
-    .cyber-hero-meta{display:flex;flex-wrap:wrap;gap:23px;margin-top:44px;padding-top:16px;border-top:1px solid rgba(99,218,231,.15);color:#78909e;font:9px var(--cy-mono);letter-spacing:.08em}
-    .cyber-hero-meta b{margin-right:6px;color:var(--cy-cyan);font-weight:400}
-    .cyber-visual{position:relative;width:100%;max-width:590px;aspect-ratio:1.2;margin:auto;isolation:isolate;filter:drop-shadow(0 25px 65px rgba(0,0,0,.3))}
-    .visual-label{position:absolute;z-index:4;display:flex;justify-content:space-between;gap:12px;color:#78909e;font:8px var(--cy-mono);letter-spacing:.12em}
-    .visual-label b{color:var(--cy-cyan);font-weight:400}
-    .visual-label-top{top:2%;left:5%;right:5%}
-    .visual-label-bottom{bottom:1%;left:5%;right:5%}
-    .visual-orbit{position:absolute;left:50%;top:50%;border:1px solid rgba(99,218,231,.17);border-radius:50%;transform:translate(-50%,-50%) rotate(-22deg)}
-    .orbit-a{width:74%;height:56%;animation:cyOrbit 32s linear infinite}
-    .orbit-b{width:53%;height:82%;border-color:rgba(168,243,107,.15);transform:translate(-50%,-50%) rotate(54deg);animation:cyOrbit 38s linear infinite reverse}
-    .visual-core{position:absolute;z-index:3;left:50%;top:49%;width:120px;height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;transform:translate(-50%,-50%);border:1px solid rgba(99,218,231,.65);border-radius:50%;background:radial-gradient(circle,rgba(23,89,105,.5),rgba(5,15,23,.95) 70%);box-shadow:0 0 0 12px rgba(99,218,231,.035),0 0 55px rgba(38,187,210,.22),inset 0 0 28px rgba(99,218,231,.12);animation:cyCore 4s ease-in-out infinite}
-    .visual-core b{font:700 30px var(--cy-mono);color:#e6fbff;letter-spacing:-.1em}
-    .visual-core small{font:7px var(--cy-mono);letter-spacing:.12em;color:var(--cy-cyan)}
-    .core-cross{position:absolute;top:12px;right:23px;color:var(--cy-green);font:13px var(--cy-mono)}
-    .network-lines{position:absolute;z-index:1;inset:0;width:100%;height:100%;overflow:visible}
-    .network-lines path{fill:none;stroke:rgba(99,218,231,.28);stroke-width:1.1;vector-effect:non-scaling-stroke}
-    .network-lines .network-pulse{stroke:var(--cy-green);stroke-width:1.8;stroke-dasharray:5 15;animation:cyDash 5s linear infinite;filter:drop-shadow(0 0 4px rgba(168,243,107,.65))}
-    .node{position:absolute;z-index:4;min-width:104px;padding:9px 10px;border:1px solid rgba(99,218,231,.3);background:rgba(5,15,24,.88);box-shadow:0 8px 24px rgba(0,0,0,.25);color:#a9bec9;font:7px var(--cy-mono);letter-spacing:.08em;animation:cyFloat 5s ease-in-out infinite}
-    .node i{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--cy-green);box-shadow:0 0 8px var(--cy-green)}
-    .node b{float:right;color:var(--cy-cyan);font-weight:400}
-    .node-a{left:12%;top:20%}
-    .node-b{right:8%;top:23%;animation-delay:-1.2s}
-    .node-c{left:5%;bottom:22%;animation-delay:-2.1s}
-    .node-d{right:9%;bottom:20%;animation-delay:-.7s}
-    .visual-scan{position:absolute;z-index:2;left:7%;right:7%;top:15%;height:1px;background:linear-gradient(90deg,transparent,var(--cy-cyan),transparent);box-shadow:0 0 15px var(--cy-cyan);opacity:.65;animation:cyScan 6s ease-in-out infinite}
-    .visual-readout{position:absolute;z-index:4;left:50%;bottom:10%;display:flex;gap:9px;align-items:center;transform:translateX(-50%);padding:7px 10px;border:1px solid rgba(99,218,231,.18);background:rgba(4,12,20,.82);font:7px var(--cy-mono);letter-spacing:.1em;white-space:nowrap;color:#8ca5b2}
-    .visual-readout b{color:var(--cy-green);font-weight:400}
-    .visual-readout small{color:#5e7886}
-    .visual-coordinates{position:absolute;z-index:4;right:1%;top:44%;color:#5f7c8a;font:7px/1.9 var(--cy-mono);letter-spacing:.06em;text-align:right}
-    .cyber-bottomline{padding-top:14px;border-top:1px solid rgba(99,218,231,.15)}
-    .cyber-bottomline a{color:var(--cy-cyan);text-decoration:none}
-    .cyber-bottomline a span{display:inline-block;margin-left:8px;animation:cyNudge 1.5s ease-in-out infinite}
-    .bottom-coordinate{color:#5d7480}
-    @keyframes cyPulse{50%{opacity:.35;box-shadow:0 0 3px #a8f36b}}
-    @keyframes cyOrbit{to{transform:translate(-50%,-50%) rotate(338deg)}}
-    @keyframes cyCore{50%{box-shadow:0 0 0 18px rgba(99,218,231,.025),0 0 70px rgba(38,187,210,.32),inset 0 0 35px rgba(99,218,231,.2)}}
-    @keyframes cyDash{to{stroke-dashoffset:-100}}
-    @keyframes cyFloat{50%{translate:0 -8px}}
-    @keyframes cyScan{0%,100%{top:15%;opacity:0}15%,75%{opacity:.75}85%{top:82%;opacity:0}}
-    @keyframes cyNudge{50%{transform:translateY(4px)}}
-    .mission{position:relative;scroll-margin-top:90px;border-color:rgba(99,218,231,.18);background:rgba(99,218,231,.12)}
-    .mission div{background:rgba(7,16,25,.96)}
-    .mission em,.kicker{color:var(--cy-cyan)}
-    .methodology{scroll-margin-top:90px}
-    .archive{scroll-margin-top:90px}
-    .post-card{background:linear-gradient(145deg,rgba(10,28,40,.96),rgba(7,14,23,.98));border-color:rgba(99,218,231,.16)}
-    .post-card:hover{border-color:rgba(99,218,231,.55)}
-    .post-meta .cat,.read{color:var(--cy-cyan)}
-    .filters-panel,.search,.sort-select{background:#08121c;border-color:rgba(99,218,231,.17)}
-    .filter:hover,.filter.active{background:rgba(99,218,231,.09);border-color:rgba(99,218,231,.2)}
-    .about-card{background:linear-gradient(120deg,rgba(9,30,39,.9),rgba(6,14,22,.95));border-color:rgba(99,218,231,.2)}
-    .avatar,.linkedin{border-color:rgba(99,218,231,.3);color:var(--cy-cyan)}
-    .footer{border-color:rgba(99,218,231,.16)}
-    .page-btn.active{border-color:rgba(99,218,231,.45);background:rgba(99,218,231,.12);color:var(--cy-cyan)}
-    .skip{background:var(--cy-cyan);color:#041017}
-    @media(max-width:760px){
-      .cyber-hero{min-height:auto;padding:17px 18px 15px}
-      .topline-right{display:none}
-      .cyber-hero-inner{grid-template-columns:1fr;gap:12px;padding:46px 0 34px}
-      .cyber-copy h1{font-size:clamp(45px,12vw,68px)}
-      .cyber-lead{font-size:13px}
-      .cyber-hero-meta{margin-top:27px;gap:14px}
-      .cyber-visual{width:min(100%,510px);margin-top:6px}
-      .visual-coordinates{right:0;font-size:6px}
-      .visual-readout{bottom:7%;font-size:6px}
-      .visual-readout small{display:none}
-      .cyber-bottomline{font-size:7px;letter-spacing:.06em}
-      .bottom-coordinate{display:none}
-    }
-    @media(max-width:420px){
-      .cyber-hero-inner{padding-top:35px}
-      .cyber-visual{aspect-ratio:1.05}
-      .node{min-width:88px;padding:7px 6px;font-size:6px}
-      .visual-core{width:96px;height:96px}
-      .visual-core b{font-size:25px}
-      .visual-coordinates{display:none}
-      .cyber-hero-meta{font-size:8px;gap:10px}
-      .cyber-btn{flex:1;gap:9px;padding-inline:10px;font-size:10px}
-    }
-    @media(prefers-reduced-motion:reduce){
-      .cyber-hero *, .cyber-hero *::before,.cyber-hero *::after{animation:none!important;scroll-behavior:auto!important}
-    }
-
-  
-/* HACKLOGS / IMMERSIVE CYBER WORLD */
-.hl-world{position:relative;isolation:isolate;min-height:calc(100svh - 64px);height:780px;max-height:1000px;overflow:hidden;background:#050a10;color:#e9f7fb;border-bottom:1px solid rgba(92,226,232,.22)}
-#hacklogs-world{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:-2}
-.hl-world:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(4,10,17,.97) 0%,rgba(4,10,17,.88) 30%,rgba(4,10,17,.26) 67%,rgba(4,10,17,.1) 100%),linear-gradient(0deg,rgba(4,10,17,.88),transparent 26%,transparent 75%,rgba(4,10,17,.35);pointer-events:none}
-.hl-world-grain{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.3'/%3E%3C/svg%3E")}
-.hl-world-head{position:absolute;z-index:2;top:0;left:0;right:0;height:74px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(131,220,225,.14);font:9px var(--mono);letter-spacing:.13em;color:#8ba5b2}
-.hl-world-brand{display:flex;align-items:center;gap:11px;color:#effcff;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.18em}
-.hl-brand-mark{display:grid;place-items:center;width:31px;height:31px;border:1px solid #64e4e0;color:#73f4e8;font:11px var(--mono);box-shadow:0 0 20px #38c9c522}
-.hl-world-status{display:flex;align-items:center;gap:9px}.hl-world-status i,.hud-live{color:#73f4b1;font-style:normal}.hl-world-status i{width:6px;height:6px;border-radius:50%;background:#73f4b1;box-shadow:0 0 12px #73f4b1;animation:hlBlink 1.4s infinite}
-.hl-world-index b{color:#4ed9df;margin:0 7px}
-.hl-world-copy{position:absolute;z-index:2;left:clamp(24px,10vw,150px);top:50%;width:min(570px,48vw);transform:translateY(-43%);pointer-events:none}
-.hl-world-kicker{font:10px var(--mono);letter-spacing:.18em;color:#70e5df;margin:0 0 27px;animation:hlRise .9s both}.hl-world-kicker span{color:#a2b9c2;margin-right:12px}
-.hl-world-copy h1{font-size:clamp(54px,7.5vw,108px);line-height:.91;letter-spacing:-.085em;font-weight:650;margin:0 0 25px;color:#f2fbff;text-shadow:0 5px 45px #0008;animation:hlRise 1s .12s both}
-.hl-world-copy h1 em{font-style:normal;color:#70e8df;text-shadow:0 0 40px #38d6cf55}
-.hl-world-copy>p:not(.hl-world-kicker){max-width:430px;color:#9cb3bd;font-size:14px;line-height:1.9;animation:hlRise 1s .22s both}
-.hl-world-actions{display:flex;align-items:center;gap:25px;margin-top:32px;pointer-events:auto;animation:hlRise 1s .32s both}
-.hl-world-primary{display:inline-flex;align-items:center;gap:22px;padding:15px 18px;background:#75e8df;color:#061216;text-decoration:none;font:10px var(--mono);font-weight:800;letter-spacing:.1em;transition:transform .25s,box-shadow .25s}
-.hl-world-primary:hover{transform:translateY(-3px);box-shadow:0 12px 35px #55e4db44}
-.hl-world-primary span{font-size:16px}.hl-world-secondary{color:#b3cbd0;text-decoration:none;font:9px var(--mono);letter-spacing:.1em}.hl-world-secondary:hover{color:#70e8df}
-.hl-world-hud{position:absolute;z-index:2;bottom:110px;display:grid;gap:7px;font:8px var(--mono);letter-spacing:.13em;color:#63838e}.hl-world-hud b{color:#b8d2d8;font-size:9px;font-weight:500}.hl-world-hud small{font-size:7px;color:#49636d}.hud-left{left:clamp(24px,5vw,76px)}.hud-right{right:clamp(24px,5vw,76px);text-align:right}
-.hl-world-bottom{position:absolute;z-index:2;left:clamp(24px,5vw,76px);right:clamp(24px,5vw,76px);bottom:25px;display:flex;align-items:center;justify-content:space-between;padding-top:17px;border-top:1px solid #83dce122;color:#6f8994;font:8px var(--mono);letter-spacing:.13em}
-.hl-world-bottom a{color:#b4d0d5;text-decoration:none}.hl-world-bottom a b{color:#70e8df;margin-left:9px;font-size:14px}
-.hl-world-scroll{position:absolute;z-index:2;bottom:0;left:50%;height:40px;width:1px;background:#5b8790;overflow:hidden}.hl-world-scroll i{display:block;height:50%;width:100%;background:#70e8df;animation:hlScroll 1.8s ease-in-out infinite}
-@keyframes hlBlink{50%{opacity:.25}}@keyframes hlRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}@keyframes hlScroll{0%{transform:translateY(-100%)}100%{transform:translateY(220%)}}
-@media(max-width:760px){.hl-world{height:760px;min-height:calc(100svh - 60px);max-height:900px}.hl-world-head{height:62px;padding:0 18px}.hl-world-status{display:none}.hl-world-index{font-size:7px}.hl-world-copy{top:42%;left:24px;width:calc(100% - 48px);transform:translateY(-25%)}.hl-world-copy h1{font-size:clamp(54px,13vw,82px)}.hl-world-copy>p:not(.hl-world-kicker){max-width:340px;font-size:12px}.hl-world-kicker{font-size:8px;margin-bottom:20px}.hl-world-actions{gap:16px;flex-wrap:wrap}.hl-world-primary{font-size:8px;padding:14px}.hl-world-secondary{font-size:8px}.hl-world-hud{bottom:100px}.hud-right{display:none}.hl-world-bottom{font-size:7px;left:18px;right:18px;bottom:20px}.hl-world-bottom span:last-child{display:none}.hl-world-scroll{display:none}}
-@media(prefers-reduced-motion:reduce){.hl-world *{animation:none!important;transition:none!important}}
-
   </style>
 </head>
 
@@ -1552,21 +1379,43 @@
 
     <!-- HERO -->
 
-    <section class="hl-world" id="top" aria-label="HackLogs cybersecurity research environment">
-  <canvas id="hacklogs-world" aria-hidden="true"></canvas>
-  <div class="hl-world-grain" aria-hidden="true"></div>
-  <header class="hl-world-head"><a href="/" class="hl-world-brand"><span class="hl-brand-mark">H/</span> HACKLOGS</a><span class="hl-world-status"><i></i> INDEPENDENT SECURITY RESEARCH</span><span class="hl-world-index">WORLD 01 <b>—</b> ATTACK SURFACE</span></header>
-  <div class="hl-world-copy">
-    <p class="hl-world-kicker"><span>01 / 05</span> DIGITAL INVESTIGATION ENVIRONMENT</p>
-    <h1>Every system<br>leaves a <em>trace.</em></h1>
-    <p>Explore the layers behind modern applications. Map the surface. Follow the evidence. Validate what you find.</p>
-    <div class="hl-world-actions"><a href="#writeups" class="hl-world-primary">ENTER THE RESEARCH VAULT <span>↘</span></a><a href="#methodology" class="hl-world-secondary">OUR APPROACH ↗</a></div>
-  </div>
-  <div class="hl-world-hud hud-left"><span>SCAN ENGINE</span><b>ACTIVE / PASSIVE</b><small>AUTHORIZED TESTING ONLY</small></div>
-  <div class="hl-world-hud hud-right"><span>NETWORK TELEMETRY</span><b class="hud-live">● STREAMING</b><small id="hl-coordinate">NODE 04 · 0x7A91</small></div>
-  <div class="hl-world-bottom"><span>HACKLOGS / FIELD JOURNAL</span><a href="#mission">SCROLL TO DESCEND <b>↓</b></a><span>OBSERVE · INVESTIGATE · VERIFY</span></div>
-  <div class="hl-world-scroll" aria-hidden="true"><i></i></div>
-</section>
+    <section class="wrap hero editorial-hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse"></span> Independent security research · Field notes</div>
+        <p class="hero-index">RESEARCH JOURNAL / VOL. 01</p>
+        <h1>Look closer.<br>Find what <span>others miss.</span></h1>
+        <p class="lead">HackLogs is a digital investigation desk for practical cybersecurity research. Follow the question, the test, the evidence and the lesson — not just a vulnerability headline.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#writeups">Explore the investigations <span aria-hidden="true">↘</span></a>
+          <a class="btn" href="#methodology">How research is done</a>
+        </div>
+        <div class="hero-footnote"><span>01 / RESEARCH</span><span>02 / VALIDATION</span><span>03 / RESPONSIBLE DISCLOSURE</span></div>
+      </div>
+
+      <div class="art library-hero" aria-label="Interactive shelf of HackLogs research volumes">
+        <div class="library-glow"></div>
+        <div class="library-caption"><span>THE HACKLOGS COLLECTION</span><span>VOL. 001—005</span></div>
+        <div class="book-shelf" id="hero-shelf" tabindex="0" aria-label="Drag or scroll to explore research volumes">
+          <button class="volume volume-one" type="button" data-title="Web Security Field Manual" data-kicker="VOLUME 01 / WEB SECURITY" data-copy="Explore application behaviour, authentication, authorization, input handling and the trust boundaries that shape web security testing." data-tone="Web security">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">01</span><span class="vol-title">WEB<br>SECURITY</span><span class="vol-subtitle">FIELD MANUAL</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-two" type="button" data-title="Mobile Application Notes" data-kicker="VOLUME 02 / MOBILE SECURITY" data-copy="A practical collection for examining Android application structure, API behaviour, local data handling and mobile attack surfaces." data-tone="Mobile security">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">02</span><span class="vol-title">MOBILE<br>SECURITY</span><span class="vol-subtitle">FIELD NOTES</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-three" type="button" data-title="Reconnaissance Ledger" data-kicker="VOLUME 03 / RECON" data-copy="Document assets, map exposed surfaces and turn reconnaissance observations into testable hypotheses. Use only within authorized scope." data-tone="Reconnaissance">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">03</span><span class="vol-title">RECON<br>LEDGER</span><span class="vol-subtitle">SURFACE MAPPING</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-four" type="button" data-title="Bug Hunter's Notebook" data-kicker="VOLUME 04 / BUG BOUNTY" data-copy="A structured approach to finding, validating and clearly documenting security issues without overstating impact." data-tone="Bug bounty">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">04</span><span class="vol-title">BUG HUNTER'S<br>NOTEBOOK</span><span class="vol-subtitle">TEST · VERIFY · REPORT</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-five" type="button" data-title="AI & Emerging Systems" data-kicker="VOLUME 05 / AI SECURITY" data-copy="Investigate how AI-enabled applications handle prompts, data boundaries, tool permissions and application-level trust." data-tone="AI security">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">05</span><span class="vol-title">AI SYSTEMS</span><span class="vol-subtitle">EMERGING SURFACES</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+        </div>
+        <div class="shelf-plank"></div>
+        <div class="library-controls"><span>DRAG TO EXPLORE THE SHELF</span><span>↔</span><span>SELECT A VOLUME TO OPEN</span></div>
+      </div>
+    </section>
 
     <!-- MISSION -->
 
@@ -2589,145 +2438,5 @@
   })();
   </script>
 
-
-  <script>
-  (() => {
-    const canvas = document.getElementById('cyber-canvas');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: true });
-    if (!ctx) return;
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    let width = 0, height = 0, dpr = 1, points = [], raf = 0;
-    const pointer = { x: -1000, y: -1000 };
-    const makePoints = () => {
-      const count = Math.min(78, Math.max(34, Math.floor(width * height / 14500)));
-      points = Array.from({ length: count }, (_, i) => ({
-        x: Math.random() * width,
-        y: Math.random() * height,
-        vx: (Math.random() - .5) * .18,
-        vy: (Math.random() - .5) * .18,
-        r: i % 8 === 0 ? 2 : 1
-      }));
-    };
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      width = rect.width; height = rect.height;
-      dpr = Math.min(window.devicePixelRatio || 1, 1.7);
-      canvas.width = Math.round(width * dpr);
-      canvas.height = Math.round(height * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      makePoints();
-      if (reduceMotion) draw();
-    };
-    const draw = () => {
-      ctx.clearRect(0, 0, width, height);
-      const max = width < 700 ? 105 : 145;
-      for (let i = 0; i < points.length; i++) {
-        const p = points[i];
-        if (!reduceMotion) {
-          p.x += p.vx; p.y += p.vy;
-          if (p.x < 0 || p.x > width) p.vx *= -1;
-          if (p.y < 0 || p.y > height) p.vy *= -1;
-        }
-        const dxp = p.x - pointer.x, dyp = p.y - pointer.y;
-        if (!reduceMotion && dxp * dxp + dyp * dyp < 15000) {
-          p.x += dxp * .0008; p.y += dyp * .0008;
-        }
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = i % 8 === 0 ? 'rgba(168,243,107,.7)' : 'rgba(99,218,231,.48)';
-        ctx.fill();
-        for (let j = i + 1; j < points.length; j++) {
-          const q = points[j], dx = p.x - q.x, dy = p.y - q.y;
-          const dist = Math.sqrt(dx * dx + dy * dy);
-          if (dist < max) {
-            ctx.beginPath();
-            ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y);
-            ctx.strokeStyle = 'rgba(73,176,197,' + ((1 - dist / max) * .19) + ')';
-            ctx.lineWidth = .7; ctx.stroke();
-          }
-        }
-      }
-      if (!reduceMotion) raf = requestAnimationFrame(draw);
-    };
-    canvas.addEventListener('pointermove', e => {
-      const rect = canvas.getBoundingClientRect();
-      pointer.x = e.clientX - rect.left; pointer.y = e.clientY - rect.top;
-    }, { passive: true });
-    canvas.addEventListener('pointerleave', () => { pointer.x = pointer.y = -1000; });
-    window.addEventListener('resize', resize, { passive: true });
-    resize();
-    if (!reduceMotion) raf = requestAnimationFrame(draw);
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && raf) cancelAnimationFrame(raf);
-      else if (!document.hidden && !reduceMotion) raf = requestAnimationFrame(draw);
-    });
-  })();
-  </script>
-
-
-<script type="module">
-import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
-(() => {
- const canvas=document.getElementById('hacklogs-world'); if(!canvas)return;
- const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
- let renderer,scene,camera,raf=0,mouseX=0,mouseY=0,scroll=0,clock=new THREE.Clock();
- try{
-  renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.65));
-  renderer.setSize(canvas.clientWidth,canvas.clientHeight,false);
-  renderer.outputColorSpace=THREE.SRGBColorSpace;
-  renderer.toneMapping=THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure=1.18;
-  scene=new THREE.Scene(); scene.fog=new THREE.FogExp2(0x06111a,.035);
-  camera=new THREE.PerspectiveCamera(42,canvas.clientWidth/canvas.clientHeight,.1,180);
-  camera.position.set(0,3.3,19);
-  scene.add(new THREE.HemisphereLight(0x9defff,0x071018,1.45));
-  const key=new THREE.PointLight(0x31d9d1,95,38);key.position.set(0,7,3);scene.add(key);
-  const blue=new THREE.PointLight(0x1768a5,80,35);blue.position.set(-9,3,-5);scene.add(blue);
-  const green=new THREE.PointLight(0x5effb1,38,24);green.position.set(8,2,-4);scene.add(green);
-  const floor=new THREE.Mesh(new THREE.PlaneGeometry(90,90,1,1),new THREE.MeshStandardMaterial({color:0x07131b,metalness:.72,roughness:.48}));floor.rotation.x=-Math.PI/2;floor.position.y=-3.1;scene.add(floor);
-  const grid=new THREE.GridHelper(80,64,0x1b8d94,0x12323d);grid.position.y=-3.08;grid.material.transparent=true;grid.material.opacity=.42;scene.add(grid);
-  const world=new THREE.Group();scene.add(world);
-  const cyanMat=new THREE.MeshStandardMaterial({color:0x42d9d2,emissive:0x0b7778,emissiveIntensity:1.8,metalness:.5,roughness:.25});
-  const darkMat=new THREE.MeshStandardMaterial({color:0x142630,metalness:.82,roughness:.25});
-  const glassMat=new THREE.MeshPhysicalMaterial({color:0x0c3543,metalness:.55,roughness:.18,transparent:true,opacity:.7,transmission:.18});
-  function box(w,h,d,mat,x,y,z,parent=world){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);parent.add(m);return m}
-  // Tall server monoliths, with lit rack slots and status lights.
-  for(let k=0;k<9;k++){
-   const x=(k-4)*2.35, z=-3.5-(k%3)*1.6, h=4.4+(k%3)*.55;
-   box(1.28,h,.9,darkMat,x,-.85+h/2,z);
-   box(1.18,.045,.94,cyanMat,x,-.82+h,z);
-   for(let r=0;r<7;r++){
-    box(.94,.32,.035,glassMat,x,-2.45+r*.49,z+.48);
-    for(let q=0;q<3;q++){const led=new THREE.Mesh(new THREE.SphereGeometry(.035,8,8),q===0?cyanMat:darkMat);led.position.set(x-.34+q*.34,-2.34+r*.49,z+.53);world.add(led)}
-   }
-  }
-  // Central holographic network sphere.
-  const core=new THREE.Group();core.position.set(0,1.0,-1.2);world.add(core);
-  const sphere=new THREE.Mesh(new THREE.IcosahedronGeometry(2.25,2),new THREE.MeshPhysicalMaterial({color:0x0a6d79,emissive:0x063f50,emissiveIntensity:1.4,metalness:.42,roughness:.23,wireframe:true,transparent:true,opacity:.76}));core.add(sphere);
-  const inner=new THREE.Mesh(new THREE.IcosahedronGeometry(1.65,1),new THREE.MeshBasicMaterial({color:0x72f5e8,wireframe:true,transparent:true,opacity:.17}));core.add(inner);
-  const ringMat=new THREE.MeshBasicMaterial({color:0x53e8dc,transparent:true,opacity:.8});
-  for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(2.65+i*.24,.012,6,180),ringMat);ring.rotation.set(i*.75, i*1.1, i*.4);core.add(ring)}
-  // Orbital paths and moving signal packets.
-  const packetGeo=new THREE.SphereGeometry(.055,10,10),packets=[];
-  for(let i=0;i<42;i++){const p=new THREE.Mesh(packetGeo,i%4===0?new THREE.MeshBasicMaterial({color:0x9dffb6}):new THREE.MeshBasicMaterial({color:0x58e7ed}));world.add(p);packets.push({mesh:p,a:Math.random()*Math.PI*2,r:3.2+Math.random()*5.5,y:-1+Math.random()*5,s:.16+Math.random()*.28})}
-  // Suspended data columns and laser-like connections.
-  const lineMat=new THREE.LineBasicMaterial({color:0x37c9d1,transparent:true,opacity:.4});
-  for(let i=0;i<28;i++){const a=new THREE.Vector3((Math.random()-.5)*22,-2.7+Math.random()*6,-9-Math.random()*10);const b=new THREE.Vector3(a.x+(Math.random()-.5)*5,a.y+Math.random()*3,-2+Math.random()*2);const g=new THREE.BufferGeometry().setFromPoints([a,b]);const line=new THREE.Line(g,lineMat);world.add(line)}
-  // Foreground diagnostic panels.
-  for(let i=0;i<5;i++){const x=-8.5+i*4.2;const panel=box(1.45,2.1,.12,glassMat,x,-.25,2.3);panel.rotation.y=(i-2)*-.12;const edge=box(1.35,.025,.04,cyanMat,x,.72,2.22);edge.rotation.y=(i-2)*-.12}
-  const starsGeo=new THREE.BufferGeometry(),positions=new Float32Array(850*3);
-  for(let i=0;i<850;i++){positions[i*3]=(Math.random()-.5)*55;positions[i*3+1]=(Math.random()-.5)*27;positions[i*3+2]=-5-Math.random()*45}
-  starsGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));const stars=new THREE.Points(starsGeo,new THREE.PointsMaterial({color:0x76dce1,size:.035,transparent:true,opacity:.6}));scene.add(stars);
-  const resize=()=>{const w=Math.max(1,canvas.clientWidth),h=Math.max(1,canvas.clientHeight);renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()};new ResizeObserver(resize).observe(canvas);
-  addEventListener('pointermove',e=>{mouseX=(e.clientX/innerWidth-.5)*2;mouseY=(e.clientY/innerHeight-.5)*2},{passive:true});
-  addEventListener('scroll',()=>{scroll=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-innerHeight))},{passive:true});
-  const animate=()=>{raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();core.rotation.y=t*.12;core.rotation.x=Math.sin(t*.18)*.12;inner.rotation.y=-t*.2;inner.rotation.x=t*.13;world.rotation.y=mouseX*.055+scroll*.12;world.rotation.x=-mouseY*.025;camera.position.x+=(mouseX*1.05-camera.position.x)*.018;camera.position.y+=(3.3-mouseY*.55-camera.position.y)*.018;camera.position.z=19-scroll*2.4;camera.lookAt(0,.2,-1.5);packets.forEach(p=>{p.a+=p.s*.008;p.mesh.position.set(Math.cos(p.a)*p.r,p.y+Math.sin(p.a*1.7)*.6,-1.5+Math.sin(p.a)*p.r*.68)});stars.rotation.y=t*.002;renderer.render(scene,camera)};
-  if(reduced){renderer.render(scene,camera)}else animate();
-  document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf)cancelAnimationFrame(raf);else if(!document.hidden&&!reduced)animate()});
- }catch(err){console.error('HackLogs 3D scene failed to initialize:',err);canvas.style.display='none'}
-})();
-</script>
 </body>
 </html>
