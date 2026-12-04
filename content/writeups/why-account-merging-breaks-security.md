@@ -12,6 +12,15 @@ Somewhere else, a stranger with a free account typed in *Priya's* email into tha
 
 That's the bug this post is about.
 
+## Research brief
+
+- **Problem:** The example merge endpoint trusts an email address supplied by the currently signed-in user and does not verify approval from the account being merged.
+- **Hypothesis:** If the server authorizes a merge using only the requesting session and a target email, a user may be able to pull another account's data or entitlements into their own account.
+- **Scope:** This demonstration uses a deliberately vulnerable Python service running locally at `127.0.0.1` with two synthetic accounts. It is a controlled teaching lab, not evidence of a vulnerability in a live service.
+- **Validation signal:** In the local example, the unfixed endpoint returns success and copies the synthetic premium flag and saved items without target-account approval. The fixed example rejects a request without the target-side confirmation code.
+- **Expected security property:** Both account owners must explicitly authorize the merge, and the server must verify that approval before transferring data or entitlements.
+
+
 ## Spot it yourself first
 
 Before I explain anything, here's roughly what the server-side code for that "merge" button looked like. Read it once. See if you can tell what's missing.
@@ -194,6 +203,10 @@ You already know the trick from earlier posts in this series: **test with two ac
 3. **Impact:** any user can escalate to another account's paid plan or access their saved data, by knowing only their email address.
 4. **Evidence:** the request/response pair showing the merge succeeding with no confirmation step.
 5. **Fix:** require a confirmation step the target account must actively approve (a code emailed to them, a click from their logged-in session, etc.), never complete a merge from one side alone.
+
+## Limitations of this demonstration
+
+This is a minimal in-memory teaching example. It does not implement production-grade identity, email delivery, code expiry, rate limiting, replay protection, transaction handling, or audit logging. The confirmation-code branch illustrates the need for target-side approval; it should not be copied into production as-is. A real implementation needs securely generated, short-lived, single-use approval bound to the exact merge request and both accounts.
 
 ## The pattern to remember
 
