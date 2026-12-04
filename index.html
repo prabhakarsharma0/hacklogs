@@ -1508,6 +1508,29 @@
       }
     }
 
+  
+    
+    /* FEATURED INVESTIGATIONS */
+    .featured-section{padding:12px 0 76px}
+    .featured-heading{align-items:end;margin-bottom:24px}
+    .featured-heading h2{font:normal clamp(34px,4.5vw,48px)/1.08 Georgia,"Times New Roman",serif;letter-spacing:-.04em;color:#f0e6d3}
+    .featured-heading>p{font-size:15px;line-height:1.8;color:#c9bba5}
+    .featured-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .featured-card{position:relative;min-width:0;min-height:260px;display:flex;flex-direction:column;justify-content:space-between;gap:22px;padding:23px;border:1px solid rgba(215,183,127,.28);border-radius:5px;background:linear-gradient(145deg,rgba(92,61,39,.38),rgba(29,21,15,.88));color:#f0e6d3;text-decoration:none;overflow:hidden;transition:transform .22s,border-color .22s,background .22s}
+    .featured-card:before{content:"";position:absolute;inset:8px;border:1px solid rgba(215,183,127,.10);pointer-events:none}
+    .featured-card:hover{transform:translateY(-5px);border-color:#c79b62;background:linear-gradient(145deg,rgba(111,73,45,.48),rgba(29,21,15,.95))}
+    .featured-meta{position:relative;display:flex;flex-wrap:wrap;gap:8px;color:#b49b78;font:11px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+    .featured-meta span:first-child{color:#e0bd83}
+    .featured-card h3{position:relative;margin:0;color:#f0e6d3;font:normal clamp(22px,2.1vw,27px)/1.2 Georgia,"Times New Roman",serif;letter-spacing:-.025em}
+    .featured-card p{position:relative;margin:0;color:#c9bba5;font-size:15px;line-height:1.8}
+    .featured-foot{position:relative;display:flex;justify-content:space-between;gap:10px;padding-top:13px;border-top:1px solid rgba(215,183,127,.2);color:#a99070;font:11px var(--mono);letter-spacing:.06em}
+    .featured-foot span:last-child{color:#e0bd83}
+    .featured-all{display:inline-flex;gap:10px;align-items:center;margin-top:22px;color:#e0bd83;font-size:14px;font-weight:700;text-decoration:none}
+    .featured-all:hover{color:#f0d4a2}
+    .featured-loading{grid-column:1/-1;padding:26px;border:1px dashed rgba(215,183,127,.28);color:#c9bba5;font-size:15px}
+    @media(max-width:900px){.featured-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-card:last-child{grid-column:1/-1}}
+    @media(max-width:600px){.featured-section{padding:4px 0 54px}.featured-heading{align-items:flex-start}.featured-heading>p{font-size:14px}.featured-grid{grid-template-columns:minmax(0,1fr);gap:12px}.featured-card,.featured-card:last-child{grid-column:auto;min-height:220px;padding:21px}.featured-card h3{font-size:25px}.featured-card p{font-size:14px}}
+
   </style>
 </head>
 
@@ -1592,6 +1615,22 @@
         <div><span>03</span><b>Controlled validation</b><small>Can the assumption be safely reproduced?</small></div>
         <div><span>04</span><b>Evidence & findings</b><small>What is proven, and what is the impact?</small></div>
       </div>
+    </section>
+
+
+    <!-- FEATURED INVESTIGATIONS -->
+    <section class="wrap featured-section" id="featured">
+      <div class="section-head featured-heading">
+        <div>
+          <p class="kicker">Selected field investigations</p>
+          <h2>Featured writeups.</h2>
+        </div>
+        <p>Start with these recent investigations. Each one follows the evidence, explains the testing approach and shares the lesson.</p>
+      </div>
+      <div class="featured-grid" id="featured-posts" aria-live="polite">
+        <div class="featured-loading">Loading featured investigations…</div>
+      </div>
+      <a class="featured-all" href="#writeups">Explore all research notes <span aria-hidden="true">↗</span></a>
     </section>
 
     <!-- PLAYBOOK ARCHIVE -->
@@ -1787,6 +1826,7 @@
     const PAGE_SIZE = 9;
 
     const postsEl = document.getElementById('posts');
+    const featuredEl = document.getElementById('featured-posts');
     const filtersEl = document.getElementById('filters');
     const searchEl = document.getElementById('search');
     const countEl = document.getElementById('list-count');
@@ -2140,6 +2180,29 @@
 
     /* DRAW WRITEUP CARDS */
 
+    function drawFeatured() {
+      if (!featuredEl) return;
+      featuredEl.replaceChildren();
+      const selected = posts.slice(0, 3);
+      if (!selected.length) {
+        featuredEl.append(el('div', 'featured-loading', 'Featured investigations will appear here once the archive loads.'));
+        return;
+      }
+      selected.forEach((p, index) => {
+        const articleSlug = slug(p.file.replace(/\\.md$/i, ''));
+        const a = el('a', 'featured-card');
+        a.href = `/${articleSlug}/`;
+        const meta = el('div', 'featured-meta');
+        meta.append(el('span', '', p.category || 'Research'), el('span', '', '·'), el('span', '', dateText(p.date)));
+        const title = el('h3', '', p.title);
+        const excerpt = el('p', '', p.excerpt || 'Open this investigation to explore the approach and evidence.');
+        const foot = el('div', 'featured-foot');
+        foot.append(el('span', '', 'FIELD NOTE 0' + (index + 1)), el('span', '', 'Read investigation ↗'));
+        a.append(meta, title, excerpt, foot);
+        featuredEl.append(a);
+      });
+    }
+
     function drawPosts() {
 
       const list = getFilteredPosts();
@@ -2328,6 +2391,7 @@
 
         drawFilters();
         drawPosts();
+        drawFeatured();
       }
 
       try {
@@ -2398,6 +2462,7 @@
 
         drawFilters();
         drawPosts();
+        drawFeatured();
 
       } catch (error) {
 
