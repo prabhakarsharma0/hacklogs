@@ -14,6 +14,16 @@ HTTP. I know, "everyone knows HTTP". But most people only know the *definition*.
 
 > **Scope rule for this whole series:** I only test (1) my own local lab, (2) sites built for testing like `httpbin.org`, (3) intentionally vulnerable apps and (4) bug bounty targets **inside the program's written scope**. Never run these on a random website.
 
+## Research brief
+
+- **Problem:** Applications and intermediaries may interpret client-controlled HTTP fields differently, creating validation and trust-boundary weaknesses.
+- **Hypothesis:** Changing one request element at a time and comparing responses can expose inconsistent parsing or unsafe trust in headers such as `Host` and `X-Forwarded-Host`.
+- **Scope:** The hands-on vulnerable application is a local Python lab bound to `127.0.0.1`. The public `httpbin.org` examples are request-inspection exercises, not vulnerability tests against a target.
+- **Validation signal:** In the local lab, the generated reset URL changes when a client-controlled host header changes. This confirms the deliberately introduced behaviour in the lab only.
+- **Expected security property:** Applications should derive security-sensitive absolute URLs from trusted configuration or a validated proxy configuration, not arbitrary client-supplied headers.
+
+> **Evidence boundary:** The demonstrated output is reproducible in the included local lab. It is not evidence that any third-party application has this weakness.
+
 ## Lab setup
 
 You need `curl`, `openssl`, `nc` (netcat) and Python 3. On Kali/Ubuntu all of them are usually there.
@@ -317,3 +327,11 @@ curl -sL -o /dev/null -w '%{num_redirects} %{url_effective}\n' URL
 HTTP is just text that the **client controls**: path, parameters, headers, cookies, body, even the `Host`. A bug appears when the server trusts any of it too much. Today's habit: *change one thing, measure, diff.*
 
 **Tomorrow:** Burp Suite setup. Proxy, certificate, Repeater, and how to use everything from today inside it.
+
+
+## Limitations of this lab
+
+- The Python server is intentionally minimal and is not a production password-reset implementation. It does not send email, issue real reset tokens, or model a complete account-recovery flow.
+- The `httpbin.org` examples echo requests and illustrate HTTP behaviour; they do not prove a vulnerability in httpbin or another service.
+- Timing and response-size differences are investigation clues, not proof of account enumeration or data leakage. Repeat tests carefully and account for network noise, caching, and rate limits.
+- Test only your own lab, approved training services, or explicitly in-scope targets. Do not send real reset tokens or sensitive data to an attacker-controlled destination.
