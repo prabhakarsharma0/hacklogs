@@ -246,23 +246,23 @@ jobs:
           from email.utils import format_datetime
 
           def parse_rss_metadata(raw):
-              match = re.match(r"^---\\s*\\r?\\n([\\s\\S]*?)\\r?\\n---\\s*(?:\\r?\\n|$)", raw)
+              match = re.match(r"^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)", raw)
               if not match:
                   return {}
               result = {}
               current = None
               for line in match.group(1).splitlines():
-                  item = re.match(r"^([A-Za-z0-9_-]+):\\s*(.*?)\\s*$", line)
+                  item = re.match(r"^([A-Za-z0-9_-]+):\s*(.*?)\s*$", line)
                   if item:
                       current = item.group(1).lower()
                       result[current] = item.group(2).strip()
-                  elif current and (line.startswith(" ") or line.startswith("\\t")):
+                  elif current and (line.startswith(" ") or line.startswith("\t")):
                       result[current] += " " + line.strip()
               for key, value in result.items():
                   value = value.strip()
                   if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
                       value = value[1:-1]
-                  result[key] = re.sub(r"\\s+", " ", value).strip()
+                  result[key] = re.sub(r"\s+", " ", value).strip()
               return result
 
           rss = ET.Element("rss", {"version": "2.0"})
