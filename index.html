@@ -2465,7 +2465,7 @@
 
     const parseFile = async file => {
 
-      const ck = 'hacklogs:md:' + file;
+      const ck = 'hacklogs:md:v2:' + file;
 
       const fresh = cacheGet(ck, 300000);
 
@@ -2522,7 +2522,7 @@
 
     async function load() {
 
-      const key = 'hacklogs:list:v3';
+      const key = 'hacklogs:list:v4';
 
       const cached = cacheGet(key, 300000);
 
