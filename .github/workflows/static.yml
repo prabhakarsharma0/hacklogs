@@ -240,6 +240,74 @@ jobs:
 
               print(f"Generated: {canonical}")
 
+          # Generate an RSS 2.0 feed from the same Markdown writeups used for article pages.
+          import xml.etree.ElementTree as ET
+          from datetime import datetime, timezone
+          from email.utils import format_datetime
+
+          def parse_rss_metadata(raw):
+              match = re.match(r"^---\\s*\\r?\\n([\\s\\S]*?)\\r?\\n---\\s*(?:\\r?\\n|$)", raw)
+              if not match:
+                  return {}
+              result = {}
+              current = None
+              for line in match.group(1).splitlines():
+                  item = re.match(r"^([A-Za-z0-9_-]+):\\s*(.*?)\\s*$", line)
+                  if item:
+                      current = item.group(1).lower()
+                      result[current] = item.group(2).strip()
+                  elif current and (line.startswith(" ") or line.startswith("\\t")):
+                      result[current] += " " + line.strip()
+              for key, value in result.items():
+                  value = value.strip()
+                  if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+                      value = value[1:-1]
+                  result[key] = re.sub(r"\\s+", " ", value).strip()
+              return result
+
+          rss = ET.Element("rss", {"version": "2.0"})
+          channel = ET.SubElement(rss, "channel")
+          ET.SubElement(channel, "title").text = "HackLogs — Cybersecurity Research"
+          ET.SubElement(channel, "link").text = BASE + "/"
+          ET.SubElement(channel, "description").text = "Independent cybersecurity research, vulnerability analysis, practical security testing and defensive field notes."
+          ET.SubElement(channel, "language").text = "en"
+          ET.SubElement(channel, "lastBuildDate").text = format_datetime(datetime.now(timezone.utc))
+          ET.SubElement(channel, "atom:link", {
+              "xmlns:atom": "http://www.w3.org/2005/Atom",
+              "href": BASE + "/feed.xml",
+              "rel": "self",
+              "type": "application/rss+xml"
+          })
+
+          rss_items = []
+          for file in files:
+              raw = file.read_text(encoding="utf-8")
+              meta = parse_rss_metadata(raw)
+              slug = make_slug(file.name)
+              title = meta.get("title") or file.stem.replace("-", " ")
+              description = meta.get("description") or "Cybersecurity research and practical security notes from HackLogs."
+              date_value = meta.get("date")
+              try:
+                  published = datetime.fromisoformat(date_value.replace("Z", "+00:00")) if date_value else datetime.fromisoformat(get_lastmod(file, today) + "T00:00:00+00:00")
+                  if published.tzinfo is None:
+                      published = published.replace(tzinfo=timezone.utc)
+              except (ValueError, AttributeError):
+                  published = datetime.fromisoformat(get_lastmod(file, today) + "T00:00:00+00:00")
+              rss_items.append((published, title, description, BASE + "/" + slug + "/", meta.get("category", "Cybersecurity Research")))
+
+          for published, title, description, link, category in sorted(rss_items, key=lambda item: item[0], reverse=True):
+              item = ET.SubElement(channel, "item")
+              ET.SubElement(item, "title").text = title
+              ET.SubElement(item, "link").text = link
+              ET.SubElement(item, "guid", {"isPermaLink": "true"}).text = link
+              ET.SubElement(item, "description").text = description
+              ET.SubElement(item, "pubDate").text = format_datetime(published)
+              ET.SubElement(item, "category").text = category
+
+          ET.indent(rss, space="  ")
+          ET.ElementTree(rss).write("feed.xml", encoding="utf-8", xml_declaration=True)
+          print(f"SUCCESS: Generated RSS feed with {len(rss_items)} articles at /feed.xml.")
+
           # Write sitemap
           xml = (
               '<?xml version="1.0" encoding="UTF-8"?>\n'
