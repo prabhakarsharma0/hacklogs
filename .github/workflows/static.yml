@@ -113,6 +113,15 @@ jobs:
           if not files:
               raise SystemExit("ERROR: No Markdown writeups found")
 
+          # Publish a manifest so the homepage can discover every writeup
+          # without depending on a browser-side GitHub API request.
+          manifest = [file.name for file in files]
+          Path("writeups.json").write_text(
+              json.dumps(manifest, ensure_ascii=False, indent=2) + "\\n",
+              encoding="utf-8"
+          )
+          print(f"SUCCESS: Generated writeup manifest with {len(manifest)} files.")
+
           used_slugs = set()
           sitemap_urls = []
 
