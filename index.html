@@ -2538,48 +2538,66 @@
 
       try {
 
-        let files = fallbackFiles.slice();
+        let files = [];
 
+        // Prefer the build-generated manifest. This avoids relying on the
+        // browser's GitHub API request, which can fail or be rate-limited.
         try {
+          const manifestResponse = await fetch('/writeups.json', {
+            cache: 'no-store'
+          });
 
-          const response = await fetch(
-            `https://api.github.com/repos/${owner}/${repo}/contents/content/writeups?ref=${branch}`,
-            {
-              headers: {
-                Accept: 'application/vnd.github+json'
-              },
-              cache: 'no-store'
-            }
-          );
+          if (!manifestResponse.ok) {
+            throw new Error(`Writeup manifest returned HTTP ${manifestResponse.status}`);
+          }
 
-          if (!response.ok) {
-            throw new Error(
-              `GitHub Contents API returned HTTP ${response.status}`
+          const manifest = await manifestResponse.json();
+
+          if (Array.isArray(manifest)) {
+            files = manifest.filter(file =>
+              typeof file === 'string' && file.toLowerCase().endsWith('.md')
             );
           }
-
-          const data = await response.json();
-
-          files = Array.isArray(data)
-            ? data
-                .filter(file =>
-                  file.type === 'file' &&
-                  typeof file.name === 'string' &&
-                  file.name.toLowerCase().endsWith('.md')
-                )
-                .map(file => file.name)
-            : [];
-
-          if (!files.length) {
-            files = fallbackFiles.slice();
-          }
-
         } catch (error) {
+          console.warn('Build manifest unavailable; trying GitHub API:', error);
+        }
 
-          console.warn(
-            'GitHub listing unavailable; loading known writeups directly:',
-            error
-          );
+        // Keep GitHub API as a secondary live source.
+        if (!files.length) {
+          try {
+            const response = await fetch(
+              `https://api.github.com/repos/${owner}/${repo}/contents/content/writeups?ref=${branch}`,
+              {
+                headers: {
+                  Accept: 'application/vnd.github+json'
+                },
+                cache: 'no-store'
+              }
+            );
+
+            if (!response.ok) {
+              throw new Error(`GitHub Contents API returned HTTP ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            files = Array.isArray(data)
+              ? data
+                  .filter(file =>
+                    file.type === 'file' &&
+                    typeof file.name === 'string' &&
+                    file.name.toLowerCase().endsWith('.md')
+                  )
+                  .map(file => file.name)
+              : [];
+          } catch (error) {
+            console.warn('GitHub listing unavailable; using fallback writeup list:', error);
+          }
+        }
+
+        // Last-resort fallback. The generated manifest normally keeps this current.
+        if (!files.length) {
+          files = fallbackFiles.slice();
         }
 
         const results = await Promise.allSettled(
