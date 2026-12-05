@@ -1603,12 +1603,6 @@
 
 
     /* Minimal homepage layout — preserve the existing HackLogs visual theme */
-    .hero{
-      grid-template-columns:1fr;
-      padding:58px 0 34px;
-    }
-    .hero-copy{max-width:780px}
-    .hero .lead{max-width:650px}
     .archive-grid{grid-template-columns:minmax(0,1fr)}
     .filters-panel{
       display:flex;
@@ -1635,7 +1629,6 @@
     .sort-select{display:none}
     .section-head{align-items:end}
     @media(max-width:760px){
-      .hero{padding-top:42px}
       .filters-panel{align-items:stretch}
       .filters{flex-basis:100%}
       .search{width:100%;max-width:none;flex-basis:100%;margin:4px 0 0}
@@ -1666,16 +1659,43 @@
 
   <main>
 
-    <!-- SIMPLE HERO -->
+    <!-- HERO -->
+
     <section class="wrap hero editorial-hero" id="top">
       <div class="hero-copy">
         <div class="eyebrow"><span class="pulse"></span> Independent security research · Field notes</div>
-        <p class="hero-index">HACKLOGS / RESEARCH JOURNAL</p>
+        <p class="hero-index">RESEARCH JOURNAL / VOL. 01</p>
         <h1>Look closer.<br>Find what <span>others miss.</span></h1>
-        <p class="lead">Practical cybersecurity research, vulnerability analysis and clear technical writeups — with the evidence and lessons behind each finding.</p>
+        <p class="lead">HackLogs is a digital investigation desk for practical cybersecurity research. Follow the question, the test, the evidence and the lesson — not just a vulnerability headline.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#writeups">Explore research <span aria-hidden="true">↘</span></a>
+          <a class="btn btn-primary" href="#writeups">Explore the investigations <span aria-hidden="true">↘</span></a>
+          <a class="btn" href="#methodology">How research is done</a>
         </div>
+        <div class="hero-footnote"><span>01 / RESEARCH</span><span>02 / VALIDATION</span><span>03 / RESPONSIBLE DISCLOSURE</span></div>
+      </div>
+
+      <div class="art library-hero" aria-label="Interactive shelf of HackLogs research volumes">
+        <div class="library-glow"></div>
+        <div class="library-caption"><span>THE HACKLOGS COLLECTION</span><span>VOL. 001—005</span></div>
+        <div class="book-shelf" id="hero-shelf" tabindex="0" aria-label="Drag or scroll to explore research volumes">
+          <button class="volume volume-one" type="button" data-title="Web Security Field Manual" data-kicker="VOLUME 01 / WEB SECURITY" data-copy="Explore application behaviour, authentication, authorization, input handling and the trust boundaries that shape web security testing." data-tone="Web security">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">01</span><span class="vol-title">WEB<br>SECURITY</span><span class="vol-subtitle">FIELD MANUAL</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-two" type="button" data-title="Mobile Application Notes" data-kicker="VOLUME 02 / MOBILE SECURITY" data-copy="A practical collection for examining Android application structure, API behaviour, local data handling and mobile attack surfaces." data-tone="Mobile security">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">02</span><span class="vol-title">MOBILE<br>SECURITY</span><span class="vol-subtitle">FIELD NOTES</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-three" type="button" data-title="Reconnaissance Ledger" data-kicker="VOLUME 03 / RECON" data-copy="Document assets, map exposed surfaces and turn reconnaissance observations into testable hypotheses. Use only within authorized scope." data-tone="Reconnaissance">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">03</span><span class="vol-title">RECON<br>LEDGER</span><span class="vol-subtitle">SURFACE MAPPING</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-four" type="button" data-title="Bug Hunter's Notebook" data-kicker="VOLUME 04 / BUG BOUNTY" data-copy="A structured approach to finding, validating and clearly documenting security issues without overstating impact." data-tone="Bug bounty">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">04</span><span class="vol-title">BUG HUNTER'S<br>NOTEBOOK</span><span class="vol-subtitle">TEST · VERIFY · REPORT</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+          <button class="volume volume-five" type="button" data-title="AI & Emerging Systems" data-kicker="VOLUME 05 / AI SECURITY" data-copy="Investigate how AI-enabled applications handle prompts, data boundaries, tool permissions and application-level trust." data-tone="AI security">
+            <span class="vol-spine-mark">H/</span><span class="vol-number">05</span><span class="vol-title">AI SYSTEMS</span><span class="vol-subtitle">EMERGING SURFACES</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
+          </button>
+        </div>
+        <div class="shelf-plank"></div>
+        <div class="library-controls"><span>DRAG TO EXPLORE THE SHELF</span><span>↔</span><span>SELECT A VOLUME TO OPEN</span></div>
       </div>
     </section>
 
