@@ -1601,6 +1601,46 @@
       }
     }
 
+
+    /* Minimal homepage layout — preserve the existing HackLogs visual theme */
+    .hero{
+      grid-template-columns:1fr;
+      padding:58px 0 34px;
+    }
+    .hero-copy{max-width:780px}
+    .hero .lead{max-width:650px}
+    .archive-grid{grid-template-columns:minmax(0,1fr)}
+    .filters-panel{
+      display:flex;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:10px 14px;
+      padding:12px;
+    }
+    .filter-label{display:none}
+    .filters{
+      display:flex;
+      flex:1 1 420px;
+      flex-wrap:wrap;
+      gap:5px;
+    }
+    .filter{min-height:32px}
+    .search{
+      flex:0 1 250px;
+      width:250px;
+      max-width:100%;
+      margin:0 0 0 auto;
+    }
+    .sidebar-ad{display:none!important}
+    .sort-select{display:none}
+    .section-head{align-items:end}
+    @media(max-width:760px){
+      .hero{padding-top:42px}
+      .filters-panel{align-items:stretch}
+      .filters{flex-basis:100%}
+      .search{width:100%;max-width:none;flex-basis:100%;margin:4px 0 0}
+    }
+
   </style>
 </head>
 
@@ -1616,106 +1656,27 @@
       </a>
 
       <nav class="navlinks" aria-label="Navigation">
-        <a href="#writeups">Playbooks</a>
+        <a href="#top">Home</a>
+        <a href="#writeups">Research</a>
         <a href="#about">About</a>
-        <a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href="/contact.html">Contact</a>
       </nav>
     </div>
   </header>
 
   <main>
 
-    <!-- HERO -->
-
-    <section class="wrap hero editorial-hero">
+    <!-- SIMPLE HERO -->
+    <section class="wrap hero editorial-hero" id="top">
       <div class="hero-copy">
         <div class="eyebrow"><span class="pulse"></span> Independent security research · Field notes</div>
-        <p class="hero-index">RESEARCH JOURNAL / VOL. 01</p>
+        <p class="hero-index">HACKLOGS / RESEARCH JOURNAL</p>
         <h1>Look closer.<br>Find what <span>others miss.</span></h1>
-        <p class="lead">HackLogs is a digital investigation desk for practical cybersecurity research. Follow the question, the test, the evidence and the lesson — not just a vulnerability headline.</p>
+        <p class="lead">Practical cybersecurity research, vulnerability analysis and clear technical writeups — with the evidence and lessons behind each finding.</p>
         <div class="actions">
-          <a class="btn btn-primary" href="#writeups">Explore the investigations <span aria-hidden="true">↘</span></a>
-          <a class="btn" href="#methodology">How research is done</a>
-        </div>
-        <div class="hero-footnote"><span>01 / RESEARCH</span><span>02 / VALIDATION</span><span>03 / RESPONSIBLE DISCLOSURE</span></div>
-      </div>
-
-      <div class="art library-hero" aria-label="Interactive shelf of HackLogs research volumes">
-        <div class="library-glow"></div>
-        <div class="library-caption"><span>THE HACKLOGS COLLECTION</span><span>VOL. 001—005</span></div>
-        <div class="book-shelf" id="hero-shelf" tabindex="0" aria-label="Drag or scroll to explore research volumes">
-          <button class="volume volume-one" type="button" data-title="Web Security Field Manual" data-kicker="VOLUME 01 / WEB SECURITY" data-copy="Explore application behaviour, authentication, authorization, input handling and the trust boundaries that shape web security testing." data-tone="Web security">
-            <span class="vol-spine-mark">H/</span><span class="vol-number">01</span><span class="vol-title">WEB<br>SECURITY</span><span class="vol-subtitle">FIELD MANUAL</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
-          </button>
-          <button class="volume volume-two" type="button" data-title="Mobile Application Notes" data-kicker="VOLUME 02 / MOBILE SECURITY" data-copy="A practical collection for examining Android application structure, API behaviour, local data handling and mobile attack surfaces." data-tone="Mobile security">
-            <span class="vol-spine-mark">H/</span><span class="vol-number">02</span><span class="vol-title">MOBILE<br>SECURITY</span><span class="vol-subtitle">FIELD NOTES</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
-          </button>
-          <button class="volume volume-three" type="button" data-title="Reconnaissance Ledger" data-kicker="VOLUME 03 / RECON" data-copy="Document assets, map exposed surfaces and turn reconnaissance observations into testable hypotheses. Use only within authorized scope." data-tone="Reconnaissance">
-            <span class="vol-spine-mark">H/</span><span class="vol-number">03</span><span class="vol-title">RECON<br>LEDGER</span><span class="vol-subtitle">SURFACE MAPPING</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
-          </button>
-          <button class="volume volume-four" type="button" data-title="Bug Hunter's Notebook" data-kicker="VOLUME 04 / BUG BOUNTY" data-copy="A structured approach to finding, validating and clearly documenting security issues without overstating impact." data-tone="Bug bounty">
-            <span class="vol-spine-mark">H/</span><span class="vol-number">04</span><span class="vol-title">BUG HUNTER'S<br>NOTEBOOK</span><span class="vol-subtitle">TEST · VERIFY · REPORT</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
-          </button>
-          <button class="volume volume-five" type="button" data-title="AI & Emerging Systems" data-kicker="VOLUME 05 / AI SECURITY" data-copy="Investigate how AI-enabled applications handle prompts, data boundaries, tool permissions and application-level trust." data-tone="AI security">
-            <span class="vol-spine-mark">H/</span><span class="vol-number">05</span><span class="vol-title">AI SYSTEMS</span><span class="vol-subtitle">EMERGING SURFACES</span><span class="vol-imprint">HACKLOGS RESEARCH</span>
-          </button>
-        </div>
-        <div class="shelf-plank"></div>
-        <div class="library-controls"><span>DRAG TO EXPLORE THE SHELF</span><span>↔</span><span>SELECT A VOLUME TO OPEN</span></div>
-      </div>
-    </section>
-
-    <!-- MISSION -->
-
-    <section class="wrap mission">
-      <div><b><em>01 /</em> Observe</b><span>Map the surface. Understand the feature, users and trust boundaries.</span></div>
-      <div><b><em>02 /</em> Investigate</b><span>Ask better questions. Test assumptions and follow unexpected behaviour.</span></div>
-      <div><b><em>03 /</em> Verify</b><span>Keep evidence, confirm impact and communicate findings responsibly.</span></div>
-    </section>
-
-    <section class="wrap methodology" id="methodology">
-      <div class="method-intro">
-        <p class="kicker">Inside the investigation</p>
-        <h2>Every finding<br>starts with a <em>question.</em></h2>
-        <p>Good security research is more than running tools. It is a repeatable process of observation, reasoning, controlled testing and clear evidence. Each note aims to show not only what was observed, but how the question was approached and what the evidence actually supports.</p>
-      </div>
-      <div class="method-list">
-        <div><span>01</span><b>Define scope & observe</b><small>Understand the feature, intended behaviour, user roles and trust boundaries. Only assess systems where testing is authorised.</small></div>
-        <div><span>02</span><b>Build a hypothesis</b><small>Identify an unexpected behaviour and form a testable explanation. Separate assumptions from facts before choosing a test.</small></div>
-        <div><span>03</span><b>Validate carefully</b><small>Use controlled, minimal tests within the permitted scope. Re-check the behaviour and avoid unnecessary access, disruption or data exposure.</small></div>
-        <div><span>04</span><b>Document evidence</b><small>Record the steps, observable result, limitations and potential impact. Report only what can be supported and follow responsible disclosure rules.</small></div>
-      </div>
-    </section>
-
-
-    <!-- FEATURED INVESTIGATIONS -->
-    <section class="wrap featured-section" id="featured">
-      <div class="section-head featured-heading">
-        <div>
-          <p class="kicker">Selected field investigations</p>
-          <h2>Featured writeups.</h2>
+          <a class="btn btn-primary" href="#writeups">Explore research <span aria-hidden="true">↘</span></a>
         </div>
       </div>
-      <div class="featured-grid" id="featured-posts" aria-live="polite">
-        <div class="featured-loading">Loading featured investigations…</div>
-      </div>
-      <a class="featured-all" href="#writeups">Explore all research notes <span aria-hidden="true">↗</span></a>
-    </section>
-
-
-    <!-- BROWSE BY VULNERABILITY -->
-    <section class="wrap vulnerability-section" id="vulnerability-topics">
-      <div class="section-head vulnerability-heading">
-        <div>
-          <p class="kicker">Explore the attack surface</p>
-          <h2>Browse by vulnerability.</h2>
-        </div>
-        <p>Jump into a focused area of security research. Choose a topic to filter the investigation archive below.</p>
-      </div>
-      <div class="vulnerability-grid" id="vulnerability-filters" aria-label="Browse research by vulnerability and attack surface">
-        <div class="vulnerability-loading">Loading research topics…</div>
-      </div>
-      <p class="vulnerability-note">Topics reflect investigations currently published in the HackLogs archive.</p>
     </section>
 
     <!-- PLAYBOOK ARCHIVE -->
@@ -1724,12 +1685,12 @@
 
       <div class="section-head">
         <div>
-          <p class="kicker">The investigation archive / 01—∞</p>
-          <h2>Research, recorded.</h2>
+          <p class="kicker">Explore the archive</p>
+          <h2>Latest research.</h2>
         </div>
 
         <p>
-          Browse field notes, technical breakdowns and security investigations. Each entry documents the approach and the evidence behind it.
+          Search practical security writeups by title or topic. Open any note to read the full investigation.
         </p>
       </div>
 
@@ -1875,19 +1836,6 @@
 
   </main>
 
-
-  <dialog class="volume-dialog" id="volume-dialog" aria-labelledby="volume-dialog-title">
-    <div class="dialog-paper">
-      <button class="dialog-close" type="button" aria-label="Close preview">×</button>
-      <p class="dialog-kicker" id="volume-dialog-kicker">HACKLOGS / RESEARCH VOLUME</p>
-      <h2 id="volume-dialog-title">Research volume</h2>
-      <p id="volume-dialog-copy"></p>
-      <div class="dialog-actions">
-        <a class="btn btn-primary" href="#writeups" id="volume-dialog-link">Explore writeups ↗</a>
-        <button class="btn dialog-dismiss" type="button">Close preview</button>
-      </div>
-    </div>
-  </dialog>
 
   <!-- FOOTER -->
 
@@ -2516,7 +2464,7 @@
 
     async function load() {
 
-      const key = 'hacklogs:list:v4';
+      const key = 'hacklogs:list:v5';
 
       const cached = cacheGet(key, 300000);
 
