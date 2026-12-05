@@ -1634,6 +1634,192 @@
       .search{width:100%;max-width:none;flex-basis:100%;margin:4px 0 0}
     }
 
+  
+    /* RESPONSIVE CLEANUP — keep the original HackLogs theme */
+    .hero.editorial-hero{
+      grid-template-columns:minmax(0,.92fr) minmax(0,,1.08fr);
+      gap:clamp(28px,4vw,56px);
+      min-height:0;
+      padding-block:clamp(54px,6vw,78px) 48px;
+    }
+    .hero-copy{min-width:0;width:100%}
+    .hero-copy h1{
+      max-width:100%;
+      font-size:clamp(52px,6.2vw,82px);
+      line-height:.98;
+      overflow-wrap:normal;
+      word-break:normal;
+    }
+    .hero-copy .lead{max-width:590px}
+    .library-hero{min-width:0;width:100%}
+    .book-shelf{min-width:0;max-width:100%}
+
+    @media(max-width:1024px) and (min-width:761px){
+      .hero.editorial-hero{
+        grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+        gap:24px;
+      }
+      .hero-copy h1{font-size:clamp(48px,6vw,68px)}
+      .library-hero{min-height:390px}
+      .volume{flex-basis:90px}
+      .archive-grid{grid-template-columns:minmax(0,1fr)}
+    }
+
+    @media(max-width:760px){
+      .wrap{width:calc(100% - 36px)}
+      .header .nav{
+        min-height:60px;
+        height:auto;
+        padding:10px 0;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:9px 14px;
+      }
+      .brand{font-size:18px}
+      .navlinks{
+        flex:1 1 100%;
+        justify-content:flex-start;
+        gap:8px 18px;
+        flex-wrap:wrap;
+      }
+      .navlinks a{font-size:11px;white-space:nowrap}
+      .hero.editorial-hero{
+        display:grid;
+        grid-template-columns:minmax(0,1fr);
+        gap:16px;
+        padding:36px 0 24px;
+        min-height:0;
+      }
+      .hero-copy{width:100%;max-width:100%;text-align:left}
+      .hero-index{margin:17px 0 0}
+      .hero-copy h1{
+        width:100%;
+        max-width:100%;
+        margin:13px 0 16px;
+        font-size:clamp(42px,10.5vw,64px);
+        line-height:1;
+        letter-spacing:-.065em;
+        text-align:left;
+        text-wrap:pretty;
+      }
+      .hero-copy .lead{
+        max-width:100%;
+        font-size:15px;
+        line-height:1.75;
+        text-align:left;
+      }
+      .actions{margin-top:19px;gap:9px}
+      .actions .btn{min-height:44px;font-size:11px;padding-inline:12px}
+      .hero-footnote{
+        margin-top:20px;
+        padding-top:12px;
+        gap:7px 12px;
+        font-size:9px;
+        line-height:1.6;
+      }
+
+      /* Keep the books in one swipeable row on phones. */
+      .library-hero{
+        width:100%;
+        min-height:0;
+        margin:0;
+        padding:16px 0 8px;
+        overflow:hidden;
+      }
+      .library-caption,.library-controls{
+        padding-inline:2px;
+        font-size:8px;
+        letter-spacing:.07em;
+      }
+      .book-shelf{
+        display:flex;
+        width:100%;
+        min-height:0;
+        height:244px;
+        align-items:flex-end;
+        justify-content:flex-start;
+        gap:10px;
+        padding:12px 8px 18px;
+        overflow-x:auto;
+        overflow-y:hidden;
+        background:none;
+        scroll-snap-type:x mandatory;
+        overscroll-behavior-x:contain;
+        touch-action:pan-x pan-y;
+        cursor:grab;
+      }
+      .volume,.volume-one,.volume-two,.volume-three,.volume-four,.volume-five{
+        display:flex;
+        flex:0 0 94px;
+        width:94px;
+        min-width:94px;
+        height:204px;
+        padding:13px 8px 11px;
+        scroll-snap-align:center;
+      }
+      .volume-two{height:190px}
+      .volume-three{height:216px}
+      .volume-four{height:200px}
+      .volume-five{height:192px}
+      .vol-title{font-size:12px;line-height:1.12}
+      .vol-subtitle{font-size:7px}
+      .vol-imprint{font-size:6px}
+      .shelf-plank{display:block;margin:0 0 13px}
+      .library-controls{justify-content:space-between}
+      .library-controls span{display:inline!important}
+
+      .mission{margin:8px auto 48px}
+      .methodology{padding-top:38px;padding-bottom:48px}
+      .method-intro h2{font-size:clamp(34px,8vw,48px)}
+      .method-list>div{grid-template-columns:30px minmax(0,1fr);padding:15px 4px}
+      .method-list>div>b{font-size:18px}
+      .method-list>div>small{font-size:13px}
+      .method-principles{grid-template-columns:minmax(0,1fr)}
+      .featured-section,.vulnerability-section{padding-bottom:44px}
+      .featured-grid{grid-template-columns:minmax(0,1fr)}
+      .vulnerability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .archive{padding-bottom:48px}
+      .section-head{
+        display:flex;
+        align-items:flex-start;
+        flex-direction:column;
+        gap:9px;
+        margin-bottom:18px;
+      }
+      .section-head h2{font-size:clamp(32px,8vw,44px);line-height:1.05}
+      .section-head p{max-width:100%;font-size:14px;line-height:1.7}
+      .archive-grid{grid-template-columns:minmax(0,1fr);gap:14px}
+      .filters-panel{display:flex;flex-direction:column;align-items:stretch;gap:9px;padding:12px}
+      .filters{display:flex;flex:0 0 auto;gap:6px;flex-wrap:wrap}
+      .filter{min-height:36px;padding:0 9px;font-size:11px}
+      .search{width:100%;max-width:none;min-height:43px;margin:0}
+      .posts{grid-template-columns:minmax(0,1fr);gap:8px}
+      .post-card,.post-card:nth-child(1){
+        grid-column:auto;
+        min-height:0;
+        padding:17px;
+      }
+      .post-card h4,.post-card:nth-child(1) h4{font-size:21px;line-height:1.25}
+      .post-card p{font-size:13px;line-height:1.7}
+      .post-meta,.post-foot{font-size:10px;line-height:1.5}
+      .about-card{grid-template-columns:minmax(0,1fr);gap:18px;padding:20px 0}
+      .profile{padding:0 0 16px;border-right:0;border-bottom:1px solid var(--line)}
+      .about-copy h3{font-size:clamp(26px,6.5vw,36px)}
+      .footer-in{align-items:flex-start;flex-direction:column;gap:10px}
+    }
+
+    @media(max-width:420px){
+      .wrap{width:calc(100% - 28px)}
+      .navlinks{gap:7px 13px}
+      .navlinks a{font-size:10px}
+      .hero-copy h1{font-size:clamp(39px,10.8vw,52px)}
+      .eyebrow{font-size:9px;letter-spacing:.08em}
+      .actions .btn{flex:1 1 100%;justify-content:center}
+      .library-caption,.library-controls{font-size:7px}
+      .vulnerability-grid{grid-template-columns:minmax(0,1fr)}
+      .vulnerability-chip{min-height:82px}
+    }
+
   </style>
 </head>
 
