@@ -779,6 +779,13 @@ strong,b{color:#f0e3ce!important}
 .policy-links a:hover{color:#e8c994!important}
 @media(max-width:760px){.nav{padding:12px 0;align-items:flex-start;flex-direction:column}.navlinks{gap:10px 17px}main{margin:32px auto!important}.footer-in{align-items:flex-start;flex-direction:column}.article-layout{grid-template-columns:1fr!important;gap:22px!important}.article p,.article li,p,li{font-size:17px!important}.article h2{font-size:28px!important}}
 
+
+    /* Hide ad areas until an ad creative is actually inserted */
+    .ad-section { display: none; }
+    .ad-section.is-visible { display: block; }
+    .ad-section .ad-label { display: none; }
+    .ad-section.is-visible .ad-label { display: block; }
+
 </style>
 <style>
 
@@ -1112,6 +1119,35 @@ footer a,.footer a,.site-footer a,.footlinks a{
     container.appendChild(options);
     container.appendChild(script);
   }
+
+  // Reveal an ad section only when its provider inserts a real creative.
+  function revealWhenAdExists(container) {
+    if (!container) return;
+    const section = container.closest('.ad-section');
+    if (!section) return;
+
+    const hasCreative = () =>
+      !!container.querySelector('iframe, img, video, a[href]') ||
+      (container.children.length > 0 &&
+       Array.from(container.children).some(node =>
+         node.tagName !== 'SCRIPT' && node.textContent.trim().length > 0
+       ));
+
+    const reveal = () => {
+      if (hasCreative()) {
+        section.classList.add('is-visible');
+        observer.disconnect();
+      }
+    };
+
+    const observer = new MutationObserver(reveal);
+    observer.observe(container, { childList: true, subtree: true });
+    reveal();
+  }
+
+  revealWhenAdExists(document.getElementById('desktop-banner'));
+  revealWhenAdExists(document.getElementById('mobile-banner'));
+  revealWhenAdExists(document.getElementById('native-ad'));
 
   const isMobile = window.matchMedia('(max-width: 700px)').matches;
 
