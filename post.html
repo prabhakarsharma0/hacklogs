@@ -990,7 +990,7 @@ footer a,.footer a,.site-footer a,.footlinks a{
   <article id="content" hidden>
 
     <div class="article-header">
-      <div class="eyebrow">HackLogs / Research Archive</div>
+      <div class="eyebrow" id="article-eyebrow">HackLogs / Research Archive</div>
 
       <h1 id="title"></h1>
 
@@ -1389,10 +1389,10 @@ footer a,.footer a,.site-footer a,.footlinks a{
 
   async function fetchMarkdown(file) {
     const encoded = encodeURIComponent(file);
-
+    const folder = window.HACKLOGS_CONTENT_FOLDER || 'content/writeups';
     const urls = [
-      `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/content/writeups/${encoded}`,
-      `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/content/writeups/${encoded}`
+      `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${folder}/${encoded}`,
+      `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${folder}/${encoded}`
     ];
 
     let lastError;
@@ -1473,7 +1473,8 @@ footer a,.footer a,.site-footer a,.footlinks a{
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '');
 
-      const canonicalUrl = `https://hacklogs.com/${articleSlug}/`;
+      const prefix = window.HACKLOGS_CONTENT_TYPE === 'CVE' ? '/cve-intelligence/' : '/';
+      const canonicalUrl = `https://hacklogs.com${prefix}${articleSlug}/`;
 
       document.title = `${title} — HackLogs`;
 
@@ -1531,6 +1532,7 @@ footer a,.footer a,.site-footer a,.footlinks a{
 
       titleEl.textContent = title;
       descriptionEl.textContent = descriptionText;
+      if (window.HACKLOGS_CONTENT_TYPE === 'CVE') document.getElementById('article-eyebrow').textContent = 'HackLogs / CVE Intelligence';
 
       categoryEl.textContent = meta.category || 'General';
       dateEl.textContent = meta.date || 'Research notes';
