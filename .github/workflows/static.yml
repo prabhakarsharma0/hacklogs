@@ -271,7 +271,7 @@ jobs:
             window.HACKLOGS_CONTENT_TYPE = "CVE";
           </script>
           """
-              page = page.replace("</head>", inject + "\\n</head>", 1)
+              page = page.replace("</head>", inject + "\n</head>", 1)
               output = Path("cve-intelligence") / slug / "index.html"
               output.parent.mkdir(parents=True, exist_ok=True)
               output.write_text(page, encoding="utf-8")
@@ -280,7 +280,7 @@ jobs:
             <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(cve_file,today)}</lastmod><priority>0.7</priority></url>
           """)
           cve_items.sort(key=lambda x:x.get("date",""),reverse=True)
-          Path("cves.json").write_text(json.dumps(cve_items,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          Path("cves.json").write_text(json.dumps(cve_items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print(f"SUCCESS: Generated CVE archive with {len(cve_items)} reports.")
 
           # Generate an RSS 2.0 feed from the same Markdown writeups used for article pages.
