@@ -24,19 +24,20 @@ collections:
       - { label: "Publish Date", name: "date", widget: "datetime" }
       - { label: "Body", name: "body", widget: "markdown" }
 
-  - name: "cves"
-    label: "CVE Reports"
-    folder: "content/cves"
+  - name: "intelligence"
+    label: "Security Intelligence"
+    folder: "content/intelligence"
     create: true
     slug: "{{slug}}"
     fields:
-      - { label: "CVE ID", name: "cve_id", widget: "string" }
+      - { label: "Report Type", name: "report_type", widget: "select", options: ["CVE Report", "Security Analysis"] }
+      - { label: "CVE ID", name: "cve_id", widget: "string", required: false }
       - { label: "Title", name: "title", widget: "string" }
       - { label: "SEO Description", name: "description", widget: "string" }
-      - { label: "Severity", name: "severity", widget: "select", options: ["Critical", "High", "Medium", "Low"] }
+      - { label: "Severity", name: "severity", widget: "select", options: ["Critical", "High", "Medium", "Low", "Analysis"], required: false }
       - { label: "CVSS Score", name: "cvss", widget: "string", required: false }
-      - { label: "Affected Software / Versions", name: "affected_versions", widget: "string" }
+      - { label: "Affected Software / Versions", name: "affected_versions", widget: "string", required: false }
       - { label: "Publish Date", name: "date", widget: "datetime" }
       - { label: "Exploit Status", name: "exploit_status", widget: "string", required: false }
-      - { label: "Official References", name: "references", widget: "list", field: { label: "URL", name: "url", widget: "string" } }
+      - { label: "Official References", name: "references", widget: "list", required: false, field: { label: "URL", name: "url", widget: "string" } }
       - { label: "Detailed Analysis", name: "body", widget: "markdown" }
