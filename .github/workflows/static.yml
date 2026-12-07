@@ -53,7 +53,8 @@ jobs:
               "privacy-policy.html",
               "terms.html",
               "disclaimer.html",
-              "editorial-policy.html"
+              "editorial-policy.html",
+              "cve-intelligence.html"
           ]
 
           if not WRITEUPS.is_dir():
@@ -239,6 +240,48 @@ jobs:
           """)
 
               print(f"Generated: {canonical}")
+
+          # Build a separate CVE Intelligence collection.
+          CVES = Path("content/cves")
+          CVES.mkdir(parents=True, exist_ok=True)
+          cve_files = sorted(CVES.glob("*.md"))
+          cve_items = []
+          cve_slugs = set()
+          for cve_file in cve_files:
+              slug = make_slug(cve_file.name)
+              if not slug or slug in cve_slugs:
+                  raise SystemExit(f"Invalid or duplicate CVE slug: {slug}")
+              cve_slugs.add(slug)
+              raw = cve_file.read_text(encoding="utf-8")
+              meta = parse_frontmatter(raw)
+              title = meta.get("title") or meta.get("cve_id") or cve_file.stem
+              description = meta.get("description") or "CVE analysis and mitigation guidance from HackLogs."
+              url = f"{BASE}/cve-intelligence/{slug}/"
+              page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(title)} — CVE Intelligence | HackLogs</title>", 1)
+              page = page.replace('<meta name="description" content="Practical security research and bug bounty writeups.">', f'<meta name="description" content="{html.escape(description, quote=True)}">', 1)
+              inject = f"""
+          <link rel="canonical" href="{url}">
+          <meta property="og:type" content="article">
+          <meta property="og:title" content="{html.escape(title, quote=True)}">
+          <meta property="og:description" content="{html.escape(description, quote=True)}">
+          <meta property="og:url" content="{url}">
+          <script>
+            window.HACKLOGS_WRITEUP_FILE = {json.dumps(cve_file.name)};
+            window.HACKLOGS_CONTENT_FOLDER = "content/cves";
+            window.HACKLOGS_CONTENT_TYPE = "CVE";
+          </script>
+          """
+              page = page.replace("</head>", inject + "\\n</head>", 1)
+              output = Path("cve-intelligence") / slug / "index.html"
+              output.parent.mkdir(parents=True, exist_ok=True)
+              output.write_text(page, encoding="utf-8")
+              cve_items.append({"id":meta.get("cve_id",cve_file.stem),"title":title,"description":description,"severity":meta.get("severity","Unrated"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/cve-intelligence/"+slug+"/"})
+              sitemap_urls.append(f"""
+            <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(cve_file,today)}</lastmod><priority>0.7</priority></url>
+          """)
+          cve_items.sort(key=lambda x:x.get("date",""),reverse=True)
+          Path("cves.json").write_text(json.dumps(cve_items,ensure_ascii=False,indent=2)+"\\n",encoding="utf-8")
+          print(f"SUCCESS: Generated CVE archive with {len(cve_items)} reports.")
 
           # Generate an RSS 2.0 feed from the same Markdown writeups used for article pages.
           import xml.etree.ElementTree as ET
