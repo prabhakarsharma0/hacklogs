@@ -230,6 +230,10 @@ Do not publish email addresses, approval codes, session cookies, personal data o
 
 This is a minimal in-memory teaching example. It does not implement production-grade identity, email delivery, code expiry, rate limiting, replay protection, transaction handling, or audit logging. The confirmation-code branch illustrates the need for target-side approval; it should not be copied into production as-is. A real implementation needs securely generated, short-lived, single-use approval bound to the exact merge request and both accounts.
 
+## Related HackLogs Research
+
+Authorization bugs can also appear when different application layers interpret the same request differently. See [Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters](https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/) for a practical example involving duplicate parameters and inconsistent checks.
+
 ## The pattern to remember
 
 Any feature that moves something, data, a role, a subscription, between two accounts should make you ask one question: **did both sides actually agree, or did the form just trust an email address?** Invites, merges, "transfer ownership" buttons, even "add a family member to your plan" flows all share this same quiet assumption, and it's rarely tested.
