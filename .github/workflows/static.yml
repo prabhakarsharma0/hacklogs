@@ -54,6 +54,7 @@ jobs:
               "terms.html",
               "disclaimer.html",
               "editorial-policy.html",
+              "security-intelligence.html",
               "cve-intelligence.html"
           ]
 
@@ -241,23 +242,23 @@ jobs:
 
               print(f"Generated: {canonical}")
 
-          # Build a separate CVE Intelligence collection.
-          CVES = Path("content/cves")
-          CVES.mkdir(parents=True, exist_ok=True)
-          cve_files = sorted(CVES.glob("*.md"))
-          cve_items = []
-          cve_slugs = set()
-          for cve_file in cve_files:
-              slug = make_slug(cve_file.name)
-              if not slug or slug in cve_slugs:
-                  raise SystemExit(f"Invalid or duplicate CVE slug: {slug}")
-              cve_slugs.add(slug)
-              raw = cve_file.read_text(encoding="utf-8")
+          # Build a separate Security Intelligence collection.
+          INTELLIGENCE = Path("content/intelligence")
+          INTELLIGENCE.mkdir(parents=True, exist_ok=True)
+          intelligence_files = sorted(INTELLIGENCE.glob("*.md"))
+          intelligence_items = []
+          intelligence_slugs = set()
+          for report_file in intelligence_files:
+              slug = make_slug(report_file.name)
+              if not slug or slug in intelligence_slugs:
+                  raise SystemExit(f"Invalid or duplicate intelligence slug: {slug}")
+              intelligence_slugs.add(slug)
+              raw = report_file.read_text(encoding="utf-8")
               meta = parse_frontmatter(raw)
-              title = meta.get("title") or meta.get("cve_id") or cve_file.stem
-              description = meta.get("description") or "CVE analysis and mitigation guidance from HackLogs."
-              url = f"{BASE}/cve-intelligence/{slug}/"
-              page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(title)} — CVE Intelligence | HackLogs</title>", 1)
+              title = meta.get("title") or meta.get("cve_id") or report_file.stem
+              description = meta.get("description") or "Security intelligence and technical analysis from HackLogs."
+              url = f"{BASE}/security-intelligence/{slug}/"
+              page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(title)} — Security Intelligence | HackLogs</title>", 1)
               page = page.replace('<meta name="description" content="Practical security research and bug bounty writeups.">', f'<meta name="description" content="{html.escape(description, quote=True)}">', 1)
               inject = f"""
           <link rel="canonical" href="{url}">
@@ -266,22 +267,40 @@ jobs:
           <meta property="og:description" content="{html.escape(description, quote=True)}">
           <meta property="og:url" content="{url}">
           <script>
-            window.HACKLOGS_WRITEUP_FILE = {json.dumps(cve_file.name)};
-            window.HACKLOGS_CONTENT_FOLDER = "content/cves";
-            window.HACKLOGS_CONTENT_TYPE = "CVE";
+            window.HACKLOGS_WRITEUP_FILE = {json.dumps(report_file.name)};
+            window.HACKLOGS_CONTENT_FOLDER = "content/intelligence";
+            window.HACKLOGS_CONTENT_TYPE = "Security Intelligence";
           </script>
           """
               page = page.replace("</head>", inject + "\n</head>", 1)
-              output = Path("cve-intelligence") / slug / "index.html"
+              output = Path("security-intelligence") / slug / "index.html"
               output.parent.mkdir(parents=True, exist_ok=True)
               output.write_text(page, encoding="utf-8")
-              cve_items.append({"id":meta.get("cve_id",cve_file.stem),"title":title,"description":description,"severity":meta.get("severity","Unrated"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/cve-intelligence/"+slug+"/"})
+              intelligence_items.append({"id":meta.get("cve_id",meta.get("report_type","Security Analysis")),"title":title,"description":description,"severity":meta.get("severity","Analysis"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/security-intelligence/"+slug+"/"})
               sitemap_urls.append(f"""
-            <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(cve_file,today)}</lastmod><priority>0.7</priority></url>
+            <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(report_file,today)}</lastmod><priority>0.7</priority></url>
           """)
-          cve_items.sort(key=lambda x:x.get("date",""),reverse=True)
-          Path("cves.json").write_text(json.dumps(cve_items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print(f"SUCCESS: Generated CVE archive with {len(cve_items)} reports.")
+          intelligence_items.sort(key=lambda x:x.get("date",""),reverse=True)
+          Path("intelligence.json").write_text(json.dumps(intelligence_items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+          print(f"SUCCESS: Generated Security Intelligence archive with {len(intelligence_items)} reports.")
+
+          # Keep the old public article URLs working after the move.
+          for old_slug in ["cve-2026-1357-unauthenticated-arbitrary-file-upload-remote-code-execution", "the-day-the-internet-thought-rsa-2048-was-broken-and-what-actually-happened"]:
+              redirect = Path(old_slug) / "index.html"
+              redirect.parent.mkdir(parents=True, exist_ok=True)
+              destination = f"/security-intelligence/{old_slug}/"
+              redirect.write_text(
+                  '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+                  '<meta name="robots" content="noindex">'
+                  f'<link rel="canonical" href="{BASE}{destination}">'
+                  f'<meta http-equiv="refresh" content="0;url={destination}">'
+                  f'<title>Article moved — HackLogs</title></head><body>'
+                  f'<p>This article has moved. <a href="{destination}">Continue to the updated article</a>.</p>'
+                  f'<script>location.replace({json.dumps(destination)});</script>'
+                  '</body></html>',
+                  encoding="utf-8"
+              )
+              print(f"Preserved old URL with redirect: /{old_slug}/")
 
           # Generate an RSS 2.0 feed from the same Markdown writeups used for article pages.
           import xml.etree.ElementTree as ET
