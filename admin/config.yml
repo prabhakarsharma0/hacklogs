@@ -23,3 +23,20 @@ collections:
       - { label: "Difficulty", name: "difficulty", widget: "select", options: ["Easy", "Medium", "Hard"] }
       - { label: "Publish Date", name: "date", widget: "datetime" }
       - { label: "Body", name: "body", widget: "markdown" }
+
+  - name: "cves"
+    label: "CVE Reports"
+    folder: "content/cves"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "CVE ID", name: "cve_id", widget: "string" }
+      - { label: "Title", name: "title", widget: "string" }
+      - { label: "SEO Description", name: "description", widget: "string" }
+      - { label: "Severity", name: "severity", widget: "select", options: ["Critical", "High", "Medium", "Low"] }
+      - { label: "CVSS Score", name: "cvss", widget: "string", required: false }
+      - { label: "Affected Software / Versions", name: "affected_versions", widget: "string" }
+      - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Exploit Status", name: "exploit_status", widget: "string", required: false }
+      - { label: "Official References", name: "references", widget: "list", field: { label: "URL", name: "url", widget: "string" } }
+      - { label: "Detailed Analysis", name: "body", widget: "markdown" }
