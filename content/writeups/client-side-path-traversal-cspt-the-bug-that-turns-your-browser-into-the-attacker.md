@@ -1,6 +1,5 @@
 ---
-title: "Client-Side Path Traversal (CSPT): The Bug That Turns Your Browser Into
-  the Attacker"
+title: Client-Side Path Traversal (CSPT)
 description: Learn how Client-Side Path Traversal (CSPT) can hijack fetch()
   calls, bypass authorization, and delete user data. A hands-on lab with
   Node.js, the exact exploit, and the fix.
