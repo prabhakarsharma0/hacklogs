@@ -1379,14 +1379,32 @@ footer a,.footer a,.site-footer a,.footlinks a{
     let markdown = text;
 
     if (match) {
+      let currentKey = null;
+
       match[1].split(/\r?\n/).forEach(line => {
-        const item = line.match(
-          /^([A-Za-z0-9_-]+):\s*(.*?)\s*$/
-        );
+        const item = line.match(/^([A-Za-z0-9_-]+):\s*(.*?)\s*$/);
 
         if (item) {
-          meta[item[1].toLowerCase()] =
-            item[2].replace(/^['"]|['"]$/g, '');
+          currentKey = item[1].toLowerCase();
+          meta[currentKey] = item[2].trim();
+          return;
+        }
+
+        // YAML folded/block values may continue on indented lines.
+        if (currentKey && /^\s+\S/.test(line)) {
+          meta[currentKey] += ' ' + line.trim();
+        }
+      });
+
+      // Remove matching YAML quotes and normalize folded whitespace.
+      Object.keys(meta).forEach(key => {
+        if (typeof meta[key] !== 'string') return;
+        meta[key] = meta[key].trim().replace(/\s+/g, ' ');
+        if (
+          (meta[key].startsWith('"') && meta[key].endsWith('"')) ||
+          (meta[key].startsWith("'") && meta[key].endsWith("'"))
+        ) {
+          meta[key] = meta[key].slice(1, -1);
         }
       });
 
@@ -1501,7 +1519,7 @@ footer a,.footer a,.site-footer a,.footlinks a{
         .replace(/\.md$/i, '')
         .replace(/[-_]/g, ' ');
 
-      const title = meta.title || fallbackTitle;
+      const title = (meta.title || fallbackTitle).replace(/\\s+/g, ' ').trim();
 
       const articleSlug = file
         .replace(/\.md$/i, '')
@@ -1555,7 +1573,7 @@ footer a,.footer a,.site-footer a,.footlinks a{
       setOpenGraph('og:type', 'article');
       setOpenGraph('og:title', document.title);
       setOpenGraph('og:description', descriptionText);
-      setOpenGraph('og:url', canonicalUrl);
+      setOpenGraph('og:url', canonicalUrl);\n      setOpenGraph('og:site_name', 'HackLogs');\n\n      function setTwitter(name, value) {\n        let element = document.querySelector(`meta[name=\"${name}\"]`);\n        if (!element) {\n          element = document.createElement('meta');\n          element.name = name;\n          document.head.appendChild(element);\n        }\n        element.content = value;\n      }\n      setTwitter('twitter:card', 'summary');\n      setTwitter('twitter:title', document.title);\n      setTwitter('twitter:description', descriptionText);
 
       // Convert old query URLs into clean URLs.
       if (params.has('file')) {
