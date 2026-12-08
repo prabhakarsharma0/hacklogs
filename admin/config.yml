@@ -16,8 +16,8 @@ collections:
     create: true
     slug: "{{slug}}"
     fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "SEO Description", name: "description", widget: "string", required: false }
+      - { label: "Title", name: "title", widget: "string", hint: "Keep the main title clear and concise. Long titles will wrap on the article page." }
+      - { label: "SEO Description", name: "description", widget: "string", required: false, hint: "Write one complete sentence (about 140–160 characters). Do not add the label 'SEO Description:'." }
       - { label: "Focus Keyword", name: "focus_keyword", widget: "string", required: false }
       - { label: "Category", name: "category", widget: "select", options: ["Web Security", "Cloud Security", "Binary Exploitation", "Mobile Security"] }
       - { label: "Difficulty", name: "difficulty", widget: "select", options: ["Easy", "Medium", "Hard"] }
