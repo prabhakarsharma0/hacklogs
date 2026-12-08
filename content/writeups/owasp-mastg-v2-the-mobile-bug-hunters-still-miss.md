@@ -1,8 +1,6 @@
 ---
 title: "OWASP MASTG v2: The Mobile Bug Hunters Still Miss"
-description: "SEO Description: OWASP just rebuilt mobile security testing from
-  scratch. Here is how MASTG v2 helps you find real bugs that scanners and old
-  checklists completely miss."
+description: "Explore OWASP MASTG v2, its mobile security tests and demos, and how to validate Android app weaknesses with reproducible evidence."
 focus_keyword: OWASP MASTG v2
 category: Mobile Security
 difficulty: Medium
