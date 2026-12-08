@@ -1544,9 +1544,12 @@ footer a,.footer a,.site-footer a,.footlinks a{
       canonicalLink.href = canonicalUrl;
 
       // Dynamic description
-      const descriptionText =
-        meta.description ||
-        'Practical security research and testing notes.';
+      const descriptionText = (
+        meta.description || 'Practical security research and testing notes.'
+      )
+        .replace(/^SEO Description:\s*/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
 
       const descriptionMeta =
         document.querySelector('meta[name="description"]');
@@ -1573,7 +1576,21 @@ footer a,.footer a,.site-footer a,.footlinks a{
       setOpenGraph('og:type', 'article');
       setOpenGraph('og:title', document.title);
       setOpenGraph('og:description', descriptionText);
-      setOpenGraph('og:url', canonicalUrl);\n      setOpenGraph('og:site_name', 'HackLogs');\n\n      function setTwitter(name, value) {\n        let element = document.querySelector(`meta[name=\"${name}\"]`);\n        if (!element) {\n          element = document.createElement('meta');\n          element.name = name;\n          document.head.appendChild(element);\n        }\n        element.content = value;\n      }\n      setTwitter('twitter:card', 'summary');\n      setTwitter('twitter:title', document.title);\n      setTwitter('twitter:description', descriptionText);
+      setOpenGraph('og:url', canonicalUrl);
+      setOpenGraph('og:site_name', 'HackLogs');
+
+      function setTwitter(name, value) {
+        let element = document.querySelector(`meta[name="${name}"]`);
+        if (!element) {
+          element = document.createElement('meta');
+          element.name = name;
+          document.head.appendChild(element);
+        }
+        element.content = value;
+      }
+      setTwitter('twitter:card', 'summary');
+      setTwitter('twitter:title', document.title);
+      setTwitter('twitter:description', descriptionText);
 
       // Convert old query URLs into clean URLs.
       if (params.has('file')) {
