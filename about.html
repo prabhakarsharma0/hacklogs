@@ -938,7 +938,7 @@ html[data-theme="dark"] .brand .mark{border-color:#f6f2fa!important}
  var saved="light";try{saved=localStorage.getItem(key)||"light"}catch(e){}
  apply(saved==="dark"?"dark":"light");
  function mount(){
-  var nav=document.querySelector(".navlinks")||document.querySelector(".nav")||document.querySelector("nav")||document.querySelector("header");
+  var nav=document.querySelector("header .nav")||document.querySelector(".nav")||document.querySelector(".navlinks")||document.querySelector("header");
   if(!nav)return;
   var b=document.querySelector(".theme-toggle");
   if(!b){b=document.createElement("button");b.type="button";b.className="theme-toggle";b.setAttribute("aria-label","Toggle dark mode");b.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";apply(next);try{localStorage.setItem(key,next)}catch(e){}});nav.appendChild(b);}
