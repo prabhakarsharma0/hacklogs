@@ -138,10 +138,7 @@ body.motion-ready .report{animation:none!important}
  .motion-ready .hero-art .core{animation:heroSignal 2.8s ease-in-out infinite alternate,corePulse 4s ease-in-out infinite alternate!important}
  .motion-ready .report.motion-in{animation:cardEnter .55s ease-out both!important}
 }
-@media(prefers-reduced-motion:reduce){
- .motion-ready .hero-art .core,.motion-ready .hero-art .orbital:before,.motion-ready .hero-art .orbit,.motion-ready .ticker:after,.feature-visual:after,.motion-ready .report-art:before{animation:none!important}
- .motion-ready .reveal.motion-in,.motion-ready .step.motion-in,.motion-ready .report.motion-in{animation:none!important}
-}
+/* Keep requested motion active; content remains readable without JS. */
 
 </style>
 </head>
