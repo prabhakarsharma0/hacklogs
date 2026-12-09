@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1014">
+<title>The Dotless “i” That Stole Accounts — HackLogs</title>
+<meta name="description" content="A practical investigation into Unicode normalization account takeover and identity mismatches in authentication flows.">
+<style>
+:root{color-scheme:dark;--bg:#0b0e0b;--surface:#111611;--surface-2:#171e16;--ink:#f0f1e9;--copy:#c0c5b7;--muted:#899181;--line:rgba(220,232,203,.13);--lime:#c7f36b;--lime-dim:rgba(199,243,107,.1);--red:#ff786e;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;--serif:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{margin:0;background:radial-gradient(ellipse at 72% 0%,rgba(132,164,76,.12),transparent 34rem),var(--bg);color:var(--ink);font:15px/1.75 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.progress{position:fixed;z-index:80;inset:0 auto auto 0;width:0;height:3px;background:var(--lime);box-shadow:0 0 18px rgba(199,243,107,.45)}
+.site-header{position:sticky;top:0;z-index:50;background:rgba(11,14,11,.9);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.nav{width:min(1240px,calc(100% - 48px));min-height:70px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;font-weight:850;letter-spacing:-.045em;font-size:16px}
+.brand-mark{width:34px;height:34px;display:grid;place-items:center;border:1px solid rgba(199,243,107,.5);color:var(--lime);font:11px var(--mono);background:var(--lime-dim)}
+.nav-links{display:flex;align-items:center;gap:25px}
+.nav-links a{font:11px var(--mono);color:var(--muted);text-decoration:none;transition:color .2s}
+.nav-links a:hover,.nav-links a.current{color:var(--lime)}
+.nav-back{display:flex;align-items:center;gap:8px;color:var(--muted);font:11px var(--mono);text-decoration:none}
+.nav-back:hover{color:var(--lime)}
+.page{width:min(1240px,calc(100% - 48px));margin:0 auto}
+.breadcrumb{padding:27px 0 22px;color:var(--muted);font:10px var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.breadcrumb a{color:var(--muted);text-decoration:none}
+.breadcrumb a:hover{color:var(--lime)}
+.breadcrumb span{padding:0 9px;color:#52604a}
+.article-hero{position:relative;padding:26px 0 38px;border-bottom:1px solid var(--line)}
+.article-hero:before{content:"FIELD NOTE / 009";position:absolute;right:0;top:30px;color:#5e6854;font:10px var(--mono);letter-spacing:.13em}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--lime);font:10px var(--mono);letter-spacing:.15em;text-transform:uppercase}
+.eyebrow:before{content:"";width:23px;height:1px;background:var(--lime)}
+h1{max-width:950px;margin:24px 0 18px;font:400 clamp(42px,6.6vw,82px)/.99 var(--serif);letter-spacing:-.055em;text-wrap:balance}
+h1 em{color:var(--lime);font-style:normal}
+.dek{max-width:760px;margin:0;color:#aeb5a3;font-size:clamp(15px,1.5vw,18px);line-height:1.8}
+.hero-bottom{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:34px}
+.meta{display:flex;align-items:center;flex-wrap:wrap;gap:12px 18px;color:var(--muted);font:10px var(--mono);text-transform:uppercase;letter-spacing:.06em}
+.meta .category{color:var(--lime)}
+.meta .dot{color:#52604a}
+.hero-actions{display:flex;gap:9px;align-items:center}
+.action{min-height:39px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--line);background:transparent;color:var(--copy);font:10px var(--mono);text-transform:uppercase;letter-spacing:.07em;cursor:pointer;transition:border-color .2s,background .2s,color .2s}
+.action:hover{border-color:var(--lime);color:var(--lime);background:var(--lime-dim)}
+.action.primary{border-color:var(--lime);background:var(--lime);color:#10150b;font-weight:800}
+.action.primary:hover{background:#d7ff8b}
+.reading-layout{display:grid;grid-template-columns:minmax(0,760px) 250px;justify-content:space-between;gap:70px;padding:52px 0 100px}
+.article{min-width:0;color:var(--copy);font-size:16px;line-height:1.95}
+.article .lead{font-size:19px;line-height:1.85;color:#e0e3d8}
+.article h2{margin:58px 0 17px;color:var(--ink);font:400 clamp(29px,3.4vw,39px)/1.15 var(--serif);letter-spacing:-.035em;scroll-margin-top:105px}
+.article h3{margin:34px 0 12px;color:#e8ebdf;font-size:19px;line-height:1.35;letter-spacing:-.02em;scroll-margin-top:105px}
+.article p{margin:19px 0}
+.article strong{color:var(--ink);font-weight:650}
+.article a{color:var(--lime);text-decoration-color:rgba(199,243,107,.45);text-underline-offset:4px}
+.article ul,.article ol{padding-left:24px;margin:18px 0}
+.article li{padding-left:5px;margin:9px 0}
+.article li::marker{color:var(--lime)}
+.article blockquote{margin:30px 0;padding:19px 23px;border-left:2px solid var(--lime);background:linear-gradient(90deg,var(--lime-dim),transparent);color:#dce3d0}
+.article blockquote p{margin:0}
+.code-card{margin:27px 0;border:1px solid var(--line);background:#080b08;overflow:hidden}
+.code-head{display:flex;justify-content:space-between;align-items:center;padding:10px 15px;border-bottom:1px solid var(--line);color:var(--muted);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.code-head b{color:var(--lime);font-weight:500}
+.code-card pre{margin:0;padding:20px;overflow:auto;color:#d9e1ce;font:12px/1.8 var(--mono);tab-size:2}
+.code-card code{font:inherit}
+.code-card .comment{color:#829078}
+.code-card .key{color:var(--lime)}
+.inline-note{display:grid;grid-template-columns:35px 1fr;gap:14px;margin:30px 0;padding:19px;border:1px solid var(--line);background:var(--surface)}
+.note-icon{width:32px;height:32px;display:grid;place-items:center;background:var(--lime-dim);color:var(--lime);font:12px var(--mono)}
+.inline-note strong{display:block;margin-bottom:4px;font-size:13px}
+.inline-note p{margin:0;color:var(--muted);font-size:13px;line-height:1.7}
+.article hr{margin:45px 0;border:0;border-top:1px solid var(--line)}
+.takeaway{margin-top:45px;padding:25px;border:1px solid rgba(199,243,107,.3);background:linear-gradient(135deg,rgba(199,243,107,.09),rgba(199,243,107,.015))}
+.takeaway-label{color:var(--lime);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.takeaway p{margin:12px 0 0;color:#e1e7d7;font:22px/1.5 var(--serif)}
+.responsible{margin-top:35px;padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+.sidebar{position:relative}
+.sidebar-inner{position:sticky;top:105px}
+.side-label{margin:0 0 15px;color:var(--muted);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.toc{padding:19px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.toc a{display:block;padding:8px 11px;border-left:1px solid transparent;color:#909989;text-decoration:none;font-size:11px;line-height:1.5;transition:color .2s,border-color .2s,background .2s}
+.toc a:hover,.toc a.active{border-left-color:var(--lime);background:linear-gradient(90deg,var(--lime-dim),transparent);color:var(--lime)}
+.toc a.sub{padding-left:24px}
+.sidebar-card{margin-top:27px;padding:17px;border:1px solid var(--line);background:var(--surface)}
+.sidebar-card .side-label{margin-bottom:12px}
+.sidebar-card p{margin:0;color:var(--copy);font-size:12px;line-height:1.7}
+.sidebar-card .reading-time{display:block;margin-top:9px;color:var(--lime);font:11px var(--mono)}
+.related{padding:40px 0 75px;border-top:1px solid var(--line)}
+.section-top{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:22px}
+.section-kicker{color:var(--lime);font:10px var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.section-title{margin:9px 0 0;font:400 clamp(27px,3vw,38px)/1.1 var(--serif);letter-spacing:-.035em}
+.related-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.related-card{position:relative;min-height:165px;padding:20px;border:1px solid var(--line);background:var(--surface);text-decoration:none;transition:border-color .2s,transform .2s}
+.related-card:hover{border-color:rgba(199,243,107,.55);transform:translateY(-3px)}
+.related-meta{color:var(--lime);font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.related-card h3{max-width:420px;margin:15px 0 25px;color:var(--ink);font:400 23px/1.2 var(--serif)}
+.related-arrow{position:absolute;right:20px;bottom:18px;color:var(--lime);font:17px var(--mono)}
+.site-footer{border-top:1px solid var(--line);background:#080b08}
+.footer-inner{width:min(1240px,calc(100% - 48px));margin:auto;padding:24px 0;display:flex;justify-content:space-between;gap:18px;color:var(--muted);font:10px var(--mono)}
+.footer-links{display:flex;flex-wrap:wrap;gap:16px}
+.footer-links a{color:var(--muted);text-decoration:none}
+.footer-links a:hover{color:var(--lime)}
+.mobile-toc{display:none}
+@media(max-width:980px){.reading-layout{grid-template-columns:minmax(0,1fr) 215px;gap:35px}.page,.nav,.footer-inner{width:calc(100% - 40px)}}
+@media(max-width:760px){.reading-layout{display:flex;flex-direction:column;gap:25px;padding-top:30px}.sidebar{order:-1}.sidebar-inner{position:static}.toc{display:none}.mobile-toc{display:block;border:1px solid var(--line);background:var(--surface)}.mobile-toc summary{padding:13px 15px;color:var(--lime);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;list-style:none}.mobile-toc summary::-webkit-details-marker{display:none}.mobile-toc summary:after{content:"+";float:right;color:var(--muted)}.mobile-toc[open] summary:after{content:"−"}.mobile-toc .toc{display:block;border:0;padding:5px 13px 13px}.mobile-toc .toc a{font-size:12px}.sidebar-card{display:none}.article-hero:before{display:none}.hero-bottom{align-items:flex-start;flex-direction:column}.hero-actions{width:100%}.hero-actions .action{flex:1}.article{font-size:15px}.article .lead{font-size:17px}.article h2{margin-top:45px}.related-grid{grid-template-columns:1fr}.nav-links{gap:14px}.nav-links a{font-size:10px}}
+@media(max-width:520px){.page,.nav,.footer-inner{width:calc(100% - 32px)}.nav{min-height:62px}.nav-links a:nth-child(2){display:none}.breadcrumb{padding-top:21px}.article-hero{padding-top:18px}.article-hero h1{font-size:clamp(39px,11vw,54px)}.meta{gap:8px 11px}.hero-actions{display:grid;grid-template-columns:1fr 1fr}.action{padding:0 9px;font-size:9px}.reading-layout{padding-bottom:65px}.article h2{font-size:30px}.article p,.article li{overflow-wrap:anywhere}.code-card pre{font-size:11px;padding:15px}.footer-inner{flex-direction:column}.takeaway{padding:19px}.takeaway p{font-size:20px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* HACKLOGS FINAL VISUAL SYSTEM — shared page treatment */
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel-2:#19262E;--surface:#121B21;--surface-2:#19262E;--ink:#EDF5F5;--text:#EDF5F5;--fg:#EDF5F5;--copy:#C2D0D3;--muted:#A2B3BA;--quiet:#81949B;--line:#293A43;--acid:#C8FF62;--lime:#C8FF62;--gold:#C8FF62;--violet:#C8FF62;--cyan:#A9F0D1;--mint:#A9F0D1;--red:#FF9B54;--accent:#C8FF62;--link:#C8FF62;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html{background:#0B1014!important;scroll-behavior:smooth}
+body{background:#0B1014!important;color:#EDF5F5!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+header,.header,.site-header,.site-nav{background:rgba(11,16,20,.96)!important;border-color:#293A43!important;color:#EDF5F5!important;backdrop-filter:blur(14px)}
+.brand,.brand span,.site-brand,.site-brand span{color:#EDF5F5!important}
+.mark,.brand-mark,.site-mark{border-color:#C8FF62!important;color:#C8FF62!important;background:#121B21!important;box-shadow:0 0 22px #C8FF6212!important}
+.navlinks a,.nav-links a,.site-links a,.nav a{color:#B8C8CC!important}
+.navlinks a:hover,.nav-links a:hover,.site-links a:hover,.nav a:hover{color:#C8FF62!important}
+main,.page{color:#EDF5F5!important}
+main>article,main article,.policy-content,.content,.article{color:#D2DEDF!important}
+h1,h2,h3,h4,.section-title{color:#EDF5F5!important}
+h1 em,h2 em,.eyebrow,.kicker,.section-kicker,.updated{color:#C8FF62!important}
+p,li,dd,dt{color:#B8C8CC}
+a{color:#C8FF62}
+hr{border-color:#293A43!important}
+.card,.panel,.article-card,.related-card,.contact-card,.info-card,.content-card,.sidebar-card,.code-card,.takeaway,.responsible,.contact-link,.post-card,.featured-card{background:#121B21!important;border-color:#293A43!important;color:#EDF5F5!important;box-shadow:none!important}
+blockquote{background:#19262E!important;border-left-color:#C8FF62!important;color:#D2DEDF!important}
+pre,.code-block,.code-card pre{background:#080E12!important;border-color:#293A43!important;color:#D8E4E5!important}
+button,.btn,.button,.action,.share-button,.page-btn{border-color:#526342!important}
+button.primary,.btn-primary,.button.primary,.action.primary,.primary{background:#C8FF62!important;color:#0B1014!important;border-color:#C8FF62!important}
+footer,.footer,.site-footer{background:#0B1014!important;border-color:#293A43!important;color:#A2B3BA!important}
+footer a,.footer a,.site-footer a{color:#C8FF62!important}
+input,textarea,select{background:#121B21!important;color:#EDF5F5!important;border-color:#40535B!important}
+::selection{background:#C8FF62;color:#0B1014}
+@media(max-width:760px){header .nav,.header .nav,.site-header .nav{gap:12px}main>article,main article,.policy-content{width:min(100% - 32px,860px)!important;margin-inline:auto!important}h1{overflow-wrap:anywhere}}
+
+/* Final override for legacy theme fragments */
+html[data-theme="dark"] .article blockquote,html[data-theme="dark"] blockquote{background:#19262E!important;color:#D2DEDF!important;border-left-color:#C8FF62!important}
+html[data-theme="dark"] .article th{background:#19262E!important;color:#C8FF62!important}
+html[data-theme="dark"] .footer,html[data-theme="dark"] footer{background:#0B1014!important;color:#A2B3BA!important;border-color:#293A43!important}
+html[data-theme="dark"] .footer a,html[data-theme="dark"] footer a{color:#C8FF62!important}
+html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!important}
+</style>
+</head>
+<body>
+<div class="progress" id="progress"></div>
+<header class="site-header">
+  <nav class="nav" aria-label="Main navigation">
+    <a class="brand" href="softswiss-style-preview.html"><span class="brand-mark">HL</span><span>HackLogs</span></a>
+    <div class="nav-links"><a href="https://hacklogs.com/#writeups" class="current">RESEARCH</a><a href="security-intelligence.html">INTELLIGENCE</a><a href="about.html">ABOUT</a></div>
+    <a class="nav-back" href="softswiss-style-preview.html">← BACK TO DESK</a>
+  </nav>
+</header>
+<main class="page">
+  <div class="breadcrumb"><a href="softswiss-style-preview.html">HACKLOGS</a><span>/</span><a href="https://hacklogs.com/#writeups">RESEARCH ARCHIVE</a><span>/</span>WEB SECURITY</div>
+  <section class="article-hero">
+    <div class="eyebrow">Investigation / Web Security</div>
+    <h1>The Dotless “i” That <em>Stole Accounts</em></h1>
+    <p class="dek">Unicode normalization can make two different email strings resolve to the same identity. Here’s how that mismatch can break authentication and account recovery.</p>
+    <div class="hero-bottom">
+      <div class="meta"><span class="category">WEB SECURITY</span><span class="dot">/</span><span>MEDIUM</span><span class="dot">/</span><span>09 DEC 2026</span><span class="dot">/</span><span>8 MIN READ</span></div>
+      <div class="hero-actions"><button class="action primary" id="share">↗ <span id="shareText">Share research</span></button><button class="action" id="copy">▣ Copy link</button></div>
+    </div>
+  </section>
+
+  <div class="reading-layout">
+    <article class="article" id="article">
+      <p class="lead">If a website uses email for registration, password reset, or login, it needs to be consistent about how it compares and delivers email addresses. Unicode makes that harder than it first appears.</p>
+      <p>Computers process strings as bytes. People recognize characters by how they look. Unicode contains characters that can appear similar while having different code points — and authentication systems can handle those differences inconsistently.</p>
+      <h2 id="the-mismatch">01 / The identity mismatch</h2>
+      <p>Consider three characters that may look similar in some fonts:</p>
+      <ul><li>Latin small letter i — <code>U+0069</code></li><li>Latin small letter dotless i — <code>U+0131</code></li><li>Cyrillic small letter і — <code>U+0456</code></li></ul>
+      <p>They are not the same character. A system that applies normalization or uses a database collation for lookup may compare values differently from the component that sends a verification or password-reset message.</p>
+      <blockquote><p>The security issue is not “Unicode is dangerous.” It is a disagreement between identity comparison and the destination used for a security-sensitive message.</p></blockquote>
+      <h2 id="real-world-patterns">02 / Real-world patterns</h2>
+      <h3 id="authentication-lookups">Authentication lookups</h3>
+      <p>The published research examines cases where an authentication platform handles an email lookup differently from the submitted value. If account identity is resolved using one representation but a later step trusts another, the application can associate an action with the wrong account.</p>
+      <h3 id="password-recovery">Password recovery</h3>
+      <p>A related pattern can occur when one lookup is exact while a fallback comparison is case-insensitive. The application may find a record through the fallback path even though the submitted address is not the canonical address stored for that account.</p>
+      <div class="code-card"><div class="code-head"><span>Illustrative pattern</span><b>LOOKUP ≠ DELIVERY</b></div><pre><code><span class="comment"># Risky: resolve one identity, deliver to untrusted input</span>
+user = find_user(submitted_email)
+send_reset_link(to=submitted_email)
+
+<span class="comment"># Safer: deliver to the verified canonical address</span>
+user = find_user(submitted_email)
+if user:
+    send_reset_link(to=user.email)</code></pre></div>
+      <p>This is an illustrative pattern, not a drop-in implementation. The correct comparison and canonicalization rules depend on the identity system and the email-address policy it supports.</p>
+      <h2 id="testing-method">03 / How to investigate it</h2>
+      <p>For an authorized test, examine the full identity lifecycle rather than testing only the registration form.</p>
+      <ol><li><strong>Map registration.</strong> Determine what input is accepted and what value is stored as the account’s canonical identifier.</li><li><strong>Compare representations.</strong> Check case handling, Unicode normalization, and database collation behavior using controlled test accounts.</li><li><strong>Trace recovery.</strong> Follow the password-reset flow and verify which stored address receives the message.</li><li><strong>Check consistency.</strong> Confirm that lookup, verification, account linking, and message delivery all refer to the same verified identity.</li></ol>
+      <div class="inline-note"><span class="note-icon">!</span><div><strong>Testing boundary</strong><p>Use accounts you control and systems where you have explicit authorization. Never attempt password resets against another person’s account.</p></div></div>
+      <h2 id="why-it-matters">04 / Why it matters</h2>
+      <p>Identity handling is often spread across registration, login, recovery, invitations, and account linking. A mismatch in just one path can undermine assumptions made by the others.</p>
+      <ul><li><strong>Account integrity:</strong> two components may disagree about which account an identifier represents.</li><li><strong>Recovery safety:</strong> a reset message must go to the verified address associated with the account.</li><li><strong>Manual testing:</strong> unusual character and comparison behavior may not be covered by routine scanner checks.</li></ul>
+      <h2 id="defensive-fixes">05 / Defensive fixes</h2>
+      <h3>Use one canonical identity</h3>
+      <p>Define a documented canonicalization policy and apply it consistently before storing, comparing, and using identifiers. Do not silently broaden identity matching in security-sensitive flows.</p>
+      <h3>Deliver to the verified record</h3>
+      <p>For password resets and verification messages, use the address already verified and stored on the resolved account — not an arbitrary address supplied with the current request.</p>
+      <h3>Test every identity flow</h3>
+      <p>Include registration, login, password recovery, email changes, and invitations in regression tests. Make sure database collation and application-level comparisons follow the same policy.</p>
+      <div class="takeaway"><div class="takeaway-label">Investigator’s takeaway</div><p>When an application compares one identity but acts on another, the boundary between the two is where the investigation should begin.</p></div>
+      <div class="responsible"><strong>Responsible testing:</strong> Follow the program’s scope and rules. Do not test systems without authorization. Remove sensitive information before publishing.</div>
+    </article>
+
+    <aside class="sidebar">
+      <div class="sidebar-inner">
+        <p class="side-label">In this investigation</p>
+        <nav class="toc" id="toc">
+          <a href="#the-mismatch">01 / The identity mismatch</a>
+          <a href="#real-world-patterns">02 / Real-world patterns</a>
+          <a class="sub" href="#authentication-lookups">Authentication lookups</a>
+          <a class="sub" href="#password-recovery">Password recovery</a>
+          <a href="#testing-method">03 / How to investigate it</a>
+          <a href="#why-it-matters">04 / Why it matters</a>
+          <a href="#defensive-fixes">05 / Defensive fixes</a>
+        </nav>
+        <details class="mobile-toc"><summary>On this page</summary><nav class="toc">
+          <a href="#the-mismatch">01 / The identity mismatch</a><a href="#real-world-patterns">02 / Real-world patterns</a><a class="sub" href="#authentication-lookups">Authentication lookups</a><a class="sub" href="#password-recovery">Password recovery</a><a href="#testing-method">03 / How to investigate it</a><a href="#why-it-matters">04 / Why it matters</a><a href="#defensive-fixes">05 / Defensive fixes</a>
+        </nav></details>
+        <div class="sidebar-card"><p class="side-label">Reading brief</p><p>A practical look at identity comparison, account recovery, and consistent canonicalization.</p><span class="reading-time">↳ 8 MIN READ</span></div>
+        <div class="sidebar-card"><p class="side-label">Research standard</p><p>Scope first. Evidence over assumptions. Responsible by design.</p></div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="related">
+    <div class="section-top"><div><div class="section-kicker">Continue investigating</div><h2 class="section-title">Related research</h2></div></div>
+    <div class="related-grid">
+      <a class="related-card" href="https://hacklogs.com/why-account-merging-breaks-security/"><div class="related-meta">WEB SECURITY / EASY</div><h3>Account Merging Vulnerabilities: How They Can Break Security</h3><span class="related-arrow">↗</span></a>
+      <a class="related-card" href="https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/"><div class="related-meta">WEB SECURITY / MEDIUM</div><h3>Server-Side Parameter Pollution: The Bug Hiding in Duplicate Parameters</h3><span class="related-arrow">↗</span></a>
+    </div>
+  </section>
+</main>
+<footer class="site-footer"><div class="footer-inner"><span>© 2026 HACKLOGS / INDEPENDENT SECURITY RESEARCH</span><div class="footer-links"><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a><a href="https://hacklogs.com/privacy-policy.html">PRIVACY</a><a href="https://hacklogs.com/feed.xml">RSS</a></div></div></footer>
+<script>
+const progress=document.getElementById('progress');
+function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;const value=max>0?(window.scrollY/max)*100:0;progress.style.width=value+'%'}
+window.addEventListener('scroll',updateProgress,{passive:true});window.addEventListener('resize',updateProgress);updateProgress();
+const copyButton=document.getElementById('copy'),shareButton=document.getElementById('share'),shareText=document.getElementById('shareText');
+async function copyLink(){try{await navigator.clipboard.writeText(location.href);copyButton.textContent='✓ Copied';setTimeout(()=>copyButton.textContent='▣ Copy link',1800)}catch(e){shareText.textContent='Copy unavailable';setTimeout(()=>shareText.textContent='Share research',1800)}}
+copyButton.addEventListener('click',copyLink);
+shareButton.addEventListener('click',async()=>{if(navigator.share){try{await navigator.share({title:document.title,text:document.querySelector('.dek').textContent,url:location.href})}catch(e){if(e.name!=='AbortError')copyLink()}}else{copyLink()}});
+const sections=[...document.querySelectorAll('.article h2[id],.article h3[id]')];const tocLinks=[...document.querySelectorAll('.toc a')];
+if('IntersectionObserver'in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){tocLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id))}})},{rootMargin:'-18% 0px -68% 0px'});sections.forEach(section=>observer.observe(section))}
+</script>
+</body>
+</html>
