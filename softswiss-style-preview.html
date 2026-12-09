@@ -463,6 +463,64 @@ header,.ticker,.feature-card,.step,.report,.signal-row{border-color:var(--line)}
 .cta{background:var(--acid);color:#0A1008}
 .cta:hover{background:#DFFF9A}
 
+
+/* FINAL READABILITY + BRAND MARK + CALM MOTION FIX */
+:root{--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#C8FF62;--red:#FF9B54;--mint:#A9F0D1}
+.brand{gap:12px;flex-shrink:0}
+.brandmark{width:42px;height:42px;min-width:42px;display:grid;place-items:center;position:relative;font-size:0!important;letter-spacing:0!important;border:1px solid #8EB34D!important;border-radius:11px 11px 4px 11px!important;background:linear-gradient(145deg,#1D2B1B,#101810)!important;color:var(--acid)!important;box-shadow:0 0 22px #C8FF6218,inset 0 0 15px #C8FF6210!important}
+.brandmark:before{content:"H/";display:block;font:900 16px/1 var(--mono);letter-spacing:-1.5px;color:var(--acid);transform:translateX(-1px)}
+.brandmark:after{width:5px;height:5px;right:5px;top:5px;background:var(--red);box-shadow:0 0 9px var(--red)}
+.brandname{font-size:21px;line-height:1.05;letter-spacing:-.045em;white-space:nowrap}
+.brandname i{margin-left:1px}
+.brandtag{font-size:8px;line-height:1.5;letter-spacing:.12em;margin-top:5px;color:#A2B3BA}
+.hero h1{line-height:.94;letter-spacing:-.065em}
+.hero h1 span{display:inline-block;padding-bottom:.04em}
+.hero-copy>p,.section-top p,.method-head p,.archive-head p,.feature-copy p,.step p,.report p{line-height:1.75;letter-spacing:0}
+.kicker,.eyebrow{letter-spacing:.12em;line-height:1.6}
+.cta,.micro,.scroll,.nav,.headstatus,.ticker,.signal-kind b,.signal-kind small,.signal-detail small,.signal-foot,.report-top,.report-foot{letter-spacing:.07em;line-height:1.6}
+.section-top h2,.method-head h2,.archive-head h2,.signal-heading h2{line-height:1.02;letter-spacing:-.055em}
+.feature-copy h3,.step h3,.report h3,.signal-detail strong{line-height:1.3;letter-spacing:-.025em}
+.feature-copy h3{margin:17px 0 14px}
+.report h3{margin:15px 0 10px}
+.report-body{gap:0}
+.signal-kind{gap:5px}
+.signal-detail{gap:5px}
+.signal-detail strong{font-size:19px}
+.signal-row{padding-top:20px;padding-bottom:20px}
+.orbit-label,.art-index,.art-bottom{letter-spacing:.08em;line-height:1.6}
+.brandmark,.brandname,.brandtag{animation:none!important}
+body.motion-ready .report{animation:none!important}
+.motion-ready .report.motion-in{animation:cardEnter .65s cubic-bezier(.2,.75,.2,1) both!important}
+.motion-ready .step.motion-in{animation:stepEnter .65s cubic-bezier(.2,.75,.2,1) both!important}
+.motion-ready .reveal.motion-in{animation:sectionEnter .7s cubic-bezier(.2,.75,.2,1) both!important}
+.hero-art .core{animation:corePulse 4.5s ease-in-out infinite alternate}
+.hero-art .orbital:before{animation:radarSweep 34s linear infinite}
+.report-art:before{animation:none}
+.report{will-change:auto}
+@media(max-width:800px){
+ .brandmark{width:38px;height:38px;min-width:38px}
+ .brandname{font-size:18px;letter-spacing:-.035em}
+ .brandtag{font-size:7px;letter-spacing:.08em}
+ .hero h1{line-height:.98;letter-spacing:-.06em}
+ .hero-copy>p{line-height:1.75}
+ .signal-detail strong{font-size:17px;line-height:1.35}
+ .report h3{line-height:1.32;letter-spacing:-.02em}
+}
+@media(max-width:430px){
+ .brand{gap:9px}
+ .brandmark{width:36px;height:36px;min-width:36px}
+ .brandname{font-size:17px}
+ .brandtag{font-size:6.5px;letter-spacing:.075em}
+ .hero h1{font-size:clamp(58px,13.6vw,74px);line-height:1.02;letter-spacing:-.055em}
+ .kicker,.eyebrow{font-size:9px;letter-spacing:.09em}
+ .signal-detail strong{font-size:16px}
+ .report h3{font-size:19px;line-height:1.35}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-ready .report.motion-in,.motion-ready .step.motion-in,.motion-ready .reveal.motion-in{animation:none!important}
+ .hero-art .core,.hero-art .orbital:before{animation:none!important}
+}
+
 </style>
 </head>
 <body>
