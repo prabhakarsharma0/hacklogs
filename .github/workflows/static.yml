@@ -418,3 +418,33 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Submit published URLs to IndexNow
+        continue-on-error: true
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --fail --silent --show-error https://hacklogs.com/sitemap.xml -o sitemap.xml
+          python - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          root = ET.parse("sitemap.xml").getroot()
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [node.text.strip() for node in root.findall("sm:url/sm:loc", ns) if node.text]
+          if not urls:
+              raise SystemExit("Sitemap returned no URLs")
+          payload = {
+              "host": "hacklogs.com",
+              "key": "c8695078c8944c7fb92ef1a23de12197",
+              "keyLocation": "https://hacklogs.com/c8695078c8944c7fb92ef1a23de12197.txt",
+              "urlList": urls
+          }
+          with open("indexnow-payload.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f)
+          print(f"Submitting {len(urls)} URLs from the current sitemap.")
+          PY
+          curl --fail-with-body --silent --show-error \
+            -X POST "https://api.indexnow.org/indexnow" \
+            -H "Content-Type: application/json; charset=utf-8" \
+            --data-binary @indexnow-payload.json \
+            --write-out "\\nHTTP_STATUS:%{http_code}\\n"
