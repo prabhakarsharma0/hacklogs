@@ -1,45 +1,43 @@
 name: Submit HackLogs URLs to IndexNow
 
 on:
-  workflow_dispatch:
+  workflow_run:
+    workflows: ["Deploy static content to Pages"]
+    types: [completed]
 
 permissions:
   contents: read
 
 jobs:
   submit:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'main'
     runs-on: ubuntu-latest
     steps:
-      - name: Submit published HackLogs URLs
-        env:
-          INDEXNOW_KEY: c8695078c8944c7fb92ef1a23de12197
+      - name: Fetch published sitemap and submit current URLs
+        shell: bash
         run: |
-          cat > payload.json <<'JSON'
-          {
-            "host": "hacklogs.com",
-            "key": "c8695078c8944c7fb92ef1a23de12197",
-            "keyLocation": "https://hacklogs.com/c8695078c8944c7fb92ef1a23de12197.txt",
-            "urlList": [
-              "https://hacklogs.com/",
-              "https://hacklogs.com/about.html",
-              "https://hacklogs.com/contact.html",
-              "https://hacklogs.com/privacy-policy.html",
-              "https://hacklogs.com/terms.html",
-              "https://hacklogs.com/disclaimer.html",
-              "https://hacklogs.com/editorial-policy.html",
-              "https://hacklogs.com/how-hackers-abuse-team-invitations/",
-              "https://hacklogs.com/how-ssrf-attacks-steal-cloud-credentials/",
-              "https://hacklogs.com/how-to-find-real-bugs-in-android-apps-without-a-decompiler/",
-              "https://hacklogs.com/how-to-hack-forgot-password-pages/",
-              "https://hacklogs.com/how-to-hack-jwt-tokens-and-cookies-how-login-really-works-and-where-it-breaks/",
-              "https://hacklogs.com/http-like-a-bug-hunter-hand-written-requests-hidden-headers-and-a-bug-i-built-myself/",
-              "https://hacklogs.com/i-hacked-an-application-and-what-i-found-was-worse-than-expected/",
-              "https://hacklogs.com/why-account-merging-breaks-security/"
-            ]
+          set -euo pipefail
+          curl --fail --silent --show-error https://hacklogs.com/sitemap.xml -o sitemap.xml
+          python - <<'PY'
+          import json
+          import xml.etree.ElementTree as ET
+          root = ET.parse("sitemap.xml").getroot()
+          ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+          urls = [node.text.strip() for node in root.findall("sm:url/sm:loc", ns) if node.text]
+          if not urls:
+              raise SystemExit("Sitemap returned no URLs")
+          payload = {
+              "host": "hacklogs.com",
+              "key": "c8695078c8944c7fb92ef1a23de12197",
+              "keyLocation": "https://hacklogs.com/c8695078c8944c7fb92ef1a23de12197.txt",
+              "urlList": urls
           }
-          JSON
+          with open("indexnow-payload.json", "w", encoding="utf-8") as f:
+              json.dump(payload, f)
+          print(f"Prepared {len(urls)} current sitemap URLs for IndexNow.")
+          PY
           curl --fail-with-body --silent --show-error \
             -X POST "https://api.indexnow.org/indexnow" \
             -H "Content-Type: application/json; charset=utf-8" \
-            --data-binary @payload.json \
-            --write-out "\nHTTP_STATUS:%{http_code}\n"
+            --data-binary @indexnow-payload.json \
+            --write-out "\\nHTTP_STATUS:%{http_code}\\n"
