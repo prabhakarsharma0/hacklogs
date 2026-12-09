@@ -2396,11 +2396,7 @@ html[data-theme="dark"] .theme-toggle *{color:#fff!important;-webkit-text-fill-c
  background:radial-gradient(circle at 35% 25%,#f7d7ff 0,#b95bea 45%,#7021b4 100%)!important;
  box-shadow:7px 7px 0 #171717!important;color:#171717!important
 }
-.profile-emoji{display:block;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;
- font-size:76px;line-height:1;transform:translateY(4px);filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18))}
-.profile-orbit{position:absolute;display:block;border:2px solid rgba(23,23,23,.7);border-radius:50%;pointer-events:none}
-.orbit-one{inset:9px;transform:rotate(-24deg) scaleX(.7)}
-.orbit-two{inset:17px;transform:rotate(35deg) scaleX(.78);border-style:dashed}
+.profile-avatar-svg{display:block;width:100%;height:100%;object-fit:cover}
 .profile h2{font-size:clamp(22px,2vw,28px)!important;line-height:1.12!important;margin:0 0 8px!important}
 .role{font-size:14px!important;line-height:1.55!important}
 .profile p,.about-copy p{font-size:16px!important;line-height:1.8!important;color:#34302d!important}
@@ -2417,7 +2413,7 @@ html[data-theme="dark"] .theme-toggle *{color:#fff!important;-webkit-text-fill-c
  .profile{padding:0 0 20px!important;border-right:0!important;border-bottom:2px solid var(--line)!important}
  .profile-row{gap:15px!important}
  .avatar.avatar-art{width:108px!important;height:108px!important;flex-basis:108px}
- .profile-emoji{font-size:62px}
+
  .role{font-size:13px!important}
  .profile p,.about-copy p{font-size:15px!important}
  .tags span{font-size:11px!important}
@@ -2425,12 +2421,12 @@ html[data-theme="dark"] .theme-toggle *{color:#fff!important;-webkit-text-fill-c
 }
 @media(max-width:420px){
  .avatar.avatar-art{width:88px!important;height:88px!important;flex-basis:88px}
- .profile-emoji{font-size:51px}
+
  .profile h2{font-size:20px!important}.role{font-size:12px!important}
 }
 html[data-theme="dark"] .profile p,html[data-theme="dark"] .about-copy p{color:#e0d9e8!important}
 html[data-theme="dark"] .avatar.avatar-art{border-color:#f2eee8!important;box-shadow:7px 7px 0 #ef382e!important}
-html[data-theme="dark"] .profile-orbit{border-color:rgba(23,23,23,.75)}
+
 html[data-theme="dark"] .linkedin{background:#8d22d5!important;color:#fff!important;border-color:#f2eee8!important;box-shadow:4px 4px 0 #ef382e}
 html[data-theme="dark"] .linkedin:hover{background:#ef382e!important;color:#171717!important}
 </style>
@@ -2604,10 +2600,29 @@ html[data-theme="dark"] .linkedin:hover{background:#ef382e!important;color:#1717
         <div class="profile">
 
           <div class="profile-row">
-            <div class="avatar avatar-art" role="img" aria-label="Person working at a computer">
-              <span class="profile-emoji" aria-hidden="true">🧑🏽‍💻</span>
-              <span class="profile-orbit orbit-one" aria-hidden="true"></span>
-              <span class="profile-orbit orbit-two" aria-hidden="true"></span>
+            <div class="avatar avatar-art" role="img" aria-label="Illustrated researcher avatar">
+              <svg class="profile-avatar-svg" viewBox="0 0 160 160" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <defs>
+                  <linearGradient id="avatarBg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b56be8"/><stop offset="1" stop-color="#522080"/></linearGradient>
+                  <linearGradient id="avatarSkin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f5c6a4"/><stop offset="1" stop-color="#c98262"/></linearGradient>
+                  <linearGradient id="avatarHood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#393345"/><stop offset="1" stop-color="#15131d"/></linearGradient>
+                </defs>
+                <rect width="160" height="160" rx="22" fill="url(#avatarBg)"/>
+                <circle cx="124" cy="35" r="22" fill="#fff" opacity=".08"/>
+                <path d="M19 160c4-29 22-45 48-50h27c27 5 44 21 48 50" fill="url(#avatarHood)"/>
+                <path d="M53 111c4 13 15 22 27 22s23-9 27-22l-9-10H62z" fill="#b86f59"/>
+                <path d="M48 58c0-25 13-39 33-39s34 14 34 39v22c0 26-15 43-34 43S48 106 48 80z" fill="url(#avatarSkin)"/>
+                <path d="M45 67c-5-30 9-51 34-53 18-2 34 7 40 25 4 11 1 23-2 31-5-5-8-12-9-20-13 8-31 10-48 7-2 8-7 15-15 20z" fill="#201a2a"/>
+                <path d="M49 49c8-20 27-28 48-23 10 2 17 8 21 17-12-5-22-6-32-3-11 4-22 9-37 9z" fill="#30263b"/>
+                <path d="M62 75c5-4 11-4 16 0M88 75c5-4 11-4 16 0" fill="none" stroke="#633d35" stroke-width="3" stroke-linecap="round"/>
+                <path d="M65 84c5 5 12 5 17 0M88 84c5 5 12 5 17 0" fill="none" stroke="#292332" stroke-width="3" stroke-linecap="round"/>
+                <path d="M80 82l-3 13 6 2" fill="none" stroke="#a96550" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M73 105c5 4 12 4 17 0" fill="none" stroke="#8e4e45" stroke-width="2.8" stroke-linecap="round"/>
+                <path d="M43 160c5-22 18-34 37-36l-9 17 9 19zM117 160c-5-22-18-34-37-36l9 17-9 19z" fill="#252130"/>
+                <path d="M64 127l16 14 16-14" fill="none" stroke="#8d55b5" stroke-width="4" stroke-linecap="round"/>
+                <path d="M80 141v19" stroke="#8d55b5" stroke-width="3"/>
+                <path d="M26 27h18M35 18v18" stroke="#fff" stroke-width="2" opacity=".55" stroke-linecap="round"/>
+              </svg>
             </div>
 
             <div>
