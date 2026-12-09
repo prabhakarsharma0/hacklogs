@@ -1709,7 +1709,8 @@ html[data-theme="dark"] .article pre,html[data-theme="dark"] .article pre code,h
 
   async function fetchMarkdown(file) {
     const encoded = encodeURIComponent(file);
-    const params = new URLSearchParams(window.location.search);\n    const folder = window.HACKLOGS_CONTENT_FOLDER || params.get('folder') || 'content/writeups';
+    const params = new URLSearchParams(window.location.search);
+    const folder = window.HACKLOGS_CONTENT_FOLDER || params.get('folder') || 'content/writeups';
     const urls = [
       `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${folder}/${encoded}`,
       `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${folder}/${encoded}`
