@@ -334,6 +334,91 @@ jobs:
               encoding="utf-8"
           )
           print(f"SUCCESS: Embedded {len(archive_items)} reports into homepage HTML.")
+          # Server-render the first archive page as a resilient no-JavaScript fallback.
+          # The homepage client script will hydrate these same cards with full artwork
+          # and filtering when JavaScript is available.
+          import html as html_escape
+          from datetime import datetime
+
+          def archive_category(label):
+              value = (label or "").lower()
+              if re.search(r"mobile|android|apk", value): return "mobile"
+              if re.search(r"cloud|aws|azure|gcp", value): return "cloud"
+              if re.search(r"web|api|identity|authentication", value): return "web"
+              if re.search(r"intelligence|\bintel\b", value): return "intel"
+              return "other"
+
+          def archive_art(item):
+              title = (item.get("title") or "").lower()
+              category = (item.get("category") or "").lower()
+              rules = [
+                  (r"parameter pollution|sspp|duplicate parameter", "sspp", "SSPP"),
+                  (r"ssrf|cloud metadata|server.side request", "ssrf", "SSRF"),
+                  (r"mastg|android|apk|mobile", "android", "ANDROID"),
+                  (r"jwt|token|cookie|session", "jwt", "JWT"),
+                  (r"password|reset|forgot|recovery", "reset", "RESET"),
+                  (r"invitation|invite|team|member", "invite", "INVITE"),
+                  (r"path traversal|directory traversal|file inclusion", "traversal", "PATH"),
+                  (r"http|request|headers|smuggling|desync", "request", "HTTP"),
+                  (r"account merg|identity|authentication|unicode|dotless|normalization|authorization", "identity", "IDENTITY"),
+                  (r"cve-|vulnerability|remote code|upload|rce", "cve", "CVE"),
+              ]
+              for pattern, key, word in rules:
+                  if re.search(pattern, title) or (key == "ssrf" and "cloud" in category) or (key == "android" and "mobile" in category):
+                      return key, word
+              return "research", "H/"
+
+          def archive_date(value):
+              try:
+                  return datetime.fromisoformat((value or "").replace("Z", "+00:00")).strftime("%d %b %Y").upper()
+              except Exception:
+                  return "FIELD REPORT"
+
+          counts = {"all": len(archive_items)}
+          for key in ("web", "mobile", "cloud", "intel"):
+              counts[key] = sum(1 for item in archive_items if archive_category(item.get("category")) == key)
+          homepage_html = homepage.read_text(encoding="utf-8")
+          for key in ("all", "web", "mobile", "cloud", "intel"):
+              label = key.upper() if key != "all" else "ALL"
+              pattern = re.compile(r'(<button[^>]*data-filter="' + key + r'"[^>]*>)[^<]*(</button>)', re.I)
+              homepage_html, changed = pattern.subn(
+                  lambda match: match.group(1) + f"{label} / {counts[key]:02d}" + match.group(2),
+                  homepage_html, count=1
+              )
+              if not changed:
+                  raise SystemExit(f"ERROR: Could not set homepage {key} filter count")
+
+          static_cards = []
+          for item in archive_items[:6]:
+              title = html_escape.escape(str(item.get("title") or "Untitled report"))
+              category = str(item.get("category") or "Research")
+              category_html = html_escape.escape(category.upper())
+              description = html_escape.escape(re.sub(r"\s+", " ", str(item.get("description") or "A field report from the HackLogs hunting archive."))[:180])
+              status = html_escape.escape(str(item.get("research_status") or "Research Note").upper())
+              slug = make_slug(str(item.get("slug") or ""))
+              if not slug:
+                  continue
+              is_intel = item.get("content_type") == "intelligence"
+              href = ("/security-intelligence/" if is_intel else "/") + slug + "/"
+              art_key, art_word = archive_art(item)
+              art_word_html = html_escape.escape(art_word)
+              static_cards.append(
+                  f'<a class="report motion-in" data-cat="{archive_category(category)}" href="{href}">'
+                  f'<div class="report-art" data-art="{art_key}"><span class="art-orbit"></span><span class="artword">{art_word_html}</span></div>'
+                  f'<div class="report-body"><div class="report-top"><span>{archive_date(item.get("date"))}</span><b>{category_html}</b></div>'
+                  f'<span class="research-status">{status}</span><h3>{title}</h3><p>{description}</p>'
+                  f'<div class="report-foot"><span>HACKLOGS / FIELD REPORT</span><b>OPEN REPORT ↗</b></div></div></a>'
+              )
+          if len(static_cards) != min(6, len(archive_items)):
+              raise SystemExit("ERROR: Could not render all first-page fallback cards")
+          cards_markup = '<div class="cards" id="cards">' + "".join(static_cards) + '<div class="empty" id="empty" hidden>No matching investigations found.</div></div>'
+          loading_markup = '<div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div>'
+          if loading_markup not in homepage_html:
+              raise SystemExit("ERROR: Homepage loading placeholder changed; refusing unsafe replacement")
+          homepage_html = homepage_html.replace(loading_markup, cards_markup, 1)
+          homepage.write_text(homepage_html, encoding="utf-8")
+          print(f"SUCCESS: Server-rendered {len(static_cards)} homepage archive cards with category counts.")
+
 
           intelligence_items.sort(key=lambda x:x.get("date",""),reverse=True)
           Path("intelligence.json").write_text(json.dumps(intelligence_items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
