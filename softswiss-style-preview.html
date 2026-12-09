@@ -566,48 +566,55 @@ html.motion-preview .flow-line:nth-of-type(4) span{animation:packet 2.8s ease-in
 }
 
 
-/* THE HIDDEN DIFFERENCE / COMPACT INTERACTIVE LENS */
-.trace-section{padding:54px 0 58px;background:#090e14;border-block:1px solid #202b35;overflow:hidden}
-.trace-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:22px}
-.trace-kicker{font:9px ui-monospace,monospace;letter-spacing:.17em;color:var(--accent)}
-.trace-head h2{font-size:clamp(31px,4vw,48px);line-height:1;letter-spacing:-.07em;margin:10px 0 0;font-weight:650}
-.trace-head h2 span{color:var(--accent)}
-.trace-intro{max-width:315px;color:#98a5b1;font-size:11px;line-height:1.65;margin:0}
-.trace-lens{border:1px solid #2c3944;background:linear-gradient(120deg,#111923,#0c1219);padding:18px 20px 15px;position:relative}
-.trace-lens-top,.trace-lens-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;font:9px ui-monospace,monospace;letter-spacing:.11em;color:#83919d}
-.trace-lens-top b{font-weight:500;color:var(--accent)}
-.trace-request{position:relative;margin:15px 0 12px;padding:19px 16px;background:#080d12;border:1px solid #27343e;overflow:hidden;min-height:66px;display:flex;align-items:center}
-.trace-request code{font:clamp(11px,1.5vw,15px)/1.6 ui-monospace,SFMono-Regular,monospace;white-space:normal;overflow-wrap:anywhere;color:#d8e1e8}
-.trace-request .trace-client{position:relative;z-index:1}
-.trace-request .trace-server{position:absolute;inset:0;padding:19px 16px;clip-path:inset(0 0 0 50%);background:#111c20;color:#d8e1e8;display:flex;align-items:center;transition:clip-path .12s linear}
-.trace-request .trace-server mark{background:transparent;color:var(--accent);font-weight:700}
-.trace-request .trace-client mark{background:transparent;color:#f4c17b;font-weight:700}
-.trace-lens-control{display:grid;grid-template-columns:1fr minmax(120px,1.5fr) 1fr;align-items:center;gap:13px}
-.trace-lens-control label{font:8px ui-monospace,monospace;letter-spacing:.08em;color:#8794a0}
-.trace-lens-control label:last-child{text-align:right}
-.trace-range{width:100%;accent-color:var(--accent);cursor:ew-resize}
-.trace-lens-bottom{margin-top:13px;padding-top:12px;border-top:1px solid #26323d}
-.trace-result{color:#d7e0e7;font-weight:600;letter-spacing:.12em}
-.trace-result em{font-style:normal;color:var(--accent)}
-.trace-hint{color:#778592;font-size:8px;letter-spacing:.06em}
-@media(max-width:700px){
- .trace-section{padding:38px 0 42px}
- .trace-head{display:block;margin-bottom:15px}
- .trace-head h2{font-size:36px;margin-top:8px}
- .trace-intro{font-size:10px;margin-top:9px;max-width:100%}
- .trace-lens{padding:13px 12px 11px}
- .trace-lens-top{font-size:8px}
- .trace-request{margin:11px 0 10px;min-height:75px;padding:13px 11px}
- .trace-request .trace-server{padding:13px 11px}
- .trace-request code{font-size:10px;line-height:1.7}
- .trace-lens-control{grid-template-columns:1fr;gap:6px}
- .trace-lens-control label{font-size:7px}
- .trace-lens-control label:last-child{text-align:left}
- .trace-range{margin:0}
- .trace-lens-bottom{margin-top:9px;padding-top:9px;flex-wrap:wrap;font-size:8px}
- .trace-hint{font-size:7px}
-}
-@media(prefers-reduced-motion:reduce){.trace-request .trace-server{transition:none}}
+/* HACKLOGS INVESTIGATION SCENE */
+.investigation{height:225vh;position:relative;background:#080d13;border-block:1px solid #26323d}
+.investigation-pin{height:100vh;min-height:650px;position:sticky;top:0;display:flex;flex-direction:column;justify-content:center;padding:42px max(32px,calc((100vw - 1240px)/2));overflow:hidden}
+.investigation-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.investigation-top .eyebrow{font:10px ui-monospace,monospace;color:var(--accent);letter-spacing:.16em}
+.investigation-counter{font:10px ui-monospace,monospace;color:#83909d}.investigation-counter b{color:var(--accent);font-size:18px;margin-right:8px}
+.investigation-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:5%;align-items:center;min-height:0}
+.investigation-copy{position:relative;min-height:310px}
+.investigation-copy article{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0;transform:translateY(22px);transition:opacity .45s,transform .55s;pointer-events:none}
+.investigation-copy article.active{opacity:1;transform:none;pointer-events:auto}
+.step-label{font:10px ui-monospace,monospace;letter-spacing:.15em;color:var(--accent)}
+.investigation-copy h2{font-size:clamp(42px,5vw,68px);line-height:.96;letter-spacing:-.075em;margin:18px 0;font-weight:650}
+.investigation-copy h2 em{font-style:normal;color:var(--accent)}
+.investigation-copy p{color:#a1adba;font-size:13px;line-height:1.8;max-width:360px;margin:0}
+.investigation-copy small{font:9px ui-monospace,monospace;color:#788595;letter-spacing:.12em;margin-top:25px}
+.investigation-visual{height:min(590px,69vh);min-height:420px;position:relative;overflow:hidden;border:1px solid #33414c;background:radial-gradient(ellipse at 50% 50%,#25343d 0,#111923 43%,#080d13 78%);isolation:isolate}
+.investigation-visual:before{content:"";position:absolute;inset:0;background:linear-gradient(transparent 49.8%,#b9f36a10 50%,transparent 50.2%),linear-gradient(90deg,transparent 49.8%,#b9f36a10 50%,transparent 50.2%);background-size:46px 46px;mask-image:radial-gradient(ellipse,#000,transparent 75%)}
+.scene-coordinate{position:absolute;z-index:4;font:8px ui-monospace,monospace;letter-spacing:.13em;color:#73818e}
+.scene-coordinate.tl{top:17px;left:18px}.scene-coordinate.br{bottom:17px;right:18px}
+.scene-orbit{position:absolute;left:50%;top:49%;width:390px;height:250px;border:1px solid #b9f36a30;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg)}
+.scene-orbit:before,.scene-orbit:after{content:"";position:absolute;inset:27px -25px;border:1px solid #b9f36a20;border-radius:50%;transform:rotate(48deg)}
+.scene-orbit:after{inset:55px -50px;transform:rotate(-35deg)}
+.scene-core{position:absolute;z-index:2;left:50%;top:49%;width:176px;height:176px;transform:translate(-50%,-50%);border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#344b3c,#121d20 60%,#080e13);border:1px solid #b9f36a99;box-shadow:0 0 0 13px #b9f36a0b,0 0 0 34px #b9f36a08,0 0 65px #b9f36a28,inset 0 0 35px #b9f36a16;transition:border-color .5s,box-shadow .5s}
+.scene-core:before{content:"";position:absolute;inset:15px;border:1px dashed #b9f36a70;border-radius:50%;animation:coreSpin 24s linear infinite}
+.scene-core:after{content:"";position:absolute;inset:31px;border:1px solid #b9f36a35;border-radius:50%}
+.core-inner{text-align:center;z-index:1}.core-inner b{display:block;color:var(--accent);font:800 26px ui-monospace,monospace;letter-spacing:-.08em}.core-inner span{display:block;color:#aab6bf;font:8px ui-monospace,monospace;letter-spacing:.15em;margin-top:7px}
+.packet{position:absolute;z-index:3;width:9px;height:9px;border-radius:50%;background:#c9f98b;box-shadow:0 0 16px #b9f36a;top:50%;left:50%;opacity:.9}
+.packet:after{content:"";position:absolute;inset:-5px;border:1px solid #b9f36a66;border-radius:50%}
+.packet.p1{animation:packetA 5.8s linear infinite}.packet.p2{animation:packetB 7.1s linear infinite}.packet.p3{animation:packetC 6.4s linear infinite}
+.packet.suspicious{width:12px;height:12px;background:#ff806d;box-shadow:0 0 22px #ff705f;opacity:0;animation:none;transition:opacity .4s}
+.packet.suspicious:after{border-color:#ff806d}
+.investigation-visual[data-step="1"] .packet.suspicious,.investigation-visual[data-step="2"] .packet.suspicious{opacity:1}
+.investigation-visual[data-step="1"] .packet.p2,.investigation-visual[data-step="2"] .packet.p2{opacity:.12}
+.investigation-visual[data-step="2"] .scene-core{border-color:#ff806d;box-shadow:0 0 0 13px #ff806d0b,0 0 0 34px #ff806d08,0 0 75px #ff806d38,inset 0 0 35px #ff806d20}
+.packet-label{position:absolute;z-index:4;top:calc(50% + 115px);left:50%;transform:translateX(-50%);font:8px ui-monospace,monospace;letter-spacing:.14em;color:#8795a1;white-space:nowrap}
+.packet-label b{color:var(--accent);font-weight:500}
+.investigation-visual[data-step="1"] .packet-label b,.investigation-visual[data-step="2"] .packet-label b{color:#ff927e}
+.scene-scan{position:absolute;z-index:1;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,#b9f36a88,transparent);box-shadow:0 0 14px #b9f36a66;animation:scanDown 6s ease-in-out infinite}
+.scene-evidence{position:absolute;z-index:4;right:22px;top:22px;padding:10px 12px;border:1px solid #43534c;background:#0b1318d9;color:#9ba9b4;font:8px/1.8 ui-monospace,monospace;letter-spacing:.08em}
+.scene-evidence b{color:var(--accent);font-weight:500}
+.investigation-visual[data-step="2"] .scene-evidence{border-color:#ff806d88}.investigation-visual[data-step="2"] .scene-evidence b{color:#ff927e}
+.investigation-progress{height:2px;background:#27343e;margin-top:22px}.investigation-progress i{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 12px var(--accent)}
+@keyframes packetA{0%{transform:rotate(0deg) translateX(205px) rotate(0deg)}100%{transform:rotate(360deg) translateX(205px) rotate(-360deg)}}
+@keyframes packetB{0%{transform:rotate(120deg) translateX(155px) rotate(-120deg)}100%{transform:rotate(480deg) translateX(155px) rotate(-480deg)}}
+@keyframes packetC{0%{transform:rotate(245deg) translateX(235px) rotate(-245deg)}100%{transform:rotate(605deg) translateX(235px) rotate(-605deg)}}
+@keyframes coreSpin{to{transform:rotate(360deg)}}@keyframes scanDown{0%{transform:translateY(-10px);opacity:0}15%,80%{opacity:.8}100%{transform:translateY(590px);opacity:0}}
+@media(max-width:850px){.investigation-pin{padding:30px 25px 22px}.investigation-grid{grid-template-columns:1fr;gap:5px}.investigation-copy{min-height:205px}.investigation-copy h2{font-size:47px;margin:12px 0}.investigation-copy p{font-size:11px;max-width:600px}.investigation-copy small{margin-top:12px}.investigation-visual{height:42vh;min-height:290px}.scene-orbit{width:310px;height:210px}.scene-core{width:138px;height:138px}.core-inner b{font-size:22px}.packet-label{top:calc(50% + 92px)}.scene-evidence{top:12px;right:12px}.investigation{height:220vh}}
+@media(max-width:560px){.investigation{height:225vh}.investigation-pin{min-height:0;padding:22px 18px 18px}.investigation-top{margin-bottom:10px}.investigation-top .eyebrow{font-size:8px}.investigation-copy{min-height:190px}.investigation-copy h2{font-size:42px}.investigation-copy p{font-size:10px;line-height:1.65}.investigation-copy small{font-size:7px}.investigation-visual{height:39vh;min-height:270px}.scene-orbit{width:255px;height:170px}.scene-core{width:118px;height:118px}.core-inner b{font-size:19px}.core-inner span{font-size:7px}.packet-label{top:calc(50% + 78px);font-size:7px}.scene-evidence{font-size:7px;padding:7px 8px}.packet.p1{animation-duration:7s}.packet.p2{animation-duration:8.5s}.packet.p3{animation-duration:7.5s}}
+@media(prefers-reduced-motion:reduce){.scene-core:before,.packet,.scene-scan{animation:none!important}.investigation-copy article{transition:none!important}.investigation{height:auto}.investigation-pin{height:auto;position:relative;min-height:0}}
 </style>
 </head>
 <body><div class="progress" id="progress"></div><div class="grain"></div>
@@ -634,25 +641,24 @@ html.motion-preview .flow-line:nth-of-type(4) span{animation:packet 2.8s ease-in
   <div class="visual-coordinates"><span>LAT 26.9124° N</span><span>LON 75.7873° E</span><span>ENCRYPTED / FIELD VIEW</span></div>
 </div></section>
 
-<section class="trace-section" id="approach">
- <div class="wrap">
-  <div class="trace-head">
-   <div><div class="trace-kicker">HACKLOGS / THE HIDDEN DIFFERENCE</div><h2>Look closer. <span>Find the mismatch.</span></h2></div>
-   <p class="trace-intro">One request. Two interpretations. Move the inspection lens to uncover what a parser may resolve differently. Illustrative lab example.</p>
-  </div>
-  <div class="trace-lens" data-lens>
-   <div class="trace-lens-top"><span>HTTP REQUEST / PARAMETER HANDLING</span><b>INSPECTION MODE</b></div>
-   <div class="trace-request" aria-label="Illustrative request showing a duplicate role parameter and a server interpretation">
-    <code class="trace-client">GET /account?role=<mark>user</mark>&amp;role=admin HTTP/1.1</code>
-    <code class="trace-server" aria-hidden="true">GET /account?role=<mark>admin</mark> HTTP/1.1</code>
+<section class="investigation" id="approach" aria-label="How a security investigation unfolds">
+ <div class="investigation-pin" id="investigationPin">
+  <div class="investigation-top"><span class="eyebrow">HACKLOGS / LIVE INVESTIGATION MODEL</span><span class="investigation-counter"><b id="investigationNo">01</b> / 03</span></div>
+  <div class="investigation-grid">
+   <div class="investigation-copy">
+    <article class="active" data-investigation-step="0"><span class="step-label">01 / RECONNAISSANCE</span><h2>Map the<br><em>signal.</em></h2><p>Requests move through the system. First, understand the normal paths, endpoints and trust boundaries.</p><small>OBSERVE TRAFFIC · ESTABLISH BASELINE</small></article>
+    <article data-investigation-step="1"><span class="step-label">02 / ANOMALY DETECTED</span><h2>One packet<br>breaks the <em>pattern.</em></h2><p>A request behaves differently from the baseline. Isolate it and test the hypothesis with repeatable evidence.</p><small>FLAG OUTLIER · VALIDATE BEHAVIOUR</small></article>
+    <article data-investigation-step="2"><span class="step-label">03 / FINDING CONFIRMED</span><h2>Evidence<br>reveals the <em>weak point.</em></h2><p>The signal is now a documented finding: reproducible, scoped and ready for responsible disclosure.</p><small>CONFIRM IMPACT · DOCUMENT RESPONSIBLY</small></article>
    </div>
-   <div class="trace-lens-control">
-    <label for="trace-lens-range">CLIENT SENT</label>
-    <input class="trace-range" id="trace-lens-range" type="range" min="0" max="100" value="50" aria-label="Move inspection lens between client request and server interpretation">
-    <label for="trace-lens-range">SERVER MAY RESOLVE</label>
+   <div class="investigation-visual" id="investigationVisual" data-step="0">
+    <span class="scene-coordinate tl">TRAFFIC MAP / NODE 026</span><span class="scene-coordinate br">HACKLOGS FIELD SYSTEM</span><div class="scene-scan"></div><div class="scene-orbit"></div>
+    <div class="scene-core"><div class="core-inner"><b>H/</b><span>INSPECTION CORE</span></div></div>
+    <i class="packet p1"></i><i class="packet p2"></i><i class="packet p3"></i><i class="packet suspicious"></i>
+    <div class="packet-label">REQUEST FLOW <b id="packetStatus">/ NORMAL</b></div>
+    <div class="scene-evidence">TRAFFIC STATUS<br><b id="evidenceStatus">● BASELINE NORMAL</b><br>INSPECTION / ACTIVE</div>
    </div>
-   <div class="trace-lens-bottom"><span class="trace-result" id="trace-result" aria-live="polite">EXPECTED <em>≠</em> ACTUAL</span><span class="trace-hint" id="trace-hint">DRAG THE LENS TO INSPECT THE DIFFERENCE ↔</span></div>
   </div>
+  <div class="investigation-progress"><i id="investigationProgress"></i></div>
  </div>
 </section>
 <section class="research-section" id="archive">
@@ -873,4 +879,17 @@ html.motion-preview .flow-line:nth-of-type(4) span{animation:packet 2.8s ease-in
  range.addEventListener('input',update);
  update();
 })();
-</script>\n</body></html>
+</script>\n<script>
+(() => {
+ const section=document.querySelector('#approach'),pin=document.querySelector('#investigationPin'),visual=document.querySelector('#investigationVisual');
+ const articles=[...document.querySelectorAll('[data-investigation-step]')],number=document.querySelector('#investigationNo'),bar=document.querySelector('#investigationProgress'),status=document.querySelector('#packetStatus'),evidence=document.querySelector('#evidenceStatus');
+ if(!section||!pin||!visual||!articles.length)return;
+ let active=-1,queued=false;const labels=[['01','/ NORMAL','● BASELINE NORMAL'],['02','/ OUTLIER','● ANOMALY ISOLATED'],['03','/ CONFIRMED','● FINDING VERIFIED']];
+ function update(){queued=false;const rect=section.getBoundingClientRect(),distance=Math.max(1,section.offsetHeight-pin.offsetHeight),p=Math.max(0,Math.min(1,-rect.top/distance)),step=Math.min(2,Math.floor(p*3));
+ if(step!==active){active=step;visual.dataset.step=String(step);articles.forEach((el,i)=>el.classList.toggle('active',i===step));number.textContent=labels[step][0];status.textContent=labels[step][1];evidence.textContent=labels[step][2]}
+ bar.style.width=(p*100)+'%'}
+ function request(){if(!queued){queued=true;requestAnimationFrame(update)}}
+ window.addEventListener('scroll',request,{passive:true});window.addEventListener('resize',request,{passive:true});update();
+})();
+</script>
+</body></html>
