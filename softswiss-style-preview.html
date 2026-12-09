@@ -381,11 +381,11 @@ body{font-size:16px}
 (()=> {
  const repo='https://api.github.com/repos/prabhakarsharma0/hacklogs/contents/content/';
  const parseFrontmatter=raw=>{
-   const match=raw.match(/^---\\s*\\n([\\s\\S]*?)\\n---/);
+   const match=raw.match(/^---\s*\n([\s\S]*?)\n---/);
    if(!match)return {};
    const data={};
-   match[1].split(/\\r?\\n/).forEach(line=>{
-     const m=line.match(/^([a-zA-Z0-9_]+):\\s*(.*)$/);
+   match[1].split(/\r?\n/).forEach(line=>{
+     const m=line.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
      if(m)data[m[1]]=m[2].trim().replace(/^['"]|['"]$/g,'');
    });
    return data;
@@ -394,7 +394,7 @@ body{font-size:16px}
  async function latestFrom(folder,filter){
    const res=await fetch(repo+folder+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
    if(!res.ok)throw new Error('Archive request failed');
-   const files=(await res.json()).filter(x=>x.type==='file'&&/\\.md$/i.test(x.name));
+   const files=(await res.json()).filter(x=>x.type==='file'&&/\.md$/i.test(x.name));
    const docs=await Promise.all(files.map(async f=>{
      try{const r=await fetch(f.download_url);if(!r.ok)return null;const raw=await r.text();const meta=parseFrontmatter(raw);return {meta,raw,url:f.name};}catch(_){return null;}
    }));
@@ -404,7 +404,7 @@ body{font-size:16px}
  const setRow=(id,item,kind)=>{
    const row=document.getElementById(id);if(!row||!item)return;
    const title=item.meta.title;
-   const slug=item.url.replace(/\\.md$/i,'');
+   const slug=item.url.replace(/\.md$/i,'');
    const url='https://hacklogs.com/'+slug+'/';
    const date=item.meta.date?new Date(item.meta.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'LATEST REPORT';
    row.href=url;
