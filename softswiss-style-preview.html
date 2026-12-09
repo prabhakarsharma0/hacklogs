@@ -557,10 +557,31 @@ body.motion-ready .report{animation:none!important}
  .report h3{font-size:18px}
 }
 
+
+/* Archive paging + intelligence desk + complete site footer */
+.archive-pagination{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:22px;margin-top:6px;border-top:1px solid var(--line);font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.archive-pagination>div{display:flex;gap:8px}
+.archive-pagination button{border:1px solid var(--line);background:transparent;color:var(--fg);padding:11px 14px;font:9px var(--mono);letter-spacing:.08em;cursor:pointer}
+.archive-pagination button:hover:not(:disabled){border-color:var(--acid);color:var(--acid)}
+.archive-pagination button:disabled{opacity:.3;cursor:not-allowed}
+.archive-pagination>a{color:var(--acid)}
+.intel-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:52px 0 64px;border-top:1px solid var(--line)}
+.intel-copy h2{font-size:clamp(36px,4.8vw,58px);line-height:.98;letter-spacing:-.07em;margin:15px 0}
+.intel-copy h2 em{font-style:normal;color:var(--acid)}
+.intel-copy p{max-width:560px;color:var(--muted);font-size:14px;line-height:1.75}
+.intel-copy>a{display:inline-flex;gap:22px;align-items:center;margin-top:14px;padding:13px 16px;border:1px solid #718f3b;color:var(--acid);font:10px var(--mono);letter-spacing:.06em}
+.intel-mark{min-height:190px;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,#c8ff6212,transparent 65%),#101820;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;font:700 clamp(30px,5vw,58px) var(--mono);letter-spacing:-.08em}
+.intel-mark span{color:var(--acid)}.intel-mark i{font-style:normal;color:var(--red)}.intel-mark strong{color:var(--fg)}.intel-mark small{position:absolute;bottom:16px;left:18px;font:9px var(--mono);letter-spacing:.1em;color:var(--muted)}
+.site-footer{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;padding:36px 0 42px;border-top:1px solid var(--line);align-items:start}
+.footer-brand{display:flex;flex-direction:column;gap:8px}.footer-brand>strong{font-size:22px;letter-spacing:-.06em}.footer-brand>span{font:10px var(--mono);color:var(--acid);letter-spacing:.08em}.footer-brand small{font-size:11px;color:var(--muted)}
+.footer-links{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px 20px}.footer-links a{font-size:11px;color:var(--muted)}.footer-links a:hover{color:var(--acid)}
+@media(max-width:800px){.intel-panel{grid-template-columns:1fr;gap:20px;padding:42px 0 48px}.intel-mark{min-height:145px}.site-footer{grid-template-columns:1fr;gap:24px}.footer-links{justify-content:flex-start}.archive-pagination{flex-wrap:wrap}.archive-pagination>span{width:100%}}
+@media(max-width:430px){.archive-pagination{gap:10px}.archive-pagination>div{width:100%;order:2}.archive-pagination button{flex:1}.archive-pagination>a{order:3}.footer-links{gap:13px 16px}}
+
 </style>
 </head>
 <body>
-<header class="shell"><a class="brand" href="#"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="#research">Research</a><a href="#method">Method</a><a href="https://hacklogs.com/about.html">About ↗</a><a href="https://hacklogs.com/contact.html">Contact</a></nav><span class="headstatus">FIELD DESK / ACTIVE</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
+<header class="shell"><a class="brand" href="#"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="#">Home</a><a href="#research">Playbooks</a><a href="https://hacklogs.com/security-intelligence.html">Security Intelligence ↗</a><a href="https://hacklogs.com/about.html">About</a><a href="https://hacklogs.com/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / ACTIVE</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main>
 <section class="shell hero"><div class="hero-copy"><div class="kicker">Independent bug bounty field desk · Est. 2024</div><h1>Find the flaw.<br><span>Prove impact.</span></h1><p>Bug bounty hunting notes, practical vulnerability research, and verified attack paths — from first signal to responsible disclosure.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RECON / VALIDATE / REPORT</span></div><a class="scroll" href="#featured"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated HackLogs signal radar"><div class="crosshair"></div><div class="crosshair v"></div><div class="orbital"><i class="orbit"></i></div><div class="core"><strong>H/</strong></div><span class="orbit-label one">SIGNAL / DETECTED</span><span class="orbit-label two">TRACE 0xA71C</span><span class="orbit-label three">● LIVE RESEARCH</span><div class="art-index">HACKLOGS / <b>FIELD SYSTEM 01</b><br>OBSERVE THE UNUSUAL</div><div class="art-bottom"><span>INDEPENDENT RESEARCH</span><span>EST. MMXXIV</span></div></div></section>
 <div class="ticker"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span><span><b>H/</b> FIELD NOTES</span></div>
@@ -585,9 +606,13 @@ body.motion-ready .report{animation:none!important}
   </div>
   <div class="signal-foot"><span><i></i> THE HACKLOGS HUNTING STANDARD</span><a href="https://hacklogs.com/#writeups">EXPLORE THE COMPLETE ARCHIVE ↗</a></div>
 </section>
+<section class="shell intel-panel reveal" id="intelligence">
+  <div class="intel-copy"><span class="eyebrow">HACKLOGS / SECURITY INTELLIGENCE</span><h2>Track the flaw.<br><em>Understand the impact.</em></h2><p>CVE research, vulnerability advisories, affected products and practical security analysis — organized in one intelligence desk.</p><a href="https://hacklogs.com/security-intelligence.html">EXPLORE SECURITY INTELLIGENCE <b>↗</b></a></div>
+  <div class="intel-mark"><span>CVE</span><i> / </i><strong>INTEL</strong><small>VULNERABILITY TRACKING / 02</small></div>
+</section>
 <section class="method reveal" id="method"><div class="shell"><div class="method-head"><div><div class="eyebrow">The HackLogs field method / 02</div><h2>A hunter’s<br>workflow.</h2></div><p>Good reports begin with disciplined recon, controlled validation, and clear evidence.</p></div><div class="steps"><article class="step" data-ghost="01"><span class="step-icon">⌕</span><small>01 / RECON</small><h3>Map the surface.</h3><p>Identify exposed assets, map endpoints, and look for unexpected behavior.</p></article><article class="step" data-ghost="02"><span class="step-icon">⌁</span><small>02 / VALIDATE</small><h3>Prove the weakness.</h3><p>Reproduce the issue safely, confirm the security boundary, and capture reliable evidence.</p></article><article class="step" data-ghost="03"><span class="step-icon">↗</span><small>03 / REPORT</small><h3>Report with clarity.</h3><p>Explain realistic impact, document clear steps, and respect program scope.</p></article></div></div></section>
-<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">LATEST FIELD REPORTS / 06</div><h2>Hunting logs.</h2></div><p>Independent bug bounty hunting. Verified findings. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / ...</button><button data-filter="web">WEB / ...</button><button data-filter="mobile">MOBILE / ...</button><button data-filter="cloud">CLOUD / ...</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div style="display:flex;justify-content:space-between;gap:15px;padding-top:22px;font:9px var(--mono);color:#89968a"><span>HACKLOGS / LATEST FIELD REPORTS</span><a href="https://hacklogs.com/#writeups" style="color:var(--acid)">VIEW ALL REPORTS ↗</a></div></section>
-</main><footer class="shell"><strong>HACK<i>LOGS</i></strong><span>RECON. VALIDATE. DISCLOSE.</span><span>H/ — THE HUNTING DESK</span></footer>
+<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">LATEST FIELD REPORTS / 06</div><h2>Hunting logs.</h2></div><p>Independent bug bounty hunting. Verified findings. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / ...</button><button data-filter="web">WEB / ...</button><button data-filter="mobile">MOBILE / ...</button><button data-filter="cloud">CLOUD / ...</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><span id="page-status">PAGE 01</span><div><button type="button" id="prev-page" disabled>← PREVIOUS</button><button type="button" id="next-page" disabled>NEXT →</button></div><a href="https://hacklogs.com/#writeups">OPEN FULL ARCHIVE ↗</a></div></section>
+</main><footer class="shell site-footer"><div class="footer-brand"><strong>HACK<i>LOGS</i></strong><span>RECON. VALIDATE. DISCLOSE.</span><small>Independent security research &amp; learning</small><small>© 2026 HackLogs · Prabhakar Sharma</small><small>Test only with permission.</small></div><nav class="footer-links" aria-label="Footer navigation"><a href="#">Home</a><a href="#research">Playbooks</a><a href="https://hacklogs.com/security-intelligence.html">Security Intelligence</a><a href="https://hacklogs.com/about.html">About</a><a href="https://hacklogs.com/contact.html">Contact</a><a href="https://hacklogs.com/privacy-policy.html">Privacy</a><a href="https://hacklogs.com/terms.html">Terms</a><a href="https://hacklogs.com/disclaimer.html">Disclaimer</a><a href="https://hacklogs.com/editorial-policy.html">Editorial Policy</a><a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav></footer>
 <script>
 (()=> {
   document.body.classList.add('motion-ready');
@@ -600,7 +625,7 @@ body.motion-ready .report{animation:none!important}
   const filters=[...document.querySelectorAll('[data-filter]')];
   const search=document.querySelector('#search');
   const grid=document.querySelector('#cards');
-  let cards=[],filter='all';
+  let cards=[],allItems=[],filter='all',page=0; const pageSize=6; const prevPage=document.querySelector('#prev-page'),nextPage=document.querySelector('#next-page'),pageStatus=document.querySelector('#page-status');
   const escapeHTML=s=>String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const getField=(fm,key)=>{
     const re=new RegExp('^'+key+':\\s*(.*)$','mi');
@@ -626,15 +651,24 @@ body.motion-ready .report{animation:none!important}
     return Number.isNaN(+d)?'FIELD REPORT':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
   };
   function apply(){
-    let count=0;
     const q=search?search.value.trim().toLowerCase():'';
-    cards.forEach(card=>{
-      const visible=(filter==='all'||card.dataset.cat===filter)&&(!q||card.textContent.toLowerCase().includes(q));
-      card.hidden=!visible;
-      if(visible)count++;
-    });
-    const empty=document.querySelector('#empty');
-    if(empty)empty.hidden=count!==0;
+    const matched=allItems.filter(item=>(filter==='all'||item.cat===filter)&&(!q||(item.title+' '+item.catLabel+' '+item.description).toLowerCase().includes(q)));
+    const pageCount=Math.max(1,Math.ceil(matched.length/pageSize));
+    page=Math.min(page,pageCount-1);
+    const pageItems=matched.slice(page*pageSize,(page+1)*pageSize);
+    grid.innerHTML=pageItems.map(item=>{
+      const href='https://hacklogs.com/'+encodeURIComponent(item.slug)+'/';
+      return '<a class="report motion-in" data-cat="'+item.cat+'" href="'+href+'">'+
+        '<div class="report-art"><span class="art-orbit"></span><span class="artword '+item.art[1]+'">'+escapeHTML(item.art[0])+'</span></div>'+
+        '<div class="report-body"><div class="report-top"><span>'+formatDate(item.date)+'</span><b>'+escapeHTML(item.catLabel.toUpperCase())+'</b></div>'+
+        '<h3>'+escapeHTML(item.title)+'</h3><p>'+escapeHTML(item.description||'A field report from the HackLogs hunting archive.')+'</p>'+
+        '<div class="report-foot"><span>HACKLOGS / FIELD REPORT</span><b>OPEN REPORT ↗</b></div></div></a>';
+    }).join('')+'<div class="empty" id="empty" '+(matched.length?'hidden':'')+'>No matching investigations found.</div>';
+    cards=[...grid.querySelectorAll('.report')];
+    cards.forEach((card,index)=>{card.style.animationDelay=(index*.06)+'s';card.classList.add('motion-in');});
+    if(pageStatus)pageStatus.textContent='PAGE '+String(page+1).padStart(2,'0')+' / '+String(pageCount).padStart(2,'0')+' · '+matched.length+' REPORTS';
+    if(prevPage)prevPage.disabled=page===0||matched.length===0;
+    if(nextPage)nextPage.disabled=page>=pageCount-1||matched.length===0;
   }
   async function loadArchive(){
     try{
@@ -658,32 +692,20 @@ body.motion-ready .report{animation:none!important}
       }));
       const items=docs.filter(Boolean).sort((x,y)=>new Date(y.date)-new Date(x.date));
       if(!items.length)throw new Error('No writeups found');
-      const visibleItems=items.slice(0,6);
-      grid.innerHTML=visibleItems.map(item=>{
-        const href='https://hacklogs.com/'+encodeURIComponent(item.slug)+'/';
-        return '<a class="report" data-cat="'+item.cat+'" href="'+href+'">'+
-          '<div class="report-art"><span class="art-orbit"></span><span class="artword '+item.art[1]+'">'+escapeHTML(item.art[0])+'</span></div>'+
-          '<div class="report-body"><div class="report-top"><span>'+formatDate(item.date)+'</span><b>'+escapeHTML(item.catLabel.toUpperCase())+'</b></div>'+
-          '<h3>'+escapeHTML(item.title)+'</h3><p>'+escapeHTML(item.description||'A field report from the HackLogs hunting archive.')+'</p>'+
-          '<div class="report-foot"><span>HACKLOGS / FIELD REPORT</span><b>OPEN REPORT ↗</b></div></div></a>';
-      }).join('')+'<div class="empty" id="empty" hidden>No matching investigations found.</div>';
-      cards=[...grid.querySelectorAll('.report')];
-      const counts={all:visibleItems.length,web:visibleItems.filter(x=>x.cat==='web').length,mobile:visibleItems.filter(x=>x.cat==='mobile').length,cloud:visibleItems.filter(x=>x.cat==='cloud').length};
+      allItems=items;
+      const counts={all:items.length,web:items.filter(x=>x.cat==='web').length,mobile:items.filter(x=>x.cat==='mobile').length,cloud:items.filter(x=>x.cat==='cloud').length};
       filters.forEach(button=>{
         const key=button.dataset.filter;
         button.textContent=(key==='all'?'ALL':key.toUpperCase())+' / '+String(counts[key]||0).padStart(2,'0');
       });
-      cards.forEach((card,index)=>{
-        card.style.animationDelay=(Math.min(index,7)*.06)+'s';
-        card.classList.add('motion-in');
-      });
+      page=0;
       apply();
     }catch(error){
       grid.innerHTML='<div class="empty">Live archive could not load. Use the complete archive link below.</div>';
     }
   }
   filters.forEach(button=>button.addEventListener('click',()=>{
-    filter=button.dataset.filter;
+    filter=button.dataset.filter; page=0;
     filters.forEach(x=>x.classList.toggle('active',x===button));
     apply();
     cards.filter(x=>!x.hidden).forEach((card,index)=>{
@@ -692,7 +714,9 @@ body.motion-ready .report{animation:none!important}
       requestAnimationFrame(()=>card.classList.add('motion-in'));
     });
   }));
-  if(search)search.addEventListener('input',apply);
+  if(search)search.addEventListener('input',()=>{page=0;apply();});
+  if(prevPage)prevPage.addEventListener('click',()=>{if(page>0){page--;apply();}});
+  if(nextPage)nextPage.addEventListener('click',()=>{page++;apply();});
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const targets=[...document.querySelectorAll('.reveal,.step,.case-strip')];
   if(!reduced&&'IntersectionObserver'in window){
