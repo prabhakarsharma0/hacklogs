@@ -620,6 +620,136 @@ body.motion-ready .report{animation:none!important}
  .archive-all{font-size:8px;margin-left:4px}
 }
 
+
+/* FINAL TYPOGRAPHY + SPACING PASS — readable at a glance */
+body{font-size:16px;line-height:1.65}
+.shell{width:min(1280px,calc(100% - 72px))}
+.nav{gap:30px;font-size:11px;letter-spacing:.09em}
+.headstatus{font-size:10px}
+.kicker,.eyebrow{font-size:11px;letter-spacing:.13em}
+.hero-copy>p{font-size:17px;line-height:1.8;max-width:510px}
+.micro,.scroll{font-size:10px}
+.ticker{padding:19px 0;font-size:10px}
+.feature{padding:112px 0 116px}
+.section-top{margin-bottom:34px}
+.section-top p,.method-head p,.archive-head p{font-size:15px;line-height:1.8}
+.feature-copy{padding:54px clamp(34px,5vw,72px)}
+.feature-copy .label{font-size:10px}
+.feature-copy p{font-size:15px;line-height:1.85}
+.feature-meta{font-size:10px;gap:24px}
+.feature-link{font-size:11px}
+.method{padding:88px 0 96px}
+.method-head{margin-bottom:44px}
+.step{min-height:238px;padding:28px}
+.step small{font-size:10px}
+.step h3{font-size:25px;margin:38px 0 12px}
+.step p{font-size:14px;line-height:1.8}
+.step .step-icon{width:38px;height:38px;font-size:14px}
+.archive{padding:108px 0 112px}
+.archive-head{margin-bottom:36px}
+.archive-tools{padding:20px 0;margin-bottom:26px}
+.filters button{font-size:11px;padding:12px 15px}
+.search{font-size:16px;padding:12px 3px;width:280px}
+.cards{gap:18px}
+.report{min-height:340px}
+.report .report-art{height:178px;min-height:178px;flex-basis:178px}
+.report .report-body{padding:23px}
+.report .report-top{font-size:10px;line-height:1.5}
+.report h3{font-size:21px;line-height:1.35;margin:19px 0 11px}
+.report p{font-size:14px;line-height:1.75}
+.report .report-foot{font-size:10px;padding-top:22px}
+.archive-pagination{padding-top:26px;margin-top:18px;gap:11px}
+.archive-pagination button{font-size:10px;padding:12px 15px}
+.page-numbers button{min-width:38px;padding:11px 10px}
+.archive-pagination #page-status,.archive-all{font-size:10px}
+.intel-panel{min-height:230px;padding:48px 0;gap:34px}
+.intel-index{padding:12px 22px 12px 0}
+.intel-index span{font-size:40px}
+.intel-index i{font-size:9px;letter-spacing:.14em}
+.intel-copy h2{font-size:clamp(36px,4.2vw,54px);line-height:1.04;margin:13px 0 16px}
+.intel-copy p{font-size:15px;line-height:1.8;max-width:620px}
+.intel-action{font-size:10px;padding:18px 0 18px 24px;gap:24px}
+.intel-action b{font-size:21px}
+.footer-inner{padding-top:58px;padding-bottom:27px;column-gap:72px;row-gap:42px}
+.footer-logo{font-size:29px}
+.footer-main p{font-size:15px;line-height:1.8;margin:18px 0 22px}
+.footer-tag{font-size:10px;letter-spacing:.14em}
+.footer-column{gap:14px}
+.footer-column>b{font-size:10px;margin-bottom:8px}
+.footer-column a{font-size:14px;line-height:1.5}
+.footer-bottom{padding-top:20px;font-size:9px;letter-spacing:.11em}
+@media(max-width:800px){
+ .shell{width:calc(100% - 42px)}
+ .nav{font-size:12px}
+ .hero-copy>p{font-size:16px}
+ .feature{padding:76px 0 82px}
+ .feature-copy{padding:34px 28px 38px}
+ .feature-copy p{font-size:15px}
+ .method{padding:70px 0 76px}
+ .step{min-height:205px;padding:24px}
+ .step h3{font-size:23px;margin:30px 0 10px}
+ .step p{font-size:14px}
+ .archive{padding:78px 0 84px}
+ .report{min-height:320px}
+ .report .report-art{height:150px;min-height:150px;flex-basis:150px}
+ .report .report-body{padding:18px}
+ .report h3{font-size:19px}
+ .report p{font-size:13px}
+ .intel-panel{min-height:0;padding:38px 0;gap:22px}
+ .intel-copy h2{font-size:clamp(32px,6vw,44px)}
+ .intel-copy p{font-size:14px}
+ .intel-action{font-size:10px;padding-top:5px}
+ .footer-inner{padding-top:42px;row-gap:32px}
+ .footer-main p{font-size:14px}
+ .footer-column a{font-size:13px}
+ .footer-bottom{font-size:8px}
+}
+@media(max-width:520px){
+ .shell{width:calc(100% - 34px)}
+ .hero-copy>p{font-size:15px;line-height:1.75}
+ .kicker,.eyebrow{font-size:10px}
+ .ticker{font-size:9px}
+ .section-top p,.method-head p,.archive-head p{font-size:14px}
+ .feature{padding:62px 0 68px}
+ .feature-copy{padding:28px 21px 32px}
+ .feature-copy h3{font-size:32px}
+ .feature-copy p{font-size:14px}
+ .feature-meta{font-size:9px;gap:13px}
+ .method{padding:58px 0 64px}
+ .step{min-height:0;padding:22px}
+ .step h3{font-size:22px;margin:26px 0 9px}
+ .step p{font-size:13px;line-height:1.75}
+ .archive{padding:62px 0 68px}
+ .archive-tools{padding:15px 0 18px}
+ .filters button{font-size:9px;padding:10px 4px}
+ .search{font-size:15px}
+ .report .report-art{height:132px;min-height:132px;flex-basis:132px}
+ .report .report-body{padding:16px}
+ .report .report-top{font-size:9px}
+ .report h3{font-size:18px;line-height:1.35}
+ .report p{font-size:13px;line-height:1.7}
+ .report .report-foot{font-size:9px}
+ .intel-panel{grid-template-columns:36px minmax(0,1fr);gap:13px;padding:30px 0}
+ .intel-index{padding-right:9px}
+ .intel-index span{font-size:24px}
+ .intel-index i{font-size:7px}
+ .intel-copy h2{font-size:29px;line-height:1.08}
+ .intel-copy p{font-size:13px;line-height:1.7}
+ .intel-action{font-size:9px;gap:12px}
+ .footer-inner{padding-top:34px;row-gap:27px;column-gap:16px}
+ .footer-logo{font-size:25px}
+ .footer-main p{font-size:13px;line-height:1.7}
+ .footer-tag{font-size:8px;letter-spacing:.1em}
+ .footer-column{gap:12px}
+ .footer-column>b{font-size:9px}
+ .footer-column a{font-size:12px;line-height:1.5}
+ .footer-bottom{font-size:7px;line-height:1.7}
+ .archive-pagination{gap:5px}
+ .archive-pagination .pager-edge{font-size:8px;padding:10px 8px}
+ .page-numbers button{font-size:9px;min-width:31px}
+ .archive-pagination #page-status,.archive-all{font-size:8px}
+}
+
 </style>
 </head>
 <body>
