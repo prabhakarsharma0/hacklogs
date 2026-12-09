@@ -1312,10 +1312,13 @@ function makeUniqueCover(title,slug,category){
   const shareButton = document.getElementById('share-button');
   const shareLabel = document.getElementById('share-label');
 
-  shareButton.addEventListener('click', async () => {
+  // The homepage does not render an article share control. Keep this
+  // article-only handler optional so it cannot stop the homepage archive.
+  const shareDescription = document.querySelector('meta[name="description"]');
+  if (shareButton && shareLabel) shareButton.addEventListener('click', async () => {
     const shareData = {
       title: document.title,
-      text: descriptionEl.textContent || 'Read this research writeup on HackLogs.',
+      text: (shareDescription && shareDescription.content) || 'Read this research writeup on HackLogs.',
       url: window.location.href
     };
 
