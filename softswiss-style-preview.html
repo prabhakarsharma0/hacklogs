@@ -558,6 +558,8 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
  .closing-inner{grid-template-columns:48px 1fr;gap:10px}
  .closing-orbit{width:48px;height:48px}
 }
+html.motion-preview .flow-line span{animation:packet 2.8s ease-in-out infinite!important}
+html.motion-preview .flow-line:nth-of-type(4) span{animation:packet 2.8s ease-in-out 1.2s infinite!important;background:var(--red)!important;box-shadow:0 0 12px var(--red)!important}
 @media(prefers-reduced-motion:reduce){
  html{scroll-behavior:auto!important}
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
@@ -618,7 +620,7 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
       <a class="research-card" data-category="Mobile Security" href="https://hacklogs.com/how-to-find-real-bugs-in-android-apps-without-a-decompiler/"><div class="card-meta"><span>MOBILE SECURITY</span><i>•</i><span>04 DEC 2026</span></div><h3>Android App Security Testing: Find Bugs Without a Decompiler</h3><p>APK inspection, exported components and safe validation steps for a practical mobile workflow.</p><div class="card-foot"><span>EASY</span><span>READ REPORT ↗</span></div></a>
       <a class="research-card" data-category="Web Security" href="https://hacklogs.com/why-account-merging-breaks-security/"><div class="card-meta"><span>WEB SECURITY</span><i>•</i><span>03 DEC 2026</span></div><h3>Account Merging Vulnerabilities: How They Can Break Security</h3><p>Why weak identity verification in account-merge flows can expose another user's data or entitlements.</p><div class="card-foot"><span>EASY</span><span>READ REPORT ↗</span></div></a>
       <a class="research-card" data-category="Cloud Security" href="https://hacklogs.com/how-ssrf-attacks-steal-cloud-credentials/"><div class="card-meta"><span>CLOUD SECURITY</span><i>•</i><span>02 DEC 2026</span></div><h3>SSRF Attacks: How Cloud Metadata Can Expose Credentials</h3><p>A controlled lab exploring how server-side request forgery can reach cloud metadata services and why egress controls matter.</p><div class="card-foot"><span>EASY</span><span>READ REPORT ↗</span></div></a>
-      <div class="research-empty" hidden>No reports in this category in the featured six. <a href="https://hacklogs.com/#writeups">Browse the full archive ↗</a></div>
+      <div class="research-empty" hidden>No reports match this category or search. <a href="https://hacklogs.com/#writeups">Browse the full archive ↗</a></div>
     </div>
     <div class="archive-bottom"><span>SHOWING SELECTED REPORTS / 07</span><a href="https://hacklogs.com/#writeups">Explore the complete research archive <b>↗</b></a></div>
   </div>
@@ -629,7 +631,7 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
 (() => {
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-  const reduce = false; // This is an opt-in design preview: show the motion even when the OS requests reduced motion.
+  const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   const story = $('.story-scroll');
   const pin = $('.story-pin', story || document);
