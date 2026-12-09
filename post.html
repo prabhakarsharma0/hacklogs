@@ -1662,28 +1662,73 @@ main{background:transparent!important}
 .status{background:#121B21!important;color:#C2D0D3!important}
 @media(max-width:760px){.article-cover{height:170px!important;margin:18px 0 24px!important}.article,.article p,.article li{font-size:17px!important;line-height:1.85!important}}
 </style>
+<style id="hacklogs-shared-header-v2">
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#C8FF62;--red:#FF9B54;--mint:#8FE3C0}
+header.shell{width:min(1240px,calc(100% - 64px))!important;max-width:none!important;height:82px!important;min-height:82px!important;margin:0 auto!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;position:sticky!important;top:0!important;z-index:50!important;border:0!important;border-bottom:1px solid #293A43!important;background:rgba(11,16,20,.96)!important;backdrop-filter:blur(14px)!important;box-shadow:none!important}
+header.shell .brand{display:flex!important;align-items:center!important;gap:11px!important;flex:0 0 auto!important;color:#EDF5F5!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif!important;font-size:inherit!important;letter-spacing:normal!important;text-transform:none!important}
+header.shell .brandmark{width:39px!important;height:39px!important;min-width:39px!important;border:1px solid #8eb34d!important;border-radius:10px!important;display:grid!important;place-items:center!important;color:#C8FF62!important;font:800 14px ui-monospace,SFMono-Regular,Consolas,monospace!important;box-shadow:0 0 25px #c8ff6214,inset 0 0 16px #c8ff6214!important}
+header.shell .brandname{display:block!important;color:#EDF5F5!important;font:850 20px/1 Arial,Helvetica,sans-serif!important;letter-spacing:-1.3px!important}
+header.shell .brandname i{font-style:normal!important;color:#C8FF62!important}
+header.shell .brandtag{display:block!important;margin-top:5px!important;color:#A2B3BA!important;font:8px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.14em!important}
+header.shell .nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(14px,2vw,28px)!important;flex:1 1 auto!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;max-width:none!important;min-height:0!important;font:650 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.07em!important;text-transform:uppercase!important}
+header.shell .nav a{display:inline-block!important;position:relative!important;padding:12px 0!important;color:#C2D0D3!important;font:inherit!important;text-decoration:none!important;white-space:nowrap!important;text-transform:uppercase!important;letter-spacing:inherit!important}
+header.shell .nav a:after{content:""!important;position:absolute!important;left:0!important;bottom:4px!important;width:0!important;height:1px!important;background:#C8FF62!important;transition:width .22s ease!important}
+header.shell .nav a:hover,header.shell .nav a:focus-visible{color:#C8FF62!important}
+header.shell .nav a:hover:after,header.shell .nav a:focus-visible:after{width:100%!important}
+header.shell .headstatus{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;color:#C8FF62!important;font:600 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.1em!important;white-space:nowrap!important}
+header.shell .headstatus:before{content:""!important;display:inline-block!important;width:6px!important;height:6px!important;margin:0 8px 1px 0!important;border-radius:50%!important;background:#C8FF62!important;box-shadow:0 0 9px #C8FF62!important}
+header.shell .menu{display:none!important}
+@media(max-width:1000px){header.shell{width:calc(100% - 38px)!important;gap:14px!important}header.shell .nav{gap:14px!important;font-size:11px!important}header.shell .headstatus{display:none!important}}
+@media(max-width:800px){header.shell{width:calc(100% - 38px)!important;height:70px!important;min-height:70px!important}header.shell .brandname{font-size:18px!important}header.shell .brandtag{font-size:7px!important}header.shell .brandmark{width:34px!important;height:34px!important;min-width:34px!important}header.shell .menu{display:block!important;background:transparent!important;border:1px solid #35464d!important;border-radius:3px!important;color:#EDF5F5!important;padding:10px 12px!important;font:700 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.1em!important;cursor:pointer!important;box-shadow:none!important}header.shell .nav{display:none!important;position:absolute!important;top:69px!important;left:0!important;right:0!important;z-index:60!important;background:#10191e!important;border:1px solid #293A43!important;border-top:0!important;padding:8px 18px!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}header.shell .nav.open{display:flex!important}header.shell .nav a{padding:14px 0!important;border-bottom:1px solid #293A43!important;font-size:12px!important}header.shell .nav a:last-child{border:0!important}}
+@media(max-width:430px){header.shell{width:calc(100% - 30px)!important}}
+
+
+/* HACKLOGS READABILITY PASS */
+body{font-size:16px!important;line-height:1.75!important}
+p{font-size:16px;line-height:1.8}
+.hero-copy>p,.archive-head>p,.method-head>p,.intel-copy>p,.signal-heading>p{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important}
+header.shell .nav a{font-size:13px!important}
+.brandtag{font-size:10px!important}
+.headstatus,.kicker,.eyebrow{font-size:12px!important}
+.micro,.scroll,.art-index,.art-bottom,.orbit-label{font-size:11px!important}
+.ticker{font-size:12px!important}
+.step small,.report-top,.report-foot{font-size:12px!important}
+.step p,.report p{font-size:15px!important;line-height:1.7!important;color:#C2D0D3!important}
+.report h3{font-size:19px!important;line-height:1.3!important}
+.research-status{font-size:11px!important}
+.filters button{font-size:12px!important}
+.search{font-size:15px!important}
+.signal-kind b{font-size:12px!important}
+.signal-kind small,.signal-detail small{font-size:12px!important;line-height:1.6!important}
+.signal-detail strong{font-size:16px!important}
+.signal-foot,.archive-pagination,.archive-pagination button,.archive-all{font-size:12px!important}
+.intel-action{font-size:13px!important}
+.footer-main p,.footer-column a,.footer-bottom{font-size:13px!important;line-height:1.7!important}
+.footer-column>b,.footer-tag{font-size:12px!important}
+@media(max-width:800px){
+ body{font-size:16px!important}
+ .hero-copy>p,.archive-head>p,.method-head>p,.intel-copy>p,.signal-heading>p{font-size:16px!important}
+ .step p,.report p{font-size:15px!important}
+ .report-top,.report-foot,.step small{font-size:12px!important}
+ .signal-kind b,.signal-kind small,.signal-detail small,.signal-foot{font-size:12px!important}
+ .micro,.scroll,.art-index,.art-bottom,.orbit-label{font-size:11px!important}
+ .footer-main p,.footer-column a,.footer-bottom{font-size:13px!important}
+}
+</style>
+<style id="hacklogs-article-ad-layout">
+.top-ad{display:none!important;margin:18px auto 38px!important;text-align:center!important}
+.top-ad.visible{display:block!important}
+.top-ad .ad-label{margin-bottom:9px!important;color:#A2B3BA!important;font:10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.14em!important}
+.top-ad .ad-box{width:100%!important;max-width:300px!important;min-height:250px!important;margin:0 auto!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+.top-ad .ad-box iframe{display:block!important;max-width:100%!important;border:0!important}
+.top-ad .mobile-ad{display:none!important}
+@media(max-width:760px){.top-ad .desktop-ad{display:none!important}.top-ad .mobile-ad{display:flex!important}.top-ad{margin:12px auto 28px!important}}
+</style>
 </head>
 
 <body>
 
-<header class="header" id="top">
-  <div class="wrap nav">
-    <a class="brand" href="softswiss-style-preview.html" aria-label="HackLogs home">
-      <span class="mark" aria-hidden="true">H/</span>
-      <span class="brand-copy"><strong>HACK<span>LOGS</span></strong><small>BUG BOUNTY FIELD NOTES</small></span>
-    </a>
-    <nav class="navlinks" id="article-nav" aria-label="Main navigation">
-      <a href="softswiss-style-preview.html">Home</a>
-      <a href="softswiss-style-preview.html#writeups">Bug Hunting</a>
-      <a href="security-intelligence.html">Security Intelligence ↗</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    </nav>
-    <span class="headstatus">FIELD DESK / INDEPENDENT</span>
-    <button class="menu" id="article-menu" type="button" aria-expanded="false" aria-controls="article-nav">MENU +</button>
-  </div>
-</header>
+<header class="shell"><a class="brand" href="softswiss-style-preview.html"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="article-nav"><a href="#">Home</a><a href="softswiss-style-preview.html#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / INDEPENDENT</span><button class="menu" id="article-menu" aria-expanded="false" aria-controls="article-nav">MENU +</button></header>
 
 <main class="wrap">
 
@@ -2457,6 +2502,31 @@ function makeUniqueCover(title,slug,category){
 
 
 <script id="footer-year-sync">document.querySelectorAll("#year").forEach(function(n){n.textContent=new Date().getFullYear()});</script>
+<script id="hacklogs-article-banner-ad">
+(()=> {
+  const section=document.querySelector('.top-ad');
+  const desktop=document.getElementById('desktop-banner');
+  const mobile=document.getElementById('mobile-banner');
+  if(!section||(!desktop&&!mobile))return;
+  const target=window.matchMedia('(max-width:760px)').matches?(mobile||desktop):(desktop||mobile);
+  if(!target||target.dataset.loaded)return;
+  target.dataset.loaded='1';
+  const show=()=>{if(target.querySelector('iframe,ins')){section.classList.add('visible');return true;}return false;};
+  const observer=new MutationObserver(()=>{if(show())observer.disconnect();});
+  observer.observe(target,{childList:true,subtree:true});
+  const load=()=>{
+    const options=document.createElement('script');
+    options.textContent='atOptions={"key":"31d3cca5fe260d26f77c77d14196fd90","format":"iframe","height":250,"width":300,"params":{}};';
+    const loader=document.createElement('script');
+    loader.src='https://bauval.org/22/31d3cca5fe260d26f77c77d14196fd90';
+    loader.setAttribute('data-cfasync','false');
+    target.append(options,loader);
+  };
+  if(document.readyState==='complete')setTimeout(load,800);
+  else window.addEventListener('load',()=>setTimeout(load,800),{once:true});
+  setTimeout(()=>{if(!show())section.remove();observer.disconnect();},15000);
+})();
+</script>
 </body>
 </html>
 
