@@ -89,6 +89,27 @@ jobs:
 
               return metadata
 
+          SEO_TITLE_OVERRIDES = {
+              "how-hackers-abuse-team-invitations.md": "Team Invitation Bugs: Role Escalation",
+              "how-to-find-real-bugs-in-android-apps-without-a-decompiler.md": "Android App Security Testing Without a Decompiler",
+              "how-to-hack-forgot-password-pages.md": "Password Reset Vulnerabilities in Web Apps",
+              "http-like-a-bug-hunter-—-hand-written-requests-hidden-headers-and-a-bug-i-built-myself.md": "HTTP Request Analysis for Bug Bounty",
+              "i-hacked-an-application…-and-what-i-found-was-worse-than-expected.md": "SQL Injection: Lessons from an Authorized Assessment",
+              "server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters.md": "Server-Side Parameter Pollution (SSPP)",
+              "the-dotless-i-that-stole-accounts-unicode-normalization-ato-explained.md": "Unicode Normalization ATO: Account Takeover",
+              "why-account-merging-breaks-security.md": "Account Merging Vulnerabilities",
+              "cve-2026-1357-unauthenticated-arbitrary-file-upload-remote-code-execution.md": "CVE-2026-1357: Unauthenticated Upload to RCE",
+              "cve-2026-20961-syncjacking-the-entra-bug-that-turns-small-write-access-into-admin.md": "CVE-2026-20961: Entra Syncjacking",
+              "the-day-the-internet-thought-rsa-2048-was-broken-and-what-actually-happened.md": "RSA-2048 Claim: What Actually Happened",
+          }
+
+          def make_seo_title(value, max_chars=58):
+              value = re.sub(r"\s+", " ", str(value or "")).strip()
+              if len(value) <= max_chars:
+                  return value
+              shortened = value[:max_chars].rsplit(" ", 1)[0].rstrip(" -:|,–—")
+              return shortened or value[:max_chars].rstrip()
+
           def get_lastmod(path, today):
               result = subprocess.run(
                   [
@@ -187,6 +208,10 @@ jobs:
               metadata = parse_frontmatter(content)
 
               title = metadata.get("title") or file.stem.replace("-", " ")
+              seo_title = make_seo_title(metadata.get("seo_title") or SEO_TITLE_OVERRIDES.get(file.name) or title)
+              page_title = f"{seo_title} | HackLogs"
+              if len(page_title) > 69:
+                  raise SystemExit(f"ERROR: SEO title exceeds 69 characters: {file.name}")
               description = metadata.get("description") or (
                   "Practical security research and bug bounty writeup on HackLogs."
               )
@@ -197,7 +222,7 @@ jobs:
 
               page = page.replace(
                   "<title>HackLogs — Writeup</title>",
-                  f"<title>{html.escape(title)} — HackLogs</title>",
+                  f"<title>{html.escape(page_title)}</title>",
                   1
               )
 
@@ -210,7 +235,7 @@ jobs:
               injection = f"""
           <link rel="canonical" href="{canonical}">
           <meta property="og:type" content="article">
-          <meta property="og:title" content="{html.escape(title, quote=True)}">
+          <meta property="og:title" content="{html.escape(page_title, quote=True)}">
           <meta property="og:description" content="{html.escape(description, quote=True)}">
           <meta property="og:url" content="{canonical}">
           <meta property="og:image" content="{BASE}/assets/hacklogs-og-new.jpg">
@@ -220,7 +245,7 @@ jobs:
           <meta property="og:image:height" content="630">
           <meta property="og:image:alt" content="HackLogs — Learn, Hack, Grow">
           <meta name="twitter:card" content="summary_large_image">
-          <meta name="twitter:title" content="{html.escape(title, quote=True)} — HackLogs">
+          <meta name="twitter:title" content="{html.escape(page_title, quote=True)}">
           <meta name="twitter:description" content="{html.escape(description, quote=True)}">
           <meta name="twitter:image" content="{BASE}/assets/hacklogs-og-new.jpg">
           <script>
@@ -269,9 +294,13 @@ jobs:
               raw = report_file.read_text(encoding="utf-8")
               meta = parse_frontmatter(raw)
               title = meta.get("title") or meta.get("cve_id") or report_file.stem
+              seo_title = make_seo_title(meta.get("seo_title") or SEO_TITLE_OVERRIDES.get(report_file.name) or title)
+              page_title = f"{seo_title} | HackLogs"
+              if len(page_title) > 69:
+                  raise SystemExit(f"ERROR: SEO title exceeds 69 characters: {report_file.name}")
               description = meta.get("description") or "Security intelligence and technical analysis from HackLogs."
               url = f"{BASE}/security-intelligence/{slug}/"
-              page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(title)} — Security Intelligence | HackLogs</title>", 1)
+              page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(page_title)}</title>", 1)
               page = page.replace('<meta name="description" content="Practical security research and bug bounty writeups.">', f'<meta name="description" content="{html.escape(description, quote=True)}">', 1)
               inject = f"""
           <link rel="canonical" href="{url}">
