@@ -142,6 +142,62 @@ html.motion-preview .story-step { transition:opacity .55s,transform .75s cubic-b
 html.motion-preview .story-stage, html.motion-preview .network { transition:background .8s,border-color .8s,transform 1s !important; }
 
 
+/* STABILITY PATCH — text must never flicker or loop */
+html.motion-preview .hero-copy > * {
+  animation: none !important;
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+html.motion-preview .reveal {
+  opacity: 0 !important;
+  transform: translate3d(0,24px,0) !important;
+  filter: none !important;
+  transition: opacity .65s ease, transform .65s ease !important;
+}
+html.motion-preview .reveal.in {
+  opacity: 1 !important;
+  transform: none !important;
+  filter: none !important;
+}
+html.motion-preview .story-step {
+  transition: opacity .45s ease, transform .45s ease !important;
+  filter: none !important;
+}
+html.motion-preview .story-step:not(.active) {
+  opacity: 0 !important;
+  transform: translateY(14px) !important;
+  visibility: hidden !important;
+}
+html.motion-preview .story-step.active {
+  opacity: 1 !important;
+  transform: none !important;
+  visibility: visible !important;
+}
+html.motion-preview .ticker-track {
+  animation: none !important;
+  min-width: 0 !important;
+  justify-content: center !important;
+  flex-wrap: wrap !important;
+  white-space: normal !important;
+  gap: 18px !important;
+}
+html.motion-preview .core,
+html.motion-preview .float-tag,
+html.motion-preview .stack-card.front,
+html.motion-preview .stack-card.mid {
+  animation: none !important;
+}
+html.motion-preview .stage-grid,
+html.motion-preview .net-lines,
+html.motion-preview .net-nodes circle,
+html.motion-preview .radar:before,
+html.motion-preview .orbit,
+html.motion-preview .stage-orbit {
+  animation-duration: 24s !important;
+}
+
+
 </style>
 </head>
 <body><div class="progress" id="progress"></div><div class="grain"></div>
@@ -174,7 +230,7 @@ html.motion-preview .story-stage, html.motion-preview .network { transition:back
     <div class="story-progress"><i id="storyProgress"></i></div>
   </div>
 </section>
-<div class="ticker"><div class="ticker-track"><span>LOOK CLOSER</span><b>✳</b><span>FOLLOW THE EVIDENCE</span><b>✳</b><span>THINK DEEPER</span><b>✳</b><span>LOOK CLOSER</span><b>✳</b><span>FOLLOW THE EVIDENCE</span><b>✳</b><span>THINK DEEPER</span><b>✳</b></div></div>
+<div class="ticker"><div class="ticker-track"><span>LOOK CLOSER</span><b>✳</b><span>FOLLOW THE EVIDENCE</span><b>✳</b><span>THINK DEEPER</span></div></div>
 <section class="stats"><div class="wrap stats-grid"><div class="stat reveal"><strong data-count="9">0</strong><span>Published investigations</span></div><div class="stat reveal delay1"><strong data-count="3">0</strong><span>Research disciplines</span></div><div class="stat reveal delay2"><strong>24<span style="font-size:20px">/7</span></strong><span>Curiosity in practice</span></div><div class="stat reveal delay3"><strong>100<em>%</em></strong><span>Evidence-led approach</span></div></div></section>
 <section class="section wrap" id="approach"><div class="section-head reveal"><div><div class="eyebrow">A clear way to investigate</div><h2>Research with<br>a reason.</h2></div><p>Good security research is more than finding a weakness. It is understanding how it works, proving its impact and communicating what matters.</p></div><div class="pillars"><article class="pillar reveal"><div class="num">01 / RESEARCH</div><h3>Ask better questions.</h3><p>Start with the behaviour. Understand the system before making assumptions about its weaknesses.</p></article><article class="pillar reveal delay1"><div class="num">02 / VALIDATION</div><h3>Prove what you find.</h3><p>Reproduce the behaviour, test the hypothesis and keep the evidence clear and repeatable.</p></article><article class="pillar reveal delay2"><div class="num">03 / DISCLOSURE</div><h3>Make findings useful.</h3><p>Explain impact responsibly, document the lesson and help make systems more resilient.</p></article></div></section>
 <section class="feature" id="research"><div class="wrap section feature-grid"><div class="feature-copy reveal"><div class="eyebrow">Inside the investigation</div><h2>From a small signal to a clear finding.</h2><p>Every writeup is structured to take you through the reasoning — not just the final result. See what was observed, how it was tested and why the outcome matters.</p><div class="feature-list"><div><b>01</b> Understand the attack surface</div><div><b>02</b> Build and test a hypothesis</div><div><b>03</b> Capture reproducible evidence</div><div><b>04</b> Explain impact and mitigation</div></div></div><div class="stack reveal delay1"><div class="stack-card back"></div><div class="stack-card mid"></div><div class="stack-card front"><div class="stack-head"><span>FIELD REPORT / 026</span><span>H/SEC</span></div><div class="eyebrow" style="margin-top:55px">Web application security</div><h3>Understand the behaviour. Then test the boundary.</h3><p>Practical analysis, clear evidence and responsible conclusions.</p><div class="stack-bar"><i></i></div></div></div></div></section>
