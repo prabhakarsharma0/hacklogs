@@ -141,6 +141,31 @@ html.motion-preview .reveal.in { opacity:1 !important; transform:translate3d(0,0
 html.motion-preview .story-step { transition:opacity .55s,transform .75s cubic-bezier(.2,.75,.2,1),filter .55s !important; }
 html.motion-preview .story-stage, html.motion-preview .network { transition:background .8s,border-color .8s,transform 1s !important; }
 
+
+/* CINEMATIC SCROLL PASS */
+.cinematic-section{position:relative;isolation:isolate;--section-progress:.5}
+.cinematic-section .section-head,
+.cinematic-section .feature-copy{translate:0 calc((.5 - var(--section-progress)) * 30px);will-change:translate}
+.cinematic-section .pillar{translate:0 calc((.5 - var(--section-progress)) * 16px);will-change:translate}
+.cinematic-section .pillar:nth-child(2){translate:0 calc((.5 - var(--section-progress)) * 28px)}
+.cinematic-section .pillar:nth-child(3){translate:0 calc((.5 - var(--section-progress)) * 40px)}
+.cinematic-section .stack-card.back{translate:0 calc((.5 - var(--section-progress)) * 34px)}
+.cinematic-section .stack-card.mid{translate:0 calc((.5 - var(--section-progress)) * -22px)}
+.cinematic-section .stack-card.front{translate:0 calc((.5 - var(--section-progress)) * 12px)}
+.cinematic-section .article{translate:0 calc((.5 - var(--section-progress)) * 22px)}
+.cinematic-section .article:nth-child(2){translate:0 calc((.5 - var(--section-progress)) * 38px)}
+.cinematic-section .article:nth-child(3){translate:0 calc((.5 - var(--section-progress)) * 54px)}
+.cinematic-section .section-head,.cinematic-section .feature-copy,.cinematic-section .pillar,.cinematic-section .stack-card,.cinematic-section .article{transition:translate .08s linear}
+.pillar,.article{transform-style:preserve-3d;backface-visibility:hidden}
+.pillar:before,.article:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(115deg,transparent 15%,#b9f36a12 48%,transparent 78%);transform:translateX(-100%);transition:opacity .35s}
+.pillar:hover:before,.article:hover:before{opacity:1;animation:cardSweep .9s ease forwards}
+@keyframes cardSweep{to{transform:translateX(100%)}}
+.story-stage{will-change:background,transform}
+.story-stage[data-state="1"] .stage-orbit{border-color:#e4b66c55}
+.story-stage[data-state="2"] .stage-orbit{border-color:#9ee7a355}
+.story-stage[data-state="1"] .net-nodes circle{fill:#e4b66c}
+.story-stage[data-state="2"] .net-nodes circle{fill:#9ee7a3}
+@media(prefers-reduced-motion:reduce){html.motion-preview .cinematic-section *{scroll-behavior:auto}}
 </style>
 </head>
 <body><div class="progress" id="progress"></div><div class="grain"></div>
@@ -175,9 +200,9 @@ html.motion-preview .story-stage, html.motion-preview .network { transition:back
 </section>
 <div class="ticker"><div class="ticker-track"><span>LOOK CLOSER</span><b>✳</b><span>FOLLOW THE EVIDENCE</span><b>✳</b><span>THINK DEEPER</span><b>✳</b><span>LOOK CLOSER</span><b>✳</b><span>FOLLOW THE EVIDENCE</span><b>✳</b><span>THINK DEEPER</span><b>✳</b></div></div>
 <section class="stats"><div class="wrap stats-grid"><div class="stat reveal"><strong data-count="9">0</strong><span>Published investigations</span></div><div class="stat reveal delay1"><strong data-count="3">0</strong><span>Research disciplines</span></div><div class="stat reveal delay2"><strong>24<span style="font-size:20px">/7</span></strong><span>Curiosity in practice</span></div><div class="stat reveal delay3"><strong>100<em>%</em></strong><span>Evidence-led approach</span></div></div></section>
-<section class="section wrap" id="approach"><div class="section-head reveal"><div><div class="eyebrow">A clear way to investigate</div><h2>Research with<br>a reason.</h2></div><p>Good security research is more than finding a weakness. It is understanding how it works, proving its impact and communicating what matters.</p></div><div class="pillars"><article class="pillar reveal"><div class="num">01 / RESEARCH</div><h3>Ask better questions.</h3><p>Start with the behaviour. Understand the system before making assumptions about its weaknesses.</p></article><article class="pillar reveal delay1"><div class="num">02 / VALIDATION</div><h3>Prove what you find.</h3><p>Reproduce the behaviour, test the hypothesis and keep the evidence clear and repeatable.</p></article><article class="pillar reveal delay2"><div class="num">03 / DISCLOSURE</div><h3>Make findings useful.</h3><p>Explain impact responsibly, document the lesson and help make systems more resilient.</p></article></div></section>
-<section class="feature" id="research"><div class="wrap section feature-grid"><div class="feature-copy reveal"><div class="eyebrow">Inside the investigation</div><h2>From a small signal to a clear finding.</h2><p>Every writeup is structured to take you through the reasoning — not just the final result. See what was observed, how it was tested and why the outcome matters.</p><div class="feature-list"><div><b>01</b> Understand the attack surface</div><div><b>02</b> Build and test a hypothesis</div><div><b>03</b> Capture reproducible evidence</div><div><b>04</b> Explain impact and mitigation</div></div></div><div class="stack reveal delay1"><div class="stack-card back"></div><div class="stack-card mid"></div><div class="stack-card front"><div class="stack-head"><span>FIELD REPORT / 026</span><span>H/SEC</span></div><div class="eyebrow" style="margin-top:55px">Web application security</div><h3>Understand the behaviour. Then test the boundary.</h3><p>Practical analysis, clear evidence and responsible conclusions.</p><div class="stack-bar"><i></i></div></div></div></div></section>
-<section class="section wrap" id="archive"><div class="section-head reveal"><div><div class="eyebrow">The latest from HackLogs</div><h2>Fresh from<br>the research desk.</h2></div><p>Explore recent vulnerability analysis, bug bounty techniques and security field notes.</p></div><div class="archive-cards"><a class="article reveal" href="https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/"><div class="type">Web security / Medium</div><h3>Server-Side Parameter Pollution: The Bug Hiding in Duplicate Parameters</h3><p>Investigating how duplicate parameters can alter server-side request handling and create unexpected security behaviour.</p><div class="bottom"><span>05 DEC 2026</span><b>↗</b></div></a><a class="article reveal delay1" href="https://hacklogs.com/"><div class="type">Cloud security</div><h3>When metadata endpoints become an attack surface.</h3><p>Understanding the risks around cloud metadata access and SSRF.</p><div class="bottom"><span>FIELD NOTES</span><b>↗</b></div></a><a class="article reveal delay2" href="https://hacklogs.com/"><div class="type">Mobile security</div><h3>Android testing without a decompiler.</h3><p>A practical look at building a repeatable mobile testing workflow.</p><div class="bottom"><span>FIELD NOTES</span><b>↗</b></div></a></div></section>
+<section class="section wrap cinematic-section" id="approach"><div class="section-head reveal"><div><div class="eyebrow">A clear way to investigate</div><h2>Research with<br>a reason.</h2></div><p>Good security research is more than finding a weakness. It is understanding how it works, proving its impact and communicating what matters.</p></div><div class="pillars"><article class="pillar reveal"><div class="num">01 / RESEARCH</div><h3>Ask better questions.</h3><p>Start with the behaviour. Understand the system before making assumptions about its weaknesses.</p></article><article class="pillar reveal delay1"><div class="num">02 / VALIDATION</div><h3>Prove what you find.</h3><p>Reproduce the behaviour, test the hypothesis and keep the evidence clear and repeatable.</p></article><article class="pillar reveal delay2"><div class="num">03 / DISCLOSURE</div><h3>Make findings useful.</h3><p>Explain impact responsibly, document the lesson and help make systems more resilient.</p></article></div></section>
+<section class="feature cinematic-section" id="research"><div class="wrap section feature-grid"><div class="feature-copy reveal"><div class="eyebrow">Inside the investigation</div><h2>From a small signal to a clear finding.</h2><p>Every writeup is structured to take you through the reasoning — not just the final result. See what was observed, how it was tested and why the outcome matters.</p><div class="feature-list"><div><b>01</b> Understand the attack surface</div><div><b>02</b> Build and test a hypothesis</div><div><b>03</b> Capture reproducible evidence</div><div><b>04</b> Explain impact and mitigation</div></div></div><div class="stack reveal delay1"><div class="stack-card back"></div><div class="stack-card mid"></div><div class="stack-card front"><div class="stack-head"><span>FIELD REPORT / 026</span><span>H/SEC</span></div><div class="eyebrow" style="margin-top:55px">Web application security</div><h3>Understand the behaviour. Then test the boundary.</h3><p>Practical analysis, clear evidence and responsible conclusions.</p><div class="stack-bar"><i></i></div></div></div></div></section>
+<section class="section wrap cinematic-section" id="archive"><div class="section-head reveal"><div><div class="eyebrow">The latest from HackLogs</div><h2>Fresh from<br>the research desk.</h2></div><p>Explore recent vulnerability analysis, bug bounty techniques and security field notes.</p></div><div class="archive-cards"><a class="article reveal" href="https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/"><div class="type">Web security / Medium</div><h3>Server-Side Parameter Pollution: The Bug Hiding in Duplicate Parameters</h3><p>Investigating how duplicate parameters can alter server-side request handling and create unexpected security behaviour.</p><div class="bottom"><span>05 DEC 2026</span><b>↗</b></div></a><a class="article reveal delay1" href="https://hacklogs.com/"><div class="type">Cloud security</div><h3>When metadata endpoints become an attack surface.</h3><p>Understanding the risks around cloud metadata access and SSRF.</p><div class="bottom"><span>FIELD NOTES</span><b>↗</b></div></a><a class="article reveal delay2" href="https://hacklogs.com/"><div class="type">Mobile security</div><h3>Android testing without a decompiler.</h3><p>A practical look at building a repeatable mobile testing workflow.</p><div class="bottom"><span>FIELD NOTES</span><b>↗</b></div></a></div></section>
 <section class="closing" id="about"><div class="wrap closing-inner"><div><div class="eyebrow">HackLogs / Independent research</div><h2>Look closer.<br>Think deeper.</h2></div><a class="btn" href="https://hacklogs.com/">Visit HackLogs <span>↗</span></a></div></section>
 </main><footer><div class="wrap foot"><b>H/ HackLogs</b><span>Independent cybersecurity research · Look closer. Find what others miss.</span><span>DESIGN EXPERIENCE PREVIEW</span></div></footer><div class="preview">DESIGN PREVIEW — NOT LIVE</div>
 <script>
@@ -194,6 +219,7 @@ html.motion-preview .story-stage, html.motion-preview .network { transition:back
   const storyProgress = $('#storyProgress');
   const caption = $('#stageCaption');
   const progress = $('#progress');
+  const cinematicSections = $('.cinematic-section');
   const captions = [
     'MAPPING THE ATTACK SURFACE',
     'TESTING THE HYPOTHESIS',
@@ -212,6 +238,13 @@ html.motion-preview .story-stage, html.motion-preview .network { transition:back
     if (progress) {
       progress.style.width = (maxScroll > 0 ? y / maxScroll * 100 : 0) + '%';
     }
+
+    cinematicSections.forEach(section => {
+      const r = section.getBoundingClientRect();
+      const span = vh + r.height;
+      const p = Math.max(0, Math.min(1, (vh - r.top) / Math.max(1, span)));
+      section.style.setProperty('--section-progress', p.toFixed(3));
+    });
 
     if (story && pin && stage && steps.length) {
       const rect = story.getBoundingClientRect();
