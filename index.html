@@ -2278,6 +2278,33 @@ html[data-theme="dark"] .brand .mark{border-color:#f6f2fa!important}
  .profile p{font-size:15px!important;line-height:1.75!important}
 }
 </style>
+<style id="hacklogs-home-profile-visibility-fix">
+html{color-scheme:light}html[data-theme="dark"]{color-scheme:dark}
+.about{padding:56px 0 76px!important}
+.about-card{display:grid!important;grid-template-columns:minmax(260px,.78fr) minmax(0,1.6fr)!important;gap:clamp(28px,4vw,56px)!important;padding:clamp(28px,4vw,48px)!important;background:var(--hl-surface)!important;border:1px solid var(--hl-line)!important;border-radius:5px!important;box-shadow:7px 7px 0 var(--hl-shadow)!important}
+.profile{padding:0 28px 0 0!important;border-right:1px solid var(--hl-line)!important;min-width:0!important}
+.profile-row{display:flex!important;align-items:center!important;gap:16px!important;margin:0 0 22px!important}
+.avatar{width:66px!important;height:66px!important;flex:0 0 66px!important;display:grid!important;place-items:center!important;background:var(--hl-purple)!important;color:#fff!important;border:2px solid var(--hl-text)!important;border-radius:3px!important;font:900 22px/1 system-ui,sans-serif!important;letter-spacing:-1px!important;box-shadow:4px 4px 0 var(--hl-shadow)!important}
+.profile h2{margin:0 0 7px!important;color:var(--hl-text)!important;font-size:clamp(23px,2.3vw,30px)!important;line-height:1.12!important;letter-spacing:-.7px!important}
+.profile .role{color:var(--hl-muted)!important;font-size:12px!important;line-height:1.55!important;font-weight:700!important;letter-spacing:0!important}
+.profile p{margin:0 0 22px!important;max-width:44ch!important;color:var(--hl-body)!important;font-size:15px!important;line-height:1.8!important}
+.linkedin{display:inline-flex!important;align-items:center!important;gap:10px!important;margin-top:0!important;padding:11px 14px!important;background:var(--hl-purple)!important;color:#fff!important;border:1.5px solid var(--hl-text)!important;border-radius:2px!important;font-size:12px!important;font-weight:800!important;line-height:1.3!important;text-decoration:none!important;box-shadow:3px 3px 0 var(--hl-shadow)!important}
+.linkedin b{display:inline-grid!important;place-items:center!important;width:22px!important;height:22px!important;background:#fff!important;color:var(--hl-purple)!important;font-size:13px!important}
+.linkedin:hover{background:var(--hl-text)!important;color:#fff!important}
+.about-copy{min-width:0!important}
+.about-copy .kicker{margin:0 0 12px!important;color:var(--hl-purple)!important;font-size:11px!important;letter-spacing:.14em!important;text-transform:uppercase!important;font-weight:800!important}
+.about-copy h3{margin:0 0 18px!important;color:var(--hl-text)!important;font-size:clamp(22px,2.6vw,34px)!important;line-height:1.22!important;letter-spacing:-.7px!important}
+.about-copy p{color:var(--hl-body)!important;font-size:14px!important;line-height:1.8!important;margin:0 0 15px!important}
+.about-copy .tags span{background:var(--hl-surface-2)!important;color:var(--hl-text)!important;border:1px solid var(--hl-line)!important;font-size:11px!important;padding:7px 10px!important}
+html[data-theme="dark"] .about-card{background:#1b1924!important;border-color:#494252!important;box-shadow:7px 7px 0 #522b70!important}
+html[data-theme="dark"] .profile{border-color:#494252!important}
+html[data-theme="dark"] .profile h2,html[data-theme="dark"] .about-copy h3{color:#f6f2fa!important}
+html[data-theme="dark"] .profile p,html[data-theme="dark"] .about-copy p{color:#d9d3e0!important}
+html[data-theme="dark"] .profile .role{color:#c0b7ca!important}
+html[data-theme="dark"] .about-copy .kicker{color:#d9b6fa!important}
+html[data-theme="dark"] .about-copy .tags span{background:#262331!important;color:#f6f2fa!important;border-color:#494252!important}
+@media(max-width:760px){.about-card{grid-template-columns:1fr!important;gap:26px!important;padding:23px!important}.profile{padding:0 0 24px!important;border-right:0!important;border-bottom:1px solid var(--hl-line)!important}.profile-row{gap:13px!important}.avatar{width:58px!important;height:58px!important;flex-basis:58px!important;font-size:20px!important}.profile h2{font-size:23px!important}.profile .role{font-size:11px!important}.profile p{font-size:14px!important;line-height:1.75!important}.about-copy h3{font-size:24px!important}}
+</style>
 </head>
 
 <body>
