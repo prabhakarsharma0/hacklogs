@@ -900,9 +900,9 @@ main.wrap{padding-bottom:10px!important}
 
 </head>
 
-<body>
+<body id="article-top">
 
-<header class="shell" id="article-top"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="article-nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / INDEPENDENT</span><button class="menu" id="article-menu" aria-expanded="false" aria-controls="article-nav">MENU +</button></header>
+<header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="article-nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / INDEPENDENT</span><button class="menu" id="article-menu" aria-expanded="false" aria-controls="article-nav">MENU +</button></header>
 
 <main class="wrap">
 
@@ -999,16 +999,16 @@ main.wrap{padding-bottom:10px!important}
       <b>EXPLORE</b>
       <a href="/">Home</a>
       <a href="/#research">Bug Hunting</a>
-      <a href="security-intelligence.html">Security Intelligence</a>
-      <a href="about.html">About HackLogs</a>
-      <a href="contact.html">Contact</a>
+      <a href="/security-intelligence.html">Security Intelligence</a>
+      <a href="/about.html">About HackLogs</a>
+      <a href="/contact.html">Contact</a>
     </div>
     <div class="footer-column">
       <b>POLICIES &amp; UPDATES</b>
-      <a href="editorial-policy.html">Editorial Policy</a>
-      <a href="disclaimer.html">Disclaimer</a>
-      <a href="privacy-policy.html">Privacy Policy</a>
-      <a href="terms.html">Terms of Use</a>
+      <a href="/editorial-policy.html">Editorial Policy</a>
+      <a href="/disclaimer.html">Disclaimer</a>
+      <a href="/privacy-policy.html">Privacy Policy</a>
+      <a href="/terms.html">Terms of Use</a>
       <a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a>
       <a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a>
     </div>
@@ -1552,7 +1552,7 @@ function makeUniqueCover(title,slug,category){
       const coverEl=document.getElementById('article-cover');
       if(coverEl){coverEl.dataset.art=articleArtKey(title,meta.category);coverEl.innerHTML=makeUniqueCover(title,articleSlug,meta.category);}
 
-      const prefix = (window.HACKLOGS_CONTENT_TYPE === 'CVE' || window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' || params.get('folder') === 'content/intelligence') ? '/security-intelligence/' : '/';
+      const prefix = (window.HACKLOGS_CONTENT_TYPE === 'CVE' || window.HACKLOGS_CONTENT_TYPE === 'Security Intelligence' || window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' || params.get('folder') === 'content/intelligence') ? '/security-intelligence/' : '/';
       const canonicalUrl = `https://hacklogs.com${prefix}${articleSlug}/`;
 
       // Normalize legacy ?file= links to the generated clean article URL.
@@ -1626,12 +1626,12 @@ function makeUniqueCover(title,slug,category){
 
       titleEl.textContent = title;
       descriptionEl.textContent = descriptionText;
-      if (window.HACKLOGS_CONTENT_TYPE === 'CVE') document.getElementById('article-eyebrow').textContent = 'HackLogs / CVE Intelligence';
+      if (window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' || window.HACKLOGS_CONTENT_TYPE === 'Security Intelligence' || window.HACKLOGS_CONTENT_TYPE === 'CVE') document.getElementById('article-eyebrow').textContent = meta.cve_id ? 'HackLogs / CVE Intelligence' : 'HackLogs / Security Intelligence';
 
       categoryEl.textContent = meta.category || 'General';
       dateEl.textContent = meta.date || 'Research notes';
       difficultyEl.textContent = meta.difficulty || '';
-      if (researchStatusEl) researchStatusEl.textContent = window.HACKLOGS_CONTENT_TYPE === 'CVE' ? (meta.analysis_status || 'CVE Analysis') : (meta.research_status || 'Research Note');
+      if (researchStatusEl) researchStatusEl.textContent = meta.cve_id ? (meta.analysis_status || 'CVE Analysis') : (meta.research_status || meta.report_type || (window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' ? 'Security Analysis' : 'Research Note'));
 
       bodyEl.innerHTML = renderMarkdown(markdown);
 
