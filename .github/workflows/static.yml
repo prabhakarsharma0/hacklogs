@@ -53,7 +53,6 @@ jobs:
               "disclaimer.html",
               "editorial-policy.html",
               "security-intelligence.html",
-              "cve-intelligence.html"
           ]
 
           if not WRITEUPS.is_dir():
@@ -113,14 +112,27 @@ jobs:
           if not files:
               raise SystemExit("ERROR: No Markdown writeups found")
 
-          # Publish a manifest so the homepage can discover every writeup
-          # without depending on a browser-side GitHub API request.
+          # Keep filename manifest for recovery and generate compact archive data
+          # so the homepage needs one same-origin JSON request, not GitHub API fan-out.
           manifest = [file.name for file in files]
           Path("writeups.json").write_text(
               json.dumps(manifest, ensure_ascii=False, indent=2) + "\n",
               encoding="utf-8"
           )
-          print(f"SUCCESS: Generated writeup manifest with {len(manifest)} files.")
+          archive_items = []
+          for file in files:
+              meta = parse_frontmatter(file.read_text(encoding="utf-8"))
+              archive_items.append({
+                  "title": meta.get("title") or file.stem.replace("-", " "),
+                  "category": meta.get("category", "Research"),
+                  "date": meta.get("date", ""),
+                  "description": meta.get("description", ""),
+                  "research_status": meta.get("research_status", "Research Note"),
+                  "slug": make_slug(file.name)
+              })
+          archive_items.sort(key=lambda item: item.get("date", ""), reverse=True)
+          Path("archive.json").write_text(json.dumps(archive_items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+          print(f"SUCCESS: Generated homepage archive with {len(archive_items)} reports.")
 
           used_slugs = set()
           sitemap_urls = []
