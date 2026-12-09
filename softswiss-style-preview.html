@@ -658,7 +658,8 @@ body.motion-ready .report{animation:none!important}
       }));
       const items=docs.filter(Boolean).sort((x,y)=>new Date(y.date)-new Date(x.date));
       if(!items.length)throw new Error('No writeups found');
-      grid.innerHTML=items.map(item=>{
+      const visibleItems=items.slice(0,6);
+      grid.innerHTML=visibleItems.map(item=>{
         const href='https://hacklogs.com/'+encodeURIComponent(item.slug)+'/';
         return '<a class="report" data-cat="'+item.cat+'" href="'+href+'">'+
           '<div class="report-art"><span class="art-orbit"></span><span class="artword '+item.art[1]+'">'+escapeHTML(item.art[0])+'</span></div>'+
@@ -667,7 +668,7 @@ body.motion-ready .report{animation:none!important}
           '<div class="report-foot"><span>HACKLOGS / FIELD REPORT</span><b>OPEN REPORT ↗</b></div></div></a>';
       }).join('')+'<div class="empty" id="empty" hidden>No matching investigations found.</div>';
       cards=[...grid.querySelectorAll('.report')];
-      const counts={all:items.length,web:items.filter(x=>x.cat==='web').length,mobile:items.filter(x=>x.cat==='mobile').length,cloud:items.filter(x=>x.cat==='cloud').length};
+      const counts={all:visibleItems.length,web:visibleItems.filter(x=>x.cat==='web').length,mobile:visibleItems.filter(x=>x.cat==='mobile').length,cloud:visibleItems.filter(x=>x.cat==='cloud').length};
       filters.forEach(button=>{
         const key=button.dataset.filter;
         button.textContent=(key==='all'?'ALL':key.toUpperCase())+' / '+String(counts[key]||0).padStart(2,'0');
@@ -701,148 +702,6 @@ body.motion-ready .report{animation:none!important}
     targets.forEach(target=>observer.observe(target));
   }else targets.forEach(target=>target.classList.add('motion-in'));
   loadArchive();
-})();
-</script>
-
-<script>
-(()=> {
- const repo='https://api.github.com/repos/prabhakarsharma0/hacklogs/contents/content/';
- const parseFrontmatter=raw=>{
-   const match=raw.match(/^---\s*\n([\s\S]*?)\n---/);
-   if(!match)return {};
-   const data={};
-   match[1].split(/\r?\n/).forEach(line=>{
-     const m=line.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
-     if(m)data[m[1]]=m[2].trim().replace(/^['"]|['"]$/g,'');
-   });
-   return data;
- };
- const dateValue=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
- async function latestFrom(folder,filter){
-   const res=await fetch(repo+folder+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
-   if(!res.ok)throw new Error('Archive request failed');
-   const files=(await res.json()).filter(x=>x.type==='file'&&/\.md$/i.test(x.name));
-   const docs=await Promise.all(files.map(async f=>{
-     try{const r=await fetch(f.download_url);if(!r.ok)return null;const raw=await r.text();const meta=parseFrontmatter(raw);return {meta,raw,url:f.name};}catch(_){return null;}
-   }));
-   return docs.filter(x=>x&&x.meta.title&&(!filter||filter(x.meta))).sort((a,b)=>dateValue(b.meta.date)-dateValue(a.meta.date))[0]||null;
- }
- const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
- const setRow=(id,item,kind)=>{
-   const row=document.getElementById(id);if(!row||!item)return;
-   const title=item.meta.title;
-   const slug=item.url.replace(/\.md$/i,'');
-   const url=kind==='cve'?'https://hacklogs.com/security-intelligence/'+slug+'/':'https://hacklogs.com/'+slug+'/';
-   const date=item.meta.date?new Date(item.meta.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'LATEST REPORT';
-   row.href=url;
-   row.querySelector('.signal-detail').innerHTML='<strong></strong><small></small>';
-   row.querySelector('.signal-detail strong').textContent=title;
-   row.querySelector('.signal-detail small').textContent=(kind==='cve'?(item.meta.cve_id||item.meta.report_type||'VULNERABILITY INTELLIGENCE'):(item.meta.category||'BUG BOUNTY FIELD REPORT'))+' / '+date;
- };
- Promise.all([
-   latestFrom('intelligence',m=>(m.report_type||'').toLowerCase()==='cve report'||!!m.cve_id),
-   latestFrom('writeups')
- ]).then(([cve,bounty])=>{
-   if(cve)setRow('latest-cve',cve,'cve');
-   else {const el=document.querySelector('#latest-cve .signal-detail');if(el)el.innerHTML='<strong>No CVE report found yet.</strong><small>Explore security intelligence</small>';}
-   if(bounty)setRow('latest-bounty',bounty,'bounty');
-   else {const el=document.querySelector('#latest-bounty .signal-detail');if(el)el.innerHTML='<strong>No field report found yet.</strong><small>Explore the research archive</small>';}
- }).catch(()=>{
-   document.querySelectorAll('.signal-detail').forEach(el=>{el.innerHTML='<strong>Explore the latest research.</strong><small>Open the complete HackLogs archive</small>';});
- });
-})();
-</script>
-
-</body></html>,'mi'));return m?m[1].trim().replace(/^['"]|['"]$/g,''):''};
-  const artFor=(title,cat)=>{
-    const t=title.toLowerCase();
-    if(/unicode|dotless|normalization/.test(t))return ['i ≠ ı',''];
-    if(/mastg|android|apk|mobile/.test(t))return [/without a decompiler|manifest|component/.test(t)?'INTENT':'APK//','white'];
-    if(/path traversal/.test(t))return ['../','red'];
-    if(/parameter pollution|http request/.test(t))return ['?&=',''];
-    if(/ssrf|cloud metadata/.test(t))return ['169.254',''];
-    if(/account merg|identity|authentication/.test(t))return ['A ⇄ B','red'];
-    if(/jwt|token|cookie/.test(t))return ['JWT//','white'];
-    if(/password|reset/.test(t))return ['RESET','red'];
-    if(/invitation|invite|team/.test(t))return ['INVITE',''];
-    return cat==='mobile'?['APK//','white']:cat==='cloud'?['CLOUD','']:['HUNT//',''];
-  };
-  const categoryOf=s=>/mobile|android|apk/i.test(s)?'mobile':/cloud|aws|azure|gcp/i.test(s)?'cloud':/web|api|identity|authentication/i.test(s)?'web':'other';
-  const prettyDate=s=>{const d=new Date(s);return Number.isNaN(+d)?'FIELD REPORT':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();};
-  async function loadArchive(){
-    if(!archiveGrid)return;
-    try{
-      const res=await fetch(api,{headers:{Accept:'application/vnd.github+json'}});
-      if(!res.ok)throw new Error('GitHub archive unavailable');
-      const files=(await res.json()).filter(f=>f.type==='file'&&/\\.md$/i.test(f.name));
-      const docs=await Promise.all(files.map(async f=>{
-        try{
-          const r=await fetch(f.download_url);if(!r.ok)return null;
-          const raw=await r.text();const fm=(raw.match(/^---\\s*\\n([\\s\\S]*?)\\n---/)||[])[1]||'';
-          const title=field(fm,'title');if(!title)return null;
-          const category=field(fm,'category')||'Research';
-          const date=field(fm,'date');
-          const description=field(fm,'description').replace(/\\s+/g,' ').slice(0,180);
-          const slug=f.name.replace(/\\.md$/i,'');
-          const art=artFor(title,categoryOf(category));
-          return {title,category,date,description,slug,art};
-        }catch(_){return null;}
-      }));
-      const items=docs.filter(Boolean).sort((a,b)=>new Date(b.date)-new Date(a.date));
-      if(!items.length)throw new Error('No reports found');
-      const visibleItems=items.slice(0,6);
-      archiveGrid.innerHTML=visibleItems.map((x,i)=>{
-        const cat=categoryOf(x.category),artClass=x.art[1],stamp=x.date?prettyDate(x.date):'FIELD REPORT';
-        const href='https://hacklogs.com/'+encodeURIComponent(x.slug).replace(/%2F/g,'-')+'/';
-        return '<a class="report motion-in" data-cat="'+cat+'" href="'+href+'"><div class="report-art"><span class="art-orbit"></span><span class="artword '+artClass+'">'+esc(x.art[0])+'</span></div><div class="report-body"><div class="report-top"><span>'+stamp+'</span><b>'+esc(x.category.toUpperCase())+'</b></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||'A field report from the HackLogs hunting archive.')+'</p><div class="report-foot"><span>HACKLOGS / FIELD REPORT</span><b>OPEN REPORT ↗</b></div></div></a>';
-      }).join('')+'<div class="empty" id="empty" hidden>No matching investigations found.</div>';
-      cards=[...archiveGrid.querySelectorAll('.report')];
-      const counts={all:visibleItems.length,web:visibleItems.filter(x=>categoryOf(x.category)==='web').length,mobile:visibleItems.filter(x=>categoryOf(x.category)==='mobile').length,cloud:visibleItems.filter(x=>categoryOf(x.category)==='cloud').length};
-      filters.forEach(b=>{const k=b.dataset.filter;b.textContent=(k==='all'?'ALL':k.toUpperCase())+' / '+String(counts[k]??0).padStart(2,'0');});
-      apply();
-    }catch(err){
-      if(archiveGrid)archiveGrid.innerHTML='<div class="empty">The live archive could not load. Please open the complete archive on HackLogs.</div>';
-      cards=[];
-    }
-  }
-  loadArchive();
-
-  let filter='all';
-  function apply(){
-    let n=0;const q=search?search.value.trim().toLowerCase():'';
-    cards.forEach(c=>{
-      const ok=(filter==='all'||c.dataset.cat===filter)&&(!q||c.textContent.toLowerCase().includes(q));
-      c.hidden=!ok;c.classList.remove('motion-in');
-      if(ok)n++;
-    });
-    if(empty)empty.hidden=n!==0;
-  }
-  filters.forEach(b=>b.addEventListener('click',()=>{
-    filter=b.dataset.filter;
-    filters.forEach(x=>x.classList.toggle('active',x===b));
-    apply();
-    requestAnimationFrame(()=>cards.filter(c=>!c.hidden).forEach((c,i)=>{
-      c.style.animationDelay=(i*.075)+'s';c.classList.add('motion-in');
-    }));
-  }));
-  if(search)search.addEventListener('input',apply);
-  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealTargets=[...document.querySelectorAll('.reveal,.step,.report,.case-strip')];
-  if(!reduced&&'IntersectionObserver'in window){
-    const observer=new IntersectionObserver(entries=>{
-      entries.forEach(entry=>{
-        if(!entry.isIntersecting)return;
-        const el=entry.target;
-        if(el.matches('.report,.step')){
-          const siblings=[...el.parentElement.children].filter(x=>x.matches('.report,.step')&&!x.hidden);
-          el.style.animationDelay=(Math.max(0,siblings.indexOf(el))*.085)+'s';
-        }
-        el.classList.add('motion-in');
-        observer.unobserve(el);
-      });
-    },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
-    revealTargets.forEach(el=>observer.observe(el));
-  }else revealTargets.forEach(el=>el.classList.add('motion-in'));
 })();
 </script>
 
