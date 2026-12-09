@@ -357,7 +357,7 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
 .research-filter span{margin-left:9px;color:#758293;font:9px ui-monospace,monospace}
 .research-filter:hover,.research-filter.active{border-color:#b9f36a80;background:#b9f36a12;color:#eff5e5}
 .research-filter.active span{color:var(--accent)}
-.all-writeups{font-size:11px;font-weight:700;white-space:nowrap;color:var(--accent)}
+.archive-actions{display:flex;align-items:center;gap:16px}.research-search{width:190px;height:34px;padding:0 10px;border:1px solid #303a46;background:#10161e;color:#eef2f6;font-size:10px;outline:none}.research-search:focus{border-color:#b9f36a99}.research-search::placeholder{color:#758293}\n.all-writeups{font-size:11px;font-weight:700;white-space:nowrap;color:var(--accent)}
 .all-writeups span{margin-left:8px}
 .research-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:13px}
 .research-feature{grid-row:span 3;display:flex;flex-direction:column;border:1px solid #39434c;background:#111923;min-height:560px;transition:border-color .25s,transform .25s}
@@ -391,7 +391,7 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
 .archive-bottom a{font:11px ui-sans-serif,system-ui;color:#e5ebf1;letter-spacing:0}
 .archive-bottom b{color:var(--accent);margin-left:7px}
 @media(max-width:850px){.research-section{padding:78px 0}.research-top{display:block}.research-top>p{margin-top:18px}.research-grid{grid-template-columns:1fr 1fr}.research-feature{grid-column:1/-1;grid-row:auto;min-height:0}.feature-art{min-height:250px}.research-card{min-height:190px}}
-@media(max-width:600px){.research-section{padding:62px 0}.research-top{margin-bottom:28px}.research-top h2{font-size:45px}.research-top>p{font-size:12px}.research-toolbar{align-items:flex-start;flex-direction:column}.filter-set{width:100%;gap:6px}.research-filter{padding:8px 9px;font-size:9px}.all-writeups{align-self:flex-end}.research-grid{grid-template-columns:1fr}.research-feature{grid-column:auto}.feature-art{min-height:220px}.unicode-glyph{font-size:130px}.feature-body{padding:19px}.feature-title-row h3{font-size:25px}.research-card{min-height:0;padding:18px}.research-card h3{font-size:18px}.card-foot{margin-top:17px}.archive-bottom{align-items:flex-start;flex-direction:column;line-height:1.6}}
+@media(max-width:600px){.research-section{padding:62px 0}.research-top{margin-bottom:28px}.research-top h2{font-size:45px}.research-top>p{font-size:12px}.research-toolbar{align-items:flex-start;flex-direction:column}.filter-set{width:100%;gap:6px}.research-filter{padding:8px 9px;font-size:9px}.archive-actions{width:100%;justify-content:space-between}.research-search{width:min(60%,240px)}.all-writeups{align-self:flex-end}.research-grid{grid-template-columns:1fr}.research-feature{grid-column:auto}.feature-art{min-height:220px}.unicode-glyph{font-size:130px}.feature-body{padding:19px}.feature-title-row h3{font-size:25px}.research-card{min-height:0;padding:18px}.research-card h3{font-size:18px}.card-foot{margin-top:17px}.archive-bottom{align-items:flex-start;flex-direction:column;line-height:1.6}}
 
 </style>
 </head>
@@ -433,7 +433,7 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
         <button class="research-filter" data-filter="Cloud Security" aria-pressed="false">Cloud <span>01</span></button>
         <button class="research-filter" data-filter="Mobile Security" aria-pressed="false">Mobile <span>02</span></button>
       </div>
-      <a class="all-writeups" href="https://hacklogs.com/#writeups">All writeups <span>↗</span></a>
+      <div class="archive-actions"><input class="research-search" id="researchSearch" type="search" placeholder="Search investigations..." aria-label="Search investigations"><a class="all-writeups" href="https://hacklogs.com/#writeups">All writeups <span>↗</span></a></div>
     </div>
     <div class="research-grid" id="researchGrid">
       <a class="research-feature" data-category="Web Security" href="https://hacklogs.com/the-dotless-i-that-stole-accounts-unicode-normalization-ato-explained/">
