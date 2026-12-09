@@ -830,6 +830,26 @@ html[data-theme="dark"] .article th{background:#19262E!important;color:#C8FF62!i
 html[data-theme="dark"] .footer,html[data-theme="dark"] footer{background:#0B1014!important;color:#A2B3BA!important;border-color:#293A43!important}
 html[data-theme="dark"] .footer a,html[data-theme="dark"] footer a{color:#C8FF62!important}
 html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!important}
+
+/* FINAL READABILITY + PREVIEW LINK FIX */
+:root{--bg:#0B1014;--panel:#121B21;--panel-2:#19262E;--ink:#EDF5F5;--text:#EDF5F5;--copy:#C2D0D3;--muted:#A2B3BA;--quiet:#81949B;--line:#293A43;--acid:#C8FF62;--gold:#C8FF62;--link:#C8FF62}
+html,body{background:#0B1014!important;color:#EDF5F5!important}
+main,main *{text-shadow:none}
+main p,main li,main dd,main dt,main label,main summary,main blockquote,.intro,.lead,.description,.policy-content p,.policy-content li,.content p,.content li{color:#C2D0D3!important;font-size:16px!important;line-height:1.78!important}
+main h1,main h2,main h3,main h4,.policy-content h1,.policy-content h2,.policy-content h3,.content h1,.content h2,.content h3{color:#EDF5F5!important;line-height:1.2!important}
+main strong,main b,.policy-content strong,.content strong{color:#EDF5F5!important}
+main a:not(.button):not(.btn),.policy-content a,.content a{color:#C8FF62!important}
+.eyebrow,.kicker,.meta,.count,.updated,.section-kicker{color:#A9F0D1!important}
+.card,.panel,.article-card,.related-card,.contact-card,.info-card,.content-card,.about-card,.policy-content,.toc,.sidebar{background:#121B21!important;color:#EDF5F5!important;border:1px solid #293A43!important;box-shadow:none!important}
+header,.header{background:rgba(11,16,20,.97)!important;border-color:#293A43!important}
+.brand,.brand span,.navlinks a,header nav a{color:#EDF5F5!important}
+footer,.footer{background:#0B1014!important;color:#A2B3BA!important;border-top:1px solid #293A43!important}
+footer a,.footer a{color:#C8FF62!important}
+button,.button,.btn,input[type=submit]{font-weight:750!important}
+input,textarea,select{background:#121B21!important;color:#EDF5F5!important;border:1px solid #52636A!important}
+input::placeholder,textarea::placeholder{color:#A2B3BA!important;opacity:1!important}
+@media(max-width:760px){main{width:calc(100% - 32px)!important;margin-inline:auto!important}main p,main li,.policy-content p,.policy-content li{font-size:16px!important;line-height:1.75!important}h1{font-size:clamp(32px,9vw,48px)!important}}
+
 </style>
 </head>
 <body>
@@ -881,11 +901,11 @@ html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!impo
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <a href="security-intelligence.html">Security Intelligence</a>
-      <a href="/privacy-policy.html">Privacy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/disclaimer.html">Disclaimer</a>
-      <a href="/editorial-policy.html">Editorial Policy</a>
-      <a href="/feed.xml">RSS Feed</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="editorial-policy.html">Editorial Policy</a>
+      <a href="feed.xml">RSS Feed</a>
     </nav>
   </div>
 </footer>
