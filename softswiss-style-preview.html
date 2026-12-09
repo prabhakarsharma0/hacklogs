@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0D0A14">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1014">
 <title>HackLogs — Independent Security Research</title>
 <style>
-:root{color-scheme:dark;--bg:#0D0A14;--panel:#171222;--panel2:#211A30;--fg:#F4EFF8;--muted:#AFA5BA;--line:#342941;--acid:#B9A0FF;--red:#FFB45C;--mint:#A9F0D1;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#58D5E8;--red:#FF9B54;--mint:#8FE3C0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}a{color:inherit;text-decoration:none}button,input{font:inherit}.shell{width:min(1240px,calc(100% - 64px));margin:auto}
 header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:10}.brand{display:flex;align-items:center;gap:11px}.brandmark{width:39px;height:39px;border:1px solid #8eb34d;border-radius:10px;display:grid;place-items:center;color:var(--acid);font:800 14px var(--mono);box-shadow:0 0 25px #c8ff6214,inset 0 0 16px #c8ff6214}.brandname{font-size:20px;font-weight:850;letter-spacing:-1.3px}.brandname i{font-style:normal;color:var(--acid)}.brandtag{display:block;color:#879489;font:8px var(--mono);letter-spacing:.14em;margin-top:3px}.nav{display:flex;gap:34px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#b4beb4}.nav a{padding:12px 0;position:relative}.nav a:after{content:"";position:absolute;bottom:4px;left:0;width:0;height:1px;background:var(--acid);transition:width .25s}.nav a:hover:after{width:100%}.nav a:hover{color:var(--acid)}.headstatus{font:9px var(--mono);letter-spacing:.12em;color:var(--acid)}.headstatus:before{content:"";display:inline-block;width:6px;height:6px;background:var(--acid);border-radius:50%;margin:0 9px 1px 0;box-shadow:0 0 9px var(--acid)}.menu{display:none}
 .hero{min-height:660px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:40px;padding:65px 0 72px;position:relative}.hero:after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(transparent,#253229 20%,#253229 80%,transparent);opacity:.5}.hero-copy{position:relative;z-index:1}.kicker,.eyebrow{font:10px var(--mono);letter-spacing:.16em;color:var(--acid);text-transform:uppercase}.kicker:before{content:"";display:inline-block;width:25px;height:1px;background:var(--acid);vertical-align:middle;margin-right:10px}.hero h1{font-size:clamp(68px,8vw,116px);line-height:.82;letter-spacing:-.095em;margin:29px 0 25px;font-weight:780}.hero h1 span{color:var(--acid)}.hero-copy>p{max-width:470px;color:#aab5aa;font-size:16px;line-height:1.8;margin:0}.hero-actions{display:flex;align-items:center;gap:22px;margin-top:32px}.cta{display:inline-flex;align-items:center;gap:24px;background:var(--acid);color:#0a1008;padding:15px 17px;font:800 10px var(--mono);letter-spacing:.1em}.cta b{font-size:17px}.micro{font:9px var(--mono);color:#7e8a80;letter-spacing:.1em}.scroll{display:flex;align-items:center;gap:12px;margin-top:65px;color:#9ba79b;font:9px var(--mono);letter-spacing:.15em}.scroll .sig{width:27px;height:27px;border:1px solid #627d47;color:var(--acid);display:grid;place-items:center}.scroll .rule{width:56px;height:1px;background:linear-gradient(90deg,var(--acid),transparent);animation:rule 1.8s ease-in-out infinite alternate}.scroll b{font-size:15px;color:var(--acid);animation:down 1s ease-in-out infinite alternate}@keyframes rule{to{transform:scaleX(.55);transform-origin:left}}@keyframes down{to{transform:translateY(4px)}}
@@ -311,74 +311,74 @@ body{font-size:16px}
 
 /* HACKLOGS SIGNATURE PALETTE — ULTRAVIOLET / SIGNAL AMBER */
 :root{
- --bg:#0D0A14;--panel:#171222;--panel2:#211A30;
- --fg:#F4EFF8;--muted:#AFA5BA;--line:#342941;
- --acid:#B9A0FF;--red:#FFB45C;--mint:#A9F0D1;
+ --bg:#0B1014;--panel:#121B21;--panel2:#19262E;
+ --fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;
+ --acid:#58D5E8;--red:#FF9B54;--mint:#8FE3C0;
 }
 body{background:var(--bg);color:var(--fg)}
-header{border-color:#342941}
-.brandmark{border:1px solid #8068B5;border-radius:11px 11px 3px 11px;color:#D7C9FF;background:linear-gradient(145deg,#302347,#171222);box-shadow:0 0 28px #B9A0FF20,inset 0 0 18px #B9A0FF12}
-.brandmark:after{background:var(--red);box-shadow:0 0 10px #FFB45C}
+header{border-color:#293A43}
+.brandmark{border:1px solid #287F91;border-radius:11px 11px 3px 11px;color:#C2F3F5;background:linear-gradient(145deg,#302347,#121B21);box-shadow:0 0 28px #58D5E820,inset 0 0 18px #58D5E812}
+.brandmark:after{background:var(--red);box-shadow:0 0 10px #FF9B54}
 .brandname i,footer strong i{color:var(--acid)}
 .brandtag{color:#B7A9CB}
 .kicker,.eyebrow,.headstatus,.hero h1 span{color:var(--acid)}
 .kicker:before,.nav a:after{background:var(--acid)}
 .headstatus:before{background:var(--mint);box-shadow:0 0 9px var(--mint)}
-.cta{background:var(--acid);color:#171022;box-shadow:0 8px 28px #B9A0FF20}
-.scroll .sig{border-color:#8068B5;color:var(--acid)}
+.cta{background:var(--acid);color:#171022;box-shadow:0 8px 28px #58D5E820}
+.scroll .sig{border-color:#287F91;color:var(--acid)}
 .scroll .rule{background:linear-gradient(90deg,var(--acid),transparent)}
 .scroll b{color:var(--red)}
-.orbital{border-color:#55416B;box-shadow:0 0 75px #B9A0FF12,inset 0 0 70px #B9A0FF08}
+.orbital{border-color:#55416B;box-shadow:0 0 75px #58D5E812,inset 0 0 70px #58D5E808}
 .orbital:before{border-color:#57456D}
 .orbital:after{border-color:#8D72B5}
 .orbit{background:var(--red);box-shadow:0 0 20px var(--red)}
-.core{border-color:#A88DEB;background:radial-gradient(circle,#39284D 0,#1B1428 48%,#0D0A14 75%);box-shadow:0 0 70px #B9A0FF28,inset 0 0 35px #B9A0FF20}
-.core:before{border-color:#B9A0FF66}
-.core strong{color:#D7C9FF}
+.core{border-color:#58D5E8;background:radial-gradient(circle,#1D3942 0,#1B1428 48%,#0B1014 75%);box-shadow:0 0 70px #58D5E828,inset 0 0 35px #58D5E820}
+.core:before{border-color:#58D5E866}
+.core strong{color:#C2F3F5}
 .art-index b,.orbit-label.three{color:var(--red)}
 .art-bottom{border-color:var(--line)}
 .ticker{border-color:var(--line)}
 .ticker b{color:var(--red)}
-.signal-heading .eyebrow:before{border-color:#8068B5;color:var(--acid)}
+.signal-heading .eyebrow:before{border-color:#287F91;color:var(--acid)}
 .signal-row:first-child{border-left-color:var(--red)}
 .signal-index,.signal-detail strong{color:var(--fg)}
 .signal-row:first-child .signal-index,.signal-arrow,.signal-foot a{color:var(--red)}
-.signal-row:hover{background:linear-gradient(90deg,#B9A0FF12,transparent 80%)}
+.signal-row:hover{background:linear-gradient(90deg,#58D5E812,transparent 80%)}
 .signal-foot i{background:var(--mint);box-shadow:0 0 10px var(--mint)}
 .method{background:#110D19;border-color:var(--line)}
-.step{border-color:#3B2D4B;background:linear-gradient(145deg,#211A30,#120E1B)}
+.step{border-color:#3B2D4B;background:linear-gradient(145deg,#19262E,#120E1B)}
 .step small,.step .step-icon{color:var(--acid)}
-.step .step-icon{border-color:#8068B5}
-.step:after{color:#B9A0FF0D}
-.filters button.active{border-color:#8068B5;color:var(--acid);background:#B9A0FF12}
+.step .step-icon{border-color:#287F91}
+.step:after{color:#58D5E80D}
+.filters button.active{border-color:#287F91;color:var(--acid);background:#58D5E812}
 .search{border-color:#554568}
-.report{background:#15101E;border-color:#382C46}
-.report:hover{border-color:#A88DEB}
-.report-art{background:#21182E}
-.report-art:before{background-image:linear-gradient(#B9A0FF12 1px,transparent 1px),linear-gradient(90deg,#B9A0FF12 1px,transparent 1px)}
-.report-art .artword{color:#D7C9FF}
-.report-art .artword.red{color:#FFB45C}
-.report-art .artword.white{color:#A9F0D1}
-.art-orbit{border-color:#B9A0FF77;box-shadow:0 0 40px #B9A0FF18}
-.art-orbit:before,.art-orbit:after{border-color:#B9A0FF55}
+.report{background:#0D171C;border-color:#382C46}
+.report:hover{border-color:#58D5E8}
+.report-art{background:#142A32}
+.report-art:before{background-image:linear-gradient(#58D5E812 1px,transparent 1px),linear-gradient(90deg,#58D5E812 1px,transparent 1px)}
+.report-art .artword{color:#C2F3F5}
+.report-art .artword.red{color:#FF9B54}
+.report-art .artword.white{color:#8FE3C0}
+.art-orbit{border-color:#58D5E877;box-shadow:0 0 40px #58D5E818}
+.art-orbit:before,.art-orbit:after{border-color:#58D5E855}
 .report-top b,.report-foot b{color:var(--acid)}
 .report.featured{border-color:#58436E}
-.report.featured .report-art{background:radial-gradient(ellipse at 50% 48%,#39284D 0,#21182E 45%,#15101E 78%)}
+.report.featured .report-art{background:radial-gradient(ellipse at 50% 48%,#1D3942 0,#142A32 45%,#0D171C 78%)}
 footer{border-color:var(--line)}
 /* Amber is reserved for the moment a hunter finds a signal. */
 .signal-kind b{color:var(--fg)}
-.signal-kind small,.signal-detail small{color:#AFA5BA}
+.signal-kind small,.signal-detail small{color:#A2B3BA}
 @media(max-width:800px){
- .nav{background:#171222;border-color:#49375B}
+ .nav{background:#121B21;border-color:#49375B}
  .hero-art{overflow:hidden}
 }
 
 
 /* APPLY THE BRAND SYSTEM WHERE EACH COLOR HAS A JOB */
-.feature-visual{background:radial-gradient(ellipse at 50% 48%,#39284D 0,#21182E 39%,#15101E 76%)}
-.feature-visual:before{background-image:linear-gradient(#B9A0FF12 1px,transparent 1px),linear-gradient(90deg,#B9A0FF12 1px,transparent 1px)}
+.feature-visual{background:radial-gradient(ellipse at 50% 48%,#1D3942 0,#142A32 39%,#0D171C 76%)}
+.feature-visual:before{background-image:linear-gradient(#58D5E812 1px,transparent 1px),linear-gradient(90deg,#58D5E812 1px,transparent 1px)}
 .big-number b,.feature-copy .label,.feature-meta b,.feature-link{color:var(--acid)}
-.request-line{border-color:#57466A;background:#1A1425;color:#D7CDE2}
+.request-line{border-color:#35505A;background:#1A1425;color:#D7CDE2}
 .request-line em{color:var(--mint)}
 .request-line.alert{border-color:#A8753E}
 .request-line.alert em{color:var(--red)}
@@ -386,7 +386,7 @@ footer{border-color:var(--line)}
 .feature-meta{border-color:var(--line)}
 .section-top h2,.method-head h2,.archive-head h2{color:var(--fg)}
 .step p,.report p,.feature-copy p{color:#B8AEC4}
-.report-top,.report-foot{color:#AFA5BA}
+.report-top,.report-foot{color:#A2B3BA}
 .report-top b,.report-foot b{color:var(--acid)}
 .report-art .artword.red{color:var(--red)}
 .report-art .artword.white{color:var(--mint)}
@@ -394,13 +394,13 @@ footer{border-color:var(--line)}
 .cta:hover{background:#D0BFFF}
 .orbit-label.two{color:var(--mint)}
 .orbit-label.one{color:#C7B8DD}
-.art-index{color:#AFA5BA}
-.art-bottom{color:#AFA5BA}
+.art-index{color:#A2B3BA}
+.art-bottom{color:#A2B3BA}
 .signal-row{border-color:var(--line)}
 .signal-row:hover .signal-arrow{color:var(--red)}
 .archive-tools{border-color:var(--line)}
 .search:focus{border-color:var(--acid)}
-.empty{border-color:#57466A;color:#C4B8D2}
+.empty{border-color:#35505A;color:#C4B8D2}
 footer span:nth-child(2){color:var(--mint)}
 /* Signature H/ stamp repeats subtly across key touchpoints */
 .eyebrow{display:inline-flex;align-items:center}
@@ -411,6 +411,44 @@ footer span:nth-child(2){color:var(--mint)}
  .orbit-label.two{left:2%}
  .orbit-label.three{right:2%}
 }
+
+
+/* HACKLOGS SIGNATURE: GRAPHITE / SIGNAL CYAN / ALERT ORANGE */
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#58D5E8;--red:#FF9B54;--mint:#8FE3C0}
+body{background:var(--bg);color:var(--fg)}
+header,.ticker,.feature-card,.step,.report,.signal-row{border-color:var(--line)}
+.brandmark{border-color:#58D5E877;color:var(--acid);box-shadow:0 0 24px #58D5E812,inset 0 0 14px #58D5E812}
+.brandname i,.headstatus,.kicker,.eyebrow,.hero h1 span,.cta,.scroll .sig,.scroll b,.orbit-label.three,.art-index b,.ticker b,.big-number b,.feature-copy .label,.feature-meta b,.feature-link,.report-top b,.report-foot b{color:var(--acid)}
+.nav a:after{background:var(--acid)}.nav a:hover{color:var(--acid)}
+.hero:after{background:linear-gradient(transparent,#293A43 20%,#293A43 80%,transparent)}
+.hero-art .orbital{border-color:#35505A;box-shadow:0 0 70px #58D5E808,inset 0 0 70px #58D5E806}
+.orbital:before,.orbital:after{border-color:#35505A}
+.core{border-color:#58D5E8;background:radial-gradient(circle,#1B3942 0,#101C22 52%,#090E12 76%);box-shadow:0 0 70px #58D5E822,inset 0 0 35px #58D5E817}
+.core:before{border-color:#58D5E855}.core strong,.orbit{color:var(--acid);background:var(--acid);box-shadow:0 0 20px var(--acid)}
+.crosshair{background:linear-gradient(90deg,transparent,#35505A,transparent)}
+.crosshair.v{background:linear-gradient(transparent,#35505A,transparent)}
+.feature-visual{background:radial-gradient(ellipse at 50% 48%,#1D3942 0,#142A32 42%,#0D171C 78%)}
+.feature-visual:before{background-image:linear-gradient(#58D5E812 1px,transparent 1px),linear-gradient(90deg,#58D5E812 1px,transparent 1px)}
+.request-line{border-color:#35505A;background:#10191E;color:#C5D3D7}
+.request-line em{color:var(--mint)}
+.request-line.alert{border-color:#A9683D}
+.request-line.alert em{color:var(--red)}
+.method{background:#0D151A}
+.step{background:linear-gradient(145deg,#162229,#0D151A)}
+.step:after{color:#58D5E80B}
+.report-art{background:radial-gradient(ellipse at center,#1B3038,#10191E 75%)}
+.report-art .art-orbit{border-color:#58D5E877;box-shadow:0 0 40px #58D5E818}
+.report-art .artword{color:var(--acid)}
+.report-art .artword.red{color:var(--red)}
+.report-art .artword.white{color:var(--mint)}
+.signal-kind small,.signal-detail small,.report-top,.report-foot{color:var(--muted)}
+.signal-row:hover .signal-arrow{color:var(--red)}
+.cta{background:var(--acid);color:#071115}
+.cta:hover{background:#9CEBF3}
+.orbit-label.one{color:#B8CDD2}.orbit-label.two{color:var(--mint)}
+.art-index,.art-bottom,.micro,.scroll{color:var(--muted)}
+.request-line.alert{transform:translateX(22px)}
+@media(max-width:800px){.nav{background:#121B21;border-color:#35505A}}
 
 </style>
 </head>
