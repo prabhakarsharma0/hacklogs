@@ -821,6 +821,92 @@ header.shell .nav a{font-size:13px!important}
 }
 </style>
 
+
+<style id="hacklogs-ad-slot-height-fix">
+/* Keep both ad placements compact and prevent third-party iframe wrappers
+   from reserving oversized blank space before the footer. */
+main.wrap{padding-bottom:8px!important}
+.top-ad{
+  width:100%!important;
+  margin:6px auto 18px!important;
+  padding:0!important;
+}
+.top-ad .ad-label,
+.bottom-ad .ad-label{
+  margin:0 0 5px!important;
+  line-height:1.25!important;
+}
+.top-ad .ad-box{
+  min-height:0!important;
+  height:auto!important;
+  max-height:250px!important;
+  overflow:hidden!important;
+}
+.top-ad .ad-box iframe{
+  display:block!important;
+  max-height:250px!important;
+  margin:0 auto!important;
+}
+.bottom-ad{
+  display:none!important;
+  width:100%!important;
+  margin:12px auto 0!important;
+  padding:10px 0 0!important;
+  border-top:1px solid #293A43!important;
+  line-height:0!important;
+}
+.bottom-ad.visible{display:block!important}
+.bottom-ad .native-ad-box{
+  display:block!important;
+  box-sizing:border-box!important;
+  width:min(300px,100%)!important;
+  max-width:300px!important;
+  min-height:0!important;
+  height:auto!important;
+  max-height:250px!important;
+  margin:0 auto!important;
+  padding:0!important;
+  overflow:hidden!important;
+  line-height:0!important;
+}
+.bottom-ad .native-ad-box > *,
+.bottom-ad .native-ad-box iframe,
+.bottom-ad .native-ad-box ins,
+.bottom-ad .native-ad-box div{
+  box-sizing:border-box!important;
+  max-height:250px!important;
+  min-height:0!important;
+  overflow:hidden!important;
+}
+.bottom-ad .native-ad-box iframe{
+  display:block!important;
+  width:100%!important;
+  max-width:300px!important;
+  height:250px!important;
+  max-height:250px!important;
+  margin:0 auto!important;
+  border:0!important;
+}
+.site-footer{margin-top:0!important}
+@media(max-width:760px){
+  main.wrap{padding-bottom:6px!important}
+  .top-ad{margin:4px auto 14px!important}
+  .top-ad .ad-box iframe{max-height:50px!important}
+  .bottom-ad{margin:10px auto 0!important;padding-top:8px!important}
+  .bottom-ad .native-ad-box{
+    width:min(300px,100%)!important;
+    max-width:300px!important;
+    max-height:250px!important;
+  }
+  .bottom-ad .native-ad-box iframe{
+    width:100%!important;
+    max-width:300px!important;
+    height:250px!important;
+    max-height:250px!important;
+  }
+}
+</style>
+
 </head>
 
 <body>
