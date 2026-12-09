@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#eee9df"><title>Security Intelligence — HackLogs</title><meta name="description" content="Daily CVE analysis from HackLogs: affected software, severity, impact, exploit status and mitigation."><link rel="canonical" href="https://hacklogs.com/cve-intelligence.html"><link rel="icon" href="/favicon.svg"><style>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1014"><title>Security Intelligence — HackLogs</title><meta name="description" content="Daily CVE analysis from HackLogs: affected software, severity, impact, exploit status and mitigation."><link rel="canonical" href="https://hacklogs.com/cve-intelligence.html"><link rel="icon" href="/favicon.svg"><style>
 :root{color-scheme:dark;--bg:#17120f;--ink:#f1e8d5;--muted:#d0c2a9;--quiet:#a18d70;--line:rgba(218,190,145,.24);--gold:#d8ad6d;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 72% 18%,rgba(116,72,36,.24),transparent 42rem),#17120f;color:var(--ink);font:16px/1.8 Arial,sans-serif}a{color:var(--gold);text-decoration:none}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}header{border-bottom:1px solid var(--line);background:rgba(23,18,15,.96)}.nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font:21px Georgia,serif;color:var(--ink)}.mark{display:inline-grid;place-items:center;width:34px;height:34px;margin-right:9px;border:1px solid var(--gold);border-radius:4px;color:var(--gold);font:12px var(--mono)}.navlinks{display:flex;gap:20px;flex-wrap:wrap}.navlinks a{color:var(--muted);font-size:13px}main{padding:65px 0 90px}.eyebrow{color:var(--gold);font:11px var(--mono);letter-spacing:.15em;text-transform:uppercase}h1{margin:15px 0;font:normal clamp(40px,6vw,68px)/1.05 Georgia,serif;letter-spacing:-.04em}.intro{max-width:760px;color:var(--muted);font-size:18px}.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:55px 0 18px;padding-bottom:15px;border-bottom:1px solid var(--line)}h2{margin:0;font:normal 30px Georgia,serif}.count{color:var(--quiet);font:11px var(--mono)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.filters button{padding:8px 12px;border:1px solid var(--line);background:transparent;color:var(--muted);font:12px var(--mono);cursor:pointer}.filters button[aria-pressed=true]{border-color:var(--gold);color:var(--gold);background:rgba(216,173,109,.1)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 22px}.card{padding:22px 0;border-top:1px solid var(--line);min-width:0}.meta{display:flex;gap:10px;flex-wrap:wrap;color:var(--quiet);font:11px var(--mono);text-transform:uppercase}.severity{color:var(--gold)}.card h3{margin:12px 0 8px;font:normal 25px/1.25 Georgia,serif}.card p{margin:0;color:var(--muted);font-size:15px}.foot{display:flex;justify-content:space-between;gap:12px;margin-top:15px;padding-top:10px;border-top:1px solid var(--line);color:var(--quiet);font:11px var(--mono)}.empty{padding:28px 0;color:var(--muted);border-top:1px solid var(--line)}footer{border-top:1px solid var(--line);padding:22px 0;color:var(--quiet);font-size:12px}@media(max-width:650px){.nav{align-items:flex-start;flex-direction:column;padding:12px 0}.grid{grid-template-columns:1fr}main{padding-top:42px}.head{align-items:flex-start;flex-direction:column}}
 
 /* HACKLOGS DIGITAL BRUTALISM — shared inner-page identity */
@@ -437,10 +437,37 @@ html[data-theme="dark"] :is(.post-meta,.post-foot,.meta,.count,.page-info,.page-
 html[data-theme="dark"] .article a,html[data-theme="dark"] main a:not(.btn):not(.button):not(.page-btn):not(.theme-toggle){color:var(--read-link)!important}
 :focus-visible{outline-color:var(--read-link)!important}
 @media(prefers-contrast:more){:root{--read-body:#211d19;--read-muted:#514a43;--read-subtle:#514a43;--read-border:#625b55}html[data-theme="dark"]{--read-body:#fff;--read-muted:#eee6f2;--read-subtle:#eee6f2;--read-border:#d0c5d8}}
+
+/* HACKLOGS FINAL VISUAL SYSTEM — shared page treatment */
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel-2:#19262E;--surface:#121B21;--surface-2:#19262E;--ink:#EDF5F5;--text:#EDF5F5;--fg:#EDF5F5;--copy:#C2D0D3;--muted:#A2B3BA;--quiet:#81949B;--line:#293A43;--acid:#C8FF62;--lime:#C8FF62;--gold:#C8FF62;--violet:#C8FF62;--cyan:#A9F0D1;--mint:#A9F0D1;--red:#FF9B54;--accent:#C8FF62;--link:#C8FF62;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html{background:#0B1014!important;scroll-behavior:smooth}
+body{background:#0B1014!important;color:#EDF5F5!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+header,.header,.site-header,.site-nav{background:rgba(11,16,20,.96)!important;border-color:#293A43!important;color:#EDF5F5!important;backdrop-filter:blur(14px)}
+.brand,.brand span,.site-brand,.site-brand span{color:#EDF5F5!important}
+.mark,.brand-mark,.site-mark{border-color:#C8FF62!important;color:#C8FF62!important;background:#121B21!important;box-shadow:0 0 22px #C8FF6212!important}
+.navlinks a,.nav-links a,.site-links a,.nav a{color:#B8C8CC!important}
+.navlinks a:hover,.nav-links a:hover,.site-links a:hover,.nav a:hover{color:#C8FF62!important}
+main,.page{color:#EDF5F5!important}
+main>article,main article,.policy-content,.content,.article{color:#D2DEDF!important}
+h1,h2,h3,h4,.section-title{color:#EDF5F5!important}
+h1 em,h2 em,.eyebrow,.kicker,.section-kicker,.updated{color:#C8FF62!important}
+p,li,dd,dt{color:#B8C8CC}
+a{color:#C8FF62}
+hr{border-color:#293A43!important}
+.card,.panel,.article-card,.related-card,.contact-card,.info-card,.content-card,.sidebar-card,.code-card,.takeaway,.responsible,.contact-link,.post-card,.featured-card{background:#121B21!important;border-color:#293A43!important;color:#EDF5F5!important;box-shadow:none!important}
+blockquote{background:#19262E!important;border-left-color:#C8FF62!important;color:#D2DEDF!important}
+pre,.code-block,.code-card pre{background:#080E12!important;border-color:#293A43!important;color:#D8E4E5!important}
+button,.btn,.button,.action,.share-button,.page-btn{border-color:#526342!important}
+button.primary,.btn-primary,.button.primary,.action.primary,.primary{background:#C8FF62!important;color:#0B1014!important;border-color:#C8FF62!important}
+footer,.footer,.site-footer{background:#0B1014!important;border-color:#293A43!important;color:#A2B3BA!important}
+footer a,.footer a,.site-footer a{color:#C8FF62!important}
+input,textarea,select{background:#121B21!important;color:#EDF5F5!important;border-color:#40535B!important}
+::selection{background:#C8FF62;color:#0B1014}
+@media(max-width:760px){header .nav,.header .nav,.site-header .nav{gap:12px}main>article,main article,.policy-content{width:min(100% - 32px,860px)!important;margin-inline:auto!important}h1{overflow-wrap:anywhere}}
 </style>
 </head><body><header class="header">
   <div class="wrap nav">
-    <a class="brand" href="/" aria-label="HackLogs home">
+    <a class="brand" href="softswiss-style-preview.html" aria-label="HackLogs home">
       <span class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
         <path d="M9 9V31M9 20H23M23 9V31" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
         <path d="M27 9H33V31H27" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
@@ -448,11 +475,11 @@ html[data-theme="dark"] .article a,html[data-theme="dark"] main a:not(.btn):not(
       <span>HackLogs</span>
     </a>
     <nav class="navlinks" aria-label="Main navigation">
-      <a href="/">Home</a>
-      <a href="/#writeups">Playbooks</a>
-      <a href="/security-intelligence.html">Security Intelligence</a>
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
+      <a href="softswiss-style-preview.html">Home</a>
+      <a href="softswiss-style-preview.html#writeups">Playbooks</a>
+      <a href="security-intelligence.html">Security Intelligence</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
       <a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </nav>
   </div>
@@ -462,9 +489,9 @@ html[data-theme="dark"] .article a,html[data-theme="dark"] main a:not(.btn):not(
     <span>© <span id="year"></span> HackLogs · Prabhakar Sharma</span>
     <span>Test only with permission.</span>
     <nav class="policy-links" aria-label="Footer navigation">
-      <a href="/about.html">About</a>
-      <a href="/contact.html">Contact</a>
-      <a href="/security-intelligence.html">Security Intelligence</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="security-intelligence.html">Security Intelligence</a>
       <a href="/privacy-policy.html">Privacy</a>
       <a href="/terms.html">Terms</a>
       <a href="/disclaimer.html">Disclaimer</a>
