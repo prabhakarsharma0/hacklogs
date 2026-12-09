@@ -306,6 +306,44 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
  .crosshair { display:none; }
 }
 
+
+/* CONTENT-FIRST LAYOUT — research is the main event */
+.story-scroll { height:210vh !important; }
+@media(max-width:850px){ .story-scroll { height:190vh !important; } }
+@media(max-width:600px){ .story-scroll { height:205vh !important; } }
+#archive { padding-top:76px; padding-bottom:72px; }
+#archive .section-head { margin-bottom:28px; align-items:end; }
+#archive .section-head h2 { font-size:clamp(38px,4.5vw,54px); margin-top:12px; }
+#archive .section-head p { max-width:320px; font-size:12px; }
+#archive .archive-cards { grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+#archive .article { min-height:245px; padding:20px; }
+#archive .article h3 { font-size:clamp(19px,2vw,23px); margin:22px 0 9px; }
+#archive .article p { font-size:11px; line-height:1.65; }
+.compact-method { padding-top:26px; padding-bottom:55px; }
+.method-heading { display:flex; align-items:baseline; justify-content:space-between; gap:20px; border-bottom:1px solid var(--line); padding-bottom:14px; }
+.method-heading p { color:#c5ceda; font-size:12px; margin:0; }
+.method-steps { display:grid; grid-template-columns:repeat(3,1fr); }
+.method-steps>div { display:grid; grid-template-columns:34px 1fr; column-gap:10px; align-items:center; padding:18px 16px 18px 0; border-bottom:1px solid var(--line); }
+.method-steps>div+div { border-left:1px solid var(--line); padding-left:18px; }
+.method-steps span { grid-row:span 2; color:var(--accent); font:10px ui-monospace,monospace; }
+.method-steps b { font-size:13px; font-weight:650; }
+.method-steps small { color:#98a5b4; font-size:10px; }
+@media(max-width:700px) {
+ #archive { padding-top:55px; padding-bottom:42px; }
+ #archive .section-head { display:block; }
+ #archive .section-head h2 { font-size:39px; }
+ #archive .archive-cards { grid-template-columns:1fr; }
+ #archive .article { min-height:0; padding:18px; }
+ #archive .article h3 { margin:15px 0 7px; }
+ .compact-method { padding-top:20px; padding-bottom:38px; }
+ .method-heading { display:block; }
+ .method-heading p { margin-top:7px; }
+ .method-steps>div { grid-template-columns:27px 1fr; padding:14px 8px 14px 0; }
+ .method-steps>div+div { padding-left:9px; }
+ .method-steps b { font-size:11px; }
+ .method-steps small { font-size:9px; line-height:1.35; }
+}
+
 </style>
 </head>
 <body><div class="progress" id="progress"></div><div class="grain"></div>
@@ -358,9 +396,15 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
 </section>
 <div class="ticker"><div class="ticker-track"><span>LOOK CLOSER</span><b>✳</b><span>FOLLOW THE EVIDENCE</span><b>✳</b><span>THINK DEEPER</span></div></div>
 <section class="stats"><div class="wrap stats-grid"><div class="stat reveal"><strong data-count="9">0</strong><span>Published investigations</span></div><div class="stat reveal delay1"><strong data-count="3">0</strong><span>Research disciplines</span></div><div class="stat reveal delay2"><strong>24<span style="font-size:20px">/7</span></strong><span>Curiosity in practice</span></div><div class="stat reveal delay3"><strong>100<em>%</em></strong><span>Evidence-led approach</span></div></div></section>
-<section class="section wrap" id="approach"><div class="section-head reveal"><div><div class="eyebrow">A clear way to investigate</div><h2>Research with<br>a reason.</h2></div><p>Good security research is more than finding a weakness. It is understanding how it works, proving its impact and communicating what matters.</p></div><div class="pillars"><article class="pillar reveal"><div class="num">01 / RESEARCH</div><h3>Ask better questions.</h3><p>Start with the behaviour. Understand the system before making assumptions about its weaknesses.</p></article><article class="pillar reveal delay1"><div class="num">02 / VALIDATION</div><h3>Prove what you find.</h3><p>Reproduce the behaviour, test the hypothesis and keep the evidence clear and repeatable.</p></article><article class="pillar reveal delay2"><div class="num">03 / DISCLOSURE</div><h3>Make findings useful.</h3><p>Explain impact responsibly, document the lesson and help make systems more resilient.</p></article></div></section>
-<section class="feature" id="research"><div class="wrap section feature-grid"><div class="feature-copy reveal"><div class="eyebrow">Inside the investigation</div><h2>From a small signal to a clear finding.</h2><p>Every writeup is structured to take you through the reasoning — not just the final result. See what was observed, how it was tested and why the outcome matters.</p><div class="feature-list"><div><b>01</b> Understand the attack surface</div><div><b>02</b> Build and test a hypothesis</div><div><b>03</b> Capture reproducible evidence</div><div><b>04</b> Explain impact and mitigation</div></div></div><div class="stack reveal delay1"><div class="stack-card back"></div><div class="stack-card mid"></div><div class="stack-card front"><div class="stack-head"><span>FIELD REPORT / 026</span><span>H/SEC</span></div><div class="eyebrow" style="margin-top:55px">Web application security</div><h3>Understand the behaviour. Then test the boundary.</h3><p>Practical analysis, clear evidence and responsible conclusions.</p><div class="stack-bar"><i></i></div></div></div></div></section>
-<section class="section wrap cinematic-section" id="archive"><div class="section-head reveal"><div><div class="eyebrow">The latest from HackLogs</div><h2>Fresh from<br>the research desk.</h2></div><p>Explore recent vulnerability analysis, bug bounty techniques and security field notes.</p></div><div class="archive-cards"><a class="article reveal" href="https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/"><div class="type">Web security / Medium</div><h3>Server-Side Parameter Pollution: The Bug Hiding in Duplicate Parameters</h3><p>Investigating how duplicate parameters can alter server-side request handling and create unexpected security behaviour.</p><div class="bottom"><span>05 DEC 2026</span><b>↗</b></div></a><a class="article reveal delay1" href="https://hacklogs.com/"><div class="type">Cloud security</div><h3>When metadata endpoints become an attack surface.</h3><p>Understanding the risks around cloud metadata access and SSRF.</p><div class="bottom"><span>FIELD NOTES</span><b>↗</b></div></a><a class="article reveal delay2" href="https://hacklogs.com/"><div class="type">Mobile security</div><h3>Android testing without a decompiler.</h3><p>A practical look at building a repeatable mobile testing workflow.</p><div class="bottom"><span>FIELD NOTES</span><b>↗</b></div></a></div></section>
+<section class="section wrap cinematic-section" id="archive"><div class="section-head reveal"><div><div class="eyebrow">The latest from HackLogs</div><h2>Latest research.</h2></div><p>Vulnerability research, bug bounty findings and practical security notes.</p></div><div class="archive-cards"><a class="article reveal" href="https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/"><div class="type">Web security / Medium</div><h3>Server-Side Parameter Pollution: The Bug Hiding in Duplicate Parameters</h3><p>Investigating how duplicate parameters can alter server-side request handling and create unexpected security behaviour.</p><div class="bottom"><span>05 DEC 2026</span><b>↗</b></div></a><a class="article reveal delay1" href="https://hacklogs.com/"><div class="type">Cloud security</div><h3>When metadata endpoints become an attack surface.</h3><p>Understanding the risks around cloud metadata access and SSRF.</p><div class="bottom"><span>FIELD NOTES</span><b>↗</b></div></a><a class="article reveal delay2" href="https://hacklogs.com/"><div class="type">Mobile security</div><h3>Android testing without a decompiler.</h3><p>A practical look at building a repeatable mobile testing workflow.</p><div class="bottom"><span>FIELD NOTES</span><b>↗</b></div></a></div></section>
+<section class="compact-method wrap" id="approach">
+  <div class="method-heading"><div class="eyebrow">How HackLogs works</div><p>Research that moves from curiosity to evidence.</p></div>
+  <div class="method-steps">
+    <div><span>01</span><b>Research</b><small>Understand the system.</small></div>
+    <div><span>02</span><b>Validate</b><small>Prove the behaviour.</small></div>
+    <div><span>03</span><b>Disclose</b><small>Share useful findings.</small></div>
+  </div>
+</section>
 <section class="closing" id="about"><div class="wrap closing-inner"><div><div class="eyebrow">HackLogs / Independent research</div><h2>Look closer.<br>Think deeper.</h2></div><a class="btn" href="https://hacklogs.com/">Visit HackLogs <span>↗</span></a></div></section>
 </main><footer><div class="wrap foot"><b>H/ HackLogs</b><span>Independent cybersecurity research · Look closer. Find what others miss.</span><span>DESIGN EXPERIENCE PREVIEW</span></div></footer><div class="preview">DESIGN PREVIEW — NOT LIVE</div>
 <script>
