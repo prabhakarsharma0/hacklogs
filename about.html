@@ -1040,51 +1040,52 @@ main .empty{color:#A2B3BA!important;border-color:#293A43!important}
 <header class="shell"><a class="brand" href="softswiss-style-preview.html"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="softswiss-style-preview.html">Home</a><a href="softswiss-style-preview.html#research">Playbooks</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / ACTIVE</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main>
 <article>
-<div class="eyebrow">Independent Security Research & Learning</div>
+<div class="eyebrow">INDEPENDENT BUG BOUNTY & VULNERABILITY RESEARCH</div>
 <h1>About HackLogs</h1>
-<p><strong>HackLogs</strong> is an independent cybersecurity research and learning platform maintained by Prabhakar Sharma. It documents practical investigations, technical learning, and observations about how web applications behave—especially around trust boundaries, user flows, and security assumptions.</p>
-<p>This is a personal platform, not a security company, agency, or team. The purpose is to make security concepts easier to follow by showing the reasoning behind a test, the evidence observed, and the limits of what can be concluded.</p>
+<p><strong>HackLogs is an independent bug bounty and security research publication</strong> maintained by Prabhakar Sharma. It is a place to document the process behind investigating application behaviour: mapping an attack surface, questioning trust boundaries, validating a hypothesis, and explaining what the evidence does—and does not—show.</p>
+<p>The focus is practical vulnerability research, especially web applications and APIs. The work is presented as field notes and technical investigations, not as a claim that every article represents a vulnerability found in a live production target or accepted by a bug bounty program.</p>
 
-<h2>Research Focus</h2>
-<p>HackLogs focuses on understanding application behaviour rather than collecting tool output. Topics include:</p>
+<h2>What HackLogs Covers</h2>
 <ul>
-<li><strong>Web application security:</strong> authentication, session handling, account recovery, invitations, and other multi-step application flows.</li>
-<li><strong>Reconnaissance and attack surface:</strong> mapping exposed functionality, understanding application structure, and identifying areas for closer review.</li>
-<li><strong>Request analysis:</strong> inspecting HTTP requests and responses, parameters, headers, cookies, and application state changes.</li>
-<li><strong>Vulnerability research:</strong> developing testable hypotheses, validating behaviour in authorized environments, and documenting evidence carefully.</li>
-<li><strong>Security learning:</strong> controlled labs, CTF exercises, defensive concepts, and practical notes explaining the underlying ideas.</li>
+<li><strong>Web and API security:</strong> authentication, authorization, access control, account recovery, session handling, request parsing, and application logic.</li>
+<li><strong>Bug bounty methodology:</strong> scope-aware reconnaissance, attack-surface mapping, test planning, controlled validation, and clear report writing.</li>
+<li><strong>Vulnerability research:</strong> understanding how parsers, identity flows, APIs, and trust boundaries can produce unexpected security behaviour.</li>
+<li><strong>Security intelligence:</strong> CVE analysis, vendor advisories, affected software, impact, and practical mitigation context.</li>
+<li><strong>Labs and learning notes:</strong> controlled demonstrations that explain a technique without presenting a lab result as a real-world compromise.</li>
 </ul>
 
-<h2>How a Research Note Is Built</h2>
-<p>Each investigation should follow a clear line of reasoning. The exact steps depend on the application and permitted scope, but the general approach is:</p>
+<h2>How to Read a HackLogs Report</h2>
+<p>Not every report represents the same kind of research. To keep the distinction clear, HackLogs uses research labels where the underlying work supports them:</p>
+<ul>
+<li><strong>Research Note:</strong> a technical writeup where a more specific validation or disclosure status has not been stated.</li>
+<li><strong>Lab Research:</strong> a controlled demonstration or intentionally vulnerable lab. It explains behaviour in that environment and does not claim a live-target finding.</li>
+<li><strong>Reproduced:</strong> the described behaviour has been reproduced in an authorized test environment.</li>
+<li><strong>Disclosure Submitted:</strong> a finding has been reported to the affected owner or program through an authorized disclosure channel.</li>
+<li><strong>Publicly Disclosed:</strong> details are published after public disclosure is permitted or already established.</li>
+<li><strong>CVE Analysis:</strong> an analysis of a publicly documented vulnerability, its affected software, impact, and mitigation.</li>
+</ul>
+<p>These labels describe the evidence and publication status of an individual report. They are not severity ratings, endorsements, or claims of bug bounty acceptance.</p>
+
+<h2>The Research Method</h2>
 <ol>
-<li><strong>Understand the feature.</strong> Identify intended behaviour, relevant user roles, application states, and trust boundaries before testing.</li>
-<li><strong>Form a hypothesis.</strong> Describe what might behave unexpectedly, why it could happen, and what observable result would support or reject the idea.</li>
-<li><strong>Validate carefully.</strong> Use controlled, minimal tests in an environment where testing is explicitly allowed. Compare expected behaviour with the actual response.</li>
-<li><strong>Review the evidence.</strong> Re-check the observation, consider alternative explanations, and avoid treating assumptions as confirmed findings.</li>
-<li><strong>Document the result.</strong> Explain context, reproducible steps where appropriate, observed impact, limitations, and relevant defensive lessons.</li>
+<li><strong>Understand the feature.</strong> Map expected behaviour, user roles, application states, and trust boundaries.</li>
+<li><strong>Form a testable hypothesis.</strong> Identify what might fail and what observable evidence would support or reject the idea.</li>
+<li><strong>Test within authorization.</strong> Work only in owned labs, explicitly authorized environments, or programs whose scope and rules permit the test.</li>
+<li><strong>Validate the evidence.</strong> Re-check the result, consider alternative explanations, and distinguish observed behaviour from assumptions.</li>
+<li><strong>Explain the impact.</strong> Document the conditions, realistic security consequence, limitations, and relevant defensive lessons.</li>
 </ol>
 
-<h2>Technical Areas & Tools</h2>
-<p>The platform draws on an AI & Data Science academic background alongside ongoing hands-on cybersecurity learning. Areas of study include Python, machine learning, LLMs and agentic workflows, as well as web application security, reconnaissance, and VAPT fundamentals.</p>
-<p>Tools used in the learning and testing workflow include Burp Suite for HTTP traffic inspection, Nmap for network discovery, and Wireshark for packet analysis. Tools support investigation; their output alone does not prove that a vulnerability exists.</p>
+<h2>Evidence Over Hype</h2>
+<p>HackLogs aims to make technical security research understandable and reproducible. Tool output alone is not proof of a vulnerability. Potential impact is not presented as confirmed impact without supporting evidence. Lab demonstrations, reproduced behaviour, submitted disclosures, and public CVE analysis remain distinct.</p>
+<p>Where details are incomplete, a result is inconclusive, or a claim depends on a particular test setup, the limitation should be stated. Articles are educational research notes and do not imply that the same weakness exists in another application.</p>
 
-<h2>Evidence, Accuracy & Limitations</h2>
-<ul>
-<li>Technical claims should be supported by an observable result or a clearly identified source.</li>
-<li>Learning exercises, lab demonstrations, and independently verified findings should not be presented as the same thing.</li>
-<li>Potential impact should be explained without exaggeration.</li>
-<li>Where a test is incomplete or a conclusion is uncertain, that limitation should be stated.</li>
-<li>Writeups are educational material and do not guarantee that the same behaviour exists in another application.</li>
-</ul>
-
-<h2>Responsible Testing</h2>
-<p>All testing must stay within explicit authorization, program scope, and applicable rules. Do not use these notes to access accounts or data without permission, disrupt services, or test systems outside an approved environment. If a genuine issue is identified, follow the affected organization’s responsible disclosure process.</p>
+<h2>Responsible Research</h2>
+<p>All testing must respect explicit authorization, program scope, applicable law, and responsible disclosure requirements. Do not use these materials to access accounts or data without permission, disrupt services, or test systems outside an approved environment. Sensitive data should be minimized and handled responsibly. If a genuine issue is identified, follow the affected organization’s disclosure process.</p>
 
 <h2>Who Maintains HackLogs?</h2>
-<p>HackLogs is independently maintained by <strong>Prabhakar Sharma</strong>, a B.Tech graduate in Artificial Intelligence & Data Science. The platform reflects an ongoing learning and research journey across AI engineering and application security. It does not claim a team of researchers or imply professional testing experience that has not been established.</p>
+<p>HackLogs is independently maintained by <strong>Prabhakar Sharma</strong>, a B.Tech graduate in Artificial Intelligence & Data Science. The platform reflects an ongoing hands-on journey across application security, vulnerability research, and AI engineering. It is a personal research publication—not a security company, testing agency, or team—and it does not claim bug bounty rewards, program acceptance, or professional experience that has not been established.</p>
 
-<p>Explore the <a href="softswiss-style-preview.html#writeups">published writeups and playbooks</a>, read the <a href="editorial-policy.html">editorial policy</a>, or <a href="contact.html">get in touch</a> with feedback or corrections.</p>
+<p>Explore the <a href="softswiss-style-preview.html#research">field reports and research archive</a>, visit <a href="security-intelligence.html">Security Intelligence</a>, read the <a href="editorial-policy.html">editorial policy</a>, or <a href="contact.html">get in touch</a> with feedback or corrections.</p>
 </article>
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
