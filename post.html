@@ -982,8 +982,6 @@ main.wrap{padding-bottom:10px!important}
     <p class="ad-label">Advertisement</p>
 
     <div class="native-ad-box" id="native-ad">
-      <script async fetchpriority="high" data-cfasync="false"
-        src="https://bauval.org/21/c3b599486a806364dfa16421d2339fcf"></script>
       <div id="container-c3b599486a806364dfa16421d2339fcf"></div>
     </div>
   </section>
@@ -1135,6 +1133,31 @@ function makeUniqueCover(title,slug,category){
   revealWhenAdExists(document.getElementById('desktop-banner'));
   revealWhenAdExists(document.getElementById('mobile-banner'));
   revealWhenAdExists(document.getElementById('native-ad'));
+
+  // Load the below-comments native ad only as the reader approaches it.
+  const nativeAd = document.getElementById('native-ad');
+  const nativeAdSection = nativeAd && nativeAd.closest('.bottom-ad');
+  const loadNativeAd = () => {
+    if (!nativeAd || nativeAd.dataset.loaded) return;
+    nativeAd.dataset.loaded = 'true';
+    const nativeScript = document.createElement('script');
+    nativeScript.async = true;
+    nativeScript.fetchPriority = 'low';
+    nativeScript.src = 'https://bauval.org/21/c3b599486a806364dfa16421d2339fcf';
+    nativeScript.setAttribute('data-cfasync', 'false');
+    nativeAd.appendChild(nativeScript);
+  };
+  if (nativeAdSection && 'IntersectionObserver' in window) {
+    const nativeAdObserver = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) {
+        loadNativeAd();
+        nativeAdObserver.disconnect();
+      }
+    }, { rootMargin: '350px 0px' });
+    nativeAdObserver.observe(nativeAdSection);
+  } else {
+    loadNativeAd();
+  }
 
   const isMobile = window.matchMedia('(max-width: 760px)').matches;
 
