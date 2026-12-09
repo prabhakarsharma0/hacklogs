@@ -38,6 +38,40 @@ footer{padding:28px 0;background:#080a0e}.foot{display:flex;justify-content:spac
 @media(max-width:850px){.story-pin{padding:30px 25px 22px}.story-layout{grid-template-columns:1fr;gap:0}.story-copy{height:235px}.story-step h2{font-size:48px;margin:12px 0}.story-step p{font-size:12px;max-width:550px}.story-step small{margin-top:12px}.story-stage{height:42vh;min-height:300px}.stage-object{min-height:225px}.radar{height:125px;width:125px}.story-scroll{height:280vh}}
 @media(max-width:560px){.story-scroll{height:300vh}.story-pin{min-height:0;padding:22px 18px 18px}.story-head .eyebrow{font-size:8px}.story-copy{height:220px}.story-step h2{font-size:43px}.story-step p{font-size:11px;line-height:1.65}.story-stage{height:39vh;min-height:280px}.stage-object{width:84%;padding:16px;min-height:210px}.stage-caption{font-size:6px;left:12px;right:12px}.ticker-track{gap:24px}}
 @media(prefers-reduced-motion:reduce){.stage-grid,.net-lines,.net-nodes circle,.radar:before,.ticker-track{animation:none!important}}
+
+/* HIGH-VISIBILITY MOTION PASS */
+html{scroll-behavior:smooth}
+.hero{isolation:isolate}
+.hero-copy{position:relative;z-index:2}
+.visual{animation:visualEnter 1.3s cubic-bezier(.16,1,.3,1) both}
+.core{animation:coreFloat 6s ease-in-out infinite}
+.orbit{animation:orbit 12s linear infinite}
+.float-tag{animation:tagFloat 4s ease-in-out infinite}
+.tag-b{animation-delay:-2s}
+@keyframes visualEnter{from{opacity:0;transform:translate3d(90px,35px,0) scale(.82);filter:blur(12px)}to{opacity:1;transform:none;filter:none}}
+@keyframes coreFloat{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -18px;rotate:1deg}}
+@keyframes tagFloat{0%,100%{translate:0 0}50%{translate:0 -14px}}
+.reveal{opacity:0;transform:translate3d(0,90px,0) scale(.96);filter:blur(8px);transition:opacity 1s cubic-bezier(.16,1,.3,1),transform 1s cubic-bezier(.16,1,.3,1),filter 1s}
+.reveal.in{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
+.pillar,.article{will-change:transform}
+.story-scroll{height:360vh}
+.story-pin{height:100vh}
+.story-stage{transition:background .8s,border-color .8s;box-shadow:inset 0 0 90px #b9f36a0a}
+.story-stage[data-state="1"]{background:radial-gradient(ellipse at 50% 50%,#3a3024 0,#151923 45%,#0b1017 78%)}
+.story-stage[data-state="2"]{background:radial-gradient(ellipse at 50% 50%,#233b2b 0,#111923 45%,#0b1017 78%)}
+.stage-orbit{animation:orbit 18s linear infinite}
+.orbit-two{animation:orbitReverse 14s linear infinite}
+@keyframes orbitReverse{to{transform:translate(-50%,-50%) rotateX(70deg) rotateZ(-320deg)}}
+.story-step h2{transition:letter-spacing .7s}
+.story-step.active h2{letter-spacing:-.085em}
+.story-progress i{transition:width .08s linear}
+.stack-card.front{animation:stackHover 5s ease-in-out infinite}
+.stack-card.mid{animation:stackHover 6s ease-in-out infinite reverse}
+@keyframes stackHover{0%,100%{translate:0 0}50%{translate:0 -12px}}
+.ticker-track{will-change:transform}
+@media(max-width:850px){.story-scroll{height:300vh}}
+@media(prefers-reduced-motion:reduce){.visual,.core,.orbit,.float-tag,.stack-card,.stage-orbit{animation:none!important}.reveal{opacity:1;transform:none;filter:none}}
+
 </style>
 </head>
 <body><div class="progress" id="progress"></div><div class="grain"></div>
@@ -79,10 +113,91 @@ footer{padding:28px 0;background:#080a0e}.foot{display:flex;justify-content:spac
 </main><footer><div class="wrap foot"><b>H/ HackLogs</b><span>Independent cybersecurity research · Look closer. Find what others miss.</span><span>DESIGN EXPERIENCE PREVIEW</span></div></footer><div class="preview">DESIGN PREVIEW — NOT LIVE</div>
 <script>
 
-const story=document.querySelector('.story-scroll'),stage=document.getElementById('storyStage'),steps=[...document.querySelectorAll('.story-step')],storyNo=document.getElementById('storyNo'),storyProgress=document.getElementById('storyProgress'),stageCaption=document.getElementById('stageCaption');
-let storyTick=false;function paintStory(){if(!story)return;const r=story.getBoundingClientRect(),travel=story.offsetHeight-innerHeight;const p=Math.max(0,Math.min(1,-r.top/travel));const n=Math.min(2,Math.floor(p*3));if(stage.dataset.state!==String(n)){stage.dataset.state=String(n);steps.forEach((s,i)=>s.classList.toggle('active',i===n));storyNo.textContent='0'+(n+1);stageCaption.textContent=['MAPPING THE ATTACK SURFACE','TESTING THE HYPOTHESIS','DOCUMENTING THE FINDING'][n]}storyProgress.style.width=(p*100)+'%';stage.style.setProperty('--scroll-tilt',(p*16-8)+'deg');stage.querySelector('.network').style.transform='translateY('+(p*28-14)+'px) rotate('+(p*22-11)+'deg) scale('+(1+p*.12)+')';storyTick=false}function onStoryScroll(){if(!storyTick){requestAnimationFrame(paintStory);storyTick=true}}addEventListener('scroll',onStoryScroll,{passive:true});paintStory();
+(() => {
+  const $ = (s, root=document) => root.querySelector(s);
+  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const story = $('.story-scroll'), stage = $('#storyStage');
+  const steps = $$('.story-step'), storyNo = $('#storyNo');
+  const storyProgress = $('#storyProgress'), caption = $('#stageCaption');
+  const progress = $('#progress');
+  let raf = false;
+  function update() {
+    raf = false;
+    const y = window.scrollY, vh = window.innerHeight;
+    const total = document.documentElement.scrollHeight - vh;
+    if (progress) progress.style.width = (total > 0 ? y / total * 100 : 0) + '%';
+    if (story && stage && !reduce) {
+      const rect = story.getBoundingClientRect();
+      const travel = Math.max(1, story.offsetHeight - vh);
+      const p = Math.max(0, Math.min(1, -rect.top / travel));
+      const index = Math.min(2, Math.floor(p * 3));
+      if (stage.dataset.state !== String(index)) {
+        stage.dataset.state = String(index);
+        steps.forEach((el, i) => el.classList.toggle('active', i === index));
+        if (storyNo) storyNo.textContent = '0' + (index + 1);
+        if (caption) caption.textContent = ['MAPPING THE ATTACK SURFACE','TESTING THE HYPOTHESIS','DOCUMENTING THE FINDING'][index];
+      }
+      if (storyProgress) storyProgress.style.width = (p * 100) + '%';
+      const network = $('.network', stage);
+      if (network) network.style.transform = 'translate3d(0,' + (p * 90 - 45) + 'px,0) rotate(' + (p * 70 - 35) + 'deg) scale(' + (1 + p * .24) + ')';
+      stage.style.setProperty('--scroll-tilt', (p * 24 - 12) + 'deg');
+    }
+    if (!reduce) {
+      const heroVisual = $('.visual');
+      if (heroVisual) {
+        const r = heroVisual.getBoundingClientRect();
+        const p = Math.max(-1, Math.min(1, (vh * .55 - r.top) / (vh + r.height)));
+        heroVisual.style.setProperty('--parallax-y', (p * 34) + 'px');
+        heroVisual.style.transform = 'translate3d(0,' + (p * -22) + 'px,0)';
+      }
+      $$('.section-head,.feature-copy,.stack,.pillar,.article').forEach(el => {
+        const r = el.getBoundingClientRect();
+        if (r.top < vh && r.bottom > 0) {
+          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
+          el.style.setProperty('--scroll-progress', p.toFixed(3));
+        }
+      });
+    }
+  }
+  function onScroll() { if (!raf) { raf = true; requestAnimationFrame(update); } }
+  addEventListener('scroll', onScroll, {passive:true});
+  addEventListener('resize', onScroll, {passive:true});
+  update();
 
-const progress=document.getElementById('progress');const updateProgress=()=>{const h=document.documentElement.scrollHeight-innerHeight;progress.style.width=(h>0?scrollY/h*100:0)+'%'};addEventListener('scroll',updateProgress,{passive:true});updateProgress();
-const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');observer.unobserve(e.target)}}),{threshold:.14});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
-const counterObserver=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){const el=e.target,target=Number(el.dataset.count);let start=0;const duration=1200;const t0=performance.now();function tick(now){const p=Math.min((now-t0)/duration,1);el.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)}requestAnimationFrame(tick);counterObserver.unobserve(el)}}),{threshold:.7});document.querySelectorAll('[data-count]').forEach(el=>counterObserver.observe(el));
+  if ('IntersectionObserver' in window) {
+    const revealObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+    $$('.reveal').forEach(el => revealObserver.observe(el));
+  } else { $$('.reveal').forEach(el => el.classList.add('in')); }
+
+  if ('IntersectionObserver' in window) {
+    const counterObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target, target = Number(el.dataset.count);
+        if (!reduce && Number.isFinite(target)) {
+          const start = performance.now(), duration = 1600;
+          function tick(now) {
+            const p = Math.min(1, (now - start) / duration);
+            el.textContent = Math.round(target * (1 - Math.pow(1-p, 4)));
+            if (p < 1) requestAnimationFrame(tick);
+          }
+          requestAnimationFrame(tick);
+        } else el.textContent = target;
+        counterObserver.unobserve(el);
+      });
+    }, {threshold:0.35});
+    $$('[data-count]').forEach(el => counterObserver.observe(el));
+  }
+  // Give the pinned sequence a reliable first state before the first scroll.
+  if (stage) stage.dataset.state = '0';
+})();
+
 </script></body></html>
