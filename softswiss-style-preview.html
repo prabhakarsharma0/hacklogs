@@ -103,9 +103,22 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 @media(max-width:380px){.story-pin{padding-inline:13px}.story-copy{height:205px}.story-step h2{font-size:34px}.story-stage{min-height:235px}.stage-object{width:89%;padding:11px}.visual{height:275px}}
 @media(prefers-reduced-motion:reduce){.js-ready .reveal{opacity:1;transform:none;filter:none}.story-step{transition:opacity .2s,filter .2s}.ticker-track,.orbit,.stage-orbit,.core,.float-tag,.stage-grid,.net-lines,.net-nodes circle{animation:none!important}}
 
+
+/* PREVIEW PATCH: prevent hidden content and stabilize the pinned story */
+.story-step { visibility:hidden; }
+.story-step.active { visibility:visible; }
+.story-pin { height:100vh; }
+@media(max-width:600px) {
+  .story-pin { height:100svh; min-height:580px; }
+  .story-copy { min-width:0; }
+  .story-stage { width:100%; min-width:0; }
+}
+@media(prefers-reduced-motion:reduce) {
+  .reveal,.js-ready .reveal { opacity:1!important; transform:none!important; filter:none!important; }
+}
 </style>
 </head>
-<body><script>document.documentElement.classList.add('js-ready');</script><div class="progress" id="progress"></div><div class="grain"></div>
+<body><div class="progress" id="progress"></div><div class="grain"></div>
 <header><div class="wrap nav"><a class="brand" href="#"><span class="mark">H/</span>HackLogs</a><nav class="links"><a href="#approach">Approach</a><a href="#research">Research</a><a href="#archive">Latest writeups</a><a href="#about">About</a></nav><a class="nav-cta" href="#archive">Explore research <span>↗</span></a><button class="menu" onclick="document.querySelector('.links').classList.toggle('mobile-open')">Menu</button></div></header>
 <main>
 <section class="wrap hero"><div class="hero-copy"><div class="kicker">Independent cybersecurity research</div><h1>Look closer.<br>Find what <span>others miss.</span></h1><p class="lead">An independent investigation desk for vulnerability research, security analysis and practical field notes. Follow the evidence — from the first question to responsible disclosure.</p><div class="actions"><a class="btn" href="#archive">Explore the research <span>↗</span></a><a class="text-link" href="#approach">How we investigate <span>↓</span></a></div><div class="hero-meta"><span><b>01</b> Research</span><span><b>02</b> Validation</span><span><b>03</b> Disclosure</span></div></div>
@@ -143,92 +156,136 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 <section class="closing" id="about"><div class="wrap closing-inner"><div><div class="eyebrow">HackLogs / Independent research</div><h2>Look closer.<br>Think deeper.</h2></div><a class="btn" href="https://hacklogs.com/">Visit HackLogs <span>↗</span></a></div></section>
 </main><footer><div class="wrap foot"><b>H/ HackLogs</b><span>Independent cybersecurity research · Look closer. Find what others miss.</span><span>DESIGN EXPERIENCE PREVIEW</span></div></footer><div class="preview">DESIGN PREVIEW — NOT LIVE</div>
 <script>
-
 (() => {
-  const $ = (s, root=document) => root.querySelector(s);
-  const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const story = $('.story-scroll'), stage = $('#storyStage');
-  const steps = $$('.story-step'), storyNo = $('#storyNo');
-  const storyProgress = $('#storyProgress'), caption = $('#stageCaption');
+  const $ = (s, root = document) => root.querySelector(s);
+  const $$ = (s, root = document) => [...root.querySelectorAll(s)];
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const story = $('.story-scroll');
+  const pin = $('.story-pin', story || document);
+  const stage = $('#storyStage');
+  const steps = $$('.story-step');
+  const storyNo = $('#storyNo');
+  const storyProgress = $('#storyProgress');
+  const caption = $('#stageCaption');
   const progress = $('#progress');
+  const captions = [
+    'MAPPING THE ATTACK SURFACE',
+    'TESTING THE HYPOTHESIS',
+    'DOCUMENTING THE FINDING'
+  ];
+
   let raf = false;
+  let activeIndex = -1;
+
   function update() {
     raf = false;
-    const y = window.scrollY, vh = window.innerHeight;
-    const total = document.documentElement.scrollHeight - vh;
-    if (progress) progress.style.width = (total > 0 ? y / total * 100 : 0) + '%';
-    if (story && stage) {
-      const rect = story.getBoundingClientRect();
-      const travel = Math.max(1, story.offsetHeight - vh);
-      const p = Math.max(0, Math.min(1, -rect.top / travel));
-      const index = Math.min(2, Math.floor(p * 3));
-      if (stage.dataset.state !== String(index)) {
-        stage.dataset.state = String(index);
-        steps.forEach((el, i) => el.classList.toggle('active', i === index));
-        if (storyNo) storyNo.textContent = '0' + (index + 1);
-        if (caption) caption.textContent = ['MAPPING THE ATTACK SURFACE','TESTING THE HYPOTHESIS','DOCUMENTING THE FINDING'][index];
-      }
-      if (storyProgress) storyProgress.style.width = (p * 100) + '%';
-      const network = $('.network', stage);
-      if (network) network.style.transform = 'translate3d(0,' + (p * 90 - 45) + 'px,0) rotate(' + (p * 70 - 35) + 'deg) scale(' + (1 + p * .24) + ')';
-      stage.style.setProperty('--scroll-tilt', (p * 24 - 12) + 'deg');
+    const y = window.scrollY;
+    const vh = window.innerHeight;
+    const maxScroll = document.documentElement.scrollHeight - vh;
+
+    if (progress) {
+      progress.style.width = (maxScroll > 0 ? y / maxScroll * 100 : 0) + '%';
     }
-    if (!reduce) {
-      const heroVisual = $('.visual');
-      if (heroVisual) {
-        const r = heroVisual.getBoundingClientRect();
-        const p = Math.max(-1, Math.min(1, (vh * .55 - r.top) / (vh + r.height)));
-        heroVisual.style.setProperty('--parallax-y', (p * 34) + 'px');
-        heroVisual.style.transform = 'translate3d(0,' + (p * -22) + 'px,0)';
+
+    if (story && pin && stage && steps.length) {
+      const rect = story.getBoundingClientRect();
+      const distance = Math.max(1, story.offsetHeight - pin.offsetHeight);
+      const p = Math.max(0, Math.min(1, -rect.top / distance));
+      const next = Math.min(steps.length - 1, Math.floor(p * steps.length));
+
+      if (next !== activeIndex) {
+        activeIndex = next;
+        stage.dataset.state = String(next);
+
+        steps.forEach((step, i) => {
+          step.classList.toggle('active', i === next);
+        });
+
+        if (storyNo) storyNo.textContent = '0' + (next + 1);
+        if (caption) caption.textContent = captions[next] || '';
       }
-      $$('.section-head,.feature-copy,.stack,.pillar,.article').forEach(el => {
-        const r = el.getBoundingClientRect();
-        if (r.top < vh && r.bottom > 0) {
-          const p = Math.max(0, Math.min(1, (vh - r.top) / (vh + r.height)));
-          el.style.setProperty('--scroll-progress', p.toFixed(3));
-        }
-      });
+
+      if (storyProgress) storyProgress.style.width = (p * 100) + '%';
+
+      const network = $('.network', stage);
+      if (network) {
+        network.style.transform =
+          'translate3d(0,' + (p * 100 - 50) + 'px,0) rotate(' +
+          (p * 100 - 50) + 'deg) scale(' + (1 + p * .3) + ')';
+      }
+
+      stage.style.setProperty('--scroll-tilt', (p * 20 - 10) + 'deg');
+    }
+
+    if (!reduce) {
+      const visual = $('.visual');
+      if (visual) {
+        const r = visual.getBoundingClientRect();
+        const p = Math.max(-1, Math.min(1, (vh * .55 - r.top) / (vh + r.height)));
+        visual.style.transform = 'translate3d(0,' + (p * -22) + 'px,0)';
+      }
     }
   }
-  function onScroll() { if (!raf) { raf = true; requestAnimationFrame(update); } }
-  addEventListener('scroll', onScroll, {passive:true});
-  addEventListener('resize', onScroll, {passive:true});
-  update();
 
+  function requestUpdate() {
+    if (!raf) {
+      raf = true;
+      requestAnimationFrame(update);
+    }
+  }
+
+  window.addEventListener('scroll', requestUpdate, { passive: true });
+  window.addEventListener('resize', requestUpdate, { passive: true });
+
+  // Reveal elements: never leave content hidden if observers are unavailable.
+  const revealItems = $$('.reveal');
   if ('IntersectionObserver' in window) {
-    const revealObserver = new IntersectionObserver(entries => {
+    const observer = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.classList.add('in');
-          revealObserver.unobserve(entry.target);
+          observer.unobserve(entry.target);
         }
       });
-    }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
-    $$('.reveal').forEach(el => revealObserver.observe(el));
-  } else { $$('.reveal').forEach(el => el.classList.add('in')); }
+    }, { threshold: 0.04, rootMargin: '0px 0px -20px 0px' });
 
+    revealItems.forEach(el => observer.observe(el));
+  } else {
+    revealItems.forEach(el => el.classList.add('in'));
+  }
+
+  // Count-up stats
   if ('IntersectionObserver' in window) {
     const counterObserver = new IntersectionObserver(entries => {
       entries.forEach(entry => {
         if (!entry.isIntersecting) return;
-        const el = entry.target, target = Number(el.dataset.count);
-        if (!reduce && Number.isFinite(target)) {
-          const start = performance.now(), duration = 1600;
+        const el = entry.target;
+        const target = Number(el.dataset.count);
+
+        if (reduce || !Number.isFinite(target)) {
+          el.textContent = target;
+        } else {
+          const started = performance.now();
+          const duration = 1400;
           function tick(now) {
-            const p = Math.min(1, (now - start) / duration);
-            el.textContent = Math.round(target * (1 - Math.pow(1-p, 4)));
+            const p = Math.min(1, (now - started) / duration);
+            el.textContent = Math.round(target * (1 - Math.pow(1 - p, 4)));
             if (p < 1) requestAnimationFrame(tick);
           }
           requestAnimationFrame(tick);
-        } else el.textContent = target;
+        }
         counterObserver.unobserve(el);
       });
-    }, {threshold:0.35});
+    }, { threshold: 0.2 });
+
     $$('[data-count]').forEach(el => counterObserver.observe(el));
   }
-  // Give the pinned sequence a reliable first state before the first scroll.
-  if (stage) stage.dataset.state = '0';
-})();
 
+  // Activate JS-dependent reveal styles only after observers are attached.
+  document.documentElement.classList.add('js-ready');
+
+  // Set first state and calculate the correct state even after refresh mid-page.
+  requestUpdate();
+})();
 </script></body></html>
