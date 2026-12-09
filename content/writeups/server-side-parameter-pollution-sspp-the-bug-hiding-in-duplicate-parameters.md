@@ -7,6 +7,7 @@ description: Learn how Server-Side Parameter Pollution (SSPP) can bypass
 focus_keyword: Server-Side Parameter Pollution
 category: Web Security
 difficulty: Medium
+research_status: Lab Research
 date: 2026-12-05T12:54:00.000+05:30
 ---
 ## Introduction
