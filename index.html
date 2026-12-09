@@ -833,7 +833,56 @@ header.shell .nav a{font-size:13px!important}
 .archive-ad-content{display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-height:250px;overflow:hidden}
 .archive-ad-content iframe{display:block;max-width:100%;border:0}
 </style>
-<style id="hacklogs-sidebar-ad-style">.archive-sidebar-ad{display:none;align-items:center;justify-content:center;flex-direction:column;gap:9px;width:100%;min-height:600px;margin:24px auto 0;padding:16px 10px;border-block:1px solid var(--line);overflow:hidden}.archive-sidebar-ad.visible{display:flex}.archive-sidebar-ad>span{color:var(--muted);font:10px var(--mono);letter-spacing:.14em}.archive-sidebar-ad #sidebar-ad-content{width:160px;min-height:600px;max-width:100%;overflow:hidden}.archive-sidebar-ad iframe{display:block;max-width:100%;border:0}@media(min-width:1100px){.archive-sidebar-ad{display:flex}.archive-sidebar-ad:not(.visible){display:none}}@media(max-width:1099px){.archive-sidebar-ad{display:none!important}}</style></head>
+<style id="hacklogs-sidebar-ad-style">.archive-sidebar-ad{display:none;align-items:center;justify-content:center;flex-direction:column;gap:9px;width:100%;min-height:600px;margin:24px auto 0;padding:16px 10px;border-block:1px solid var(--line);overflow:hidden}.archive-sidebar-ad.visible{display:flex}.archive-sidebar-ad>span{color:var(--muted);font:10px var(--mono);letter-spacing:.14em}.archive-sidebar-ad #sidebar-ad-content{width:160px;min-height:600px;max-width:100%;overflow:hidden}.archive-sidebar-ad iframe{display:block;max-width:100%;border:0}@media(min-width:1100px){.archive-sidebar-ad{display:flex}.archive-sidebar-ad:not(.visible){display:none}}@media(max-width:1099px){.archive-sidebar-ad{display:none!important}}</style>
+<style id="hacklogs-homepage-ad-spacing-fix">
+/* Compact homepage ad wrappers without clipping or removing paid ad creatives. */
+.archive-ad{
+  margin:12px 0 14px!important;
+  padding:10px 8px!important;
+}
+.archive-ad>span{margin-bottom:5px!important}
+.archive-ad-content{
+  min-height:0!important;
+  height:auto!important;
+  max-height:250px!important;
+  padding:0!important;
+  overflow:hidden!important;
+}
+.archive-ad-content iframe{
+  display:block!important;
+  width:300px!important;
+  max-width:100%!important;
+  height:250px!important;
+  max-height:250px!important;
+  margin:0 auto!important;
+}
+.archive-sidebar-ad{
+  gap:5px!important;
+  min-height:600px!important;
+  margin:12px auto 0!important;
+  padding:8px 6px!important;
+}
+.archive-sidebar-ad #sidebar-ad-content{
+  width:160px!important;
+  min-height:600px!important;
+  height:600px!important;
+  padding:0!important;
+  margin:0 auto!important;
+}
+.archive-sidebar-ad iframe{
+  display:block!important;
+  width:160px!important;
+  max-width:100%!important;
+  height:600px!important;
+  max-height:600px!important;
+  margin:0 auto!important;
+}
+@media(max-width:1099px){
+  .archive-ad{margin:10px 0 12px!important;padding:8px 6px!important}
+}
+</style>
+
+</head>
 <body>
 <header class="shell"><a class="brand" href="#"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="#">Home</a><a href="#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / INDEPENDENT</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main>
