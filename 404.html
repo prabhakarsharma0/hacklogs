@@ -108,6 +108,50 @@ footer a:hover,.footer a:hover{color:#d18bff!important}
 @media(max-width:650px){.nav{align-items:flex-start;flex-direction:column;padding:10px 0;gap:8px}.navlinks{display:flex;flex-wrap:wrap;gap:10px 16px}.navlinks a{font-size:10px}main{padding-top:32px}.wrap{width:calc(100% - 28px)}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
+
+/* Readability, pagination contrast and persistent theme switch */
+:root{--hl-paper:#eee9df;--hl-ink:#171717;--hl-purple:#8d22d5;--hl-red:#ef382e}
+body{font-size:16px}
+p,li,.lead,.intro,.description,.article,.content,.policy-content{font-size:clamp(15px,1.05vw,17px);line-height:1.72}
+small,.small,.post-meta,.post-foot,.hero-index,.hero-footnote,.kicker,.eyebrow,.library-caption,.library-controls,.page-info,.page-dots,.ad-label{font-size:11px!important;line-height:1.5}
+.post-card h4,.featured-card h3{font-size:clamp(21px,2vw,25px)!important;line-height:1.16!important}
+.page-btn{min-width:40px!important;height:40px!important;padding:0 13px!important;border:2px solid #171717!important;border-radius:0!important;background:#fff!important;color:#171717!important;font:700 14px ui-monospace,monospace!important;box-shadow:2px 2px 0 #171717}
+.page-btn:hover:not(:disabled){background:#e9ddf2!important;color:#171717!important;border-color:#8d22d5!important}
+.page-btn.active{background:#8d22d5!important;color:#fff!important;border-color:#171717!important;box-shadow:3px 3px 0 #ef382e!important}
+.page-btn:disabled{background:#ddd7ce!important;color:#625c55!important;opacity:1!important}
+.page-dots,.page-info{color:#514d49!important;font-size:12px!important}
+.theme-toggle{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:0 12px;border:2px solid #171717;border-radius:0;background:#eee9df;color:#171717;font:800 11px ui-monospace,monospace;text-transform:uppercase;letter-spacing:.04em;cursor:pointer;box-shadow:3px 3px 0 #8d22d5;white-space:nowrap}
+.theme-toggle:hover{background:#e9ddf2}
+.navlinks{align-items:center}
+@media(max-width:760px){.theme-toggle{min-height:34px;padding:0 9px;font-size:10px}}
+html[data-theme="dark"]{color-scheme:dark;--bg:#17131d;--ink:#f2eee8;--muted:#d0c9bf;--quiet:#aaa0b1;--line:rgba(242,238,232,.24)}
+html[data-theme="dark"] body{background:#17131d!important;background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0,rgba(255,255,255,.018) 1px,transparent 1px,transparent 5px)!important;color:#f2eee8!important}
+html[data-theme="dark"] .header,html[data-theme="dark"] header{background:rgba(23,19,29,.96)!important;border-color:#8d22d5!important}
+html[data-theme="dark"] .brand,html[data-theme="dark"] .navlinks a,html[data-theme="dark"] h1,html[data-theme="dark"] h2,html[data-theme="dark"] h3,html[data-theme="dark"] h4,html[data-theme="dark"] .section-head h2,html[data-theme="dark"] .featured-heading h2{color:#f2eee8!important}
+html[data-theme="dark"] p,html[data-theme="dark"] li,html[data-theme="dark"] .lead,html[data-theme="dark"] .intro,html[data-theme="dark"] .description,html[data-theme="dark"] .article,html[data-theme="dark"] .content,html[data-theme="dark"] .policy-content,html[data-theme="dark"] .section-head p{color:#d0c9bf!important}
+html[data-theme="dark"] .post-card,html[data-theme="dark"] .featured-card,html[data-theme="dark"] .card,html[data-theme="dark"] .panel,html[data-theme="dark"] .article-card,html[data-theme="dark"] .toc,html[data-theme="dark"] .sidebar,html[data-theme="dark"] .related-card,html[data-theme="dark"] .contact-card,html[data-theme="dark"] .info-card,html[data-theme="dark"] .content-card{background:#28212f!important;color:#f2eee8!important;border-color:#8d22d5!important;box-shadow:5px 5px 0 #ef382e!important}
+html[data-theme="dark"] .post-card:nth-child(3n+2),html[data-theme="dark"] .featured-card:nth-child(3n+2){background:#352740!important}
+html[data-theme="dark"] .post-card h4,html[data-theme="dark"] .featured-card h3,html[data-theme="dark"] .post-card p,html[data-theme="dark"] .featured-card p{color:#f2eee8!important}
+html[data-theme="dark"] .post-meta,html[data-theme="dark"] .post-foot,html[data-theme="dark"] .page-info,html[data-theme="dark"] .page-dots{color:#d0c9bf!important}
+html[data-theme="dark"] .filters-panel,html[data-theme="dark"] .about-card{background:#211a29!important;color:#f2eee8!important;border-color:#8d22d5!important}
+html[data-theme="dark"] .filter,html[data-theme="dark"] .filter-label{color:#f2eee8!important}
+html[data-theme="dark"] .search,html[data-theme="dark"] .sort-select,html[data-theme="dark"] input,html[data-theme="dark"] textarea,html[data-theme="dark"] select{background:#28212f!important;color:#f2eee8!important;border-color:#a66bd0!important}
+html[data-theme="dark"] .page-btn{background:#28212f!important;color:#f2eee8!important;border-color:#a66bd0!important;box-shadow:2px 2px 0 #ef382e}
+html[data-theme="dark"] .page-btn:hover:not(:disabled){background:#493256!important;color:#fff!important}
+html[data-theme="dark"] .page-btn.active{background:#8d22d5!important;color:#fff!important;border-color:#f2eee8!important}
+html[data-theme="dark"] .page-btn:disabled{background:#403849!important;color:#c4bacb!important}
+html[data-theme="dark"] .theme-toggle{background:#28212f;color:#f2eee8;border-color:#f2eee8;box-shadow:3px 3px 0 #ef382e}
+html[data-theme="dark"] .theme-toggle:hover{background:#493256}
+html[data-theme="dark"] .mission{background:#28212f!important;border-color:#8d22d5!important}
+html[data-theme="dark"] .mission div{background:#352740!important}
+html[data-theme="dark"] .mission b{color:#f2eee8!important}
+html[data-theme="dark"] .mission span{color:#d0c9bf!important}
+html[data-theme="dark"] .article blockquote{background:#352740!important;color:#f2eee8!important}
+html[data-theme="dark"] .article th{background:#8d22d5!important;color:#fff!important}
+html[data-theme="dark"] .footer,html[data-theme="dark"] footer{background:#0f0d13!important;color:#f2eee8!important}
+html[data-theme="dark"] .footer a,html[data-theme="dark"] footer a{color:#d8b6f5!important}
+html[data-theme="dark"] .empty{color:#d0c9bf!important;border-color:#8d22d5!important}
+
 </style>
 </head>
 <body>
@@ -152,5 +196,29 @@ footer a:hover,.footer a:hover{color:#d18bff!important}
     </section>
   </main>
   <footer><div class="wrap"><span>HACKLOGS / LOOK CLOSER. FIND WHAT OTHERS MISS.</span><span><a href="/">Home</a> &nbsp;·&nbsp; <a href="/contact.html">Contact</a></span></div></footer>
+<script>
+(function(){
+  var root=document.documentElement, key="hacklogs-theme";
+  function apply(mode){
+    root.setAttribute("data-theme",mode);
+    var b=document.querySelector(".theme-toggle");
+    if(b){b.setAttribute("aria-pressed",mode==="dark"?"true":"false");b.innerHTML=mode==="dark"?"☀ <span>Light mode</span>":"☾ <span>Dark mode</span>";}
+    var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",mode==="dark"?"#17131d":"#eee9df");
+  }
+  var saved="light";try{saved=localStorage.getItem(key)||"light"}catch(e){}
+  apply(saved==="dark"?"dark":"light");
+  document.addEventListener("DOMContentLoaded",function(){
+    var nav=document.querySelector(".navlinks");
+    if(!nav)nav=document.querySelector(".nav");
+    if(!nav)return;
+    if(document.querySelector(".theme-toggle"))return;
+    var b=document.createElement("button");b.type="button";b.className="theme-toggle";b.setAttribute("aria-label","Toggle dark mode");b.addEventListener("click",function(){
+      var next=root.getAttribute("data-theme")==="dark"?"light":"dark";
+      apply(next);try{localStorage.setItem(key,next)}catch(e){}
+    });
+    nav.appendChild(b);apply(root.getAttribute("data-theme")==="dark"?"dark":"light");
+  });
+})();
+</script>
 </body>
 </html>
