@@ -896,7 +896,6 @@ header.shell .nav a{font-size:13px!important}
     if(/cve-|vulnerability|remote code|upload/.test(t))return {key:'cve',label:'VULNERABILITY TRACE'};
     return cat==='mobile'?{key:'android',label:'ANDROID SURFACE'}:cat==='cloud'?{key:'ssrf',label:'CLOUD EXPOSURE'}:{key:'research',label:'FIELD INVESTIGATION'};
   };
-  const artMarkup=item=>makeUniqueCover(item.title,item.slug);
 function articleArtKey(title,category){
  const t=(title||'').toLowerCase(),c=(category||'').toLowerCase();
  if(/parameter pollution|sspp/.test(t))return 'sspp';if(/ssrf|cloud metadata/.test(t))return 'ssrf';
