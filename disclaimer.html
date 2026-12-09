@@ -1,6 +1,6 @@
 
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -531,20 +531,7 @@ html[data-theme="dark"] .article pre,html[data-theme="dark"] .article pre code,h
  .navlinks a{font-size:11px!important}
 }
 </style>
-<script id="hacklogs-final-domain-and-nav-fix">
-(function(){
- if(location.hostname.endsWith(".pages.dev")){
-  location.replace("https://hacklogs.com"+location.pathname+location.search+location.hash);
-  return;
- }
- function placeToggle(){
-  var nav=document.querySelector(".nav")||document.querySelector(".site-nav");
-  var toggle=document.querySelector(".theme-toggle");
-  if(nav&&toggle&&toggle.parentElement!==nav)nav.appendChild(toggle);
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",placeToggle,{once:true});else placeToggle();
-})();
-</script>
+
 
 <style id="hacklogs-global-readable-system">
 /* One contrast system for every page and every theme */
@@ -895,26 +882,59 @@ body button,body .button,body .btn{opacity:1!important}
 }
 
 </style>
+<style id="hacklogs-shared-header-v2">
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#C8FF62;--red:#FF9B54;--mint:#8FE3C0}
+html[data-theme="dark"],html{background:#0B1014!important;color-scheme:dark!important}
+body{background:#0B1014!important;color:#EDF5F5!important}
+header.shell{width:min(1240px,calc(100% - 64px))!important;max-width:none!important;height:82px!important;min-height:82px!important;margin:0 auto!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;position:sticky!important;top:0!important;z-index:50!important;border:0!important;border-bottom:1px solid #293A43!important;background:rgba(11,16,20,.96)!important;backdrop-filter:blur(14px)!important;box-shadow:none!important}
+header.shell .brand{display:flex!important;align-items:center!important;gap:11px!important;flex:0 0 auto!important;color:#EDF5F5!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif!important;font-size:inherit!important;letter-spacing:normal!important;text-transform:none!important}
+header.shell .brandmark{width:39px!important;height:39px!important;min-width:39px!important;border:1px solid #8eb34d!important;border-radius:10px!important;display:grid!important;place-items:center!important;color:#C8FF62!important;font:800 14px ui-monospace,SFMono-Regular,Consolas,monospace!important;box-shadow:0 0 25px #c8ff6214,inset 0 0 16px #c8ff6214!important}
+header.shell .brandname{display:block!important;color:#EDF5F5!important;font:850 20px/1 Arial,Helvetica,sans-serif!important;letter-spacing:-1.3px!important}
+header.shell .brandname i{font-style:normal!important;color:#C8FF62!important}
+header.shell .brandtag{display:block!important;margin-top:5px!important;color:#A2B3BA!important;font:8px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.14em!important}
+header.shell .nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(14px,2vw,28px)!important;flex:1 1 auto!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;max-width:none!important;min-height:0!important;font:600 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.07em!important;text-transform:uppercase!important}
+header.shell .nav a{display:inline-block!important;position:relative!important;padding:12px 0!important;color:#C2D0D3!important;font:inherit!important;text-decoration:none!important;white-space:nowrap!important;text-transform:uppercase!important;letter-spacing:inherit!important}
+header.shell .nav a:after{content:""!important;position:absolute!important;left:0!important;bottom:4px!important;width:0!important;height:1px!important;background:#C8FF62!important;transition:width .22s ease!important}
+header.shell .nav a:hover,header.shell .nav a:focus-visible{color:#C8FF62!important}
+header.shell .nav a:hover:after,header.shell .nav a:focus-visible:after{width:100%!important}
+header.shell .headstatus{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;color:#C8FF62!important;font:600 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.1em!important;white-space:nowrap!important}
+header.shell .headstatus:before{content:""!important;display:inline-block!important;width:6px!important;height:6px!important;margin:0 8px 1px 0!important;border-radius:50%!important;background:#C8FF62!important;box-shadow:0 0 9px #C8FF62!important}
+header.shell .menu{display:none!important}
+@media(max-width:1000px){
+ header.shell{width:calc(100% - 38px)!important;gap:14px!important}
+ header.shell .nav{gap:14px!important;font-size:10px!important}
+ header.shell .headstatus{display:none!important}
+}
+@media(max-width:800px){
+ header.shell{width:calc(100% - 38px)!important;height:70px!important;min-height:70px!important}
+ header.shell .brandname{font-size:18px!important}
+ header.shell .brandtag{font-size:7px!important}
+ header.shell .brandmark{width:34px!important;height:34px!important;min-width:34px!important}
+ header.shell .menu{display:block!important;background:transparent!important;border:1px solid #35464d!important;border-radius:3px!important;color:#EDF5F5!important;padding:10px 12px!important;font:700 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.1em!important;cursor:pointer!important;box-shadow:none!important}
+ header.shell .nav{display:none!important;position:absolute!important;top:69px!important;left:0!important;right:0!important;z-index:60!important;background:#10191e!important;border:1px solid #293A43!important;border-top:0!important;padding:8px 18px!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+ header.shell .nav.open{display:flex!important}
+ header.shell .nav a{padding:14px 0!important;border-bottom:1px solid #293A43!important;font-size:12px!important}
+ header.shell .nav a:last-child{border:0!important}
+}
+@media(max-width:430px){header.shell{width:calc(100% - 30px)!important}}
+</style>
 </head>
 <body>
-<header class="header">
-  <div class="wrap nav">
-    <a class="brand" href="softswiss-style-preview.html" aria-label="HackLogs home">
-      <span class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9 9V31M9 20H23M23 9V31" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
-        <path d="M27 9H33V31H27" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
-      </svg></span>
-      <span>HackLogs</span>
-    </a>
-    <nav class="navlinks" aria-label="Main navigation">
-      <a href="softswiss-style-preview.html">Home</a>
-      <a href="softswiss-style-preview.html#writeups">Playbooks</a>
-      <a href="security-intelligence.html">Security Intelligence</a>
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
-      <a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-    </nav>
-  </div>
+<header class="shell">
+  <a class="brand" href="softswiss-style-preview.html" aria-label="HackLogs home">
+    <span class="brandmark">H/</span>
+    <span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="softswiss-style-preview.html">Home</a>
+    <a href="softswiss-style-preview.html#research">Playbooks</a>
+    <a href="security-intelligence.html">Security Intelligence</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  </nav>
+  <span class="headstatus">FIELD DESK / ACTIVE</span>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
 </header>
 <main><article>
 <div class="eyebrow">Important Information</div>
@@ -955,28 +975,11 @@ body button,body .button,body .btn{opacity:1!important}
 </footer>
 <script>const yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();</script>
 
-<script>
-(function(){
- var root=document.documentElement,key="hacklogs-theme";
- function apply(mode){
-  root.setAttribute("data-theme",mode);
-  var b=document.querySelector(".theme-toggle");
-  if(b){b.setAttribute("aria-pressed",mode==="dark"?"true":"false");b.innerHTML=mode==="dark"?"☀ <span>Light mode</span>":"☾ <span>Dark mode</span>";}
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",mode==="dark"?"#17131d":"#eee9df");
- }
- var saved="light";try{saved=localStorage.getItem(key)||"light"}catch(e){}
- apply(saved==="dark"?"dark":"light");
- function mount(){
-  var nav=document.querySelector("header .nav")||document.querySelector(".nav")||document.querySelector(".navlinks")||document.querySelector("header");
-  if(!nav)return;
-  var b=document.querySelector(".theme-toggle");
-  if(!b){b=document.createElement("button");b.type="button";b.className="theme-toggle";b.setAttribute("aria-label","Toggle dark mode");b.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";apply(next);try{localStorage.setItem(key,next)}catch(e){}});nav.appendChild(b);}
-  apply(root.getAttribute("data-theme")==="dark"?"dark":"light");
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
-})();
-</script>
+
 <script id="footer-year-sync">document.querySelectorAll("#year").forEach(function(n){n.textContent=new Date().getFullYear()});</script>
+<script id="hacklogs-shared-mobile-menu">
+(()=>{const menu=document.getElementById("menu"),nav=document.getElementById("nav");if(!menu||!nav)return;menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"CLOSE −":"MENU +";});nav.addEventListener("click",e=>{if(e.target.closest("a")&&window.matchMedia("(max-width:800px)").matches){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="MENU +";}});})();
+</script>
 </body>
 </html>
 
