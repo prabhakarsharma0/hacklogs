@@ -1464,6 +1464,40 @@ header.header,.header{position:sticky!important;top:0!important;z-index:100!impo
 @media(max-width:420px){.header .navlinks,.header .site-links{gap:6px 12px!important}.header .navlinks a,.header .site-links a{font-size:11px!important}}
 </style>
 
+
+  <style id="hacklogs-giscus-styles">
+    .comments-section {
+      margin-top: 58px;
+      padding-top: 30px;
+      border-top: 1px solid var(--hl-line, rgba(120,100,80,.25));
+    }
+    .comments-heading { margin-bottom: 22px; }
+    .comments-kicker {
+      color: var(--hl-purple, #6f20a8);
+      font: 11px var(--mono);
+      font-weight: 700;
+      letter-spacing: .14em;
+    }
+    .comments-heading h2 {
+      margin: 10px 0 8px !important;
+      color: var(--hl-text, #17151b) !important;
+      font-size: clamp(25px, 3vw, 34px) !important;
+    }
+    .comments-heading p {
+      margin: 0 !important;
+      max-width: 680px;
+      color: var(--hl-muted, #68616e) !important;
+      font-size: 14px !important;
+      line-height: 1.7 !important;
+    }
+    .giscus { min-height: 120px; width: 100%; }
+    .giscus-frame { width: 100%; }
+    @media(max-width:600px) {
+      .comments-section { margin-top: 42px; padding-top: 24px; }
+      .comments-heading p { font-size: 13px !important; }
+    }
+  </style>
+
 </head>
 
 <body>
@@ -1546,6 +1580,16 @@ header.header,.header{position:sticky!important;top:0!important;z-index:100!impo
       </aside>
 
     </div>
+
+    <!-- Giscus comments: each clean article URL gets its own discussion -->
+    <section class="comments-section" id="comments-section" aria-labelledby="comments-heading">
+      <div class="comments-heading">
+        <span class="comments-kicker">COMMUNITY DISCUSSION</span>
+        <h2 id="comments-heading">Join the discussion</h2>
+        <p>Have a question, found something interesting, or want to share your thoughts? Leave a comment below.</p>
+      </div>
+      <div class="giscus" aria-label="Comments"></div>
+    </section>
 
   </article>
 
@@ -2125,6 +2169,47 @@ header.header,.header{position:sticky!important;top:0!important;z-index:100!impo
       loading.hidden = true;
       content.hidden = false;
 
+      // Mount one Giscus discussion per clean article pathname.
+      // Pathname mapping keeps comments separate for every writeup/CVE.
+      const commentsContainer = document.querySelector('#comments-section .giscus');
+      if (commentsContainer && !commentsContainer.dataset.giscusLoaded) {
+        commentsContainer.dataset.giscusLoaded = 'true';
+
+        const giscusScript = document.createElement('script');
+        giscusScript.src = 'https://giscus.app/client.js';
+        giscusScript.async = true;
+        giscusScript.crossOrigin = 'anonymous';
+        giscusScript.setAttribute('data-repo', 'prabhakarsharma0/hacklogs');
+        giscusScript.setAttribute('data-repo-id', 'R_kgDOV82JvQ');
+        giscusScript.setAttribute('data-category', 'Announcements');
+        giscusScript.setAttribute('data-category-id', 'DIC_kwDOV82Jvc4DNBtG');
+        giscusScript.setAttribute('data-mapping', 'pathname');
+        giscusScript.setAttribute('data-strict', '1');
+        giscusScript.setAttribute('data-reactions-enabled', '1');
+        giscusScript.setAttribute('data-emit-metadata', '0');
+        giscusScript.setAttribute('data-input-position', 'top');
+        giscusScript.setAttribute('data-theme', document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light');
+        giscusScript.setAttribute('data-lang', 'en');
+        giscusScript.setAttribute('data-loading', 'lazy');
+
+        giscusScript.addEventListener('load', () => {
+          const syncTheme = () => {
+            const frame = commentsContainer.querySelector('iframe.giscus-frame');
+            if (frame && frame.contentWindow) {
+              const mode = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+              frame.contentWindow.postMessage({ giscus: { setConfig: { theme: mode } } }, 'https://giscus.app');
+            }
+          };
+          syncTheme();
+          const frameObserver = new MutationObserver(syncTheme);
+          frameObserver.observe(commentsContainer, { childList: true, subtree: true });
+          const existingFrame = commentsContainer.querySelector('iframe.giscus-frame');
+          if (existingFrame) existingFrame.addEventListener('load', syncTheme, { once: true });
+        });
+
+        commentsContainer.appendChild(giscusScript);
+      }
+
       // Handle direct links to article headings.
       if (window.location.hash) {
         setTimeout(() => {
@@ -2158,6 +2243,10 @@ header.header,.header{position:sticky!important;top:0!important;z-index:100!impo
  var root=document.documentElement,key="hacklogs-theme";
  function apply(mode){
   root.setAttribute("data-theme",mode);
+  var giscusFrame=document.querySelector(".giscus-frame");
+  if(giscusFrame&&giscusFrame.contentWindow){
+   giscusFrame.contentWindow.postMessage({giscus:{setConfig:{theme:mode==="dark"?"dark":"light"}}},"https://giscus.app");
+  }
   var b=document.querySelector(".theme-toggle");
   if(b){b.setAttribute("aria-pressed",mode==="dark"?"true":"false");b.innerHTML=mode==="dark"?"☀ <span>Light mode</span>":"☾ <span>Dark mode</span>";}
   var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",mode==="dark"?"#17131d":"#eee9df");
