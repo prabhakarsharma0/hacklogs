@@ -2374,12 +2374,10 @@ html[data-theme="dark"] .theme-toggle *{color:#fff!important;-webkit-text-fill-c
 </style>
 
 <style id="hacklogs-readable-profile-pass">
-/* Readability pass: keep utility labels compact, never tiny */
-.hero-index,.hero-footnote,.library-caption,.library-controls,.kicker,
-.filter-label,.list-count,.post-meta,.post-foot,.page-info,.page-dots,
-.ad-label,.vol-number,.vol-imprint,.vol-subtitle,.vol-spine-mark{
-  font-size:12px!important;line-height:1.55!important;
-}
+/* Homepage clarity pass */
+.hero-index,.hero-footnote,.library-caption,.kicker,.filter-label,
+.list-count,.post-meta,.post-foot,.page-info,.ad-label,.vol-number,
+.vol-imprint,.vol-subtitle{font-size:12px!important;line-height:1.55!important}
 .navlinks a{font-size:13px!important}
 .lead{font-size:17px!important;line-height:1.75!important}
 .section-head p,.section-intro,.archive-intro{font-size:15px!important;line-height:1.75!important}
@@ -2387,59 +2385,52 @@ html[data-theme="dark"] .theme-toggle *{color:#fff!important;-webkit-text-fill-c
 .post-card p,.featured-card p{font-size:15px!important;line-height:1.7!important}
 .post-meta,.post-foot{font-size:12px!important;letter-spacing:.035em!important}
 .filter,.vulnerability-chip{font-size:14px!important}
-.filter-label,.list-head h3,.list-count{font-size:12px!important}
 .sort-select,.search{font-size:14px!important;min-height:42px}
-.mission b{font-size:14px!important}
-.mission span{font-size:13px!important;line-height:1.65!important}
-.about-card{grid-template-columns:minmax(250px,.72fr) minmax(0,1.6fr)!important;gap:34px!important;padding:30px!important}
-.profile-row{align-items:center;gap:16px!important;margin-bottom:18px!important}
+.mission b{font-size:14px!important}.mission span{font-size:13px!important;line-height:1.65!important}
+.about-card{grid-template-columns:minmax(270px,.8fr) minmax(0,1.6fr)!important;gap:34px!important;padding:30px!important}
+.profile-row{align-items:center;gap:18px!important;margin-bottom:20px!important}
 .avatar.avatar-art{
-  position:relative;width:116px!important;height:116px!important;flex:0 0 116px;
-  display:grid;place-items:center;padding:0!important;overflow:visible!important;
-  border:0!important;border-radius:0!important;background:transparent!important;
+ position:relative;width:132px!important;height:132px!important;flex:0 0 132px;
+ display:grid!important;place-items:center!important;overflow:hidden!important;
+ border:3px solid #171717!important;border-radius:50%!important;
+ background:radial-gradient(circle at 35% 25%,#f7d7ff 0,#b95bea 45%,#7021b4 100%)!important;
+ box-shadow:7px 7px 0 #171717!important;color:#171717!important
 }
-.avatar-art svg{width:100%;height:100%;display:block;filter:drop-shadow(4px 4px 0 #171717)}
-.avatar-stamp{
-  position:absolute;right:-15px;bottom:-5px;padding:4px 6px;
-  border:2px solid #171717;background:#eee9df;color:#171717;
-  font:800 9px/1.25 ui-monospace,monospace;transform:rotate(-5deg)
-}
+.profile-emoji{display:block;font-family:"Apple Color Emoji","Segoe UI Emoji",sans-serif;
+ font-size:76px;line-height:1;transform:translateY(4px);filter:drop-shadow(2px 3px 0 rgba(0,0,0,.18))}
+.profile-orbit{position:absolute;display:block;border:2px solid rgba(23,23,23,.7);border-radius:50%;pointer-events:none}
+.orbit-one{inset:9px;transform:rotate(-24deg) scaleX(.7)}
+.orbit-two{inset:17px;transform:rotate(35deg) scaleX(.78);border-style:dashed}
 .profile h2{font-size:clamp(22px,2vw,28px)!important;line-height:1.12!important;margin:0 0 8px!important}
 .role{font-size:14px!important;line-height:1.55!important}
-.profile p,.about-copy p,.about-copy p:not(.kicker){
-  font-size:16px!important;line-height:1.8!important;color:#34302d!important
-}
+.profile p,.about-copy p{font-size:16px!important;line-height:1.8!important;color:#34302d!important}
 .about-copy h3{font-size:clamp(25px,2.5vw,34px)!important;line-height:1.2!important}
-.tags{gap:9px!important}
-.tags span{font:600 12px/1.45 var(--mono)!important;padding:7px 10px!important}
-.linkedin{
-  display:inline-flex!important;align-items:center;gap:9px!important;
-  min-height:44px;padding:10px 14px!important;margin-top:12px!important;
-  border:2px solid #171717!important;border-radius:0!important;
-  background:#8d22d5!important;color:#fff!important;
-  box-shadow:4px 4px 0 #171717;font-size:14px!important;font-weight:800!important;
-  text-decoration:none!important
-}
+.tags{gap:9px!important}.tags span{font:600 12px/1.45 var(--mono)!important;padding:7px 10px!important}
+.linkedin{display:inline-flex!important;align-items:center;gap:9px!important;min-height:44px;
+ padding:10px 14px!important;margin-top:12px!important;border:2px solid #171717!important;
+ border-radius:0!important;background:#8d22d5!important;color:#fff!important;
+ box-shadow:4px 4px 0 #171717;font-size:14px!important;font-weight:800!important;text-decoration:none!important}
 .linkedin:hover{background:#ef382e!important;color:#171717!important;transform:translate(2px,2px);box-shadow:2px 2px 0 #171717}
 .linkedin-icon{width:19px;height:19px;display:block;flex:0 0 19px}
 @media(max-width:760px){
-  .about-card{grid-template-columns:1fr!important;padding:22px!important;gap:22px!important}
-  .profile{padding:0 0 20px!important;border-right:0!important;border-bottom:2px solid var(--line)!important}
-  .profile-row{gap:14px!important}
-  .avatar.avatar-art{width:94px!important;height:94px!important;flex-basis:94px}
-  .role{font-size:13px!important}
-  .profile p,.about-copy p{font-size:15px!important}
-  .tags span{font-size:11px!important}
-  .post-card p,.featured-card p{font-size:14px!important}
-  .hero-footnote{gap:10px 14px!important}
+ .about-card{grid-template-columns:1fr!important;padding:22px!important;gap:22px!important}
+ .profile{padding:0 0 20px!important;border-right:0!important;border-bottom:2px solid var(--line)!important}
+ .profile-row{gap:15px!important}
+ .avatar.avatar-art{width:108px!important;height:108px!important;flex-basis:108px}
+ .profile-emoji{font-size:62px}
+ .role{font-size:13px!important}
+ .profile p,.about-copy p{font-size:15px!important}
+ .tags span{font-size:11px!important}
+ .post-card p,.featured-card p{font-size:14px!important}
 }
 @media(max-width:420px){
-  .avatar.avatar-art{width:78px!important;height:78px!important;flex-basis:78px}
-  .profile h2{font-size:21px!important}
-  .role{font-size:12px!important}
+ .avatar.avatar-art{width:88px!important;height:88px!important;flex-basis:88px}
+ .profile-emoji{font-size:51px}
+ .profile h2{font-size:20px!important}.role{font-size:12px!important}
 }
 html[data-theme="dark"] .profile p,html[data-theme="dark"] .about-copy p{color:#e0d9e8!important}
-html[data-theme="dark"] .avatar-stamp{background:#28212f;color:#f2eee8;border-color:#f2eee8}
+html[data-theme="dark"] .avatar.avatar-art{border-color:#f2eee8!important;box-shadow:7px 7px 0 #ef382e!important}
+html[data-theme="dark"] .profile-orbit{border-color:rgba(23,23,23,.75)}
 html[data-theme="dark"] .linkedin{background:#8d22d5!important;color:#fff!important;border-color:#f2eee8!important;box-shadow:4px 4px 0 #ef382e}
 html[data-theme="dark"] .linkedin:hover{background:#ef382e!important;color:#171717!important}
 </style>
@@ -2507,7 +2498,7 @@ html[data-theme="dark"] .linkedin:hover{background:#ef382e!important;color:#1717
           </button>
         </div>
         <div class="shelf-plank"></div>
-        <div class="library-controls"><span>DRAG TO EXPLORE THE SHELF</span><span>↔</span><span>SELECT A VOLUME TO OPEN</span></div>
+        
       </div>
     </section>
 
@@ -2613,17 +2604,10 @@ html[data-theme="dark"] .linkedin:hover{background:#ef382e!important;color:#1717
         <div class="profile">
 
           <div class="profile-row">
-            <div class="avatar avatar-art" aria-label="Researcher illustration" role="img">
-              <svg viewBox="0 0 120 120" aria-hidden="true" focusable="false">
-                <path d="M13 27 34 12l13 8 17-11 14 13 26-2-9 19 13 17-17 12 3 25-25-5-14 18-16-17-24 5 5-24L5 53l17-9z" fill="#8d22d5"/>
-                <path d="M30 83c4-19 17-28 31-28s27 9 31 28v12H30z" fill="#ef382e" stroke="#171717" stroke-width="4" stroke-linejoin="round"/>
-                <circle cx="61" cy="39" r="21" fill="#f2c7a5" stroke="#171717" stroke-width="4"/>
-                <path d="M39 35c3-18 34-26 46-4-9-5-17-7-26-5-7 1-13 5-20 9z" fill="#171717"/>
-                <path d="m15 17 13 5M95 14l-9 9M101 89l10 4M12 94l12-6" stroke="#ef382e" stroke-width="5" stroke-linecap="round"/>
-                <path d="M47 40h4m18 0h4" stroke="#171717" stroke-width="4" stroke-linecap="round"/>
-                <path d="M53 49q8 6 16 0" fill="none" stroke="#171717" stroke-width="3" stroke-linecap="round"/>
-              </svg>
-              <span class="avatar-stamp">RESEARCH<br>DESK / 01</span>
+            <div class="avatar avatar-art" role="img" aria-label="Person working at a computer">
+              <span class="profile-emoji" aria-hidden="true">🧑🏽‍💻</span>
+              <span class="profile-orbit orbit-one" aria-hidden="true"></span>
+              <span class="profile-orbit orbit-two" aria-hidden="true"></span>
             </div>
 
             <div>
