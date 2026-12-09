@@ -249,13 +249,88 @@ html.motion-preview .visual {
 }
 
 
+
+/* HERO POLISH — layered investigation instrument, motion kept decorative */
+.hero { min-height: 730px; padding-top: 96px; padding-bottom: 100px; }
+.hero-copy { max-width: 690px; }
+.hero .kicker { font-size: 10px; letter-spacing: .2em; }
+.hero h1 { max-width: 700px; text-wrap: balance; }
+.hero .lead { max-width: 520px; font-size: 15px; }
+.hero-meta { gap: 30px; }
+.hero-visual { isolation:isolate; overflow:visible; }
+.hero-visual:before { content:""; position:absolute; inset:7% 2%; border:1px solid #b9f36a12; clip-path:polygon(0 0,100% 0,100% 100%,0 100%); pointer-events:none; }
+.visual-halo { position:absolute; width:470px; height:470px; border-radius:50%; background:radial-gradient(circle,#b9f36a16 0, #b9f36a07 38%,transparent 70%); filter:blur(8px); }
+.visual-index { position:absolute; top:10px; left:50%; transform:translateX(-50%); width:min(430px,100%); display:flex; justify-content:space-between; color:#82909f; font:9px ui-monospace,monospace; letter-spacing:.15em; }
+.visual-index span { color:var(--accent); }
+.orbit-outer { width:440px; height:440px; border-color:#b9f36a38; }
+.orbit-inner { width:320px; height:320px; border:1px dashed #b9f36a35; border-radius:50%; position:absolute; transform:rotateX(68deg) rotateZ(28deg); }
+.orbit-inner:before { content:""; position:absolute; inset:35px; border:1px solid #b9f36a20; border-radius:50%; }
+.crosshair { position:absolute; width:28px; height:28px; border:1px solid #b9f36a70; opacity:.7; }
+.crosshair-one { top:95px; left:12%; border-right:0; border-bottom:0; }
+.crosshair-two { bottom:90px; right:10%; border-left:0; border-top:0; }
+.core { width:min(400px,88%); padding:29px; backdrop-filter:blur(10px); background:linear-gradient(145deg,#1c2631ed,#0d131bed); }
+.core:before { content:""; position:absolute; inset:7px; border:1px solid #ffffff0a; pointer-events:none; }
+.core-label { margin-top:27px; }
+.scan-label { display:flex; justify-content:space-between; margin:13px 0 5px; color:#8e9baa; font:8px ui-monospace,monospace; letter-spacing:.12em; }
+.scan { height:3px; margin:0; background:#2b3742; }
+.scan i { transform-origin:left; }
+.core-foot { border-top:1px solid #ffffff12; padding-top:16px; }
+.float-tag { z-index:4; box-shadow:0 18px 55px #0009; }
+.tag-a { top:88px; right:-4px; }
+.tag-b { bottom:74px; left:-5px; }
+.visual-coordinates { position:absolute; bottom:3px; left:50%; transform:translateX(-50%); width:min(430px,100%); display:flex; justify-content:space-between; gap:8px; color:#657283; font:7px ui-monospace,monospace; letter-spacing:.09em; white-space:nowrap; }
+@keyframes heroOrbitSlow { to { transform:rotateX(68deg) rotateZ(335deg); } }
+@keyframes heroScanPulse { 0%,100% { transform:scaleX(.78); opacity:.65; } 50% { transform:scaleX(1); opacity:1; } }
+html.motion-preview .orbit-outer { animation:heroOrbitSlow 34s linear infinite !important; }
+html.motion-preview .orbit-inner { animation:heroOrbitSlow 46s linear infinite reverse !important; }
+html.motion-preview .scan i { animation:heroScanPulse 4.8s ease-in-out infinite !important; }
+html.motion-preview .scan:nth-of-type(2) i { animation-delay:.6s !important; }
+html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
+@media(max-width:850px) {
+ .hero { padding-top:70px; padding-bottom:65px; }
+ .hero-visual { max-width:620px; }
+}
+@media(max-width:600px) {
+ .hero { padding-top:52px; }
+ .hero-visual { height:330px; }
+ .visual-halo { width:320px; height:320px; }
+ .orbit-outer { width:300px; height:300px; }
+ .orbit-inner { width:220px; height:220px; }
+ .visual-index { top:0; font-size:7px; }
+ .core { width:86%; padding:17px; }
+ .core-label { margin-top:18px; }
+ .core-foot { font-size:7px; }
+ .tag-a { top:35px; right:-3px; }
+ .tag-b { bottom:25px; left:-3px; }
+ .visual-coordinates { bottom:-2px; font-size:6px; }
+ .crosshair { display:none; }
+}
+
 </style>
 </head>
 <body><div class="progress" id="progress"></div><div class="grain"></div>
 <header><div class="wrap nav"><a class="brand" href="#"><span class="mark">H/</span>HackLogs</a><nav class="links"><a href="#approach">Approach</a><a href="#research">Research</a><a href="#archive">Latest writeups</a><a href="#about">About</a></nav><a class="nav-cta" href="#archive">Explore research <span>↗</span></a><button class="menu" onclick="document.querySelector('.links').classList.toggle('mobile-open')">Menu</button></div></header>
 <main>
 <section class="wrap hero"><div class="hero-copy"><div class="kicker">Independent cybersecurity research</div><h1>Look closer.<br>Find what <span>others miss.</span></h1><p class="lead">An independent investigation desk for vulnerability research, security analysis and practical field notes. Follow the evidence — from the first question to responsible disclosure.</p><div class="actions"><a class="btn" href="#archive">Explore the research <span>↗</span></a><a class="text-link" href="#approach">How we investigate <span>↓</span></a></div><div class="hero-meta"><span><b>01</b> Research</span><span><b>02</b> Validation</span><span><b>03</b> Disclosure</span></div></div>
-<div class="visual"><div class="orbit"><i class="orbital-dot"></i></div><div class="float-tag tag-a"><b>01 / TRACE</b>Observe the signal</div><div class="float-tag tag-b"><b>02 / VERIFY</b>Evidence over assumptions</div><div class="core"><div class="core-top"><span>HACKLOGS / ANALYSIS NODE</span><span class="signal">● LIVE</span></div><div class="core-label">INVESTIGATION / 026.014</div><h2>Every detail<br>leaves a trace.</h2><div class="scan"><i style="width:83%"></i></div><div class="scan"><i style="width:62%"></i></div><div class="scan"><i style="width:94%"></i></div><div class="core-foot"><span>REQUEST → EVIDENCE</span><span>SECURITY RESEARCH</span></div></div></div></section>
+<div class="visual hero-visual">
+  <div class="visual-halo"></div>
+  <div class="visual-index">FIELD SIGNAL / 026 <span>● ACTIVE</span></div>
+  <div class="orbit orbit-outer"><i class="orbital-dot"></i></div>
+  <div class="orbit orbit-inner"></div>
+  <div class="crosshair crosshair-one"></div><div class="crosshair crosshair-two"></div>
+  <div class="float-tag tag-a"><b>01 / TRACE</b>Observe the signal</div>
+  <div class="float-tag tag-b"><b>02 / VERIFY</b>Evidence over assumptions</div>
+  <div class="core">
+    <div class="core-top"><span>HACKLOGS / ANALYSIS NODE</span><span class="signal">● LIVE</span></div>
+    <div class="core-label">INVESTIGATION / 026.014</div>
+    <h2>Every detail<br>leaves a trace.</h2>
+    <div class="scan-label"><span>REQUEST ANALYSIS</span><span>83%</span></div><div class="scan"><i style="width:83%"></i></div>
+    <div class="scan-label"><span>BEHAVIOUR CHECK</span><span>62%</span></div><div class="scan"><i style="width:62%"></i></div>
+    <div class="scan-label"><span>EVIDENCE MATCH</span><span>94%</span></div><div class="scan"><i style="width:94%"></i></div>
+    <div class="core-foot"><span>REQUEST → EVIDENCE</span><span>SECURITY RESEARCH</span></div>
+  </div>
+  <div class="visual-coordinates"><span>LAT 26.9124° N</span><span>LON 75.7873° E</span><span>ENCRYPTED / FIELD VIEW</span></div>
+</div></section>
 
 <section class="story-scroll" id="story">
   <div class="story-pin">
