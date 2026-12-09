@@ -17,7 +17,7 @@
   }
   document.querySelectorAll('#year').forEach(node=>node.textContent=new Date().getFullYear());
   document.body.classList.add('motion-ready');
-  const targets=[...document.querySelectorAll('main > article > *, main > section, main > .hero, main > .content')];
+  const targets=[...document.querySelectorAll('main > :not(article), main > article > *')];
   targets.forEach((node,index)=>{
     if(node.matches('script,style'))return;
     node.classList.add('shared-reveal');
