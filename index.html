@@ -3118,7 +3118,7 @@ html[data-theme="dark"] .linkedin:hover{background:#ef382e!important;color:#1717
       selected.forEach((p, index) => {
         const articleSlug = slug(p.file.replace(/\.md$/i, ''));
         const a = el('a', 'featured-card');
-        a.href = `/post.html?file=${encodeURIComponent(p.file)}`;
+        a.href = `/${articleSlug}/`;
         const meta = el('div', 'featured-meta');
         meta.append(el('span', '', p.category || 'Research'), el('span', '', '·'), el('span', '', dateText(p.date)));
         const title = el('h3', '', p.title);
@@ -3189,7 +3189,7 @@ html[data-theme="dark"] .linkedin:hover{background:#ef382e!important;color:#1717
           p.file.replace(/\.md$/i, '')
         );
 
-        a.href = `/post.html?file=${encodeURIComponent(p.file)}`;
+        a.href = `/${articleSlug}/`;
 
         const meta = el('div', 'post-meta');
 
