@@ -565,18 +565,60 @@ body.motion-ready .report{animation:none!important}
 .archive-pagination button:hover:not(:disabled){border-color:var(--acid);color:var(--acid)}
 .archive-pagination button:disabled{opacity:.3;cursor:not-allowed}
 .archive-pagination>a{color:var(--acid)}
-.intel-panel{display:grid;grid-template-columns:1.2fr .8fr;gap:30px;align-items:center;padding:52px 0 64px;border-top:1px solid var(--line)}
-.intel-copy h2{font-size:clamp(36px,4.8vw,58px);line-height:.98;letter-spacing:-.07em;margin:15px 0}
+.intel-panel{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:28px;align-items:center;padding:38px 0 42px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.intel-index{align-self:stretch;display:flex;flex-direction:column;justify-content:space-between;border-right:1px solid var(--line);padding:8px 18px 8px 0}
+.intel-index span{font:500 34px var(--mono);letter-spacing:-.08em;color:var(--acid)}
+.intel-index i{font:8px var(--mono);font-style:normal;letter-spacing:.12em;color:var(--muted);writing-mode:vertical-rl;transform:rotate(180deg)}
+.intel-index b{width:25px;height:2px;background:var(--red)}
+.intel-copy h2{font-size:clamp(30px,4vw,48px);line-height:1;letter-spacing:-.07em;margin:10px 0}
 .intel-copy h2 em{font-style:normal;color:var(--acid)}
-.intel-copy p{max-width:560px;color:var(--muted);font-size:14px;line-height:1.75}
-.intel-copy>a{display:inline-flex;gap:22px;align-items:center;margin-top:14px;padding:13px 16px;border:1px solid #718f3b;color:var(--acid);font:10px var(--mono);letter-spacing:.06em}
-.intel-mark{min-height:190px;border:1px solid var(--line);background:radial-gradient(circle at 50% 50%,#c8ff6212,transparent 65%),#101820;display:flex;align-items:center;justify-content:center;gap:8px;position:relative;font:700 clamp(30px,5vw,58px) var(--mono);letter-spacing:-.08em}
-.intel-mark span{color:var(--acid)}.intel-mark i{font-style:normal;color:var(--red)}.intel-mark strong{color:var(--fg)}.intel-mark small{position:absolute;bottom:16px;left:18px;font:9px var(--mono);letter-spacing:.1em;color:var(--muted)}
-.site-footer{display:grid;grid-template-columns:1fr 1.5fr;gap:30px;padding:36px 0 42px;border-top:1px solid var(--line);align-items:start}
-.footer-brand{display:flex;flex-direction:column;gap:8px}.footer-brand>strong{font-size:22px;letter-spacing:-.06em}.footer-brand>span{font:10px var(--mono);color:var(--acid);letter-spacing:.08em}.footer-brand small{font-size:11px;color:var(--muted)}
-.footer-links{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:12px 20px}.footer-links a{font-size:11px;color:var(--muted)}.footer-links a:hover{color:var(--acid)}
-@media(max-width:800px){.intel-panel{grid-template-columns:1fr;gap:20px;padding:42px 0 48px}.intel-mark{min-height:145px}.site-footer{grid-template-columns:1fr;gap:24px}.footer-links{justify-content:flex-start}.archive-pagination{flex-wrap:wrap}.archive-pagination>span{width:100%}}
-@media(max-width:430px){.archive-pagination{gap:10px}.archive-pagination>div{width:100%;order:2}.archive-pagination button{flex:1}.archive-pagination>a{order:3}.footer-links{gap:13px 16px}}
+.intel-copy p{max-width:560px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.intel-action{display:flex;align-items:center;gap:20px;padding:14px 0 14px 20px;border-left:1px solid var(--line);font:9px var(--mono);letter-spacing:.08em;color:var(--fg);white-space:nowrap}
+.intel-action b{font-size:18px;color:var(--acid);font-weight:400}
+.site-footer{margin-top:0;border-top:1px solid var(--line);background:#090e11}
+.footer-inner{display:grid;grid-template-columns:1.5fr 1fr 1fr;column-gap:60px;row-gap:35px;padding-top:48px;padding-bottom:22px}
+.footer-main{display:flex;flex-direction:column;align-items:flex-start}
+.footer-logo{font-size:25px;font-weight:900;letter-spacing:-.08em}.footer-logo span{color:var(--acid)}.footer-logo i{font-style:normal;color:var(--red);margin-left:3px}
+.footer-main p{font-size:13px;line-height:1.7;color:var(--muted);margin:15px 0 18px}
+.footer-tag{font:9px var(--mono);letter-spacing:.13em;color:var(--acid)}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.footer-column>b{font:9px var(--mono);letter-spacing:.14em;color:var(--fg);margin-bottom:5px}
+.footer-column a{font-size:12px;color:var(--muted);transition:color .2s}.footer-column a:hover{color:var(--acid)}
+.footer-bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:8px var(--mono);letter-spacing:.1em;color:#78878b}
+.footer-bottom a{color:var(--acid)}
+.archive-pagination{display:flex;align-items:center;justify-content:center;gap:9px;padding-top:22px;margin-top:12px;border-top:1px solid var(--line);font:9px var(--mono);letter-spacing:.08em;color:var(--muted)}
+.archive-pagination button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:10px 12px;font:9px var(--mono);letter-spacing:.08em;cursor:pointer;transition:.2s}
+.archive-pagination button:hover:not(:disabled),.archive-pagination button.current{border-color:var(--acid);color:var(--acid);background:#c8ff620d}
+.archive-pagination button:disabled{opacity:.28;cursor:not-allowed}
+.page-numbers{display:flex;gap:5px}
+.page-numbers button{min-width:34px;padding:10px 8px}
+.page-numbers button.current{color:#0b1014;background:var(--acid);font-weight:800}
+.archive-pagination #page-status{margin-left:8px;color:var(--muted);white-space:nowrap}
+.archive-all{margin-left:auto;color:var(--acid);white-space:nowrap}
+@media(max-width:800px){
+ .intel-panel{grid-template-columns:54px minmax(0,1fr);gap:18px;padding:32px 0}
+ .intel-index{padding-right:12px}.intel-index span{font-size:27px}.intel-index i{font-size:7px}
+ .intel-copy h2{font-size:clamp(29px,6vw,40px)}
+ .intel-action{grid-column:2;border-left:0;padding:0;justify-self:start;margin-top:0}
+ .footer-inner{grid-template-columns:1fr 1fr;gap:30px 24px;padding-top:36px}
+ .footer-main{grid-column:1/-1}
+ .archive-pagination{gap:6px;flex-wrap:wrap}
+ .archive-pagination #page-status{width:100%;order:5;text-align:center;margin:5px 0 0}
+ .archive-all{margin-left:8px}
+}
+@media(max-width:430px){
+ .intel-panel{grid-template-columns:40px minmax(0,1fr);gap:13px;padding:28px 0}
+ .intel-index span{font-size:23px}.intel-copy h2{font-size:30px}.intel-copy p{font-size:12px}
+ .intel-action{font-size:8px;gap:12px}
+ .footer-inner{grid-template-columns:1fr 1fr;column-gap:18px}
+ .footer-column a{font-size:11px}
+ .footer-bottom{font-size:7px;gap:10px}
+ .archive-pagination{gap:5px}
+ .archive-pagination .pager-edge{padding:9px 8px;font-size:8px}
+ .page-numbers{gap:3px}
+ .page-numbers button{min-width:29px;padding:9px 5px;font-size:8px}
+ .archive-all{font-size:8px;margin-left:4px}
+}
 
 </style>
 </head>
@@ -607,12 +649,18 @@ body.motion-ready .report{animation:none!important}
   <div class="signal-foot"><span><i></i> THE HACKLOGS HUNTING STANDARD</span><a href="https://hacklogs.com/#writeups">EXPLORE THE COMPLETE ARCHIVE ↗</a></div>
 </section>
 <section class="shell intel-panel reveal" id="intelligence">
-  <div class="intel-copy"><span class="eyebrow">HACKLOGS / SECURITY INTELLIGENCE</span><h2>Track the flaw.<br><em>Understand the impact.</em></h2><p>CVE research, vulnerability advisories, affected products and practical security analysis — organized in one intelligence desk.</p><a href="https://hacklogs.com/security-intelligence.html">EXPLORE SECURITY INTELLIGENCE <b>↗</b></a></div>
-  <div class="intel-mark"><span>CVE</span><i> / </i><strong>INTEL</strong><small>VULNERABILITY TRACKING / 02</small></div>
+  <div class="intel-index"><span>02</span><i>INTELLIGENCE DESK</i><b></b></div>
+  <div class="intel-copy"><span class="eyebrow">BEYOND THE HUNT / SECURITY INTELLIGENCE</span><h2>Track the flaw.<br><em>Understand the impact.</em></h2><p>CVE research, vulnerability advisories and affected-product analysis — connected to the security issues that matter.</p></div>
+  <a class="intel-action" href="https://hacklogs.com/security-intelligence.html"><span>EXPLORE SECURITY INTELLIGENCE</span><b>↗</b></a>
 </section>
 <section class="method reveal" id="method"><div class="shell"><div class="method-head"><div><div class="eyebrow">The HackLogs field method / 02</div><h2>A hunter’s<br>workflow.</h2></div><p>Good reports begin with disciplined recon, controlled validation, and clear evidence.</p></div><div class="steps"><article class="step" data-ghost="01"><span class="step-icon">⌕</span><small>01 / RECON</small><h3>Map the surface.</h3><p>Identify exposed assets, map endpoints, and look for unexpected behavior.</p></article><article class="step" data-ghost="02"><span class="step-icon">⌁</span><small>02 / VALIDATE</small><h3>Prove the weakness.</h3><p>Reproduce the issue safely, confirm the security boundary, and capture reliable evidence.</p></article><article class="step" data-ghost="03"><span class="step-icon">↗</span><small>03 / REPORT</small><h3>Report with clarity.</h3><p>Explain realistic impact, document clear steps, and respect program scope.</p></article></div></div></section>
-<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">LATEST FIELD REPORTS / 06</div><h2>Hunting logs.</h2></div><p>Independent bug bounty hunting. Verified findings. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / ...</button><button data-filter="web">WEB / ...</button><button data-filter="mobile">MOBILE / ...</button><button data-filter="cloud">CLOUD / ...</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><span id="page-status">PAGE 01</span><div><button type="button" id="prev-page" disabled>← PREVIOUS</button><button type="button" id="next-page" disabled>NEXT →</button></div><a href="https://hacklogs.com/#writeups">OPEN FULL ARCHIVE ↗</a></div></section>
-</main><footer class="shell site-footer"><div class="footer-brand"><strong>HACK<i>LOGS</i></strong><span>RECON. VALIDATE. DISCLOSE.</span><small>Independent security research &amp; learning</small><small>© 2026 HackLogs · Prabhakar Sharma</small><small>Test only with permission.</small></div><nav class="footer-links" aria-label="Footer navigation"><a href="#">Home</a><a href="#research">Playbooks</a><a href="https://hacklogs.com/security-intelligence.html">Security Intelligence</a><a href="https://hacklogs.com/about.html">About</a><a href="https://hacklogs.com/contact.html">Contact</a><a href="https://hacklogs.com/privacy-policy.html">Privacy</a><a href="https://hacklogs.com/terms.html">Terms</a><a href="https://hacklogs.com/disclaimer.html">Disclaimer</a><a href="https://hacklogs.com/editorial-policy.html">Editorial Policy</a><a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav></footer>
+<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">LATEST FIELD REPORTS / 06</div><h2>Hunting logs.</h2></div><p>Independent bug bounty hunting. Verified findings. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / ...</button><button data-filter="web">WEB / ...</button><button data-filter="mobile">MOBILE / ...</button><button data-filter="cloud">CLOUD / ...</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="https://hacklogs.com/#writeups">FULL ARCHIVE ↗</a></div></section>
+</main><footer class="site-footer"><div class="shell footer-inner">
+  <div class="footer-main"><a class="footer-logo" href="#">HACK<span>LOGS</span><i>/</i></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
+  <div class="footer-column"><b>EXPLORE</b><a href="#">Home</a><a href="#research">Playbooks</a><a href="https://hacklogs.com/security-intelligence.html">Security Intelligence</a><a href="https://hacklogs.com/about.html">About HackLogs</a><a href="https://hacklogs.com/contact.html">Contact</a></div>
+  <div class="footer-column"><b>POLICIES &amp; UPDATES</b><a href="https://hacklogs.com/editorial-policy.html">Editorial Policy</a><a href="https://hacklogs.com/disclaimer.html">Disclaimer</a><a href="https://hacklogs.com/privacy-policy.html">Privacy Policy</a><a href="https://hacklogs.com/terms.html">Terms of Use</a><a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  <div class="footer-bottom"><span>© 2026 HACKLOGS · PRABHAKAR SHARMA</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
+</div></footer>
 <script>
 (()=> {
   document.body.classList.add('motion-ready');
@@ -625,7 +673,7 @@ body.motion-ready .report{animation:none!important}
   const filters=[...document.querySelectorAll('[data-filter]')];
   const search=document.querySelector('#search');
   const grid=document.querySelector('#cards');
-  let cards=[],allItems=[],filter='all',page=0; const pageSize=6; const prevPage=document.querySelector('#prev-page'),nextPage=document.querySelector('#next-page'),pageStatus=document.querySelector('#page-status');
+  let cards=[],allItems=[],filter='all',page=0; const pageSize=6; const prevPage=document.querySelector('#prev-page'),nextPage=document.querySelector('#next-page'),pageStatus=document.querySelector('#page-status'),pageNumbers=document.querySelector('#page-numbers');
   const escapeHTML=s=>String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const getField=(fm,key)=>{
     const re=new RegExp('^'+key+':\\s*(.*)$','mi');
@@ -669,6 +717,14 @@ body.motion-ready .report{animation:none!important}
     if(pageStatus)pageStatus.textContent='PAGE '+String(page+1).padStart(2,'0')+' / '+String(pageCount).padStart(2,'0')+' · '+matched.length+' REPORTS';
     if(prevPage)prevPage.disabled=page===0||matched.length===0;
     if(nextPage)nextPage.disabled=page>=pageCount-1||matched.length===0;
+    if(pageNumbers){
+      const start=Math.max(0,Math.min(page-2,pageCount-5));
+      const end=Math.min(pageCount,start+5);
+      pageNumbers.innerHTML=Array.from({length:end-start},(_,i)=>{
+        const n=start+i;
+        return '<button type="button" data-page="'+n+'" '+(n===page?'aria-current="page" class="current"':'')+'>'+String(n+1).padStart(2,'0')+'</button>';
+      }).join('');
+    }
   }
   async function loadArchive(){
     try{
@@ -717,6 +773,12 @@ body.motion-ready .report{animation:none!important}
   if(search)search.addEventListener('input',()=>{page=0;apply();});
   if(prevPage)prevPage.addEventListener('click',()=>{if(page>0){page--;apply();}});
   if(nextPage)nextPage.addEventListener('click',()=>{page++;apply();});
+  if(pageNumbers)pageNumbers.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-page]');
+    if(!button)return;
+    page=Number(button.dataset.page)||0;
+    apply();
+  });
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const targets=[...document.querySelectorAll('.reveal,.step,.case-strip')];
   if(!reduced&&'IntersectionObserver'in window){
