@@ -232,6 +232,55 @@ body{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){.case-live i,.evidence-row.conflict:after{animation:none!important}.case-strip.motion-in .case-identity,.case-strip.motion-in .case-summary,.case-strip.motion-in .case-evidence{animation:none!important}}
 
+
+/* LIVE RESEARCH INDEX */
+.field-signal{padding:78px 0 84px}
+.signal-heading{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:30px}
+.signal-heading h2{font-size:clamp(42px,5.2vw,66px);line-height:.94;letter-spacing:-.075em;margin:14px 0 0}
+.signal-heading h2 em{font-style:normal;color:var(--acid)}
+.signal-heading>p{max-width:330px;color:var(--muted);font-size:15px;line-height:1.75;margin:0 0 4px}
+.signal-streams{border-top:1px solid var(--line)}
+.signal-row{display:grid;grid-template-columns:64px 245px minmax(0,1fr) 34px;gap:20px;align-items:center;min-height:112px;padding:18px 14px;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.signal-row:hover{background:linear-gradient(90deg,#c8ff620d,transparent 78%);padding-left:21px}
+.signal-index{font:500 30px var(--mono);letter-spacing:-.1em;color:var(--acid)}
+.signal-kind{display:flex;flex-direction:column;gap:8px}
+.signal-kind b{font:11px var(--mono);letter-spacing:.08em;color:#e2ebdf}
+.signal-kind small,.signal-detail small{font:10px var(--mono);letter-spacing:.09em;color:#829084}
+.signal-detail{display:flex;flex-direction:column;gap:8px;min-width:0}
+.signal-detail strong{font-size:20px;line-height:1.25;letter-spacing:-.035em;font-weight:650;white-space:normal}
+.signal-detail small{font-size:11px;line-height:1.5}
+.signal-arrow{font-size:24px;color:var(--acid);justify-self:end;transition:transform .25s}
+.signal-row:hover .signal-arrow{transform:translate(3px,-3px)}
+.signal-foot{display:flex;justify-content:space-between;align-items:center;gap:15px;padding-top:19px;font:10px var(--mono);letter-spacing:.08em;color:#91a091}
+.signal-foot>span{display:flex;align-items:center;gap:9px}
+.signal-foot i{width:7px;height:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 10px var(--acid);animation:livePulse 1.8s ease-in-out infinite}
+.signal-foot a{color:var(--acid)}
+.signal-row.is-fallback .signal-detail strong{color:#d2ddce}
+@media(max-width:800px){
+ .field-signal{padding:62px 0 68px}
+ .signal-heading{display:block;margin-bottom:22px}
+ .signal-heading h2{font-size:clamp(43px,9vw,58px)}
+ .signal-heading>p{margin-top:13px;max-width:560px}
+ .signal-row{grid-template-columns:42px minmax(0,1fr) 25px;gap:12px;min-height:0;padding:18px 8px}
+ .signal-kind{grid-column:2;grid-row:1;gap:5px}
+ .signal-detail{grid-column:2;grid-row:2;gap:5px}
+ .signal-index{grid-column:1;grid-row:1/3;font-size:25px;align-self:start;padding-top:2px}
+ .signal-arrow{grid-column:3;grid-row:1/3}
+ .signal-detail strong{font-size:18px}
+ .signal-detail small{font-size:10px}
+ .signal-kind b{font-size:10px}
+ .signal-kind small{font-size:9px}
+}
+@media(max-width:430px){
+ .field-signal{padding:52px 0 58px}
+ .signal-row{gap:9px;padding:16px 3px}
+ .signal-index{font-size:22px}
+ .signal-detail strong{font-size:16px;line-height:1.3}
+ .signal-kind b{font-size:9px;letter-spacing:.04em}
+ .signal-kind small{font-size:8px}
+ .signal-foot{align-items:flex-start;flex-direction:column;font-size:9px;gap:12px}
+}
+
 </style>
 </head>
 <body>
@@ -239,27 +288,26 @@ body{font-size:16px}
 <main>
 <section class="shell hero"><div class="hero-copy"><div class="kicker">Digital investigation desk · Est. 2024</div><h1>Look closer.<br><span>Find the signal.</span></h1><p>Independent cybersecurity research. Real vulnerabilities, controlled validation, and the evidence behind every finding.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RESEARCH / VALIDATE / DISCLOSE</span></div><a class="scroll" href="#featured"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated HackLogs signal radar"><div class="crosshair"></div><div class="crosshair v"></div><div class="orbital"><i class="orbit"></i></div><div class="core"><strong>H/</strong></div><span class="orbit-label one">SIGNAL / DETECTED</span><span class="orbit-label two">TRACE 0xA71C</span><span class="orbit-label three">● LIVE RESEARCH</span><div class="art-index">HACKLOGS / <b>FIELD SYSTEM 01</b><br>OBSERVE THE UNUSUAL</div><div class="art-bottom"><span>INDEPENDENT RESEARCH</span><span>EST. MMXXIV</span></div></div></section>
 <div class="ticker"><span><b>H/</b> FIELD NOTES</span><span>WEB APPLICATION SECURITY</span><span>VULNERABILITY RESEARCH</span><span>ANDROID / MOBILE</span><span>RESPONSIBLE DISCLOSURE</span><span><b>H/</b> FIELD NOTES</span></div>
-<section class="shell feature reveal" id="featured">
-  <article class="case-strip">
-    <div class="case-identity">
-      <span class="case-live"><i></i> CURRENT CASE / 026.05</span>
-      <strong>SSPP<span>//</span></strong>
-      <small>WEB SECURITY<br>FIELD REPORT</small>
-    </div>
-    <div class="case-summary">
-      <span class="eyebrow">FEATURED INVESTIGATION</span>
-      <h2>One request.<br>Two interpretations.</h2>
-      <p>Duplicate parameters can create parser conflicts—and unexpected authorization behavior. Follow the evidence from raw request to impact.</p>
-      <a href="https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/">READ THE INVESTIGATION <b>↗</b></a>
-    </div>
-    <div class="case-evidence" aria-label="Duplicate parameter request example">
-      <div class="evidence-top"><span>REQUEST TRACE</span><b>● ANALYZING</b></div>
-      <div class="evidence-row"><span>GET /account</span><em>200 OK</em></div>
-      <div class="evidence-row"><span>?role=user</span><small>INPUT 01</small></div>
-      <div class="evidence-row conflict"><span>&amp;role=admin</span><small>INPUT 02</small></div>
-      <div class="evidence-foot"><span class="trace-line"></span> DUPLICATE KEY / PARSER CONFLICT</div>
-    </div>
-  </article>
+<section class="shell field-signal reveal" id="featured">
+  <div class="signal-heading">
+    <div><span class="eyebrow">HACKLOGS / LIVE RESEARCH INDEX</span><h2>Signals worth<br><em>investigating.</em></h2></div>
+    <p>Fresh vulnerabilities. Real-world attack paths. Two streams of independent security research.</p>
+  </div>
+  <div class="signal-streams">
+    <a class="signal-row" id="latest-cve" href="https://hacklogs.com/security-intelligence.html">
+      <span class="signal-index">01</span>
+      <span class="signal-kind"><b>CVE / VULNERABILITY RESEARCH</b><small>THREAT INTELLIGENCE</small></span>
+      <span class="signal-detail"><strong>Loading latest CVE investigation…</strong><small>Fetching the latest published report</small></span>
+      <span class="signal-arrow">↗</span>
+    </a>
+    <a class="signal-row" id="latest-bounty" href="https://hacklogs.com/#writeups">
+      <span class="signal-index">02</span>
+      <span class="signal-kind"><b>BUG BOUNTY / FIELD RESEARCH</b><small>PRACTICAL INVESTIGATION</small></span>
+      <span class="signal-detail"><strong>Loading latest field report…</strong><small>Fetching the latest published writeup</small></span>
+      <span class="signal-arrow">↗</span>
+    </a>
+  </div>
+  <div class="signal-foot"><span><i></i> CONTINUOUSLY UPDATED RESEARCH</span><a href="https://hacklogs.com/#writeups">EXPLORE THE COMPLETE ARCHIVE ↗</a></div>
 </section>
 <section class="method reveal" id="method"><div class="shell"><div class="method-head"><div><div class="eyebrow">The research standard / 02</div><h2>Evidence over<br>assumptions.</h2></div><p>A finding is only as strong as the process used to verify it. Three lenses. One defensible result.</p></div><div class="steps"><article class="step" data-ghost="01"><span class="step-icon">⌕</span><small>01 / OBSERVE</small><h3>Find the signal.</h3><p>Map the surface, inspect behavior, and isolate what looks out of place.</p></article><article class="step" data-ghost="02"><span class="step-icon">⌁</span><small>02 / VALIDATE</small><h3>Test the assumption.</h3><p>Reproduce the behavior in a controlled environment. Keep evidence, not guesses.</p></article><article class="step" data-ghost="03"><span class="step-icon">↗</span><small>03 / DISCLOSE</small><h3>Explain the impact.</h3><p>Document the boundary, demonstrate realistic impact, and respect scope.</p></article></div></div></section>
 <section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">The collection / 026</div><h2>Research archive.</h2></div><p>Field reports, vulnerability breakdowns, and practical security notes.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / 07</button><button data-filter="web">WEB / 04</button><button data-filter="mobile">MOBILE / 02</button><button data-filter="cloud">CLOUD / 01</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards">
@@ -328,4 +376,54 @@ body{font-size:16px}
   }else revealTargets.forEach(el=>el.classList.add('motion-in'));
 })();
 </script>
+
+<script>
+(()=> {
+ const repo='https://api.github.com/repos/prabhakarsharma0/hacklogs/contents/content/';
+ const parseFrontmatter=raw=>{
+   const match=raw.match(/^---\\s*\\n([\\s\\S]*?)\\n---/);
+   if(!match)return {};
+   const data={};
+   match[1].split(/\\r?\\n/).forEach(line=>{
+     const m=line.match(/^([a-zA-Z0-9_]+):\\s*(.*)$/);
+     if(m)data[m[1]]=m[2].trim().replace(/^['"]|['"]$/g,'');
+   });
+   return data;
+ };
+ const dateValue=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
+ async function latestFrom(folder,filter){
+   const res=await fetch(repo+folder+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
+   if(!res.ok)throw new Error('Archive request failed');
+   const files=(await res.json()).filter(x=>x.type==='file'&&/\\.md$/i.test(x.name));
+   const docs=await Promise.all(files.map(async f=>{
+     try{const r=await fetch(f.download_url);if(!r.ok)return null;const raw=await r.text();const meta=parseFrontmatter(raw);return {meta,raw,url:f.name};}catch(_){return null;}
+   }));
+   return docs.filter(x=>x&&x.meta.title&&(!filter||filter(x.meta))).sort((a,b)=>dateValue(b.meta.date)-dateValue(a.meta.date))[0]||null;
+ }
+ const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const setRow=(id,item,kind)=>{
+   const row=document.getElementById(id);if(!row||!item)return;
+   const title=item.meta.title;
+   const slug=item.url.replace(/\\.md$/i,'');
+   const url='https://hacklogs.com/'+slug+'/';
+   const date=item.meta.date?new Date(item.meta.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'LATEST REPORT';
+   row.href=url;
+   row.querySelector('.signal-detail').innerHTML='<strong></strong><small></small>';
+   row.querySelector('.signal-detail strong').textContent=title;
+   row.querySelector('.signal-detail small').textContent=(kind==='cve'?(item.meta.cve_id||item.meta.report_type||'VULNERABILITY REPORT'):(item.meta.category||'FIELD REPORT'))+' / '+date;
+ };
+ Promise.all([
+   latestFrom('intelligence',m=>(m.report_type||'').toLowerCase()==='cve report'||!!m.cve_id),
+   latestFrom('writeups')
+ ]).then(([cve,bounty])=>{
+   if(cve)setRow('latest-cve',cve,'cve');
+   else {const el=document.querySelector('#latest-cve .signal-detail');if(el)el.innerHTML='<strong>No CVE report found yet.</strong><small>Explore security intelligence</small>';}
+   if(bounty)setRow('latest-bounty',bounty,'bounty');
+   else {const el=document.querySelector('#latest-bounty .signal-detail');if(el)el.innerHTML='<strong>No field report found yet.</strong><small>Explore the research archive</small>';}
+ }).catch(()=>{
+   document.querySelectorAll('.signal-detail').forEach(el=>{el.innerHTML='<strong>Explore the latest research.</strong><small>Open the complete HackLogs archive</small>';});
+ });
+})();
+</script>
+
 </body></html>
