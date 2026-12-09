@@ -511,6 +511,41 @@ html[data-theme="dark"] .theme-toggle{background:#28212f!important;color:#f2eee8
 }
 
 </style>
+
+<style id="hacklogs-final-contrast-mobile-fix">
+/* Final contrast + mobile navigation correction */
+:root{--hl-paper:#eee9df;--hl-card:#f8f5ef;--hl-ink:#171717;--hl-copy:#34302d;--hl-purple:#6816a5;--hl-red:#ef382e}
+html[data-theme="dark"]{--hl-paper:#17131d;--hl-card:#211a29;--hl-ink:#f2eee8;--hl-copy:#d0c9bf;--hl-purple:#d9a7f5}
+main p,main li,.article p,.article li{color:var(--hl-copy)!important}
+main p strong,main li strong,.article p strong,.article li strong,main b,.article b{color:var(--hl-ink)!important}
+main a,.article a,main p a,.article p a,main li a,.article li a{color:var(--hl-purple)!important;text-decoration:underline!important;text-underline-offset:3px}
+html[data-theme="dark"] main p,html[data-theme="dark"] main li,html[data-theme="dark"] .article p,html[data-theme="dark"] .article li{color:#d0c9bf!important}
+html[data-theme="dark"] main p strong,html[data-theme="dark"] main li strong,html[data-theme="dark"] .article p strong,html[data-theme="dark"] .article li strong{color:#f2eee8!important}
+html[data-theme="dark"] main a,html[data-theme="dark"] .article a{color:#d9a7f5!important}
+.article pre,.article pre code,.article pre code span,.article pre *{background:#171717!important;color:#f8f5ef!important}
+html[data-theme="dark"] .article pre,html[data-theme="dark"] .article pre code,html[data-theme="dark"] .article pre code span,html[data-theme="dark"] .article pre *{background:#09080c!important;color:#fff!important}
+@media(max-width:760px){
+ .nav{display:grid!important;grid-template-columns:minmax(0,1fr) auto!important;align-items:center!important;gap:10px!important;padding:12px 0!important}
+ .navlinks{grid-column:1/-1!important;grid-row:2!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;gap:10px 14px!important;max-width:100%!important}
+ .theme-toggle{position:static!important;right:auto!important;bottom:auto!important;z-index:auto!important;align-self:center!important;justify-self:end!important;margin:0!important;min-height:42px!important;padding:9px 12px!important;white-space:nowrap!important}
+ .navlinks a{font-size:11px!important}
+}
+</style>
+<script id="hacklogs-final-domain-and-nav-fix">
+(function(){
+ if(location.hostname.endsWith(".pages.dev")){
+  location.replace("https://hacklogs.com"+location.pathname+location.search+location.hash);
+  return;
+ }
+ function placeToggle(){
+  var nav=document.querySelector(".nav")||document.querySelector(".site-nav");
+  var toggle=document.querySelector(".theme-toggle");
+  if(nav&&toggle&&toggle.parentElement!==nav)nav.appendChild(toggle);
+ }
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",placeToggle,{once:true});else placeToggle();
+})();
+</script>
+
 </head>
 <body>
 <header class="header">
