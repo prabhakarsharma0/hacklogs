@@ -310,7 +310,7 @@ body{font-size:16px}
   }));
   if(search)search.addEventListener('input',apply);
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const revealTargets=[...document.querySelectorAll('.reveal,.step,.report')];
+  const revealTargets=[...document.querySelectorAll('.reveal,.step,.report,.case-strip')];
   if(!reduced&&'IntersectionObserver'in window){
     const observer=new IntersectionObserver(entries=>{
       entries.forEach(entry=>{
