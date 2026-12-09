@@ -1452,6 +1452,18 @@ button svg,.button svg,.btn svg,.share-button svg,.theme-toggle svg,.linkedin sv
 html[data-theme="dark"] .theme-toggle{background:var(--hl-btn-bg)!important;color:#fff!important}
 html[data-theme="dark"] .theme-toggle *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 </style>
+
+<style id="hacklogs-consistent-header-size">
+/* Keep the navigation equally readable across every page. */
+header.header,.header{position:sticky!important;top:0!important;z-index:100!important}
+.header .nav,.header .site-nav{min-height:72px!important;height:auto!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:18px!important;flex-wrap:nowrap!important}
+.header .navlinks,.header .site-links{display:flex!important;align-items:center!important;justify-content:flex-end!important;gap:clamp(11px,1.45vw,21px)!important;flex-wrap:nowrap!important;min-width:0!important}
+.header .navlinks a,.header .site-links a{display:inline-flex!important;align-items:center!important;font-size:clamp(12px,.95vw,14px)!important;line-height:1.35!important;letter-spacing:0!important;white-space:nowrap!important;padding:8px 0!important}
+.header .brand,.header .site-brand{font-size:21px!important;white-space:nowrap!important}
+@media(max-width:760px){.header .nav,.header .site-nav{min-height:68px!important;flex-wrap:wrap!important;row-gap:8px!important;padding:10px 0!important}.header .navlinks,.header .site-links{flex:1 1 100%!important;justify-content:flex-start!important;flex-wrap:wrap!important;gap:7px 16px!important}.header .navlinks a,.header .site-links a{font-size:12px!important;padding:3px 0!important}}
+@media(max-width:420px){.header .navlinks,.header .site-links{gap:6px 12px!important}.header .navlinks a,.header .site-links a{font-size:11px!important}}
+</style>
+
 </head>
 
 <body>
