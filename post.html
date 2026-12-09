@@ -981,7 +981,12 @@ main,.wrap,.shell,.article-header,#content,.article-body,.comments-section,.site
 }
 </style>
 
-</head>
+<style id="hacklogs-footer-brand-watermark">/* SHARED FOOTER BRAND WATERMARK — visible HACKLOGS wordmark, not a generic monogram */
+.site-footer .footer-main,.footer-main{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:164px!important;padding:18px 20px 16px!important;border:1px solid rgba(200,255,98,.22)!important;background:linear-gradient(125deg,rgba(200,255,98,.075),rgba(18,27,33,.92) 54%,rgba(255,155,84,.055))!important}
+.site-footer .footer-main:before,.footer-main:before{content:"HACKLOGS/";position:absolute;z-index:0;right:10px;bottom:-7px;white-space:nowrap;font:900 clamp(30px,5.2vw,62px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.105em;color:rgba(200,255,98,.15);pointer-events:none;user-select:none}
+.site-footer .footer-main>*,.footer-main>*{position:relative;z-index:1}
+.site-footer .footer-logo,.footer-logo{filter:drop-shadow(0 0 16px rgba(200,255,98,.13))}
+@media(max-width:800px){.site-footer .footer-main,.footer-main{min-height:148px!important;padding:16px 16px 14px!important}.site-footer .footer-main:before,.footer-main:before{font-size:clamp(30px,9vw,42px);right:8px;bottom:2px}}</style></head>
 
 <body id="article-top">
 
