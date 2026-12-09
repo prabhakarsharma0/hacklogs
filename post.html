@@ -1779,25 +1779,35 @@ main{margin:34px auto!important}
   document.getElementById('year').textContent =
     new Date().getFullYear();
 
-function makeUniqueCover(title,slug){
-  const seedText=(slug||title||'hacklogs').toLowerCase();
-  let seed=2166136261;
-  for(let i=0;i<seedText.length;i++){seed^=seedText.charCodeAt(i);seed=Math.imul(seed,16777619);}
-  const rand=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967295;};
-  const cx=130+rand()*60,cy=62+rand()*26,base=18+rand()*15;
-  const rays=Array.from({length:18},(_,i)=>{
-    const a=(Math.PI*2*i/18)+rand()*.22,r1=20+rand()*25,r2=75+rand()*48;
-    const x1=cx+Math.cos(a)*r1,y1=cy+Math.sin(a)*r1*.62,x2=cx+Math.cos(a)*r2,y2=cy+Math.sin(a)*r2*.62;
-    return '<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" stroke="'+(i%3===0?'#FF9B54':'#8FE3C0')+'" stroke-opacity="'+(.28+rand()*.5).toFixed(2)+'" stroke-width="'+(1+rand()*1.5).toFixed(1)+'"/>';
-  }).join('');
-  const nodes=Array.from({length:13},(_,i)=>{
-    const a=rand()*Math.PI*2,r=30+rand()*104,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.58,rr=2+rand()*4;
-    return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="'+(i%4===0?'#FF9B54':'#C8FF62')+'" fill-opacity="'+(.55+rand()*.4).toFixed(2)+'"/>';
-  }).join('');
-  const rings=Array.from({length:3},(_,i)=>'<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(base+i*17).toFixed(1)+'" fill="none" stroke="'+(i===1?'#C8FF62':'#8FE3C0')+'" stroke-opacity="'+(.22+i*.09)+'" stroke-width="'+(i===1?1.7:1)+'" stroke-dasharray="'+(i===2?'4 7':'none')+'"/>').join('');
-  const blocks=Array.from({length:5},(_,i)=>{const x=18+i*57+rand()*10,y=116+rand()*17,w=20+rand()*24,h=4+rand()*12;return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+(i%2?'#8FE3C0':'#C8FF62')+'" opacity="'+(.22+rand()*.35).toFixed(2)+'"/>';}).join('');
-  return '<svg viewBox="0 0 320 150" role="img" aria-label="Unique generated technical illustration for '+String(title).replace(/[&<>"]/g,'')+'"><defs><pattern id="grid-'+Math.abs(seed)+'" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#8FE3C0" stroke-opacity=".09"/></pattern></defs><rect width="320" height="150" fill="url(#grid-'+Math.abs(seed)+')"/>'+rays+rings+nodes+blocks+'<path d="M18 18H58M262 18H302M18 132H48M270 132H302" stroke="#C8FF62" stroke-opacity=".55" stroke-width="1.5"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5" fill="#EDF5F5"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="12" fill="none" stroke="#FF9B54" stroke-width="1.5"/></svg>';
+function articleArtKey(title,category){
+ const t=(title||'').toLowerCase(),c=(category||'').toLowerCase();
+ if(/parameter pollution|sspp/.test(t))return 'sspp';if(/ssrf|cloud metadata/.test(t))return 'ssrf';
+ if(/mastg|android|apk|mobile/.test(t)||c.includes('mobile'))return 'android';if(/jwt|token|cookie/.test(t))return 'jwt';
+ if(/password|reset|forgot/.test(t))return 'reset';if(/invitation|invite|team/.test(t))return 'invite';
+ if(/path traversal|directory traversal/.test(t))return 'traversal';if(/http|request|headers/.test(t))return 'request';
+ if(/account merg|identity|authentication|unicode|dotless|normalization/.test(t))return 'identity';
+ if(/cve-|vulnerability|remote code|upload/.test(t))return 'cve';if(c.includes('cloud'))return 'ssrf';return 'research';
 }
+function makeUniqueCover(title,slug,category){
+ const key=articleArtKey(title,category),seedText=(slug||title||'hacklogs').toLowerCase();let seed=2166136261;
+ for(let i=0;i<seedText.length;i++){seed^=seedText.charCodeAt(i);seed=Math.imul(seed,16777619);}
+ const rand=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967295;};
+ const uid='art-'+Math.abs(seed),g='#C8FF62',m='#8FE3C0',o='#FF9B54',f='#EDF5F5';let motif='';
+ if(key==='sspp')motif='<g stroke="'+m+'" stroke-width="2" fill="none"><rect x="75" y="32" width="170" height="23" rx="4"/><rect x="75" y="67" width="170" height="23" rx="4"/><path d="M91 43h62m-62 35h93M180 43h44" stroke-linecap="round"/></g><path d="M160 55v10m-5-5 5 5 5-5" stroke="'+o+'" stroke-width="2" fill="none"/><circle cx="232" cy="78" r="5" fill="'+g+'"/>';
+ else if(key==='ssrf')motif='<path d="M105 75c-17 0-24-10-20-21 3-8 11-12 21-11 4-15 25-20 36-8 16-3 28 9 25 23 12 3 14 19 3 25H105Z" fill="none" stroke="'+m+'" stroke-width="2.5"/><path d="M170 62h48v-20h25m-25 20v23h25" fill="none" stroke="'+g+'" stroke-width="2" stroke-dasharray="4 4"/><rect x="242" y="33" width="28" height="18" rx="3" fill="none" stroke="'+o+'" stroke-width="2"/><rect x="242" y="76" width="28" height="18" rx="3" fill="none" stroke="'+o+'" stroke-width="2"/>';
+ else if(key==='android')motif='<rect x="112" y="14" width="96" height="122" rx="13" fill="none" stroke="'+m+'" stroke-width="2.5"/><rect x="122" y="28" width="76" height="88" rx="4" fill="none" stroke="'+g+'" stroke-width="1.5"/><path d="M139 50h42M139 62h29M139 75h39M139 88h22" stroke="'+o+'" stroke-width="3" stroke-linecap="round"/><circle cx="160" cy="125" r="3" fill="'+g+'"/>';
+ else if(key==='jwt')motif='<g fill="none" stroke-width="2"><rect x="60" y="48" width="60" height="40" rx="5" stroke="'+m+'"/><rect x="130" y="48" width="60" height="40" rx="5" stroke="'+g+'"/><rect x="200" y="48" width="60" height="40" rx="5" stroke="'+o+'"/><path d="M120 68h10m60 0h10" stroke="'+f+'" stroke-dasharray="3 3"/></g><g fill="'+f+'" font-family="monospace" font-size="9"><text x="74" y="72">HEADER</text><text x="143" y="72">PAYLOAD</text><text x="215" y="72">SIGN</text></g>';
+ else if(key==='reset')motif='<rect x="112" y="58" width="96" height="68" rx="8" fill="none" stroke="'+m+'" stroke-width="2.5"/><path d="M132 58V43a28 28 0 0 1 56 0v15" fill="none" stroke="'+g+'" stroke-width="3"/><circle cx="160" cy="88" r="7" fill="'+o+'"/><path d="M160 95v13" stroke="'+o+'" stroke-width="3"/>';
+ else if(key==='invite')motif='<g fill="none" stroke-width="2"><circle cx="92" cy="72" r="19" stroke="'+m+'"/><circle cx="228" cy="72" r="19" stroke="'+o+'"/><circle cx="160" cy="72" r="24" stroke="'+g+'"/><path d="M111 72h25m48 0h25M160 48V20" stroke="'+f+'" stroke-dasharray="4 4"/></g><path d="M160 15v10m-5-5 5 5 5-5" stroke="'+g+'" stroke-width="2" fill="none"/>';
+ else if(key==='traversal')motif='<g fill="none" stroke-width="2"><path d="M78 30h50v27h50v27h64" stroke="'+m+'"/><path d="M128 57v45h44" stroke="'+g+'"/><rect x="62" y="19" width="32" height="22" rx="3" stroke="'+m+'"/><rect x="112" y="46" width="32" height="22" rx="3" stroke="'+g+'"/><rect x="162" y="73" width="32" height="22" rx="3" stroke="'+o+'"/><rect x="235" y="73" width="30" height="27" rx="3" stroke="'+o+'"/></g>';
+ else if(key==='request')motif='<rect x="70" y="24" width="180" height="104" rx="6" fill="none" stroke="'+m+'" stroke-width="2"/><path d="M70 44h180" stroke="'+m+'"/><circle cx="84" cy="34" r="3" fill="'+o+'"/><circle cx="96" cy="34" r="3" fill="'+g+'"/><path d="M88 62h55m-55 13h112m-112 13h80m-80 13h128" stroke="'+g+'" stroke-width="3" stroke-linecap="round"/>';
+ else if(key==='identity')motif='<g fill="none" stroke-width="2.5"><circle cx="100" cy="70" r="27" stroke="'+m+'"/><circle cx="220" cy="70" r="27" stroke="'+o+'"/><path d="M127 70h25m16 0h25" stroke="'+f+'" stroke-dasharray="4 4"/><circle cx="160" cy="70" r="18" stroke="'+g+'"/><path d="M150 70h20m-10-10v20" stroke="'+g+'"/></g>';
+ else if(key==='cve')motif='<circle cx="160" cy="72" r="48" fill="none" stroke="'+m+'" stroke-width="2"/><circle cx="160" cy="72" r="29" fill="none" stroke="'+g+'" stroke-width="2" stroke-dasharray="5 4"/><path d="M160 12v34m0 52v34M100 72h34m52 0h34" stroke="'+o+'" stroke-width="2"/><path d="m151 63 18 18m0-18-18 18" stroke="'+f+'" stroke-width="3"/>';
+ else motif='<circle cx="160" cy="72" r="48" fill="none" stroke="'+m+'" stroke-width="2"/><circle cx="160" cy="72" r="27" fill="none" stroke="'+g+'" stroke-width="2" stroke-dasharray="4 5"/><path d="M160 12v30m0 60v30M100 72h30m60 0h30" stroke="'+o+'" stroke-width="2"/>';
+ const noise=Array.from({length:9},(_,i)=>{const x=18+rand()*284,y=15+rand()*120;return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+(1+rand()*2).toFixed(1)+'" fill="'+(i%3===0?o:m)+'" opacity=".65"/>';}).join('');
+ return '<svg viewBox="0 0 320 150" role="img" aria-label="'+String(title).replace(/[&<>"']/g,' ')+'"><defs><pattern id="'+uid+'" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="'+m+'" stroke-opacity=".1"/></pattern></defs><rect width="320" height="150" fill="url(#'+uid+')"/>'+noise+motif+'<path d="M16 16h24M16 16v18M304 16h-24m24 0v18M16 134h24m-24 0v-18m288 18h-24m24 0v-18" stroke="'+g+'" stroke-opacity=".65" fill="none"/></svg>';
+}
+
 
   // --------------------------------
   // AD BANNERS
@@ -2247,7 +2257,7 @@ function makeUniqueCover(title,slug){
         .replace(/^-|-$/g, '');
 
       const coverEl=document.getElementById('article-cover');
-      if(coverEl) coverEl.innerHTML=makeUniqueCover(title,articleSlug);
+      if(coverEl) coverEl.innerHTML=makeUniqueCover(title,articleSlug,meta.category);
 
       const prefix = (window.HACKLOGS_CONTENT_TYPE === 'CVE' || window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' || params.get('folder') === 'content/intelligence') ? '/security-intelligence/' : '/';
       const canonicalUrl = `https://hacklogs.com${prefix}${articleSlug}/`;
