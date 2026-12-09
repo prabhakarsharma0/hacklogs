@@ -751,6 +751,76 @@ header.shell .nav a{font-size:13px!important}
  .bottom-ad{margin:24px auto 18px!important;padding-top:18px!important}
 }
 </style>
+
+<style id="hacklogs-writeup-final-layout-fix">
+/* Full-width sticky masthead: keep the navigation aligned with the site grid. */
+header.shell{
+  position:sticky!important;top:0!important;z-index:1000!important;
+  display:flex!important;width:100%!important;max-width:none!important;
+  height:82px!important;min-height:82px!important;margin:0!important;
+  padding:0 max(32px,calc((100% - 1240px)/2))!important;
+  box-sizing:border-box!important;
+  background:rgba(11,16,20,.97)!important;
+  border-bottom:1px solid #293A43!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
+}
+header.shell .nav{min-width:0!important}
+@media(max-width:1000px){
+  header.shell{padding-left:20px!important;padding-right:20px!important}
+}
+@media(max-width:800px){
+  header.shell{height:70px!important;min-height:70px!important;padding:0 19px!important}
+  header.shell .nav{top:69px!important;left:0!important;right:0!important;width:100%!important}
+}
+@media(max-width:430px){
+  header.shell{padding-left:15px!important;padding-right:15px!important}
+}
+
+/* Bring the first banner close to the masthead and prevent a tall empty ad slot. */
+main.wrap{padding-top:12px!important;padding-bottom:18px!important}
+.top-ad{margin:8px auto 22px!important}
+.top-ad .ad-box{min-height:0!important}
+@media(max-width:760px){.top-ad{margin:6px auto 18px!important}}
+
+/* Bottom ad is compact; never leave a tall reserved area before the footer. */
+.bottom-ad{
+  margin:20px auto 0!important;padding:14px 0 0!important;
+  border-top:1px solid #293A43!important;
+}
+.bottom-ad .native-ad-box{
+  display:flex!important;align-items:flex-start!important;justify-content:center!important;
+  width:100%!important;max-width:336px!important;min-height:0!important;
+  height:auto!important;max-height:280px!important;overflow:hidden!important;
+  margin:0 auto!important;padding:0!important;
+}
+.bottom-ad .native-ad-box iframe{
+  display:block!important;width:auto!important;max-width:100%!important;
+  max-height:280px!important;margin:0 auto!important;border:0!important;
+}
+.bottom-ad .ad-label{margin:0 0 8px!important}
+@media(max-width:760px){
+  .bottom-ad{margin:16px auto 0!important;padding-top:12px!important}
+  .bottom-ad .native-ad-box{max-width:320px!important;max-height:250px!important}
+  .bottom-ad .native-ad-box iframe{max-height:250px!important}
+}
+
+/* Header and footer utility copy should remain comfortably readable. */
+header.shell .brandtag{font-size:9px!important;line-height:1.35!important}
+header.shell .headstatus{font-size:10px!important}
+header.shell .nav a{font-size:13px!important}
+.site-footer .footer-main p{font-size:14px!important;line-height:1.75!important}
+.site-footer .footer-tag{font-size:10px!important;line-height:1.7!important}
+.site-footer .footer-column>b{font-size:11px!important;line-height:1.6!important}
+.site-footer .footer-column a{font-size:14px!important;line-height:1.65!important}
+.site-footer .footer-bottom{font-size:10px!important;line-height:1.8!important;letter-spacing:.06em!important}
+@media(max-width:520px){
+  .site-footer .footer-main p{font-size:14px!important}
+  .site-footer .footer-column>b{font-size:10px!important}
+  .site-footer .footer-column a{font-size:13px!important;line-height:1.7!important}
+  .site-footer .footer-bottom{font-size:10px!important}
+}
+</style>
+
 </head>
 
 <body>
