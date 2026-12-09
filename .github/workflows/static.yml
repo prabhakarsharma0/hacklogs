@@ -315,6 +315,26 @@ jobs:
           )
           print(f"SUCCESS: Generated complete homepage archive with {len(archive_items)} reports.")
 
+          # Embed the completed archive in index.html so the first page render
+          # never waits on a separate /archive.json network request.
+          archive_payload = json.dumps(archive_items, ensure_ascii=False, separators=(",", ":"))
+          archive_payload = archive_payload.replace("</", "<\\/")
+          homepage = Path("index.html")
+          homepage_html = homepage.read_text(encoding="utf-8")
+          archive_placeholder = "<!-- HACKLOGS_ARCHIVE_DATA -->"
+          if archive_placeholder not in homepage_html:
+              raise SystemExit("ERROR: Homepage archive data placeholder is missing")
+          embedded_archive = (
+              '<script id="hacklogs-archive-data" type="application/json">'
+              + archive_payload
+              + '</script>'
+          )
+          homepage.write_text(
+              homepage_html.replace(archive_placeholder, embedded_archive, 1),
+              encoding="utf-8"
+          )
+          print(f"SUCCESS: Embedded {len(archive_items)} reports into homepage HTML.")
+
           intelligence_items.sort(key=lambda x:x.get("date",""),reverse=True)
           Path("intelligence.json").write_text(json.dumps(intelligence_items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print(f"SUCCESS: Generated Security Intelligence archive with {len(intelligence_items)} reports.")

@@ -1123,6 +1123,7 @@ img,svg,video,iframe{max-width:100%}
   <div class="footer-column"><b>POLICIES &amp; UPDATES</b><a href="/editorial-policy.html">Editorial Policy</a><a href="/disclaimer.html">Disclaimer</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <div class="footer-bottom"><span>© 2026 HACKLOGS · PRABHAKAR SHARMA</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
 </div></footer>
+<!-- HACKLOGS_ARCHIVE_DATA -->
 <script>
 (()=> {
   document.body.classList.add('motion-ready');
@@ -1144,21 +1145,18 @@ img,svg,video,iframe{max-width:100%}
   };
   const category=s=>/mobile|android|apk/i.test(s)?'mobile':/cloud|aws|azure|gcp/i.test(s)?'cloud':/web|api|identity|authentication/i.test(s)?'web':/intelligence|\\bintel\\b/i.test(s)?'intel':'other';
   const artFor=(title,cat)=>{
-    const t=title.toLowerCase();
-    if(/unicode|dotless|normalization/.test(t))return {key:'unicode',label:'IDENTITY COLLISION'};
-    if(/parameter pollution|sspp/.test(t))return {key:'sspp',label:'DUPLICATE PARAMETERS'};
-    if(/ssrf|cloud metadata/.test(t))return {key:'ssrf',label:'METADATA ROUTE'};
-    if(/owasp mastg|mastg v2/.test(t))return {key:'mastg',label:'MOBILE TEST STANDARD'};
-    if(/android|apk|mobile/.test(t))return {key:'android',label:'ANDROID SURFACE'};
-    if(/jwt|token|cookie/.test(t))return {key:'jwt',label:'TOKEN VALIDATION'};
-    if(/password|reset|forgot/.test(t))return {key:'reset',label:'RECOVERY FLOW'};
-    if(/invitation|invite|team/.test(t))return {key:'invite',label:'TRUST BOUNDARY'};
-    if(/path traversal|directory traversal/.test(t))return {key:'traversal',label:'PATH RESOLUTION'};
-    if(/http|request|headers/.test(t))return {key:'request',label:'REQUEST ANALYSIS'};
-    if(/account merg|identity|authentication/.test(t))return {key:'merge',label:'IDENTITY LINKING'};
-    if(/i hacked an application|what i found was worse/.test(t))return {key:'case',label:'CASE INVESTIGATION'};
-    if(/cve-|vulnerability|remote code|upload/.test(t))return {key:'cve',label:'VULNERABILITY TRACE'};
-    return cat==='mobile'?{key:'android',label:'ANDROID SURFACE'}:cat==='cloud'?{key:'ssrf',label:'CLOUD EXPOSURE'}:{key:'research',label:'FIELD INVESTIGATION'};
+    const t=String(title||'').toLowerCase(),c=String(cat||'').toLowerCase();
+    if(/parameter pollution|sspp|duplicate parameter/.test(t))return {key:'sspp',label:'DUPLICATE PARAMETERS'};
+    if(/ssrf|cloud metadata|server.side request/.test(t)||c.includes('cloud'))return {key:'ssrf',label:'CLOUD BOUNDARY'};
+    if(/mastg|android|apk|mobile/.test(t)||c.includes('mobile'))return {key:'android',label:'ANDROID SURFACE'};
+    if(/jwt|token|cookie|session/.test(t))return {key:'jwt',label:'TOKEN VALIDATION'};
+    if(/password|reset|forgot|recovery/.test(t))return {key:'reset',label:'RECOVERY FLOW'};
+    if(/invitation|invite|team|member/.test(t))return {key:'invite',label:'TRUST BOUNDARY'};
+    if(/path traversal|directory traversal|file inclusion/.test(t))return {key:'traversal',label:'PATH RESOLUTION'};
+    if(/http|request|headers|smuggling|desync/.test(t))return {key:'request',label:'REQUEST ANALYSIS'};
+    if(/account merg|identity|authentication|unicode|dotless|normalization|authorization/.test(t))return {key:'identity',label:'IDENTITY LOGIC'};
+    if(/cve-|vulnerability|remote code|upload|rce/.test(t))return {key:'cve',label:'VULNERABILITY TRACE'};
+    return {key:'research',label:'FIELD INVESTIGATION'};
   };
 function articleArtKey(title,category){
  const t=(title||'').toLowerCase(),c=(category||'').toLowerCase();
@@ -1603,7 +1601,13 @@ function makeUniqueCover(title,slug,category){
   }
   async function loadArchive(){
     try{
-      const docs=await (window.HACKLOGS_ARCHIVE_PROMISE||(window.HACKLOGS_ARCHIVE_PROMISE=fetch('/archive.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Archive manifest unavailable');return response.json();})));
+      const embedded=document.getElementById('hacklogs-archive-data');
+      let docs;
+      if(embedded&&embedded.textContent.trim()){
+        docs=JSON.parse(embedded.textContent);
+      }else{
+        docs=await (window.HACKLOGS_ARCHIVE_PROMISE||(window.HACKLOGS_ARCHIVE_PROMISE=fetch('/archive.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Archive manifest unavailable');return response.json();})));
+      }
       if(!Array.isArray(docs)||!docs.length)throw new Error('No published reports');
       allItems=docs.map(item=>{
         const catLabel=item.category||'Research';
