@@ -116,6 +116,26 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 @media(prefers-reduced-motion:reduce) {
   .reveal,.js-ready .reveal { opacity:1!important; transform:none!important; filter:none!important; }
 }
+
+/* PREVIEW MOTION OVERRIDE
+   This isolated design preview intentionally demonstrates motion by default.
+   Production accessibility preferences remain unchanged. */
+html.motion-preview * {
+  animation-duration: 1s !important;
+  animation-iteration-count: infinite !important;
+  transition-duration: .75s !important;
+}
+html.motion-preview .orbit { animation-duration: 12s !important; }
+html.motion-preview .stage-grid { animation-duration: 12s !important; }
+html.motion-preview .net-lines { animation-duration: 18s !important; }
+html.motion-preview .net-nodes circle { animation-duration: 2s !important; }
+html.motion-preview .radar:before { animation-duration: 3s !important; }
+html.motion-preview .ticker-track { animation-duration: 28s !important; }
+html.motion-preview .core { animation-duration: 6s !important; }
+html.motion-preview .float-tag { animation-duration: 4s !important; }
+html.motion-preview .stack-card.front { animation-duration: 5s !important; }
+html.motion-preview .stack-card.mid { animation-duration: 6s !important; }
+
 </style>
 </head>
 <body><div class="progress" id="progress"></div><div class="grain"></div>
@@ -159,7 +179,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 (() => {
   const $ = (s, root = document) => root.querySelector(s);
   const $$ = (s, root = document) => [...root.querySelectorAll(s)];
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reduce = false; // This is an opt-in design preview: show the motion even when the OS requests reduced motion.
 
   const story = $('.story-scroll');
   const pin = $('.story-pin', story || document);
@@ -283,6 +303,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
   }
 
   // Activate JS-dependent reveal styles only after observers are attached.
+  document.documentElement.classList.add('motion-preview');
   document.documentElement.classList.add('js-ready');
 
   // Set first state and calculate the correct state even after refresh mid-page.
