@@ -686,11 +686,43 @@ header.shell .nav a{font-size:13px!important}
 .giscus-frame{width:100%;border:0;background:transparent}
 @media(max-width:760px){.comments-section{margin-top:42px;padding-top:24px}.giscus{padding:12px}}
 </style>
+<style id="hacklogs-home-footer">
+.site-footer{margin-top:0;border-top:1px solid #293A43;background:#090e11;color:#EDF5F5}
+.site-footer a{text-decoration:none}
+.footer-inner{display:grid;grid-template-columns:1.5fr 1fr 1fr;column-gap:60px;row-gap:35px;padding-top:48px;padding-bottom:22px}
+.footer-main{display:flex;flex-direction:column;align-items:flex-start}
+.footer-logo{font-size:25px;font-weight:900;letter-spacing:-.08em;color:#EDF5F5}
+.footer-logo span{color:#C8FF62}
+.footer-logo i{font-style:normal;color:#FF9B54;margin-left:3px}
+.footer-main p{font-size:13px;line-height:1.7;color:#A2B3BA;margin:15px 0 18px}
+.footer-tag{font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.13em;color:#C8FF62}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.footer-column>b{font:9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em;color:#EDF5F5;margin-bottom:5px}
+.footer-column a{font-size:12px;line-height:1.5;color:#A2B3BA;transition:color .2s}
+.footer-column a:hover{color:#C8FF62}
+.footer-bottom{grid-column:1/-1;border-top:1px solid #293A43;padding-top:17px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:8px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;color:#78878b}
+.footer-bottom a{color:#C8FF62}
+@media(max-width:800px){
+ .footer-inner{grid-template-columns:1fr 1fr;gap:30px 24px;padding-top:36px}
+ .footer-main{grid-column:1/-1}
+}
+@media(max-width:520px){
+ .footer-inner{padding-top:34px;padding-bottom:27px;column-gap:16px;row-gap:27px}
+ .footer-logo{font-size:25px}
+ .footer-main p{font-size:13px;line-height:1.7}
+ .footer-tag{font-size:8px;letter-spacing:.1em}
+ .footer-column{gap:12px}
+ .footer-column>b{font-size:9px}
+ .footer-column a{font-size:12px;line-height:1.5}
+ .footer-bottom{font-size:7px;line-height:1.7;gap:10px}
+}
+</style>
+
 </head>
 
 <body>
 
-<header class="shell"><a class="brand" href="softswiss-style-preview.html"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="article-nav"><a href="softswiss-style-preview.html">Home</a><a href="softswiss-style-preview.html#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / INDEPENDENT</span><button class="menu" id="article-menu" aria-expanded="false" aria-controls="article-nav">MENU +</button></header>
+<header class="shell" id="article-top"><a class="brand" href="softswiss-style-preview.html"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="article-nav"><a href="softswiss-style-preview.html">Home</a><a href="softswiss-style-preview.html#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / INDEPENDENT</span><button class="menu" id="article-menu" aria-expanded="false" aria-controls="article-nav">MENU +</button></header>
 
 <main class="wrap">
 
@@ -778,21 +810,35 @@ header.shell .nav a{font-size:13px!important}
 
 </main>
 
-<footer class="footer">
-  <div class="wrap footer-in">
-    <div class="footer-brand"><strong>HackLogs</strong><span>Independent security research &amp; learning</span></div>
-    <span>© <span id="year"></span> HackLogs · Prabhakar Sharma</span>
-    <span>Test only with permission.</span>
-    <nav class="policy-links" aria-label="Footer navigation">
-      <a href="about.html">About</a>
-      <a href="contact.html">Contact</a>
+<footer class="site-footer">
+  <div class="shell footer-inner">
+    <div class="footer-main">
+      <a class="footer-logo" href="softswiss-style-preview.html">HACK<span>LOGS</span><i>/</i></a>
+      <p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p>
+      <span class="footer-tag">RECON · VALIDATE · DISCLOSE</span>
+    </div>
+    <div class="footer-column">
+      <b>EXPLORE</b>
+      <a href="softswiss-style-preview.html">Home</a>
+      <a href="softswiss-style-preview.html#research">Bug Hunting</a>
       <a href="security-intelligence.html">Security Intelligence</a>
-      <a href="privacy-policy.html">Privacy</a>
-      <a href="terms.html">Terms</a>
-      <a href="disclaimer.html">Disclaimer</a>
+      <a href="about.html">About HackLogs</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <div class="footer-column">
+      <b>POLICIES &amp; UPDATES</b>
       <a href="editorial-policy.html">Editorial Policy</a>
-      <a href="https://hacklogs.com/feed.xml">RSS Feed</a>
-    </nav>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="terms.html">Terms of Use</a>
+      <a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a>
+      <a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    </div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> HACKLOGS · PRABHAKAR SHARMA</span>
+      <span>TEST ONLY WITH AUTHORIZATION.</span>
+      <a href="#article-top">BACK TO TOP ↑</a>
+    </div>
   </div>
 </footer>
 <script>const yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();</script>
