@@ -1580,27 +1580,71 @@ body{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important;
  .navlinks a{font-size:12px!important}
 }
 </style>
+<style id="hacklogs-article-theme-v3">
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--ink:#EDF5F5;--muted:#A2B3BA;--quiet:#81949B;--line:#293A43;--acid:#C8FF62;--mint:#8FE3C0;--red:#FF9B54;--sans:Inter,Arial,Helvetica,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html,body{background:#0B1014!important;color:#EDF5F5!important;font-family:Inter,Arial,Helvetica,sans-serif!important}
+a{color:#C8FF62;text-underline-offset:4px}
+.header{height:auto!important;min-height:0!important;background:rgba(11,16,20,.97)!important;border-bottom:1px solid #293A43!important}
+.header .nav{width:min(1240px,calc(100% - 48px))!important;min-height:66px!important;height:66px!important;margin:0 auto!important;gap:22px!important;flex-wrap:nowrap!important}
+.header .brand{display:flex!important;align-items:center!important;gap:11px!important;color:#EDF5F5!important;flex:0 0 auto!important}
+.header .mark{width:36px!important;height:36px!important;min-width:36px!important;border:1px solid #8eb34d!important;border-radius:9px!important;color:#C8FF62!important;font:800 13px var(--mono)!important}
+.brand-copy{display:flex;flex-direction:column;gap:4px}
+.brand-copy strong{font:850 18px/1 Arial,sans-serif!important;letter-spacing:-.8px;color:#EDF5F5}
+.brand-copy strong span{color:#C8FF62}
+.brand-copy small{font:8px/1.2 var(--mono)!important;letter-spacing:.13em;color:#A2B3BA}
+.header .navlinks{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(12px,1.6vw,23px)!important;flex:1 1 auto!important;flex-wrap:nowrap!important}
+.header .navlinks a{font:600 12px/1.2 Inter,Arial,sans-serif!important;color:#C2D0D3!important;white-space:nowrap!important}
+.header .navlinks a:hover{color:#C8FF62!important}
+.headstatus{display:block!important;flex:0 0 auto;color:#8FE3C0;font:9px/1.3 var(--mono);letter-spacing:.08em;white-space:nowrap}
+.menu{display:none!important}
+main{margin:34px auto!important}
+.article-header h1{color:#EDF5F5!important}
+.eyebrow,.category,.research-status,.meta-label{color:#8FE3C0!important}
+.description,.article p,.article li{color:#C2D0D3!important}
+.status{background:#121B21!important;border:1px solid #293A43!important;color:#C2D0D3!important;padding:24px!important;border-radius:8px!important;line-height:1.75!important}
+.status strong{display:block;color:#EDF5F5!important;margin-bottom:8px!important;font-size:18px!important}
+.error-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.retry{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;background:#C8FF62!important;color:#0B1014!important;border:1px solid #C8FF62!important;border-radius:5px;font:700 12px Inter,Arial,sans-serif!important;text-decoration:none!important;cursor:pointer}
+.retry.secondary{background:transparent!important;color:#C2D0D3!important;border-color:#52636b!important}
+.footer{background:#0B1014!important;border-top:1px solid #293A43!important}
+.footer,.footer a{color:#A2B3BA!important}
+.footer a:hover{color:#C8FF62!important}
+@media(max-width:980px){.headstatus{display:none!important}.header .navlinks{gap:12px!important}.header .navlinks a{font-size:11px!important}}
+@media(max-width:760px){
+ .header .nav{width:calc(100% - 32px)!important;min-height:60px!important;height:60px!important;gap:12px!important;flex-wrap:wrap!important}
+ .brand-copy strong{font-size:17px!important}
+ .header .navlinks{display:none!important;position:absolute!important;top:60px!important;left:0!important;right:0!important;padding:12px 16px 16px!important;background:#0B1014!important;border-bottom:1px solid #293A43!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}
+ .header .navlinks.open{display:flex!important}
+ .header .navlinks a{padding:13px 2px!important;border-bottom:1px solid #293A43!important;font-size:13px!important}
+ .header .navlinks a:last-child{border-bottom:0!important}
+ .menu{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:34px!important;padding:0 10px!important;border:1px solid #52636b!important;border-radius:4px!important;background:#121B21!important;color:#EDF5F5!important;font:700 10px var(--mono)!important;letter-spacing:.08em!important}
+ main{margin:24px auto!important}
+}
+</style>
+<script id="hacklogs-article-menu">
+(()=>{const button=document.getElementById('article-menu'),nav=document.getElementById('article-nav');if(!button||!nav)return;button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'CLOSE −':'MENU +';});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.textContent='MENU +';}});})();
+</script>
+
 </head>
 
 <body>
 
-<header class="header">
+<header class="header" id="top">
   <div class="wrap nav">
     <a class="brand" href="softswiss-style-preview.html" aria-label="HackLogs home">
-      <span class="mark" aria-hidden="true"><svg width="30" height="30" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
-        <path d="M9 9V31M9 20H23M23 9V31" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
-        <path d="M27 9H33V31H27" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/>
-      </svg></span>
-      <span>HackLogs</span>
+      <span class="mark" aria-hidden="true">H/</span>
+      <span class="brand-copy"><strong>HACK<span>LOGS</span></strong><small>BUG BOUNTY FIELD NOTES</small></span>
     </a>
-    <nav class="navlinks" aria-label="Main navigation">
+    <nav class="navlinks" id="article-nav" aria-label="Main navigation">
       <a href="softswiss-style-preview.html">Home</a>
       <a href="softswiss-style-preview.html#writeups">Bug Hunting</a>
-      <a href="security-intelligence.html">Security Intelligence</a>
+      <a href="security-intelligence.html">Security Intelligence ↗</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
-      <a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+      <a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
     </nav>
+    <span class="headstatus">FIELD DESK / INDEPENDENT</span>
+    <button class="menu" id="article-menu" type="button" aria-expanded="false" aria-controls="article-nav">MENU +</button>
   </div>
 </header>
 
@@ -1699,11 +1743,11 @@ body{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important;
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
       <a href="security-intelligence.html">Security Intelligence</a>
-      <a href="/privacy-policy.html">Privacy</a>
-      <a href="/terms.html">Terms</a>
-      <a href="/disclaimer.html">Disclaimer</a>
-      <a href="/editorial-policy.html">Editorial Policy</a>
-      <a href="/feed.xml">RSS Feed</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="editorial-policy.html">Editorial Policy</a>
+      <a href="https://hacklogs.com/feed.xml">RSS Feed</a>
     </nav>
   </div>
 </footer>
@@ -2014,19 +2058,26 @@ function makeUniqueCover(title,slug){
   function showError(message) {
     loading.hidden = false;
     loading.replaceChildren();
-
     const heading = document.createElement('strong');
-    heading.textContent = 'Unable to load this writeup';
-
+    heading.textContent = 'Writeup not selected';
     const detail = document.createElement('div');
     detail.textContent = message;
-
-    const button = document.createElement('button');
-    button.className = 'retry';
-    button.textContent = 'Try again';
-    button.onclick = loadWriteup;
-
-    loading.append(heading, detail, button);
+    const actions = document.createElement('div');
+    actions.className = 'error-actions';
+    const home = document.createElement('a');
+    home.className = 'retry';
+    home.href = 'softswiss-style-preview.html#writeups';
+    home.textContent = 'Browse Bug Hunting';
+    actions.append(home);
+    const params = new URLSearchParams(window.location.search);
+    if (params.has('file') || params.has('slug')) {
+      const retry = document.createElement('button');
+      retry.className = 'retry secondary';
+      retry.textContent = 'Try again';
+      retry.onclick = loadWriteup;
+      actions.append(retry);
+    }
+    loading.append(heading, detail, actions);
   }
 
   // --------------------------------
@@ -2156,9 +2207,13 @@ function makeUniqueCover(title,slug){
 
     // Clean URLs use the filename injected by the GitHub Actions workflow.
     // Old post.html?file=... links remain supported.
+    const pathSlug = window.location.pathname.split('/').filter(Boolean).filter(part => part.toLowerCase() !== 'post.html').pop();
+    const suppliedSlug = params.get('slug');
     const file =
       window.HACKLOGS_WRITEUP_FILE ||
-      params.get('file');
+      params.get('file') ||
+      (suppliedSlug ? (suppliedSlug.toLowerCase().endsWith('.md') ? suppliedSlug : suppliedSlug + '.md') : '') ||
+      (pathSlug ? (pathSlug.toLowerCase().endsWith('.md') ? pathSlug : pathSlug + '.md') : '');
 
     if (!file) {
       showError('No writeup filename was provided in the URL.');
@@ -2353,31 +2408,7 @@ function makeUniqueCover(title,slug){
 </script>
 
 
-<script>
-(function(){
- var root=document.documentElement,key="hacklogs-theme";
- function apply(mode){
-  root.setAttribute("data-theme",mode);
-  var giscusFrame=document.querySelector(".giscus-frame");
-  if(giscusFrame&&giscusFrame.contentWindow){
-   giscusFrame.contentWindow.postMessage({giscus:{setConfig:{theme:mode==="dark"?"dark":"light"}}},"https://giscus.app");
-  }
-  var b=document.querySelector(".theme-toggle");
-  if(b){b.setAttribute("aria-pressed",mode==="dark"?"true":"false");b.innerHTML=mode==="dark"?"☀ <span>Light mode</span>":"☾ <span>Dark mode</span>";}
-  var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute("content",mode==="dark"?"#17131d":"#eee9df");
- }
- var saved="light";try{saved=localStorage.getItem(key)||"light"}catch(e){}
- apply(saved==="dark"?"dark":"light");
- function mount(){
-  var nav=document.querySelector("header .nav")||document.querySelector(".nav")||document.querySelector(".navlinks")||document.querySelector("header");
-  if(!nav)return;
-  var b=document.querySelector(".theme-toggle");
-  if(!b){b=document.createElement("button");b.type="button";b.className="theme-toggle";b.setAttribute("aria-label","Toggle dark mode");b.addEventListener("click",function(){var next=root.getAttribute("data-theme")==="dark"?"light":"dark";apply(next);try{localStorage.setItem(key,next)}catch(e){}});nav.appendChild(b);}
-  apply(root.getAttribute("data-theme")==="dark"?"dark":"light");
- }
- if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",mount,{once:true});else mount();
-})();
-</script>
+
 <script id="footer-year-sync">document.querySelectorAll("#year").forEach(function(n){n.textContent=new Date().getFullYear()});</script>
 </body>
 </html>
