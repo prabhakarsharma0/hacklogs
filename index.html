@@ -24,7 +24,8 @@ footer{border-top:1px solid var(--line);padding:30px 0 38px;display:flex;justify
 .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}.reveal.seen{opacity:1;transform:none}
 @media(max-width:800px){.shell{width:calc(100% - 38px)}header{height:70px}.brandname{font-size:18px}.brandtag{font-size:7px}.brandmark{width:34px;height:34px}.headstatus{display:none}.menu{display:block;background:none;border:1px solid var(--line);color:var(--fg);padding:9px 11px;font:9px var(--mono);letter-spacing:.1em}.nav{display:none;position:absolute;top:69px;left:0;right:0;background:#101713;border:1px solid var(--line);padding:8px 16px;flex-direction:column;gap:0}.nav.open{display:flex}.nav a{padding:15px 0;border-bottom:1px solid var(--line)}.nav a:last-child{border:0}.hero{display:flex;flex-direction:column;align-items:stretch;gap:20px;padding:53px 0 45px;min-height:0}.hero:after{display:none}.hero h1{font-size:clamp(65px,14vw,96px);margin:24px 0 20px}.hero-copy>p{font-size:15px;line-height:1.7}.hero-actions{margin-top:24px;gap:13px;flex-wrap:wrap}.scroll{margin-top:32px}.hero-art{height:330px;margin:0 -8px}.orbital{width:min(78%,300px)}.core{width:128px;height:128px}.core strong{font-size:35px}.orbit-label{font-size:8px}.art-index{top:0}.art-bottom{bottom:0}.ticker{padding:14px 0}.ticker span{padding:0 17px;font-size:8px}.feature{padding:65px 0 70px}.section-top,.method-head,.archive-head{display:block}.section-top h2,.method-head h2,.archive-head h2{font-size:49px}.section-top p,.method-head p,.archive-head p{margin-top:15px;max-width:470px}.feature-card{grid-template-columns:1fr}.feature-visual{min-height:270px}.request-visual{width:76%}.request-line{font-size:10px;padding:13px}.feature-copy{padding:28px 24px 30px}.feature-copy h3{font-size:36px}.feature-copy p{font-size:14px}.feature-meta{flex-wrap:wrap;gap:12px}.method{padding:60px 0 65px}.steps{grid-template-columns:1fr;gap:10px}.step{min-height:175px;padding:21px}.step h3{margin:22px 0 8px;font-size:22px}.step p{font-size:13px}.archive{padding:66px 0 72px}.archive-tools{align-items:stretch;flex-direction:column}.filters button{padding:9px 10px}.search{width:100%;font-size:14px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.report{min-height:255px}.report.featured{grid-column:span 2;min-height:260px}.report h3{font-size:16px}.report p{font-size:11px}.report-body{padding:15px}.report.featured .report-body{padding:19px}.report.featured h3{font-size:20px}.report.featured .report-art .artword{font-size:42px}.report-foot{font-size:8px}footer{flex-wrap:wrap;align-items:flex-start}footer span:last-child{width:100%}}
 @media(max-width:430px){.shell{width:calc(100% - 32px)}.hero h1{font-size:clamp(61px,14.5vw,78px)}.hero-art{height:290px}.orbit-label.two{left:-1%}.cards{grid-template-columns:1fr}.report.featured{grid-column:span 1;display:flex}.report.featured .report-art{height:190px;min-height:190px}.report.featured .report-body{padding:17px}.report.featured h3{font-size:19px}.report{min-height:0}.report-art{height:145px}.report-body{min-height:180px}.section-top h2,.method-head h2,.archive-head h2{font-size:44px}.feature-visual{min-height:235px}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+
+
 
 /* ARCHIVE READABILITY + MOTION REFINEMENT */
 @keyframes reportRise{from{opacity:0;transform:translateY(34px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
@@ -112,11 +113,8 @@ body.motion-ready .report:nth-child(7){animation-delay:.48s}
  .report-art .artword,.report.featured .report-art .artword{font-size:20px}
  .report-top{font-size:7px}
 }
-@media(prefers-reduced-motion:reduce){
- .report{animation:none!important}
- .hero-art .core,.hero-art .orbital:before,.report-art:before{animation:none!important}
- .report-art .artword{transition:none}
-}
+
+
 
 /* RELIABLE ONE-TIME MOTION SYSTEM */
 .reveal{opacity:1;transform:none;transition:none}
@@ -237,7 +235,8 @@ body{font-size:16px}
  .case-strip{grid-template-columns:.55fr 1.45fr;gap:18px}
  .case-evidence{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
 }
-@media(prefers-reduced-motion:reduce){.case-live i,.evidence-row.conflict:after{animation:none!important}.case-strip.motion-in .case-identity,.case-strip.motion-in .case-summary,.case-strip.motion-in .case-evidence{animation:none!important}}
+
+
 
 
 /* LIVE RESEARCH INDEX */
@@ -313,7 +312,8 @@ body{font-size:16px}
  .hero-art{overflow:hidden;min-width:0}
  .orbital{width:min(68%,240px)}
 }
-@media(prefers-reduced-motion:reduce){.orbit{animation:none!important}}
+
+
 
 
 /* HACKLOGS SIGNATURE PALETTE — ULTRAVIOLET / SIGNAL AMBER */
@@ -523,10 +523,8 @@ body.motion-ready .report{animation:none!important}
  .signal-detail strong{font-size:16px}
  .report h3{font-size:19px;line-height:1.35}
 }
-@media(prefers-reduced-motion:reduce){
- .motion-ready .report.motion-in,.motion-ready .step.motion-in,.motion-ready .reveal.motion-in{animation:none!important}
- .hero-art .core,.hero-art .orbital:before{animation:none!important}
-}
+
+
 
 
 /* FIX: visible H/ signal mark (no empty neon tile) */
@@ -980,9 +978,8 @@ img,svg,video,iframe{max-width:100%}
  .finding-state{letter-spacing:0}
  .hunt-foot span:last-child{font-size:6px}
 }
-@media(prefers-reduced-motion:reduce){
- .ticker-track,.hunt-live i,.hunt-foot i,.hunt-endpoint.flagged,.hunt-scanline,.hunt-packet{animation:none!important}
-}
+
+
 </style>
 </head>
 <body id="top">
@@ -1179,9 +1176,8 @@ function makeUniqueCover(title,slug,category){
     page=Number(button.dataset.page)||0;
     apply();
   });
-  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const targets=[...document.querySelectorAll('.reveal,.step,.case-strip')];
-  if(!reduced&&'IntersectionObserver'in window){
+    const targets=[...document.querySelectorAll('.reveal,.step,.case-strip')];
+  if('IntersectionObserver'in window){
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
       if(entry.isIntersecting){entry.target.classList.add('motion-in');observer.unobserve(entry.target);}
     }),{threshold:.12,rootMargin:'0px 0px -7% 0px'});
