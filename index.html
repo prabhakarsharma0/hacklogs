@@ -898,12 +898,116 @@ img,svg,video,iframe{max-width:100%}
   .report,.report-body,.report-foot{min-width:0}
 }
 </style>
+
+<style id="hacklogs-bug-hunting-visual">
+/* Full-width, continuous field-notes rail: no dead space after the last label. */
+.ticker{display:block;width:100%;overflow:hidden;padding:17px 0;border-block:1px solid var(--line);white-space:nowrap}
+.ticker-track{display:flex;width:max-content;animation:fieldNotesMarquee 32s linear infinite;will-change:transform}
+.ticker-set{display:flex;flex:none;align-items:center}
+.ticker-set span{flex:none;padding:0 30px;border-right:1px solid var(--line)}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes fieldNotesMarquee{to{transform:translateX(-50%)}}
+
+/* Replace the abstract radar/orbit with a bug-hunting investigation console. */
+.hero-art{height:490px;display:block;position:relative;isolation:isolate;padding:12px 0}
+.hunt-console{position:relative;width:min(100%,560px);height:100%;min-height:430px;margin:auto;padding:20px 22px 15px;border:1px solid #354943;background:linear-gradient(145deg,#142129 0%,#0c151b 58%,#101b20 100%);box-shadow:0 24px 75px #0007,inset 0 1px #d9f7ff0b;overflow:hidden}
+.hunt-console:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#8fe3c008 1px,transparent 1px),linear-gradient(90deg,#8fe3c008 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(145deg,#000,transparent 78%);pointer-events:none}
+.hunt-top,.hunt-target,.hunt-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;font:9px var(--mono);letter-spacing:.1em;color:#93a8ad}
+.hunt-top{padding-bottom:15px;border-bottom:1px solid #2b4149}
+.hunt-top b{font-weight:500;color:var(--acid);border:1px solid #718c4a66;padding:5px 7px}
+.hunt-live{color:#c4d4d7}.hunt-live i,.hunt-foot i{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 12px #c8ff62;animation:liveBlink 1.8s ease-in-out infinite}
+.hunt-target{display:grid;grid-template-columns:1fr auto;margin:17px 0 18px;gap:5px 12px}
+.hunt-target small{grid-column:1/-1;color:#7e999f;font:9px var(--mono);letter-spacing:.14em}
+.hunt-target strong{font:700 clamp(20px,2.4vw,27px) var(--mono);letter-spacing:-.07em;color:#edf6f4}
+.hunt-target>span{align-self:center;color:var(--mint);font:9px var(--mono);letter-spacing:.08em}
+.hunt-target>span i{color:#6f898c;font-style:normal}
+.hunt-work{display:grid;grid-template-columns:112px 1fr;gap:13px;position:relative;z-index:1}
+.hunt-steps{display:flex;flex-direction:column;gap:8px}
+.hunt-steps span{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px;border:1px solid #2a3c43;color:#82969b;font:9px var(--mono);letter-spacing:.06em}
+.hunt-steps span i{display:grid;place-items:center;width:17px;height:17px;border:1px solid #41555b;border-radius:50%;font-style:normal;font-size:9px}
+.hunt-steps .done{color:#a8c4b9}.hunt-steps .done i{color:var(--mint);border-color:#679a80}
+.hunt-steps .active{border-color:#9dbb5d66;color:var(--acid);background:#c8ff6209}.hunt-steps .active i{border-color:var(--acid)}
+.hunt-endpoints{position:relative;display:flex;flex-direction:column;gap:7px;padding:1px 0;overflow:hidden}
+.hunt-endpoint{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:9px;min-height:34px;padding:0 10px;border:1px solid #263a42;background:#0a1419d9;color:#9fb3b8;font:10px var(--mono)}
+.hunt-endpoint>i{width:6px;height:6px;border-radius:50%;background:#6f9291;box-shadow:0 0 8px #6f929166}
+.hunt-endpoint>b{font-size:9px;font-weight:500;color:#89c9a9}
+.hunt-endpoint.flagged{border-color:#b6d85b88;background:#b8e95a0d;color:#e4f0d5;animation:flagPulse 3.8s ease-in-out infinite}
+.hunt-endpoint.flagged>i{background:var(--acid);box-shadow:0 0 13px var(--acid)}
+.hunt-endpoint.flagged>b{color:var(--acid);letter-spacing:.08em}
+.hunt-scanline{position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,#c8ff62,transparent);box-shadow:0 0 16px #c8ff62aa;animation:endpointScan 4.6s ease-in-out infinite;pointer-events:none}
+.hunt-finding{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:17px;padding:12px;border:1px solid #9abf5944;background:linear-gradient(90deg,#c8ff620d,transparent)}
+.finding-icon{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid #c8ff6277;color:var(--acid);font:800 17px var(--mono)}
+.hunt-finding>div:nth-child(2){display:flex;flex-direction:column;gap:3px}
+.hunt-finding small{font:8px var(--mono);letter-spacing:.1em;color:#9db18c}
+.hunt-finding strong{font:700 13px var(--mono);letter-spacing:.04em;color:#e6f1e6}
+.hunt-finding span{font:9px var(--mono);color:#8fa4a5}
+.finding-state{margin-left:auto;padding:5px 7px;border:1px solid #7d9e4c66;color:var(--acid);font:8px var(--mono);letter-spacing:.08em;white-space:nowrap}
+.hunt-foot{margin-top:13px;padding-top:10px;border-top:1px solid #2b4149;font-size:8px;letter-spacing:.07em}
+.hunt-foot span:last-child{color:#71888e}
+.hunt-foot i{width:5px;height:5px;margin-right:5px}
+.hunt-packet{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);opacity:0;pointer-events:none}
+.hunt-packet.p1{top:46%;left:43%;animation:packetTravel 3.8s ease-in-out infinite}
+.hunt-packet.p2{top:56%;left:43%;animation:packetTravel 3.8s 1.9s ease-in-out infinite}
+@keyframes liveBlink{50%{opacity:.35;box-shadow:0 0 3px #c8ff62}}
+@keyframes endpointScan{0%{transform:translateY(0);opacity:0}12%{opacity:1}78%{opacity:1}100%{transform:translateY(158px);opacity:0}}
+@keyframes flagPulse{0%,100%{box-shadow:inset 0 0 0 #c8ff6200}50%{box-shadow:inset 0 0 22px #c8ff6212}}
+@keyframes packetTravel{0%{transform:translate(0,0);opacity:0}15%{opacity:1}85%{opacity:.8}100%{transform:translate(160px,35px);opacity:0}}
+@media(max-width:800px){
+ .ticker{padding:14px 0}
+ .ticker-set span{padding:0 19px;font-size:9px}
+ .hero-art{height:auto;min-height:0;padding:4px 0 10px;margin:0}
+ .hunt-console{min-height:405px;padding:16px 14px 13px}
+ .hunt-work{grid-template-columns:92px minmax(0,1fr);gap:9px}
+ .hunt-steps span{font-size:8px;padding:0 6px}
+ .hunt-endpoint{font-size:9px;gap:6px;padding:0 7px}
+ .hunt-target strong{font-size:21px}
+ .hunt-finding{gap:8px;padding:10px}
+ .hunt-finding strong{font-size:11px}
+ .finding-state{font-size:7px;padding:5px}
+ .hunt-foot{font-size:7px;letter-spacing:.025em}
+}
+@media(max-width:420px){
+ .hunt-console{min-height:390px;padding:14px 11px 11px}
+ .hunt-top{font-size:8px;gap:5px}
+ .hunt-top b{font-size:7px;padding:4px}
+ .hunt-work{grid-template-columns:82px minmax(0,1fr);gap:7px}
+ .hunt-steps span{font-size:7px;gap:5px}
+ .hunt-endpoint{font-size:8px}
+ .hunt-endpoint>b{font-size:8px}
+ .hunt-finding small{font-size:7px}
+ .hunt-finding span{font-size:8px}
+ .finding-icon{width:26px;height:26px}
+ .finding-state{letter-spacing:0}
+ .hunt-foot span:last-child{font-size:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ .ticker-track,.hunt-live i,.hunt-foot i,.hunt-endpoint.flagged,.hunt-scanline,.hunt-packet{animation:none!important}
+}
+</style>
 </head>
 <body id="top">
 <header class="shell"><a class="brand" href="#"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="#">Home</a><a href="#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / INDEPENDENT</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main>
-<section class="shell hero"><div class="hero-copy"><div class="kicker">Independent bug bounty field desk · Est. 2024</div><h1>Find the flaw.<br><span>Prove impact.</span></h1><p>Practical bug bounty research, verified vulnerabilities, and evidence-led security investigations — responsibly disclosed.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RECON / VALIDATE / REPORT</span></div><a class="scroll" href="#research"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated HackLogs research motif"><div class="crosshair"></div><div class="crosshair v"></div><div class="orbital"><i class="orbit"></i></div><div class="core"><strong>H/</strong></div><span class="orbit-label one">RESEARCH / IN FOCUS</span><span class="orbit-label two">FIELD LOG / 001</span><span class="orbit-label three">INDEPENDENT RESEARCH</span><div class="art-index">HACKLOGS / <b>FIELD SYSTEM 01</b><br>OBSERVE THE UNUSUAL</div><div class="art-bottom"><span>INDEPENDENT RESEARCH</span><span>EST. MMXXIV</span></div></div></section>
-<div class="ticker"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span><span><b>H/</b> FIELD NOTES</span></div>
+<section class="shell hero"><div class="hero-copy"><div class="kicker">Independent bug bounty field desk · Est. 2024</div><h1>Find the flaw.<br><span>Prove impact.</span></h1><p>Practical bug bounty research, verified vulnerabilities, and evidence-led security investigations — responsibly disclosed.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RECON / VALIDATE / REPORT</span></div><a class="scroll" href="#research"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated bug hunting workspace showing authorized scope, endpoint reconnaissance, request validation and a potential access-control finding">
+  <div class="hunt-console">
+    <div class="hunt-top"><span class="hunt-live"><i></i> LIVE WORKSPACE</span><span>BUG HUNT / 001</span><b>AUTHORIZED SCOPE</b></div>
+    <div class="hunt-target"><small>ACTIVE TARGET</small><strong>target.example</strong><span>HTTPS <i>·</i> IN SCOPE</span></div>
+    <div class="hunt-work">
+      <div class="hunt-steps"><span class="done"><i>✓</i> RECON</span><span class="done"><i>✓</i> MAP</span><span class="active"><i>↗</i> TEST</span><span><i>04</i> VERIFY</span></div>
+      <div class="hunt-endpoints">
+        <div class="hunt-endpoint"><i></i><span>/api/v1/users</span><b>200</b></div>
+        <div class="hunt-endpoint"><i></i><span>/api/v1/profile</span><b>200</b></div>
+        <div class="hunt-endpoint flagged"><i></i><span>/api/v1/account</span><b>CHECK</b></div>
+        <div class="hunt-endpoint"><i></i><span>/api/v1/invites</span><b>403</b></div>
+        <div class="hunt-scanline"></div>
+      </div>
+    </div>
+    <div class="hunt-finding"><div class="finding-icon">!</div><div><small>INVESTIGATION SIGNAL / 01</small><strong>ACCESS CONTROL</strong><span>Potential issue · evidence review</span></div><b class="finding-state">VERIFYING</b></div>
+    <div class="hunt-foot"><span>RECON → VALIDATE → REPORT</span><span><i></i> LAB VISUAL / NOT A LIVE SCAN</span></div>
+    <span class="hunt-packet p1"></span><span class="hunt-packet p2"></span>
+  </div>
+</div></section>
+<div class="ticker" aria-label="HackLogs focus areas"><div class="ticker-track"><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div></div></div>
 <section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">LATEST FIELD REPORTS / 06</div><h2>Hunting logs.</h2></div><p>Independent bug bounty research. Evidence-led writeups. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / ...</button><button data-filter="web">WEB / ...</button><button data-filter="mobile">MOBILE / ...</button><button data-filter="cloud">CLOUD / ...</button><button data-filter="intel">INTEL / ...</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="#research">FULL ARCHIVE ↗</a></div><div class="archive-ad" id="archive-ad" aria-label="Advertisement"><span>ADVERTISEMENT</span><div class="archive-ad-content" id="archive-ad-content"></div></div><div class="archive-partner"><span>OPTIONAL SPONSORED LINK</span><a class="archive-smart-link" href="https://auctionr.org/4/79dabfc4df1ff61c1fb384c620c2a0af" target="_blank" rel="sponsored noopener noreferrer">VISIT SPONSORED PARTNER ↗</a></div></section>
 <section class="shell field-signal reveal" id="featured">
   <div class="signal-heading">
