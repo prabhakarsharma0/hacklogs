@@ -55,6 +55,42 @@ footer a,.footer a,.footer-column a{font-size:13px!important}
 .intel-ad-slot{display:flex;align-items:center;justify-content:center;width:100%;min-height:0;height:auto;overflow:visible}
 .intel-ad-slot iframe{display:block;width:300px;height:250px;max-width:100%;border:0;margin:0 auto}
 @media(max-width:760px){.intel-ad{margin:16px auto 8px;padding-top:11px}.intel-ad-slot iframe{width:320px;height:50px}}
+
+/* HACKLOGS READABILITY SYSTEM — shared header, actions and footer */
+header.shell .brandname{font-size:23px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:-.055em!important}
+header.shell .brandtag{font-size:9px!important;font-weight:700!important;line-height:1.45!important;letter-spacing:.12em!important;color:#C2D0D3!important}
+header.shell .nav a,header.shell .navlinks a{font-size:14px!important;font-weight:750!important;line-height:1.5!important;letter-spacing:.035em!important;color:#D5E0E1!important}
+header.shell .menu{font-size:12px!important;font-weight:850!important;padding:11px 14px!important}
+header.shell .headstatus{font-size:11px!important;font-weight:750!important;color:#C2D0D3!important}
+.cta,.hero-actions .cta,button.cta,.button,.intel-action,.share-button{font-size:14px!important;font-weight:850!important;line-height:1.35!important;letter-spacing:.045em!important}
+.cta,.hero-actions .cta{padding:17px 20px!important;gap:20px!important}
+.site-footer .footer-inner,.footer-inner{padding-top:54px!important;padding-bottom:28px!important}
+.site-footer .footer-main p,.footer-main p{font-size:15px!important;font-weight:550!important;line-height:1.8!important;color:#C2D0D3!important;max-width:340px!important}
+.site-footer .footer-logo,.footer-logo{font-size:29px!important;font-weight:900!important;letter-spacing:-.045em!important}
+.site-footer .footer-tag,.footer-tag{font-size:11px!important;font-weight:800!important;line-height:1.6!important;letter-spacing:.12em!important;color:#C8FF62!important}
+.site-footer .footer-column,.footer-column{gap:13px!important}
+.site-footer .footer-column>b,.footer-column>b{font-size:12px!important;font-weight:850!important;line-height:1.6!important;letter-spacing:.12em!important;color:#EDF5F5!important;margin-bottom:7px!important}
+.site-footer .footer-column a,.footer-column a{font-size:15px!important;font-weight:650!important;line-height:1.6!important;color:#C2D0D3!important}
+.site-footer .footer-bottom,.footer-bottom{font-size:11px!important;font-weight:700!important;line-height:1.8!important;letter-spacing:.055em!important;color:#A2B3BA!important;padding-top:20px!important}
+@media(max-width:1000px){header.shell .nav{gap:clamp(12px,1.6vw,20px)!important}header.shell .nav a{font-size:13px!important}}
+@media(max-width:800px){
+ header.shell .brandname{font-size:21px!important}
+ header.shell .brandtag{font-size:9px!important}
+ header.shell .nav a,header.shell .navlinks a{font-size:15px!important;font-weight:750!important;padding:14px 0!important}
+ header.shell .menu{font-size:12px!important}
+ .site-footer .footer-inner,.footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:20px!important;row-gap:27px!important;padding-top:38px!important}
+ .site-footer .footer-main,.footer-main{grid-column:1/-1!important}
+ .site-footer .footer-main p,.footer-main p{font-size:15px!important}
+ .site-footer .footer-column a,.footer-column a{font-size:14px!important;line-height:1.7!important}
+ .site-footer .footer-column>b,.footer-column>b{font-size:11px!important}
+ .site-footer .footer-bottom,.footer-bottom{font-size:10px!important;flex-direction:column!important;gap:9px!important}
+}
+@media(max-width:380px){
+ .site-footer .footer-inner,.footer-inner{grid-template-columns:minmax(0,1fr)!important}
+ .site-footer .footer-main,.footer-main{grid-column:auto!important}
+ .site-footer .footer-bottom,.footer-bottom{grid-column:auto!important}
+}
+
 </style></head><body id="top"><header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / INDEPENDENT</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header><main class="wrap"><div class="eyebrow">HackLogs / Security Intelligence</div><h1>Understand the vulnerability.<br><em style="color:var(--gold)">Know what to do next.</em></h1><p class="intro">Daily CVE analysis with clear explanations of affected software, severity, real-world impact, exploit status and practical mitigation. Each report is grounded in official vendor advisories and trusted vulnerability references.</p><section class="head"><h2>Latest Intelligence Reports</h2><span class="count" id="count">Loading reports...</span></section><div class="filters" id="filters"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Critical" aria-pressed="false">Critical</button><button data-filter="High" aria-pressed="false">High</button><button data-filter="Medium" aria-pressed="false">Medium</button><button data-filter="Low" aria-pressed="false">Low</button><button data-filter="Analysis" aria-pressed="false">Analysis</button></div><div class="grid" id="reports"><div class="empty">security intelligence reports will appear here as they are published.</div></div><section class="intel-ad" id="intel-ad" aria-label="Advertisement"><span class="intel-ad-label">ADVERTISEMENT</span><div class="intel-ad-slot" id="intel-ad-slot"></div></section></main><footer class="site-footer"><div class="shell footer-inner">
   <div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span><i>/</i></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
   <div class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence</a><a href="about.html">About HackLogs</a><a href="contact.html">Contact</a></div>

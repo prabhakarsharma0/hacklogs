@@ -896,6 +896,42 @@ main.wrap{padding-bottom:10px!important}
   .bottom-ad{margin:14px auto 6px!important;padding-top:10px!important}
   .bottom-ad .native-ad-box{width:min(336px,100%)!important;max-width:336px!important}
 }
+
+/* HACKLOGS READABILITY SYSTEM — shared header, actions and footer */
+header.shell .brandname{font-size:23px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:-.055em!important}
+header.shell .brandtag{font-size:9px!important;font-weight:700!important;line-height:1.45!important;letter-spacing:.12em!important;color:#C2D0D3!important}
+header.shell .nav a,header.shell .navlinks a{font-size:14px!important;font-weight:750!important;line-height:1.5!important;letter-spacing:.035em!important;color:#D5E0E1!important}
+header.shell .menu{font-size:12px!important;font-weight:850!important;padding:11px 14px!important}
+header.shell .headstatus{font-size:11px!important;font-weight:750!important;color:#C2D0D3!important}
+.cta,.hero-actions .cta,button.cta,.button,.intel-action,.share-button{font-size:14px!important;font-weight:850!important;line-height:1.35!important;letter-spacing:.045em!important}
+.cta,.hero-actions .cta{padding:17px 20px!important;gap:20px!important}
+.site-footer .footer-inner,.footer-inner{padding-top:54px!important;padding-bottom:28px!important}
+.site-footer .footer-main p,.footer-main p{font-size:15px!important;font-weight:550!important;line-height:1.8!important;color:#C2D0D3!important;max-width:340px!important}
+.site-footer .footer-logo,.footer-logo{font-size:29px!important;font-weight:900!important;letter-spacing:-.045em!important}
+.site-footer .footer-tag,.footer-tag{font-size:11px!important;font-weight:800!important;line-height:1.6!important;letter-spacing:.12em!important;color:#C8FF62!important}
+.site-footer .footer-column,.footer-column{gap:13px!important}
+.site-footer .footer-column>b,.footer-column>b{font-size:12px!important;font-weight:850!important;line-height:1.6!important;letter-spacing:.12em!important;color:#EDF5F5!important;margin-bottom:7px!important}
+.site-footer .footer-column a,.footer-column a{font-size:15px!important;font-weight:650!important;line-height:1.6!important;color:#C2D0D3!important}
+.site-footer .footer-bottom,.footer-bottom{font-size:11px!important;font-weight:700!important;line-height:1.8!important;letter-spacing:.055em!important;color:#A2B3BA!important;padding-top:20px!important}
+@media(max-width:1000px){header.shell .nav{gap:clamp(12px,1.6vw,20px)!important}header.shell .nav a{font-size:13px!important}}
+@media(max-width:800px){
+ header.shell .brandname{font-size:21px!important}
+ header.shell .brandtag{font-size:9px!important}
+ header.shell .nav a,header.shell .navlinks a{font-size:15px!important;font-weight:750!important;padding:14px 0!important}
+ header.shell .menu{font-size:12px!important}
+ .site-footer .footer-inner,.footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:20px!important;row-gap:27px!important;padding-top:38px!important}
+ .site-footer .footer-main,.footer-main{grid-column:1/-1!important}
+ .site-footer .footer-main p,.footer-main p{font-size:15px!important}
+ .site-footer .footer-column a,.footer-column a{font-size:14px!important;line-height:1.7!important}
+ .site-footer .footer-column>b,.footer-column>b{font-size:11px!important}
+ .site-footer .footer-bottom,.footer-bottom{font-size:10px!important;flex-direction:column!important;gap:9px!important}
+}
+@media(max-width:380px){
+ .site-footer .footer-inner,.footer-inner{grid-template-columns:minmax(0,1fr)!important}
+ .site-footer .footer-main,.footer-main{grid-column:auto!important}
+ .site-footer .footer-bottom,.footer-bottom{grid-column:auto!important}
+}
+
 </style>
 
 </head>
