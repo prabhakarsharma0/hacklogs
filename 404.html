@@ -425,6 +425,73 @@ html[data-theme="dark"] footer a,html[data-theme="dark"] .footer a,html[data-the
 html[data-theme="dark"] .footer-brand strong{color:#f6f2fa!important}
 html[data-theme="dark"] .footer-brand span{color:#aaa2b4!important}
 </style>
+<style id="hacklogs-final-button-contrast-fix">
+/* Final button contrast override — intentionally last in the cascade */
+:root{--hl-btn-bg:#641b9b;--hl-btn-fg:#ffffff;--hl-btn-hover:#45116f;--hl-btn-border:#24152e;--hl-btn-disabled:#e5dfeb;--hl-btn-disabled-fg:#403747}
+html[data-theme="dark"]{--hl-btn-bg:#9b4bd0;--hl-btn-fg:#ffffff;--hl-btn-hover:#7130a3;--hl-btn-border:#eadcf4;--hl-btn-disabled:#393242;--hl-btn-disabled-fg:#e1d9e8}
+button,
+button *,
+.button,.button *,
+a.button,a.button *,
+.btn,.btn *,
+a.btn,a.btn *,
+.btn-primary,.btn-primary *,
+button.primary,button.primary *,
+input[type="button"],input[type="submit"],input[type="reset"],
+.share-button,.share-button *,
+.page-btn,.page-btn *,
+.theme-toggle,.theme-toggle *,
+.linkedin,.linkedin *,
+[role="button"],[role="button"] *{
+ color:var(--hl-btn-fg)!important;
+ -webkit-text-fill-color:var(--hl-btn-fg)!important;
+ text-shadow:none!important;
+ opacity:1!important;
+}
+button,.button,a.button,.btn,a.btn,.btn-primary,button.primary,
+input[type="button"],input[type="submit"],input[type="reset"],
+.share-button,.page-btn,.theme-toggle,.linkedin,[role="button"]{
+ background:var(--hl-btn-bg)!important;
+ border:2px solid var(--hl-btn-border)!important;
+ box-shadow:3px 3px 0 var(--hl-btn-border)!important;
+ text-decoration:none!important;
+ font-weight:800!important;
+}
+button:hover,button:focus-visible,
+.button:hover,.button:focus-visible,a.button:hover,a.button:focus-visible,
+.btn:hover,.btn:focus-visible,a.btn:hover,a.btn:focus-visible,
+.btn-primary:hover,button.primary:hover,
+input[type="button"]:hover,input[type="submit"]:hover,input[type="reset"]:hover,
+.share-button:hover,.page-btn:hover:not(:disabled),
+.theme-toggle:hover,.linkedin:hover,[role="button"]:hover,[role="button"]:focus-visible{
+ background:var(--hl-btn-hover)!important;
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+ border-color:var(--hl-btn-border)!important;
+}
+button:hover *,button:focus-visible *,
+.button:hover *,a.button:hover *, .btn:hover *,a.btn:hover *,
+.btn-primary:hover *,button.primary:hover *, .share-button:hover *,
+.page-btn:hover *, .theme-toggle:hover *, .linkedin:hover *,
+[role="button"]:hover *{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+button:disabled,.button:disabled,.btn:disabled,.page-btn:disabled,
+button[disabled],input:disabled{
+ background:var(--hl-btn-disabled)!important;
+ color:var(--hl-btn-disabled-fg)!important;
+ -webkit-text-fill-color:var(--hl-btn-disabled-fg)!important;
+ border-color:var(--hl-btn-border)!important;box-shadow:none!important;opacity:1!important;
+}
+button:disabled *, .btn:disabled *, .page-btn:disabled *{
+ color:var(--hl-btn-disabled-fg)!important;
+ -webkit-text-fill-color:var(--hl-btn-disabled-fg)!important;
+}
+button svg,.button svg,.btn svg,.share-button svg,.theme-toggle svg,.linkedin svg{
+ color:currentColor!important;fill:currentColor!important;stroke:currentColor!important;
+}
+html[data-theme="dark"] .theme-toggle{background:var(--hl-btn-bg)!important;color:#fff!important}
+html[data-theme="dark"] .theme-toggle *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+</style>
 </head>
 <body>
   <header class="header">
