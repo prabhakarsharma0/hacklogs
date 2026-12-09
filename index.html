@@ -904,7 +904,7 @@ img,svg,video,iframe{max-width:100%}
 <main>
 <section class="shell hero"><div class="hero-copy"><div class="kicker">Independent bug bounty field desk · Est. 2024</div><h1>Find the flaw.<br><span>Prove impact.</span></h1><p>Practical bug bounty research, verified vulnerabilities, and evidence-led security investigations — responsibly disclosed.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RECON / VALIDATE / REPORT</span></div><a class="scroll" href="#research"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated HackLogs research motif"><div class="crosshair"></div><div class="crosshair v"></div><div class="orbital"><i class="orbit"></i></div><div class="core"><strong>H/</strong></div><span class="orbit-label one">RESEARCH / IN FOCUS</span><span class="orbit-label two">FIELD LOG / 001</span><span class="orbit-label three">INDEPENDENT RESEARCH</span><div class="art-index">HACKLOGS / <b>FIELD SYSTEM 01</b><br>OBSERVE THE UNUSUAL</div><div class="art-bottom"><span>INDEPENDENT RESEARCH</span><span>EST. MMXXIV</span></div></div></section>
 <div class="ticker"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span><span><b>H/</b> FIELD NOTES</span></div>
-<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">LATEST FIELD REPORTS / 06</div><h2>Hunting logs.</h2></div><p>Independent bug bounty research. Evidence-led writeups. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / ...</button><button data-filter="web">WEB / ...</button><button data-filter="mobile">MOBILE / ...</button><button data-filter="cloud">CLOUD / ...</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="#research">FULL ARCHIVE ↗</a></div><div class="archive-ad" id="archive-ad" aria-label="Advertisement"><span>ADVERTISEMENT</span><div class="archive-ad-content" id="archive-ad-content"></div></div><div class="archive-partner"><span>OPTIONAL SPONSORED LINK</span><a class="archive-smart-link" href="https://auctionr.org/4/79dabfc4df1ff61c1fb384c620c2a0af" target="_blank" rel="sponsored noopener noreferrer">VISIT SPONSORED PARTNER ↗</a></div></section>
+<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">LATEST FIELD REPORTS / 06</div><h2>Hunting logs.</h2></div><p>Independent bug bounty research. Evidence-led writeups. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / ...</button><button data-filter="web">WEB / ...</button><button data-filter="mobile">MOBILE / ...</button><button data-filter="cloud">CLOUD / ...</button><button data-filter="intel">INTEL / ...</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="#research">FULL ARCHIVE ↗</a></div><div class="archive-ad" id="archive-ad" aria-label="Advertisement"><span>ADVERTISEMENT</span><div class="archive-ad-content" id="archive-ad-content"></div></div><div class="archive-partner"><span>OPTIONAL SPONSORED LINK</span><a class="archive-smart-link" href="https://auctionr.org/4/79dabfc4df1ff61c1fb384c620c2a0af" target="_blank" rel="sponsored noopener noreferrer">VISIT SPONSORED PARTNER ↗</a></div></section>
 <section class="shell field-signal reveal" id="featured">
   <div class="signal-heading">
     <div><span class="eyebrow">HACKLOGS / FIELD INTELLIGENCE</span><h2>Hunt. Verify.<br><em>Disclose.</em></h2></div>
@@ -958,7 +958,7 @@ img,svg,video,iframe{max-width:100%}
     const m=fm.match(re);
     return m?m[1].trim().replace(/^['"]|['"]$/g,''):'';
   };
-  const category=s=>/mobile|android|apk/i.test(s)?'mobile':/cloud|aws|azure|gcp/i.test(s)?'cloud':/web|api|identity|authentication/i.test(s)?'web':'other';
+  const category=s=>/mobile|android|apk/i.test(s)?'mobile':/cloud|aws|azure|gcp/i.test(s)?'cloud':/web|api|identity|authentication/i.test(s)?'web':/intelligence|\\bintel\\b/i.test(s)?'intel':'other';
   const artFor=(title,cat)=>{
     const t=title.toLowerCase();
     if(/unicode|dotless|normalization/.test(t))return {key:'unicode',label:'IDENTITY COLLISION'};
@@ -1012,12 +1012,13 @@ function makeUniqueCover(title,slug,category){
   };
   function apply(){
     const q=search?search.value.trim().toLowerCase():'';
-    const matched=allItems.filter(item=>(filter==='all'||item.cat===filter)&&(!q||(item.title+' '+item.catLabel+' '+item.description).toLowerCase().includes(q)));
+    const matched=allItems.filter(item=>(filter==='all'||item.cat===filter)&&(!q||(item.title+' '+item.catLabel+' '+item.description+' '+(item.cveId||'')+' '+(item.severity||'')+' '+(item.researchStatus||'')).toLowerCase().includes(q)));
     const pageCount=Math.max(1,Math.ceil(matched.length/pageSize));
     page=Math.min(page,pageCount-1);
     const pageItems=matched.slice(page*pageSize,(page+1)*pageSize);
     grid.innerHTML=pageItems.map(item=>{
-      const href=location.hostname.endsWith('raw.githack.com')?'post.html?slug='+encodeURIComponent(item.slug):'https://hacklogs.com/'+encodeURIComponent(item.slug)+'/';
+      const folder=item.contentType==='intelligence'?'content/intelligence':'content/writeups';
+      const href=location.hostname.endsWith('raw.githack.com')?'post.html?slug='+encodeURIComponent(item.slug)+'&folder='+encodeURIComponent(folder):(item.contentType==='intelligence'?'/security-intelligence/':'/')+encodeURIComponent(item.slug)+'/';
       return '<a class="report motion-in" data-cat="'+item.cat+'" href="'+href+'">'+
         '<div class="report-art" data-art="'+item.art.key+'">'+artMarkup(item)+'</div>'+
         '<div class="report-body"><div class="report-top"><span>'+formatDate(item.date)+'</span><b>'+escapeHTML(item.catLabel.toUpperCase())+'</b></div>'+
@@ -1046,16 +1047,17 @@ function makeUniqueCover(title,slug,category){
       allItems=docs.map(item=>{
         const catLabel=item.category||'Research';
         const cat=category(catLabel);
-        return {title:item.title,catLabel,date:item.date||'',description:String(item.description||'').replace(/\s+/g,' ').slice(0,180),slug:item.slug,researchStatus:item.research_status||'Research Note',cat,art:artFor(item.title,cat)};
+        return {title:item.title,catLabel,date:item.date||'',description:String(item.description||'').replace(/\s+/g,' ').slice(0,180),slug:item.slug,researchStatus:item.research_status||'Research Note',cat,contentType:item.content_type||'writeup',cveId:item.cve_id||'',severity:item.severity||'',art:artFor(item.title,cat)};
       }).filter(item=>item.title&&item.slug);
       if(!allItems.length)throw new Error('No valid reports');
-      const counts={all:allItems.length,web:allItems.filter(x=>x.cat==='web').length,mobile:allItems.filter(x=>x.cat==='mobile').length,cloud:allItems.filter(x=>x.cat==='cloud').length};
+      const counts={all:allItems.length,web:allItems.filter(x=>x.cat==='web').length,mobile:allItems.filter(x=>x.cat==='mobile').length,cloud:allItems.filter(x=>x.cat==='cloud').length,intel:allItems.filter(x=>x.cat==='intel').length};
       filters.forEach(button=>{const key=button.dataset.filter;button.textContent=(key==='all'?'ALL':key.toUpperCase())+' / '+String(counts[key]||0).padStart(2,'0');});
       page=0;apply();
     }catch(error){grid.innerHTML='<div class="empty">The archive is temporarily unavailable. Please try again shortly.</div>';}
   }
   filters.forEach(button=>button.addEventListener('click',()=>{
     filter=button.dataset.filter; page=0;
+    if(search)search.value='';
     filters.forEach(x=>x.classList.toggle('active',x===button));
     apply();
     cards.filter(x=>!x.hidden).forEach((card,index)=>{

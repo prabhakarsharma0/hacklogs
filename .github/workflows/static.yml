@@ -128,7 +128,10 @@ jobs:
                   "date": meta.get("date", ""),
                   "description": meta.get("description", ""),
                   "research_status": meta.get("research_status", "Research Note"),
-                  "slug": make_slug(file.name)
+                  "slug": make_slug(file.name),
+                  "content_type": "writeup",
+                  "cve_id": meta.get("cve_id", ""),
+                  "severity": meta.get("severity", "")
               })
           archive_items.sort(key=lambda item: item.get("date", ""), reverse=True)
           Path("archive.json").write_text(json.dumps(archive_items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -290,6 +293,28 @@ jobs:
               sitemap_urls.append(f"""
             <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(report_file,today)}</lastmod><priority>0.7</priority></url>
           """)
+          # Merge Security Intelligence into the homepage's complete archive.
+          # Explicit Web/Mobile/Cloud categories are preserved; otherwise use INTEL.
+          for report_file in intelligence_files:
+              meta = parse_frontmatter(report_file.read_text(encoding="utf-8"))
+              archive_items.append({
+                  "title": meta.get("title") or meta.get("cve_id") or report_file.stem,
+                  "category": meta.get("category", "Security Intelligence"),
+                  "date": meta.get("date", ""),
+                  "description": meta.get("description", ""),
+                  "research_status": meta.get("report_type", "Security Analysis"),
+                  "slug": make_slug(report_file.name),
+                  "content_type": "intelligence",
+                  "cve_id": meta.get("cve_id", ""),
+                  "severity": meta.get("severity", "")
+              })
+          archive_items.sort(key=lambda item: item.get("date", ""), reverse=True)
+          Path("archive.json").write_text(
+              json.dumps(archive_items, ensure_ascii=False, indent=2) + "\n",
+              encoding="utf-8"
+          )
+          print(f"SUCCESS: Generated complete homepage archive with {len(archive_items)} reports.")
+
           intelligence_items.sort(key=lambda x:x.get("date",""),reverse=True)
           Path("intelligence.json").write_text(json.dumps(intelligence_items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
           print(f"SUCCESS: Generated Security Intelligence archive with {len(intelligence_items)} reports.")
