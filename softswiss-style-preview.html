@@ -110,6 +110,39 @@ body.motion-ready .report:nth-child(7){animation-delay:.48s}
  .hero-art .core,.hero-art .orbital:before,.report-art:before{animation:none!important}
  .report-art .artword{transition:none}
 }
+
+/* RELIABLE ONE-TIME MOTION SYSTEM */
+.reveal{opacity:1!important;transform:none!important;transition:none!important}
+body.motion-ready .report{animation:none!important}
+.motion-ready .hero-art .core{animation:heroSignal 2.2s ease-in-out infinite alternate,corePulse 3.5s ease-in-out infinite alternate!important}
+.motion-ready .hero-art .orbital:before{animation:radarSweep 18s linear infinite!important}
+.motion-ready .hero-art .orbit{animation:orbit 11s linear infinite!important}
+.motion-ready .ticker{position:relative}
+.motion-ready .ticker:after{content:"";position:absolute;inset:0 auto 0 -35%;width:28%;background:linear-gradient(90deg,transparent,#c8ff6210,transparent);pointer-events:none;animation:tickerScan 6s ease-in-out infinite}
+@keyframes tickerScan{0%{transform:translateX(0)}100%{transform:translateX(520%)}}
+.feature-visual:after{content:"";position:absolute;left:0;right:0;top:-20%;height:2px;background:linear-gradient(90deg,transparent,#c8ff6280,transparent);box-shadow:0 0 16px #c8ff6240;animation:scanPass 5s ease-in-out infinite;pointer-events:none}
+@keyframes scanPass{0%,100%{transform:translateY(0);opacity:0}12%,82%{opacity:1}90%{transform:translateY(520px);opacity:0}}
+.motion-ready .step{transition:transform .35s ease,border-color .35s ease,background .35s ease}
+.motion-ready .step:hover{transform:translateY(-6px);border-color:#8aa950;background:linear-gradient(145deg,#1b281c,#101810)}
+.motion-ready .report-art:before{animation:artShimmer 8s linear infinite!important}
+.motion-ready .report{will-change:transform,opacity}
+.motion-ready .report-art .artword{transition:transform .35s ease,text-shadow .35s ease}
+.motion-ready .report:hover .report-art .artword{transform:scale(1.12);text-shadow:0 0 26px #c8ff6266}
+@keyframes sectionEnter{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardEnter{from{opacity:0;transform:translateY(30px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes stepEnter{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+.motion-ready .reveal.motion-in{animation:sectionEnter .8s cubic-bezier(.2,.8,.2,1) both!important}
+.motion-ready .step.motion-in{animation:stepEnter .65s cubic-bezier(.2,.8,.2,1) both!important}
+.motion-ready .report.motion-in{animation:cardEnter .7s cubic-bezier(.2,.8,.2,1) both!important}
+@media(max-width:800px){
+ .motion-ready .hero-art .core{animation:heroSignal 2.8s ease-in-out infinite alternate,corePulse 4s ease-in-out infinite alternate!important}
+ .motion-ready .report.motion-in{animation:cardEnter .55s ease-out both!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .motion-ready .hero-art .core,.motion-ready .hero-art .orbital:before,.motion-ready .hero-art .orbit,.motion-ready .ticker:after,.feature-visual:after,.motion-ready .report-art:before{animation:none!important}
+ .motion-ready .reveal.motion-in,.motion-ready .step.motion-in,.motion-ready .report.motion-in{animation:none!important}
+}
+
 </style>
 </head>
 <body>
@@ -130,6 +163,59 @@ body.motion-ready .report:nth-child(7){animation-delay:.48s}
 <div class="empty" id="empty" hidden>No matching investigations found.</div></div><div style="display:flex;justify-content:space-between;gap:15px;padding-top:22px;font:9px var(--mono);color:#89968a"><span>HACKLOGS / SELECTED FIELD REPORTS</span><a href="https://hacklogs.com/#writeups" style="color:var(--acid)">VIEW COMPLETE ARCHIVE ↗</a></div></section>
 </main><footer class="shell"><strong>HACK<i>LOGS</i></strong><span>LOOK CLOSER. FIND WHAT OTHERS MISS.</span><span>DESIGN PREVIEW / NOT LIVE</span></footer>
 <script>
-(()=>{document.body.classList.add('motion-ready');const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +'});nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +'}));const filters=[...document.querySelectorAll('[data-filter]')],cards=[...document.querySelectorAll('.report')],search=document.querySelector('#search'),empty=document.querySelector('#empty');let filter='all';function apply(){let n=0;const q=search.value.trim().toLowerCase();cards.forEach(c=>{const ok=(filter==='all'||c.dataset.cat===filter)&&(!q||c.textContent.toLowerCase().includes(q));c.hidden=!ok;if(ok)n++});empty.hidden=n!==0}filters.forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;filters.forEach(x=>x.classList.toggle('active',x===b));apply()}));search.addEventListener('input',apply);if('IntersectionObserver'in window){const io=new IntersectionObserver(items=>items.forEach(item=>{if(item.isIntersecting){item.target.classList.add('seen');io.unobserve(item.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>io.observe(el))}else document.querySelectorAll('.reveal').forEach(el=>el.classList.add('seen'))})();
+(()=> {
+  const body=document.body;
+  body.classList.add('motion-ready');
+  const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');
+  if(menu&&nav){
+    menu.addEventListener('click',()=>{
+      const open=nav.classList.toggle('open');
+      menu.setAttribute('aria-expanded',String(open));
+      menu.textContent=open?'CLOSE −':'MENU +';
+    });
+    nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+      nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';
+    }));
+  }
+  const filters=[...document.querySelectorAll('[data-filter]')];
+  const cards=[...document.querySelectorAll('.report')];
+  const search=document.querySelector('#search'),empty=document.querySelector('#empty');
+  let filter='all';
+  function apply(){
+    let n=0;const q=search?search.value.trim().toLowerCase():'';
+    cards.forEach(c=>{
+      const ok=(filter==='all'||c.dataset.cat===filter)&&(!q||c.textContent.toLowerCase().includes(q));
+      c.hidden=!ok;c.classList.remove('motion-in');
+      if(ok)n++;
+    });
+    if(empty)empty.hidden=n!==0;
+  }
+  filters.forEach(b=>b.addEventListener('click',()=>{
+    filter=b.dataset.filter;
+    filters.forEach(x=>x.classList.toggle('active',x===b));
+    apply();
+    requestAnimationFrame(()=>cards.filter(c=>!c.hidden).forEach((c,i)=>{
+      c.style.animationDelay=(i*.075)+'s';c.classList.add('motion-in');
+    }));
+  }));
+  if(search)search.addEventListener('input',apply);
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets=[...document.querySelectorAll('.reveal,.step,.report')];
+  if(!reduced&&'IntersectionObserver'in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting)return;
+        const el=entry.target;
+        if(el.matches('.report,.step')){
+          const siblings=[...el.parentElement.children].filter(x=>x.matches('.report,.step')&&!x.hidden);
+          el.style.animationDelay=(Math.max(0,siblings.indexOf(el))*.085)+'s';
+        }
+        el.classList.add('motion-in');
+        observer.unobserve(el);
+      });
+    },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+    revealTargets.forEach(el=>observer.observe(el));
+  }else revealTargets.forEach(el=>el.classList.add('motion-in'));
+})();
 </script>
 </body></html>
