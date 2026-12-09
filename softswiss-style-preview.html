@@ -118,23 +118,28 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 }
 
 /* PREVIEW MOTION OVERRIDE
-   This isolated design preview intentionally demonstrates motion by default.
-   Production accessibility preferences remain unchanged. */
-html.motion-preview * {
-  animation-duration: 1s !important;
-  animation-iteration-count: infinite !important;
-  transition-duration: .75s !important;
-}
-html.motion-preview .orbit { animation-duration: 12s !important; }
-html.motion-preview .stage-grid { animation-duration: 12s !important; }
-html.motion-preview .net-lines { animation-duration: 18s !important; }
-html.motion-preview .net-nodes circle { animation-duration: 2s !important; }
-html.motion-preview .radar:before { animation-duration: 3s !important; }
-html.motion-preview .ticker-track { animation-duration: 28s !important; }
-html.motion-preview .core { animation-duration: 6s !important; }
-html.motion-preview .float-tag { animation-duration: 4s !important; }
-html.motion-preview .stack-card.front { animation-duration: 5s !important; }
-html.motion-preview .stack-card.mid { animation-duration: 6s !important; }
+   This isolated preview deliberately opts into motion, even if the OS requests reduced motion.
+   Use animation shorthands: reduced-motion rules above use animation:none!important. */
+html.motion-preview .visual { animation:visualEnter 1.3s cubic-bezier(.16,1,.3,1) both !important; }
+html.motion-preview .orbit { animation:orbit 12s linear infinite !important; }
+html.motion-preview .core { animation:coreFloat 6s ease-in-out infinite !important; }
+html.motion-preview .float-tag { animation:tagFloat 4s ease-in-out infinite !important; }
+html.motion-preview .tag-b { animation-delay:-2s !important; }
+html.motion-preview .scan i { animation:scan 3.8s ease-in-out infinite !important; }
+html.motion-preview .stage-grid { animation:gridDrift 12s linear infinite !important; }
+html.motion-preview .stage-orbit { animation:orbit 18s linear infinite !important; }
+html.motion-preview .orbit-two { animation:orbitReverse 14s linear infinite !important; }
+html.motion-preview .net-lines { animation:dash 18s linear infinite !important; }
+html.motion-preview .net-nodes circle { animation:nodePulse 2s ease-in-out infinite alternate !important; }
+html.motion-preview .radar:before { animation:radar 3s linear infinite !important; }
+html.motion-preview .ticker-track { animation:tickerMove 28s linear infinite !important; }
+html.motion-preview .stack-card.front { animation:stackHover 5s ease-in-out infinite !important; }
+html.motion-preview .stack-card.mid { animation:stackHover 6s ease-in-out infinite reverse !important; }
+html.motion-preview .hero-copy>* { animation:heroIn .8s both !important; }
+html.motion-preview .reveal { opacity:0 !important; transform:translate3d(0,90px,0) scale(.96) !important; filter:blur(8px) !important; }
+html.motion-preview .reveal.in { opacity:1 !important; transform:translate3d(0,0,0) scale(1) !important; filter:blur(0) !important; }
+html.motion-preview .story-step { transition:opacity .55s,transform .75s cubic-bezier(.2,.75,.2,1),filter .55s !important; }
+html.motion-preview .story-stage, html.motion-preview .network { transition:background .8s,border-color .8s,transform 1s !important; }
 
 </style>
 </head>
@@ -156,7 +161,7 @@ html.motion-preview .stack-card.mid { animation-duration: 6s !important; }
         <article class="story-step" data-step="1"><span>02 — VALIDATION</span><h2>Then, challenge<br>the <em>assumption.</em></h2><p>Build a hypothesis, change one variable and observe what the system reveals.</p><small>THE SIGNAL BECOMES EVIDENCE</small></article>
         <article class="story-step" data-step="2"><span>03 — DISCLOSURE</span><h2>Finally, make<br>the finding <em>matter.</em></h2><p>Prove the impact. Explain the risk. Turn a technical observation into a useful security lesson.</p><small>RESEARCH WITH RESPONSIBILITY</small></article>
       </div>
-      <div class="story-stage" id="storyStage">
+      <div class="story-stage" id="storyStage" data-state="0">
         <div class="stage-grid"></div><div class="stage-orbit orbit-one"></div><div class="stage-orbit orbit-two"></div>
         <svg class="network" viewBox="0 0 600 500" aria-hidden="true"><g class="net-lines" fill="none" stroke="#b9f36a" stroke-width="1"><path d="M300 250L130 110L70 300L210 420L440 390L520 190L300 250M130 110L390 90L520 190M70 300L300 250L390 90M210 420L300 250L440 390"/></g><g class="net-nodes" fill="#b9f36a"><circle cx="300" cy="250" r="8"/><circle cx="130" cy="110" r="5"/><circle cx="70" cy="300" r="5"/><circle cx="210" cy="420" r="5"/><circle cx="440" cy="390" r="5"/><circle cx="520" cy="190" r="5"/><circle cx="390" cy="90" r="5"/></g></svg>
         <div class="stage-object obj-recon"><div class="object-top">TARGET / SURFACE MAP <b>01</b></div><div class="radar"><i></i><i></i><i></i><b></b></div><div class="object-bottom">ENDPOINTS DETECTED <strong>24</strong></div></div>
