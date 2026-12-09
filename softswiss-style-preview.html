@@ -521,6 +521,42 @@ body.motion-ready .report{animation:none!important}
  .hero-art .core,.hero-art .orbital:before{animation:none!important}
 }
 
+
+/* FIX: visible H/ signal mark (no empty neon tile) */
+.brandmark{font-size:15px!important;line-height:1!important;letter-spacing:-.13em!important;color:var(--acid)!important}
+.brandmark:before{content:none!important;display:none!important}
+.brandmark:after{width:4px;height:4px;right:5px;top:5px}
+.core strong{display:inline-block!important;background:transparent!important;box-shadow:none!important;color:var(--acid)!important;font:800 44px/1 var(--mono)!important;letter-spacing:-.13em!important;padding-right:.13em}
+.core{display:grid;place-items:center}
+.core:before{pointer-events:none}
+/* Every report gets the same image-led card structure */
+.cards{align-items:stretch}
+.report{display:flex!important;flex-direction:column!important;min-width:0}
+.report .report-art{height:158px;min-height:158px;flex:0 0 158px;width:100%;display:grid;place-items:center}
+.report .report-body{min-width:0;flex:1;padding:19px;display:flex;flex-direction:column}
+.report .report-art .artword{max-width:90%;font-size:clamp(25px,3vw,39px);line-height:1.1;letter-spacing:-.07em;overflow-wrap:anywhere;text-align:center}
+.report .report-top{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.report h3{font-size:19px;line-height:1.3;letter-spacing:-.025em;margin:16px 0 9px;overflow-wrap:anywhere}
+.report p{font-size:12px;line-height:1.7}
+.report .report-foot{gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:18px}
+.report .report-foot span{overflow-wrap:anywhere}
+.report:hover .report-art .art-orbit{transform:scale(1.08);transition:transform .45s ease}
+.report-art .art-orbit{transition:transform .45s ease}
+@media(max-width:800px){
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .report .report-art{height:125px;min-height:125px;flex-basis:125px}
+ .report .report-body{padding:14px}
+ .report h3{font-size:16px;line-height:1.35}
+ .report p{font-size:11px;line-height:1.65}
+ .report .report-foot{font-size:8px;line-height:1.5}
+}
+@media(max-width:520px){
+ .cards{grid-template-columns:1fr}
+ .report .report-art{height:142px;min-height:142px;flex-basis:142px}
+ .report .report-body{padding:17px}
+ .report h3{font-size:18px}
+}
+
 </style>
 </head>
 <body>
@@ -550,15 +586,7 @@ body.motion-ready .report{animation:none!important}
   <div class="signal-foot"><span><i></i> THE HACKLOGS HUNTING STANDARD</span><a href="https://hacklogs.com/#writeups">EXPLORE THE COMPLETE ARCHIVE ↗</a></div>
 </section>
 <section class="method reveal" id="method"><div class="shell"><div class="method-head"><div><div class="eyebrow">The HackLogs field method / 02</div><h2>A hunter’s<br>workflow.</h2></div><p>Good reports begin with disciplined recon, controlled validation, and clear evidence.</p></div><div class="steps"><article class="step" data-ghost="01"><span class="step-icon">⌕</span><small>01 / RECON</small><h3>Map the surface.</h3><p>Identify exposed assets, map endpoints, and look for unexpected behavior.</p></article><article class="step" data-ghost="02"><span class="step-icon">⌁</span><small>02 / VALIDATE</small><h3>Prove the weakness.</h3><p>Reproduce the issue safely, confirm the security boundary, and capture reliable evidence.</p></article><article class="step" data-ghost="03"><span class="step-icon">↗</span><small>03 / REPORT</small><h3>Report with clarity.</h3><p>Explain realistic impact, document clear steps, and respect program scope.</p></article></div></div></section>
-<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">The hunting archive / 026</div><h2>Hunting logs.</h2></div><p>Independent bug bounty hunting. Verified findings. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / 07</button><button data-filter="web">WEB / 04</button><button data-filter="mobile">MOBILE / 02</button><button data-filter="cloud">CLOUD / 01</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards">
-<a class="report featured" data-cat="web" href="https://hacklogs.com/the-dotless-i-that-stole-accounts-unicode-normalization-ato-explained/"><div class="report-art"><span class="art-orbit"></span><span class="artword">i ≠ ı</span></div><div class="report-body"><div class="report-top"><span>026.09 / 09 DEC</span><b>WEB SECURITY</b></div><h3>The Dotless “i” That Stole Accounts: Unicode Normalization ATO Explained</h3><p>When identity systems see two different characters as the same — or the same as different.</p><div class="report-foot"><span>IDENTITY / NORMALIZATION</span><b>OPEN REPORT ↗</b></div></div></a>
-<a class="report" data-cat="mobile" href="https://hacklogs.com/owasp-mastg-v2-the-mobile-bug-hunters-still-miss/"><div class="report-art"><span class="artword white">APK//</span></div><div class="report-body"><div class="report-top"><span>026.08 / 08 DEC</span><b>MOBILE</b></div><h3>OWASP MASTG v2: The Mobile Bug Hunters Still Miss</h3><p>Updated mobile testing methodology and practical demos.</p><div class="report-foot"><span>ANDROID / TESTING</span><b>↗</b></div></div></a>
-<a class="report" data-cat="web" href="https://hacklogs.com/client-side-path-traversal-cspt-the-bug-that-turns-your-browser-into-the-attacker/"><div class="report-art"><span class="artword red">../</span></div><div class="report-body"><div class="report-top"><span>026.07 / 07 DEC</span><b>WEB SECURITY</b></div><h3>Client-Side Path Traversal: When the Browser Becomes the Attacker</h3><p>Browser requests, trust boundaries, and path traversal.</p><div class="report-foot"><span>BROWSER / CSPT</span><b>↗</b></div></div></a>
-<a class="report" data-cat="web" href="https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/"><div class="report-art"><span class="artword">?&amp;=</span></div><div class="report-body"><div class="report-top"><span>026.05 / 05 DEC</span><b>WEB SECURITY</b></div><h3>Server-Side Parameter Pollution</h3><p>Duplicate parameters, parser differences, and authorization.</p><div class="report-foot"><span>HTTP / PARSING</span><b>↗</b></div></div></a>
-<a class="report" data-cat="mobile" href="https://hacklogs.com/how-to-find-real-bugs-in-android-apps-without-a-decompiler/"><div class="report-art"><span class="artword white">MANIFEST</span></div><div class="report-body"><div class="report-top"><span>026.04 / 04 DEC</span><b>MOBILE</b></div><h3>Android App Security Testing: Find Bugs Without a Decompiler</h3><p>APK inspection, exported components, and safe validation.</p><div class="report-foot"><span>APK / ANALYSIS</span><b>↗</b></div></div></a>
-<a class="report" data-cat="web" href="https://hacklogs.com/why-account-merging-breaks-security/"><div class="report-art"><span class="artword red">A ⇄ B</span></div><div class="report-body"><div class="report-top"><span>026.03 / 03 DEC</span><b>WEB SECURITY</b></div><h3>Account Merging Vulnerabilities: How They Can Break Security</h3><p>Identity verification, account linking, and access control.</p><div class="report-foot"><span>IDENTITY / ACCESS</span><b>↗</b></div></div></a>
-<a class="report" data-cat="cloud" href="https://hacklogs.com/how-ssrf-attacks-steal-cloud-credentials/"><div class="report-art"><span class="artword">169.254</span></div><div class="report-body"><div class="report-top"><span>026.02 / 02 DEC</span><b>CLOUD</b></div><h3>SSRF Attacks: How Cloud Metadata Can Expose Credentials</h3><p>Cloud metadata, SSRF, and egress controls.</p><div class="report-foot"><span>CLOUD / SSRF</span><b>↗</b></div></div></a>
-<div class="empty" id="empty" hidden>No matching investigations found.</div></div><div style="display:flex;justify-content:space-between;gap:15px;padding-top:22px;font:9px var(--mono);color:#89968a"><span>HACKLOGS / SELECTED FIELD REPORTS</span><a href="https://hacklogs.com/#writeups" style="color:var(--acid)">VIEW COMPLETE ARCHIVE ↗</a></div></section>
+<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">The hunting archive / 026</div><h2>Hunting logs.</h2></div><p>Independent bug bounty hunting. Verified findings. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / ...</button><button data-filter="web">WEB / ...</button><button data-filter="mobile">MOBILE / ...</button><button data-filter="cloud">CLOUD / ...</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div style="display:flex;justify-content:space-between;gap:15px;padding-top:22px;font:9px var(--mono);color:#89968a"><span>HACKLOGS / SELECTED FIELD REPORTS</span><a href="https://hacklogs.com/#writeups" style="color:var(--acid)">VIEW COMPLETE ARCHIVE ↗</a></div></section>
 </main><footer class="shell"><strong>HACK<i>LOGS</i></strong><span>RECON. VALIDATE. DISCLOSE.</span><span>H/ — THE HUNTING DESK</span></footer>
 <script>
 (()=> {
@@ -576,8 +604,153 @@ body.motion-ready .report{animation:none!important}
     }));
   }
   const filters=[...document.querySelectorAll('[data-filter]')];
-  const cards=[...document.querySelectorAll('.report')];
+  let cards=[...document.querySelectorAll('.report')];
   const search=document.querySelector('#search'),empty=document.querySelector('#empty');
+  const archiveGrid=document.querySelector('#cards');
+  const api='https://api.github.com/repos/prabhakarsharma0/hacklogs/contents/content/writeups?ref=main';
+  const esc=s=>String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const field=(raw,key)=>{const m=raw.match(new RegExp('^'+key+':\\s*(.*)
+  let filter='all';
+  function apply(){
+    let n=0;const q=search?search.value.trim().toLowerCase():'';
+    cards.forEach(c=>{
+      const ok=(filter==='all'||c.dataset.cat===filter)&&(!q||c.textContent.toLowerCase().includes(q));
+      c.hidden=!ok;c.classList.remove('motion-in');
+      if(ok)n++;
+    });
+    if(empty)empty.hidden=n!==0;
+  }
+  filters.forEach(b=>b.addEventListener('click',()=>{
+    filter=b.dataset.filter;
+    filters.forEach(x=>x.classList.toggle('active',x===b));
+    apply();
+    requestAnimationFrame(()=>cards.filter(c=>!c.hidden).forEach((c,i)=>{
+      c.style.animationDelay=(i*.075)+'s';c.classList.add('motion-in');
+    }));
+  }));
+  if(search)search.addEventListener('input',apply);
+  const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const revealTargets=[...document.querySelectorAll('.reveal,.step,.report,.case-strip')];
+  if(!reduced&&'IntersectionObserver'in window){
+    const observer=new IntersectionObserver(entries=>{
+      entries.forEach(entry=>{
+        if(!entry.isIntersecting)return;
+        const el=entry.target;
+        if(el.matches('.report,.step')){
+          const siblings=[...el.parentElement.children].filter(x=>x.matches('.report,.step')&&!x.hidden);
+          el.style.animationDelay=(Math.max(0,siblings.indexOf(el))*.085)+'s';
+        }
+        el.classList.add('motion-in');
+        observer.unobserve(el);
+      });
+    },{threshold:.12,rootMargin:'0px 0px -7% 0px'});
+    revealTargets.forEach(el=>observer.observe(el));
+  }else revealTargets.forEach(el=>el.classList.add('motion-in'));
+})();
+</script>
+
+<script>
+(()=> {
+ const repo='https://api.github.com/repos/prabhakarsharma0/hacklogs/contents/content/';
+ const parseFrontmatter=raw=>{
+   const match=raw.match(/^---\s*\n([\s\S]*?)\n---/);
+   if(!match)return {};
+   const data={};
+   match[1].split(/\r?\n/).forEach(line=>{
+     const m=line.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
+     if(m)data[m[1]]=m[2].trim().replace(/^['"]|['"]$/g,'');
+   });
+   return data;
+ };
+ const dateValue=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
+ async function latestFrom(folder,filter){
+   const res=await fetch(repo+folder+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
+   if(!res.ok)throw new Error('Archive request failed');
+   const files=(await res.json()).filter(x=>x.type==='file'&&/\.md$/i.test(x.name));
+   const docs=await Promise.all(files.map(async f=>{
+     try{const r=await fetch(f.download_url);if(!r.ok)return null;const raw=await r.text();const meta=parseFrontmatter(raw);return {meta,raw,url:f.name};}catch(_){return null;}
+   }));
+   return docs.filter(x=>x&&x.meta.title&&(!filter||filter(x.meta))).sort((a,b)=>dateValue(b.meta.date)-dateValue(a.meta.date))[0]||null;
+ }
+ const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+ const setRow=(id,item,kind)=>{
+   const row=document.getElementById(id);if(!row||!item)return;
+   const title=item.meta.title;
+   const slug=item.url.replace(/\.md$/i,'');
+   const url=kind==='cve'?'https://hacklogs.com/security-intelligence/'+slug+'/':'https://hacklogs.com/'+slug+'/';
+   const date=item.meta.date?new Date(item.meta.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'LATEST REPORT';
+   row.href=url;
+   row.querySelector('.signal-detail').innerHTML='<strong></strong><small></small>';
+   row.querySelector('.signal-detail strong').textContent=title;
+   row.querySelector('.signal-detail small').textContent=(kind==='cve'?(item.meta.cve_id||item.meta.report_type||'VULNERABILITY INTELLIGENCE'):(item.meta.category||'BUG BOUNTY FIELD REPORT'))+' / '+date;
+ };
+ Promise.all([
+   latestFrom('intelligence',m=>(m.report_type||'').toLowerCase()==='cve report'||!!m.cve_id),
+   latestFrom('writeups')
+ ]).then(([cve,bounty])=>{
+   if(cve)setRow('latest-cve',cve,'cve');
+   else {const el=document.querySelector('#latest-cve .signal-detail');if(el)el.innerHTML='<strong>No CVE report found yet.</strong><small>Explore security intelligence</small>';}
+   if(bounty)setRow('latest-bounty',bounty,'bounty');
+   else {const el=document.querySelector('#latest-bounty .signal-detail');if(el)el.innerHTML='<strong>No field report found yet.</strong><small>Explore the research archive</small>';}
+ }).catch(()=>{
+   document.querySelectorAll('.signal-detail').forEach(el=>{el.innerHTML='<strong>Explore the latest research.</strong><small>Open the complete HackLogs archive</small>';});
+ });
+})();
+</script>
+
+</body></html>,'mi'));return m?m[1].trim().replace(/^['"]|['"]$/g,''):''};
+  const artFor=(title,cat)=>{
+    const t=title.toLowerCase();
+    if(/unicode|dotless|normalization/.test(t))return ['i ≠ ı',''];
+    if(/mastg|android|apk|mobile/.test(t))return [/without a decompiler|manifest|component/.test(t)?'INTENT':'APK//','white'];
+    if(/path traversal/.test(t))return ['../','red'];
+    if(/parameter pollution|http request/.test(t))return ['?&=',''];
+    if(/ssrf|cloud metadata/.test(t))return ['169.254',''];
+    if(/account merg|identity|authentication/.test(t))return ['A ⇄ B','red'];
+    if(/jwt|token|cookie/.test(t))return ['JWT//','white'];
+    if(/password|reset/.test(t))return ['RESET','red'];
+    if(/invitation|invite|team/.test(t))return ['INVITE',''];
+    return cat==='mobile'?['APK//','white']:cat==='cloud'?['CLOUD','']:['HUNT//',''];
+  };
+  const categoryOf=s=>/mobile|android|apk/i.test(s)?'mobile':/cloud|aws|azure|gcp/i.test(s)?'cloud':/web|api|identity|authentication/i.test(s)?'web':'other';
+  const prettyDate=s=>{const d=new Date(s);return Number.isNaN(+d)?'FIELD REPORT':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();};
+  async function loadArchive(){
+    if(!archiveGrid)return;
+    try{
+      const res=await fetch(api,{headers:{Accept:'application/vnd.github+json'}});
+      if(!res.ok)throw new Error('GitHub archive unavailable');
+      const files=(await res.json()).filter(f=>f.type==='file'&&/\\.md$/i.test(f.name));
+      const docs=await Promise.all(files.map(async f=>{
+        try{
+          const r=await fetch(f.download_url);if(!r.ok)return null;
+          const raw=await r.text();const fm=(raw.match(/^---\\s*\\n([\\s\\S]*?)\\n---/)||[])[1]||'';
+          const title=field(fm,'title');if(!title)return null;
+          const category=field(fm,'category')||'Research';
+          const date=field(fm,'date');
+          const description=field(fm,'description').replace(/\\s+/g,' ').slice(0,180);
+          const slug=f.name.replace(/\\.md$/i,'');
+          const art=artFor(title,categoryOf(category));
+          return {title,category,date,description,slug,art};
+        }catch(_){return null;}
+      }));
+      const items=docs.filter(Boolean).sort((a,b)=>new Date(b.date)-new Date(a.date));
+      if(!items.length)throw new Error('No reports found');
+      archiveGrid.innerHTML=items.map((x,i)=>{
+        const cat=categoryOf(x.category),artClass=x.art[1],stamp=x.date?prettyDate(x.date):'FIELD REPORT';
+        const href='https://hacklogs.com/'+encodeURIComponent(x.slug).replace(/%2F/g,'-')+'/';
+        return '<a class="report motion-in" data-cat="'+cat+'" href="'+href+'"><div class="report-art"><span class="art-orbit"></span><span class="artword '+artClass+'">'+esc(x.art[0])+'</span></div><div class="report-body"><div class="report-top"><span>'+stamp+'</span><b>'+esc(x.category.toUpperCase())+'</b></div><h3>'+esc(x.title)+'</h3><p>'+esc(x.description||'A field report from the HackLogs hunting archive.')+'</p><div class="report-foot"><span>HACKLOGS / FIELD REPORT</span><b>OPEN REPORT ↗</b></div></div></a>';
+      }).join('')+'<div class="empty" id="empty" hidden>No matching investigations found.</div>';
+      cards=[...archiveGrid.querySelectorAll('.report')];
+      const counts={all:items.length,web:items.filter(x=>categoryOf(x.category)==='web').length,mobile:items.filter(x=>categoryOf(x.category)==='mobile').length,cloud:items.filter(x=>categoryOf(x.category)==='cloud').length};
+      filters.forEach(b=>{const k=b.dataset.filter;b.textContent=(k==='all'?'ALL':k.toUpperCase())+' / '+String(counts[k]??0).padStart(2,'0');});
+      apply();
+    }catch(err){
+      if(archiveGrid)archiveGrid.innerHTML='<div class="empty">The live archive could not load. Please open the complete archive on HackLogs.</div>';
+      cards=[];
+    }
+  }
+  loadArchive();
+
   let filter='all';
   function apply(){
     let n=0;const q=search?search.value.trim().toLowerCase():'';
