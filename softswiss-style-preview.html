@@ -750,6 +750,19 @@ body{font-size:16px;line-height:1.65}
  .archive-pagination #page-status,.archive-all{font-size:8px}
 }
 
+
+/* Topic-specific editorial artwork: each report gets its own vector scene. */
+.report-art{min-height:150px;background:radial-gradient(ellipse at 50% 50%,#1b3027 0%,#10191e 68%,#0c1317 100%);isolation:isolate}
+.report-art:before{opacity:.42;background-size:24px 24px}
+.report-art svg{position:relative;z-index:1;display:block;width:min(100%,360px);height:150px;margin:auto;overflow:visible}
+.report-art[data-art="sspp"]{background:radial-gradient(ellipse at 25% 55%,#203629,#10191e 72%)}
+.report-art[data-art="ssrf"]{background:radial-gradient(ellipse at 72% 48%,#183638,#10191e 70%)}
+.report-art[data-art="android"]{background:linear-gradient(115deg,#14251e,#10191e 65%)}
+.report-art[data-art="jwt"]{background:linear-gradient(130deg,#182c25,#10191e 52%,#2b211a)}
+.report-art[data-art="reset"],.report-art[data-art="traversal"]{background:radial-gradient(ellipse at 78% 45%,#33251d,#10191e 72%)}
+.report-art[data-art="invite"],.report-art[data-art="merge"]{background:radial-gradient(ellipse at 50% 50%,#20352c,#10191e 72%)}
+.report-art[data-art="request"]{background:linear-gradient(120deg,#10191e,#1b302b)}
+@media(max-width:600px){.report-art{min-height:132px}.report-art svg{height:132px}}
 </style>
 </head>
 <body>
@@ -813,16 +826,36 @@ body{font-size:16px;line-height:1.65}
   const category=s=>/mobile|android|apk/i.test(s)?'mobile':/cloud|aws|azure|gcp/i.test(s)?'cloud':/web|api|identity|authentication/i.test(s)?'web':'other';
   const artFor=(title,cat)=>{
     const t=title.toLowerCase();
-    if(/unicode|dotless|normalization/.test(t))return ['i ≠ ı',''];
-    if(/mastg|android|apk|mobile/.test(t))return [/without a decompiler|manifest|component/.test(t)?'INTENT':'APK//','white'];
-    if(/path traversal/.test(t))return ['../','red'];
-    if(/parameter pollution|http request/.test(t))return ['?&=',''];
-    if(/ssrf|cloud metadata/.test(t))return ['169.254',''];
-    if(/account merg|identity|authentication/.test(t))return ['A ⇄ B','red'];
-    if(/jwt|token|cookie/.test(t))return ['JWT//','white'];
-    if(/password|reset/.test(t))return ['RESET','red'];
-    if(/invitation|invite|team/.test(t))return ['INVITE',''];
-    return cat==='mobile'?['APK//','white']:cat==='cloud'?['CLOUD','']:['HUNT//',''];
+    if(/unicode|dotless|normalization/.test(t))return {key:'unicode',label:'IDENTITY COLLISION'};
+    if(/parameter pollution|sspp/.test(t))return {key:'sspp',label:'DUPLICATE PARAMETERS'};
+    if(/ssrf|cloud metadata/.test(t))return {key:'ssrf',label:'METADATA ROUTE'};
+    if(/mastg|android|apk|mobile/.test(t))return {key:'android',label:'ANDROID SURFACE'};
+    if(/jwt|token|cookie/.test(t))return {key:'jwt',label:'TOKEN VALIDATION'};
+    if(/password|reset|forgot/.test(t))return {key:'reset',label:'RECOVERY FLOW'};
+    if(/invitation|invite|team/.test(t))return {key:'invite',label:'TRUST BOUNDARY'};
+    if(/path traversal|directory traversal/.test(t))return {key:'traversal',label:'PATH RESOLUTION'};
+    if(/http|request|headers/.test(t))return {key:'request',label:'REQUEST ANALYSIS'};
+    if(/account merg|identity|authentication/.test(t))return {key:'merge',label:'IDENTITY LINKING'};
+    if(/cve-|vulnerability|remote code|upload/.test(t))return {key:'cve',label:'VULNERABILITY TRACE'};
+    return cat==='mobile'?{key:'android',label:'ANDROID SURFACE'}:cat==='cloud'?{key:'ssrf',label:'CLOUD EXPOSURE'}:{key:'research',label:'FIELD INVESTIGATION'};
+  };
+  const artMarkup=item=>{
+    const art={
+      unicode:`<svg viewBox="0 0 320 150" role="img" aria-label="Unicode identity mismatch illustration"><path d="M30 24H290M30 126H290" stroke="#34443B"/><text x="48" y="96" fill="#C8FF62" font-size="76" font-family="Georgia">i</text><text x="112" y="96" fill="#EDF5F5" font-size="76" font-family="Georgia">ı</text><path d="M45 108V116H140V108M78 35V48M142 35V48" stroke="#FF9B54" stroke-width="2"/><circle cx="74" cy="29" r="5" fill="#C8FF62"/><circle cx="139" cy="29" r="5" fill="#FF9B54"/><path d="M184 45H270M184 75H246M184 105H260" stroke="#61736A" stroke-width="3"/><path d="M255 39L270 45L255 51M231 69L246 75L231 81M245 99L260 105L245 111" fill="none" stroke="#C8FF62" stroke-width="2"/></svg>`,
+      sspp:`<svg viewBox="0 0 320 150" role="img" aria-label="Duplicate parameter request illustration"><rect x="26" y="27" width="166" height="36" rx="5" fill="#17251E" stroke="#6C8A50"/><rect x="26" y="78" width="166" height="36" rx="5" fill="#251D19" stroke="#A9683D"/><text x="40" y="50" fill="#C8FF62" font-size="13" font-family="monospace">id=1&amp;id=2</text><text x="40" y="101" fill="#FF9B54" font-size="13" font-family="monospace">role=user&amp;...</text><path d="M202 45H238V75H260M202 96H238V75" fill="none" stroke="#C8FF62" stroke-width="2"/><path d="M252 67L262 75L252 83" fill="none" stroke="#C8FF62" stroke-width="2"/><rect x="264" y="55" width="34" height="40" rx="4" fill="#17251E" stroke="#C8FF62"/><path d="M272 67H290M272 76H290M272 85H284" stroke="#EDF5F5" stroke-width="2"/></svg>`,
+      ssrf:`<svg viewBox="0 0 320 150" role="img" aria-label="Cloud metadata route illustration"><path d="M50 83C50 67 63 55 79 55C85 35 105 25 124 32C139 37 147 50 148 64C166 62 180 75 180 91C180 106 168 117 152 117H81C63 117 50 103 50 83Z" fill="#172A2C" stroke="#8FE3C0" stroke-width="2"/><path d="M148 76H214L246 47M214 76L246 105" fill="none" stroke="#C8FF62" stroke-width="2"/><circle cx="248" cy="45" r="8" fill="#FF9B54"/><circle cx="248" cy="107" r="8" fill="#C8FF62"/><rect x="216" y="61" width="91" height="29" rx="4" fill="#10191E" stroke="#C8FF62"/><text x="224" y="80" fill="#EDF5F5" font-size="11" font-family="monospace">169.254</text></svg>`,
+      android:`<svg viewBox="0 0 320 150" role="img" aria-label="Android application package illustration"><path d="M48 27H140L166 53V123H48Z" fill="#17251E" stroke="#8FE3C0" stroke-width="2"/><path d="M140 27V53H166" fill="none" stroke="#8FE3C0" stroke-width="2"/><text x="63" y="73" fill="#C8FF62" font-size="17" font-family="monospace">APK</text><path d="M63 87H145M63 99H131M63 111H118" stroke="#60796A" stroke-width="3"/><rect x="202" y="34" width="68" height="88" rx="9" fill="#10191E" stroke="#C8FF62" stroke-width="2"/><rect x="210" y="44" width="52" height="65" rx="3" fill="#1A2C26"/><circle cx="236" cy="115" r="3" fill="#C8FF62"/><path d="M180 77H198M191 70L199 77L191 84" fill="none" stroke="#FF9B54" stroke-width="2"/></svg>`,
+      jwt:`<svg viewBox="0 0 320 150" role="img" aria-label="JWT token structure illustration"><rect x="27" y="50" width="77" height="46" rx="6" fill="#23372B" stroke="#C8FF62"/><rect x="121" y="50" width="77" height="46" rx="6" fill="#1C2C32" stroke="#8FE3C0"/><rect x="215" y="50" width="77" height="46" rx="6" fill="#33251D" stroke="#FF9B54"/><text x="45" y="78" fill="#C8FF62" font-size="13" font-family="monospace">HEAD</text><text x="137" y="78" fill="#8FE3C0" font-size="13" font-family="monospace">PAYLOAD</text><text x="231" y="78" fill="#FF9B54" font-size="13" font-family="monospace">SIGN</text><path d="M105 73H119M199 73H213" stroke="#EDF5F5" stroke-width="2"/><path d="M112 67L119 73L112 79M206 67L213 73L206 79" fill="none" stroke="#EDF5F5" stroke-width="2"/><path d="M65 35V25H255V35" fill="none" stroke="#566A5D" stroke-dasharray="3 4"/></svg>`,
+      reset:`<svg viewBox="0 0 320 150" role="img" aria-label="Password reset flow illustration"><rect x="35" y="39" width="84" height="70" rx="7" fill="#17251E" stroke="#8FE3C0"/><rect x="58" y="65" width="38" height="29" rx="5" fill="none" stroke="#C8FF62" stroke-width="3"/><path d="M65 65V56A12 12 0 0 1 89 56V65" fill="none" stroke="#C8FF62" stroke-width="3"/><path d="M120 74H188M179 65L189 74L179 83" fill="none" stroke="#FF9B54" stroke-width="2"/><rect x="196" y="48" width="89" height="52" rx="6" fill="#251D19" stroke="#FF9B54"/><path d="M211 64H270M211 78H257" stroke="#EDF5F5" stroke-width="3"/><path d="M57 25C95 5 145 9 169 29" fill="none" stroke="#C8FF62" stroke-width="2" stroke-dasharray="4 5"/></svg>`,
+      invite:`<svg viewBox="0 0 320 150" role="img" aria-label="Team invitation trust boundary illustration"><circle cx="73" cy="75" r="26" fill="#1A2B25" stroke="#8FE3C0" stroke-width="2"/><circle cx="247" cy="75" r="26" fill="#2A211A" stroke="#FF9B54" stroke-width="2"/><circle cx="73" cy="66" r="7" fill="#C8FF62"/><path d="M58 91C60 77 86 77 88 91" fill="none" stroke="#C8FF62" stroke-width="3"/><circle cx="247" cy="66" r="7" fill="#FF9B54"/><path d="M232 91C234 77 260 77 262 91" fill="none" stroke="#FF9B54" stroke-width="3"/><path d="M105 75H215" stroke="#C8FF62" stroke-width="2" stroke-dasharray="5 5"/><rect x="137" y="54" width="46" height="42" rx="5" fill="#10191E" stroke="#C8FF62"/><path d="M143 62L160 75L177 62" fill="none" stroke="#EDF5F5" stroke-width="2"/></svg>`,
+      traversal:`<svg viewBox="0 0 320 150" role="img" aria-label="Directory traversal illustration"><path d="M35 42H105L118 56H162V112H35Z" fill="#17251E" stroke="#8FE3C0" stroke-width="2"/><path d="M56 62H142M56 77H130M56 92H116" stroke="#6B806F" stroke-width="3"/><path d="M165 77H210L232 54H279" fill="none" stroke="#FF9B54" stroke-width="3"/><path d="M267 44L280 54L267 64" fill="none" stroke="#FF9B54" stroke-width="3"/><rect x="233" y="28" width="60" height="51" rx="5" fill="#2B201A" stroke="#FF9B54"/><text x="242" y="60" fill="#FF9B54" font-size="23" font-family="monospace">../</text><path d="M186 94H275" stroke="#C8FF62" stroke-width="2" stroke-dasharray="3 5"/></svg>`,
+      request:`<svg viewBox="0 0 320 150" role="img" aria-label="HTTP request analysis illustration"><rect x="34" y="24" width="188" height="104" rx="6" fill="#111D20" stroke="#8FE3C0"/><path d="M34 48H222" stroke="#405B51"/><circle cx="48" cy="36" r="3" fill="#FF9B54"/><circle cx="60" cy="36" r="3" fill="#C8FF62"/><text x="49" y="69" fill="#C8FF62" font-size="12" font-family="monospace">GET /api/user</text><text x="49" y="88" fill="#EDF5F5" font-size="10" font-family="monospace">Host: target.local</text><text x="49" y="106" fill="#8FE3C0" font-size="10" font-family="monospace">X-Forwarded-For:</text><circle cx="250" cy="82" r="26" fill="#17251E" stroke="#FF9B54" stroke-width="3"/><path d="M269 101L291 123" stroke="#FF9B54" stroke-width="6" stroke-linecap="round"/></svg>`,
+      merge:`<svg viewBox="0 0 320 150" role="img" aria-label="Account merge identity illustration"><circle cx="69" cy="55" r="19" fill="#1C3028" stroke="#8FE3C0" stroke-width="2"/><circle cx="69" cy="48" r="6" fill="#8FE3C0"/><path d="M54 75C56 61 82 61 84 75" fill="none" stroke="#8FE3C0" stroke-width="3"/><circle cx="69" cy="112" r="19" fill="#33251D" stroke="#FF9B54" stroke-width="2"/><circle cx="69" cy="105" r="6" fill="#FF9B54"/><path d="M54 132C56 118 82 118 84 132" fill="none" stroke="#FF9B54" stroke-width="3"/><path d="M94 55H153L190 75M94 112H153L190 75" fill="none" stroke="#C8FF62" stroke-width="2"/><path d="M180 65L192 75L180 85" fill="none" stroke="#C8FF62" stroke-width="2"/><circle cx="239" cy="75" r="28" fill="#17251E" stroke="#C8FF62" stroke-width="2"/><path d="M224 77L235 88L255 63" fill="none" stroke="#C8FF62" stroke-width="3"/></svg>`,
+      cve:`<svg viewBox="0 0 320 150" role="img" aria-label="Vulnerability investigation illustration"><circle cx="160" cy="75" r="49" fill="#17251E" stroke="#C8FF62" stroke-width="2"/><circle cx="160" cy="75" r="31" fill="none" stroke="#8FE3C0" stroke-dasharray="4 5"/><path d="M160 13V43M160 107V137M98 75H128M192 75H222" stroke="#FF9B54" stroke-width="2"/><path d="M146 75L156 85L177 61" fill="none" stroke="#C8FF62" stroke-width="4"/><path d="M28 35H75M28 45H62M245 105H292M260 115H292" stroke="#60796A" stroke-width="3"/></svg>`,
+      research:`<svg viewBox="0 0 320 150" role="img" aria-label="Security research field investigation illustration"><path d="M40 32H280V118H40Z" fill="#111D20" stroke="#50685B"/><path d="M56 51H151M56 66H190M56 81H132M56 96H173" stroke="#8FE3C0" stroke-width="3"/><circle cx="234" cy="75" r="27" fill="#1D2C21" stroke="#C8FF62" stroke-width="2"/><path d="M234 56V94M215 75H253M220 61L248 89M248 61L220 89" stroke="#FF9B54" stroke-width="2"/></svg>`
+    };
+    const key=item.art&&item.art.key||'research';
+    return (art[key]||art.research);
   };
   const formatDate=s=>{
     const d=new Date(s);
@@ -837,7 +870,7 @@ body{font-size:16px;line-height:1.65}
     grid.innerHTML=pageItems.map(item=>{
       const href='https://hacklogs.com/'+encodeURIComponent(item.slug)+'/';
       return '<a class="report motion-in" data-cat="'+item.cat+'" href="'+href+'">'+
-        '<div class="report-art"><span class="art-orbit"></span><span class="artword '+item.art[1]+'">'+escapeHTML(item.art[0])+'</span></div>'+
+        '<div class="report-art" data-art="'+item.art.key+'">'+artMarkup(item)+'</div>'+
         '<div class="report-body"><div class="report-top"><span>'+formatDate(item.date)+'</span><b>'+escapeHTML(item.catLabel.toUpperCase())+'</b></div>'+
         '<h3>'+escapeHTML(item.title)+'</h3><p>'+escapeHTML(item.description||'A field report from the HackLogs hunting archive.')+'</p>'+
         '<div class="report-foot"><span>HACKLOGS / FIELD REPORT</span><b>OPEN REPORT ↗</b></div></div></a>';
