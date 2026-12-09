@@ -195,6 +195,7 @@
     }
 
     .category { color: var(--cyan); }
+    .research-status { display:inline-flex; align-items:center; padding:5px 8px; border:1px solid rgba(200,255,98,.28); border-radius:4px; color:#C8FF62; background:rgba(200,255,98,.06); font:9px var(--mono); letter-spacing:.08em; text-transform:uppercase; }
     .meta-dot { color: #555d73; }
 
     .share-button {
@@ -1603,6 +1604,7 @@ html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!impo
         <span id="date"></span>
         <span class="meta-dot">·</span>
         <span id="difficulty"></span>
+        <span class="research-status" id="research-status">Research Note</span>
         <span class="meta-dot">·</span>
         <span id="reading-time">Calculating reading time...</span>
 
@@ -1697,6 +1699,7 @@ html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!impo
   const categoryEl = document.getElementById('category');
   const dateEl = document.getElementById('date');
   const difficultyEl = document.getElementById('difficulty');
+  const researchStatusEl = document.getElementById('research-status');
   const bodyEl = document.getElementById('body');
 
   document.getElementById('year').textContent =
@@ -2217,6 +2220,7 @@ html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!impo
       categoryEl.textContent = meta.category || 'General';
       dateEl.textContent = meta.date || 'Research notes';
       difficultyEl.textContent = meta.difficulty || '';
+      if (researchStatusEl) researchStatusEl.textContent = window.HACKLOGS_CONTENT_TYPE === 'CVE' ? (meta.analysis_status || 'CVE Analysis') : (meta.research_status || 'Research Note');
 
       bodyEl.innerHTML = renderMarkdown(markdown);
 
