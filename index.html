@@ -846,7 +846,7 @@ header.shell .nav a{font-size:13px!important}
   height:auto!important;
   max-height:250px!important;
   padding:0!important;
-  overflow:hidden!important;
+  overflow:visible!important;
 }
 .archive-ad-content iframe{
   display:block!important;
@@ -862,8 +862,8 @@ header.shell .nav a{font-size:13px!important}
 </style>
 
 </head>
-<body>
-<header class="shell"><a class="brand" href="#"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="#">Home</a><a href="#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / INDEPENDENT</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
+<body id="top">
+<header class="shell"><a class="brand" href="#"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="#">Home</a><a href="#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / INDEPENDENT</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main>
 <section class="shell hero"><div class="hero-copy"><div class="kicker">Independent bug bounty field desk · Est. 2024</div><h1>Find the flaw.<br><span>Prove impact.</span></h1><p>Bug bounty field notes, practical vulnerability research, and evidence-led investigations — from first signal to responsible disclosure.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RECON / VALIDATE / REPORT</span></div><a class="scroll" href="#featured"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated HackLogs research motif"><div class="crosshair"></div><div class="crosshair v"></div><div class="orbital"><i class="orbit"></i></div><div class="core"><strong>H/</strong></div><span class="orbit-label one">RESEARCH / IN FOCUS</span><span class="orbit-label two">FIELD LOG / 001</span><span class="orbit-label three">INDEPENDENT RESEARCH</span><div class="art-index">HACKLOGS / <b>FIELD SYSTEM 01</b><br>OBSERVE THE UNUSUAL</div><div class="art-bottom"><span>INDEPENDENT RESEARCH</span><span>EST. MMXXIV</span></div></div></section>
 <div class="ticker"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span><span><b>H/</b> FIELD NOTES</span></div>
@@ -879,7 +879,7 @@ header.shell .nav a{font-size:13px!important}
       <span class="signal-detail"><strong>Loading latest bug bounty investigation…</strong><small>Fetching the latest published field report</small></span>
       <span class="signal-arrow">↗</span>
     </a>
-    <a class="signal-row" id="latest-cve" href="security-intelligence.html">
+    <a class="signal-row" id="latest-cve" href="/security-intelligence.html">
       <span class="signal-index">02</span>
       <span class="signal-kind"><b>LATEST CVE INTELLIGENCE</b><small>VULNERABILITY TRACKING</small></span>
       <span class="signal-detail"><strong>Loading latest CVE investigation…</strong><small>Fetching the latest published CVE report</small></span>
@@ -891,14 +891,14 @@ header.shell .nav a{font-size:13px!important}
 <section class="shell intel-panel reveal" id="intelligence">
   <div class="intel-index"><span>02</span><i>INTELLIGENCE DESK</i><b></b></div>
   <div class="intel-copy"><span class="eyebrow">BEYOND THE HUNT / SECURITY INTELLIGENCE</span><h2>Track the flaw.<br><em>Understand the impact.</em></h2><p>CVE research, vulnerability advisories and affected-product analysis — connected to the security issues that matter.</p></div>
-  <a class="intel-action" href="security-intelligence.html"><span>EXPLORE SECURITY INTELLIGENCE</span><b>↗</b></a>
+  <a class="intel-action" href="/security-intelligence.html"><span>EXPLORE SECURITY INTELLIGENCE</span><b>↗</b></a>
 </section>
 <section class="method reveal" id="method"><div class="shell"><div class="method-head"><div><div class="eyebrow">The HackLogs field method / 02</div><h2>A hunter’s<br>workflow.</h2></div><p>Good reports begin with disciplined recon, controlled validation, and clear evidence.</p></div><div class="steps"><article class="step" data-ghost="01"><span class="step-icon">⌕</span><small>01 / RECON</small><h3>Map the surface.</h3><p>Identify exposed assets, map endpoints, and look for unexpected behavior.</p></article><article class="step" data-ghost="02"><span class="step-icon">⌁</span><small>02 / VALIDATE</small><h3>Prove the weakness.</h3><p>Reproduce the issue safely, confirm the security boundary, and capture reliable evidence.</p></article><article class="step" data-ghost="03"><span class="step-icon">↗</span><small>03 / REPORT</small><h3>Report with clarity.</h3><p>Explain realistic impact, document clear steps, and respect program scope.</p></article></div></div></section>
 <section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">LATEST FIELD REPORTS / 06</div><h2>Hunting logs.</h2></div><p>Independent bug bounty research. Evidence-led writeups. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / ...</button><button data-filter="web">WEB / ...</button><button data-filter="mobile">MOBILE / ...</button><button data-filter="cloud">CLOUD / ...</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="#research">FULL ARCHIVE ↗</a></div><div class="archive-ad" id="archive-ad" aria-label="Advertisement"><span>ADVERTISEMENT</span><div class="archive-ad-content" id="archive-ad-content"></div></div></section>
 </main><footer class="site-footer"><div class="shell footer-inner">
   <div class="footer-main"><a class="footer-logo" href="#">HACK<span>LOGS</span><i>/</i></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
-  <div class="footer-column"><b>EXPLORE</b><a href="#">Home</a><a href="#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence</a><a href="about.html">About HackLogs</a><a href="contact.html">Contact</a></div>
-  <div class="footer-column"><b>POLICIES &amp; UPDATES</b><a href="editorial-policy.html">Editorial Policy</a><a href="disclaimer.html">Disclaimer</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+  <div class="footer-column"><b>EXPLORE</b><a href="#">Home</a><a href="#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence</a><a href="/about.html">About HackLogs</a><a href="/contact.html">Contact</a></div>
+  <div class="footer-column"><b>POLICIES &amp; UPDATES</b><a href="/editorial-policy.html">Editorial Policy</a><a href="/disclaimer.html">Disclaimer</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <div class="footer-bottom"><span>© 2026 HACKLOGS · PRABHAKAR SHARMA</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
 </div></footer>
 <script>
@@ -1003,38 +1003,20 @@ function makeUniqueCover(title,slug,category){
   }
   async function loadArchive(){
     try{
-      const response=await fetch('https://api.github.com/repos/prabhakarsharma0/hacklogs/contents/content/writeups?ref=main',{headers:{Accept:'application/vnd.github+json'}});
-      if(!response.ok)throw new Error('Archive request failed');
-      const files=(await response.json()).filter(f=>f.type==='file'&&/\.md$/i.test(f.name));
-      const docs=await Promise.all(files.map(async file=>{
-        try{
-          const res=await fetch(file.download_url);
-          if(!res.ok)return null;
-          const raw=await res.text();
-          const fm=(raw.match(/^---\s*\n([\s\S]*?)\n---/)||[])[1]||'';
-          const title=getField(fm,'title');
-          if(!title)return null;
-          const catLabel=getField(fm,'category')||'Research';
-          const date=getField(fm,'date');
-          const description=getField(fm,'description').replace(/\s+/g,' ').slice(0,180);
-          const researchStatus=getField(fm,'research_status')||'Research Note';
-          const slug=file.name.replace(/\.md$/i,'');
-          return {title,catLabel,date,description,slug,researchStatus,cat:category(catLabel),art:artFor(title,category(catLabel))};
-        }catch(_){return null;}
-      }));
-      const items=docs.filter(Boolean).sort((x,y)=>new Date(y.date)-new Date(x.date));
-      if(!items.length)throw new Error('No writeups found');
-      allItems=items;
-      const counts={all:items.length,web:items.filter(x=>x.cat==='web').length,mobile:items.filter(x=>x.cat==='mobile').length,cloud:items.filter(x=>x.cat==='cloud').length};
-      filters.forEach(button=>{
-        const key=button.dataset.filter;
-        button.textContent=(key==='all'?'ALL':key.toUpperCase())+' / '+String(counts[key]||0).padStart(2,'0');
-      });
-      page=0;
-      apply();
-    }catch(error){
-      grid.innerHTML='<div class="empty">Live archive could not load. Use the complete archive link below.</div>';
-    }
+      const response=await fetch('/archive.json',{cache:'no-store'});
+      if(!response.ok)throw new Error('Archive manifest unavailable');
+      const docs=await response.json();
+      if(!Array.isArray(docs)||!docs.length)throw new Error('No published reports');
+      allItems=docs.map(item=>{
+        const catLabel=item.category||'Research';
+        const cat=category(catLabel);
+        return {title:item.title,catLabel,date:item.date||'',description:String(item.description||'').replace(/\s+/g,' ').slice(0,180),slug:item.slug,researchStatus:item.research_status||'Research Note',cat,art:artFor(item.title,cat)};
+      }).filter(item=>item.title&&item.slug);
+      if(!allItems.length)throw new Error('No valid reports');
+      const counts={all:allItems.length,web:allItems.filter(x=>x.cat==='web').length,mobile:allItems.filter(x=>x.cat==='mobile').length,cloud:allItems.filter(x=>x.cat==='cloud').length};
+      filters.forEach(button=>{const key=button.dataset.filter;button.textContent=(key==='all'?'ALL':key.toUpperCase())+' / '+String(counts[key]||0).padStart(2,'0');});
+      page=0;apply();
+    }catch(error){grid.innerHTML='<div class="empty">The archive is temporarily unavailable. Please try again shortly.</div>';}
   }
   filters.forEach(button=>button.addEventListener('click',()=>{
     filter=button.dataset.filter; page=0;
@@ -1067,52 +1049,27 @@ function makeUniqueCover(title,slug,category){
 })();
 </script>
 
-<script>
-(()=> {
- const repo='https://api.github.com/repos/prabhakarsharma0/hacklogs/contents/content/';
- const parseFrontmatter=raw=>{
-   const match=raw.match(/^---\s*\n([\s\S]*?)\n---/);
-   if(!match)return {};
-   const data={};
-   match[1].split(/\r?\n/).forEach(line=>{
-     const m=line.match(/^([a-zA-Z0-9_]+):\s*(.*)$/);
-     if(m)data[m[1]]=m[2].trim().replace(/^['"]|['"]$/g,'');
-   });
-   return data;
- };
- const dateValue=v=>{const n=Date.parse(v||'');return Number.isFinite(n)?n:0};
- async function latestFrom(folder,filter){
-   const res=await fetch(repo+folder+'?ref=main',{headers:{Accept:'application/vnd.github+json'}});
-   if(!res.ok)throw new Error('Archive request failed');
-   const files=(await res.json()).filter(x=>x.type==='file'&&/\.md$/i.test(x.name));
-   const docs=await Promise.all(files.map(async f=>{
-     try{const r=await fetch(f.download_url);if(!r.ok)return null;const raw=await r.text();const meta=parseFrontmatter(raw);return {meta,raw,url:f.name};}catch(_){return null;}
-   }));
-   return docs.filter(x=>x&&x.meta.title&&(!filter||filter(x.meta))).sort((a,b)=>dateValue(b.meta.date)-dateValue(a.meta.date))[0]||null;
- }
- const slugify=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+<script id="hacklogs-featured-from-manifests">
+(async()=>{
  const setRow=(id,item,kind)=>{
    const row=document.getElementById(id);if(!row||!item)return;
-   const title=item.meta.title;
-   const slug=item.url.replace(/\.md$/i,'');
-   const url=kind==='cve'?'https://hacklogs.com/security-intelligence/'+slug+'/':'https://hacklogs.com/'+slug+'/';
-   const date=item.meta.date?new Date(item.meta.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'LATEST REPORT';
-   row.href=url;
-   row.querySelector('.signal-detail').innerHTML='<strong></strong><small></small>';
-   row.querySelector('.signal-detail strong').textContent=title;
-   row.querySelector('.signal-detail small').textContent=(kind==='cve'?(item.meta.cve_id||item.meta.report_type||'CVE ANALYSIS'):(item.meta.research_status||'RESEARCH NOTE'))+' / '+date;
+   const detail=row.querySelector('.signal-detail');if(!detail)return;
+   const slug=item.slug||(item.file||'').replace(/\.md$/i,'');
+   const url=kind==='cve'?(item.url||('/security-intelligence/'+slug+'/')):(item.url||('/'+slug+'/'));
+   const date=item.date?new Date(item.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'LATEST REPORT';
+   row.href=url;detail.innerHTML='<strong></strong><small></small>';
+   detail.querySelector('strong').textContent=item.title||'Latest research';
+   detail.querySelector('small').textContent=(kind==='cve'?(item.id||'SECURITY ANALYSIS'):(item.research_status||'RESEARCH NOTE'))+' / '+date;
  };
- Promise.all([
-   latestFrom('intelligence',m=>(m.report_type||'').toLowerCase()==='cve report'||!!m.cve_id),
-   latestFrom('writeups')
- ]).then(([cve,bounty])=>{
+ try{
+   const [a,b]=await Promise.all([fetch('/archive.json'),fetch('/intelligence.json')]);
+   if(!a.ok||!b.ok)throw Error('Content manifest unavailable');
+   const [archive,intel]=await Promise.all([a.json(),b.json()]);
+   const cve=(Array.isArray(intel)?intel:[]).find(x=>/^CVE/i.test(x.id||''));
+   const bounty=(Array.isArray(archive)?archive:[]).sort((x,y)=>Date.parse(y.date||0)-Date.parse(x.date||0))[0];
    if(cve)setRow('latest-cve',cve,'cve');
-   else {const el=document.querySelector('#latest-cve .signal-detail');if(el)el.innerHTML='<strong>No CVE report found yet.</strong><small>Explore security intelligence</small>';}
    if(bounty)setRow('latest-bounty',bounty,'bounty');
-   else {const el=document.querySelector('#latest-bounty .signal-detail');if(el)el.innerHTML='<strong>No field report found yet.</strong><small>Explore the research archive</small>';}
- }).catch(()=>{
-   document.querySelectorAll('.signal-detail').forEach(el=>{el.innerHTML='<strong>Explore the latest research.</strong><small>Open the complete HackLogs archive</small>';});
- });
+ }catch(_){document.querySelectorAll('.signal-detail').forEach(el=>{el.innerHTML='<strong>Explore the latest research.</strong><small>Open the complete HackLogs archive</small>';});}
 })();
 </script>
 
@@ -1125,11 +1082,14 @@ function makeUniqueCover(title,slug,category){
   const show=()=>{if(slot.querySelector('iframe,ins')){section.classList.add('visible');return true;}return false;};
   const observer=new MutationObserver(()=>{if(show())observer.disconnect();});
   observer.observe(slot,{childList:true,subtree:true});
+  const mobile=window.matchMedia('(max-width:760px)').matches;
+  const key=mobile?'079de4a3033a22360eed61baedb9ff3c':'31d3cca5fe260d26f77c77d14196fd90';
+  const width=mobile?320:300,height=mobile?50:250;
   const load=()=>{
     const options=document.createElement('script');
-    options.textContent='atOptions={"key":"31d3cca5fe260d26f77c77d14196fd90","format":"iframe","height":250,"width":300,"params":{}};';
+    options.textContent='atOptions={"key":"'+key+'","format":"iframe","height":'+height+',"width":'+width+',"params":{}};';
     const loader=document.createElement('script');
-    loader.src='https://bauval.org/22/31d3cca5fe260d26f77c77d14196fd90';
+    loader.src='https://bauval.org/22/'+key;
     loader.setAttribute('data-cfasync','false');
     slot.append(options,loader);
   };
