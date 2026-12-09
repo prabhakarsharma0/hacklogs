@@ -1143,7 +1143,7 @@ img,svg,video,iframe{max-width:100%}
     const m=fm.match(re);
     return m?m[1].trim().replace(/^['"]|['"]$/g,''):'';
   };
-  const category=(label,contentType,title)=>{const value=String(label||'').toLowerCase(),kind=String(contentType||'').toLowerCase(),name=String(title||'').toLowerCase();if(kind==='intelligence'||/intelligence|\bintel\b|cve|vulnerability|security advisory/.test(value)||/\bcve-\d{4}-\d+\b/.test(name))return 'intel';if(/mobile|android|apk/.test(value+' '+name))return 'mobile';if(/cloud|aws|azure|gcp/.test(value+' '+name))return 'cloud';if(/web|api|identity|authentication/.test(value+' '+name))return 'web';return 'other';};
+  const category=s=>{const value=String(s||'').toLowerCase();if(/security intelligence|\bintel\b/.test(value))return 'intel';if(/mobile|android|apk/.test(value))return 'mobile';if(/cloud|aws|azure|gcp/.test(value))return 'cloud';if(/web|api|identity|authentication/.test(value))return 'web';return 'other';};
   const artFor=(title,cat)=>{
     const t=String(title||'').toLowerCase(),c=String(cat||'').toLowerCase();
     if(/parameter pollution|sspp|duplicate parameter/.test(t))return {key:'sspp',label:'DUPLICATE PARAMETERS'};
@@ -1611,7 +1611,7 @@ function makeUniqueCover(title,slug,category){
       if(!Array.isArray(docs)||!docs.length)throw new Error('No published reports');
       allItems=docs.map(item=>{
         const catLabel=item.category||'Research';
-        const cat=category(catLabel,item.content_type,item.title);
+        const cat=category(catLabel);
         return {title:item.title,catLabel,date:item.date||'',description:String(item.description||'').replace(/\s+/g,' ').slice(0,180),slug:item.slug,researchStatus:item.research_status||'Research Note',cat,contentType:item.content_type||'writeup',cveId:item.cve_id||'',severity:item.severity||'',art:artFor(item.title,cat)};
       }).filter(item=>item.title&&item.slug);
       if(!allItems.length)throw new Error('No valid reports');
