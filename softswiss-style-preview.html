@@ -928,7 +928,7 @@ function makeUniqueCover(title,slug){
     page=Math.min(page,pageCount-1);
     const pageItems=matched.slice(page*pageSize,(page+1)*pageSize);
     grid.innerHTML=pageItems.map(item=>{
-      const href='https://hacklogs.com/'+encodeURIComponent(item.slug)+'/';
+      const href=location.hostname.endsWith('raw.githack.com')?'post.html?slug='+encodeURIComponent(item.slug):'https://hacklogs.com/'+encodeURIComponent(item.slug)+'/';
       return '<a class="report motion-in" data-cat="'+item.cat+'" href="'+href+'">'+
         '<div class="report-art" data-art="'+item.art.key+'">'+artMarkup(item)+'</div>'+
         '<div class="report-body"><div class="report-top"><span>'+formatDate(item.date)+'</span><b>'+escapeHTML(item.catLabel.toUpperCase())+'</b></div>'+
