@@ -1625,6 +1625,43 @@ main{margin:34px auto!important}
 (()=>{const button=document.getElementById('article-menu'),nav=document.getElementById('article-nav');if(!button||!nav)return;button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'CLOSE −':'MENU +';});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.textContent='MENU +';}});})();
 </script>
 
+<style id="hacklogs-article-theme-lock">
+:root{color-scheme:dark!important;--bg:#0B1014!important;--panel:#121B21!important;--panel-2:#19262E!important;--panel2:#19262E!important;--ink:#EDF5F5!important;--muted:#A2B3BA!important;--quiet:#81949B!important;--line:#293A43!important;--violet:#C8FF62!important;--cyan:#8FE3C0!important;--acid:#C8FF62!important;--mint:#8FE3C0!important;--red:#FF9B54!important;--sans:Inter,Arial,Helvetica,sans-serif!important;--mono:ui-monospace,SFMono-Regular,Consolas,monospace!important}
+html,body{background:#0B1014!important;background-image:none!important;color:#EDF5F5!important;font-family:Inter,Arial,Helvetica,sans-serif!important}
+body:before,body:after{background:none!important}
+a{color:#8FE3C0!important}
+a:hover{color:#C8FF62!important}
+main{background:transparent!important}
+.article-header{border-color:#293A43!important}
+.article-header h1,.article h1,.article h2,.article h3,.article h4,.toc h2,.toc h3{color:#EDF5F5!important}
+.article,.article p,.article li,.description,.toc,.toc a,.sidebar,.footer{color:#C2D0D3!important}
+.eyebrow,.category,.research-status,.meta-label,.toc-title{color:#8FE3C0!important}
+.article blockquote{border-left-color:#C8FF62!important;background:#121B21!important;color:#C2D0D3!important}
+.article pre,.article code,.article :not(pre)>code{background:#121B21!important;border-color:#293A43!important;color:#C8FF62!important}
+.article pre code{background:transparent!important;color:#EDF5F5!important}
+.article table{border-color:#293A43!important;background:#121B21!important}
+.article th{background:#19262E!important;color:#EDF5F5!important}
+.article td{border-color:#293A43!important;color:#C2D0D3!important}
+.article hr,.toc,.sidebar,.mobile-toc,.share-button,.back,.status,.ad-section{border-color:#293A43!important}
+.share-button,.back,.mobile-toc,.toc,.sidebar{background:#121B21!important;color:#C2D0D3!important}
+.share-button:hover,.retry:hover{border-color:#C8FF62!important;color:#C8FF62!important}
+.article-cover{height:220px!important;margin:24px 0 30px!important;overflow:hidden!important;border:1px solid #293A43!important;border-radius:8px!important;background:radial-gradient(ellipse at 50% 50%,#192b26,#10171b 76%)!important}
+.article-cover svg{display:block;width:100%;height:100%}
+.article-cover[data-art="sspp"]{background:radial-gradient(ellipse at 24% 50%,#20372d,#10171b 74%)!important}
+.article-cover[data-art="ssrf"]{background:radial-gradient(ellipse at 75% 45%,#19363a,#10171b 72%)!important}
+.article-cover[data-art="android"]{background:linear-gradient(115deg,#172d25,#10171b 70%)!important}
+.article-cover[data-art="jwt"]{background:linear-gradient(130deg,#192e28,#10171b 55%,#2b211a)!important}
+.article-cover[data-art="reset"]{background:radial-gradient(ellipse at 78% 48%,#34271f,#10171b 72%)!important}
+.article-cover[data-art="invite"],.article-cover[data-art="identity"]{background:radial-gradient(ellipse at 50% 50%,#20362e,#10171b 74%)!important}
+.article-cover[data-art="traversal"]{background:linear-gradient(120deg,#30271f,#10171b 70%)!important}
+.article-cover[data-art="request"]{background:linear-gradient(120deg,#10191d,#1b302b)!important}
+.article-cover[data-art="cve"]{background:radial-gradient(ellipse at 50% 50%,#34271e,#10171b 74%)!important}
+.footer{background:#0B1014!important;border-top:1px solid #293A43!important}
+.footer a{color:#A2B3BA!important}
+.footer a:hover{color:#C8FF62!important}
+.status{background:#121B21!important;color:#C2D0D3!important}
+@media(max-width:760px){.article-cover{height:170px!important;margin:18px 0 24px!important}.article,.article p,.article li{font-size:17px!important;line-height:1.85!important}}
+</style>
 </head>
 
 <body>
@@ -2257,7 +2294,7 @@ function makeUniqueCover(title,slug,category){
         .replace(/^-|-$/g, '');
 
       const coverEl=document.getElementById('article-cover');
-      if(coverEl) coverEl.innerHTML=makeUniqueCover(title,articleSlug,meta.category);
+      if(coverEl){coverEl.dataset.art=articleArtKey(title,meta.category);coverEl.innerHTML=makeUniqueCover(title,articleSlug,meta.category);}
 
       const prefix = (window.HACKLOGS_CONTENT_TYPE === 'CVE' || window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' || params.get('folder') === 'content/intelligence') ? '/security-intelligence/' : '/';
       const canonicalUrl = `https://hacklogs.com${prefix}${articleSlug}/`;
