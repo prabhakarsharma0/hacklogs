@@ -66,13 +66,13 @@ jobs:
               return re.sub(r"[^a-z0-9]+", "-", stem).strip("-")
 
           def parse_frontmatter(content):
-              match = re.match(r"^---\\s*\\r?\\n([\\s\\S]*?)\\r?\\n---\\s*(?:\\r?\\n|$)", content)
+              match = re.match(r"^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)", content)
               metadata = {}
               if not match:
                   return metadata
               current_key = None
               for line in match.group(1).splitlines():
-                  item = re.match(r"^([A-Za-z0-9_-]+):\\s*(.*?)\\s*$", line)
+                  item = re.match(r"^([A-Za-z0-9_-]+):\s*(.*?)\s*$", line)
                   if item:
                       current_key = item.group(1).lower()
                       metadata[current_key] = item.group(2).strip()
@@ -83,7 +83,7 @@ jobs:
               return metadata
 
           def make_meta_description(value, max_chars=158):
-              value = re.sub(r"\\s+", " ", str(value or "")).strip()
+              value = re.sub(r"\s+", " ", str(value or "")).strip()
               if len(value) > max_chars:
                   value = value[:max_chars].rsplit(" ", 1)[0].rstrip(" -:|,;")
               if len(value) < 25:
