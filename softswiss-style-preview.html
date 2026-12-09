@@ -833,4 +833,20 @@ html.motion-preview .flow-line:nth-of-type(4) span{animation:packet 2.8s ease-in
 })();
 </script>
 
+<script>
+(() => {
+ const board=document.querySelector('.forensic-board');
+ if(!board) return;
+ if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){board.classList.add('is-visible');return;}
+ const observer=new IntersectionObserver(entries=>{
+   entries.forEach(entry=>{
+     if(entry.isIntersecting){
+       entry.target.classList.add('is-visible');
+       observer.unobserve(entry.target);
+     }
+   });
+ },{threshold:.25});
+ observer.observe(board);
+})();
+</script>
 </body></html>
