@@ -340,12 +340,14 @@ jobs:
           import html as html_escape
           from datetime import datetime
 
-          def archive_category(label):
+          def archive_category(label, content_type="", title=""):
               value = (label or "").lower()
-              if re.search(r"mobile|android|apk", value): return "mobile"
-              if re.search(r"cloud|aws|azure|gcp", value): return "cloud"
-              if re.search(r"web|api|identity|authentication", value): return "web"
-              if re.search(r"intelligence|\bintel\b", value): return "intel"
+              kind = (content_type or "").lower()
+              name = (title or "").lower()
+              if kind == "intelligence" or re.search(r"intelligence|\bintel\b|cve|vulnerability|security advisory", value) or re.search(r"\bcve-\d{4}-\d+\b", name): return "intel"
+              if re.search(r"mobile|android|apk", value + " " + name): return "mobile"
+              if re.search(r"cloud|aws|azure|gcp", value + " " + name): return "cloud"
+              if re.search(r"web|api|identity|authentication", value + " " + name): return "web"
               return "other"
 
           def archive_art(item):
@@ -376,10 +378,10 @@ jobs:
 
           counts = {"all": len(archive_items)}
           for key in ("web", "mobile", "cloud", "intel"):
-              counts[key] = sum(1 for item in archive_items if archive_category(item.get("category")) == key)
+              counts[key] = sum(1 for item in archive_items if archive_category(item.get("category"), item.get("content_type"), item.get("title")) == key)
           homepage_html = homepage.read_text(encoding="utf-8")
           for key in ("all", "web", "mobile", "cloud", "intel"):
-              label = key.upper() if key != "all" else "ALL"
+              label = ("CVE EXPLAINED" if key == "intel" else key.upper()) if key != "all" else "ALL"
               pattern = re.compile(r'(<button[^>]*data-filter="' + key + r'"[^>]*>)[^<]*(</button>)', re.I)
               homepage_html, changed = pattern.subn(
                   lambda match: match.group(1) + f"{label} / {counts[key]:02d}" + match.group(2),
@@ -403,7 +405,7 @@ jobs:
               art_key, art_word = archive_art(item)
               art_word_html = html_escape.escape(art_word)
               static_cards.append(
-                  f'<a class="report motion-in" data-cat="{archive_category(category)}" href="{href}">'
+                  f'<a class="report motion-in" data-cat="{archive_category(category, item.get('content_type'), item.get('title'))}" href="{href}">'
                   f'<div class="report-art" data-art="{art_key}"><span class="art-orbit"></span><span class="artword">{art_word_html}</span></div>'
                   f'<div class="report-body"><div class="report-top"><span>{archive_date(item.get("date"))}</span><b>{category_html}</b></div>'
                   f'<span class="research-status">{status}</span><h3>{title}</h3><p>{description}</p>'
