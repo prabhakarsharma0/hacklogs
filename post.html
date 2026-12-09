@@ -934,6 +934,19 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
 
 </style>
 
+<style id="hacklogs-article-mobile-overflow-fix">
+html,body{max-width:100%;overflow-x:clip}
+body{width:100%;min-width:0}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,iframe{max-width:100%}
+main,.wrap,.shell,.article-header,#content,.article-body,.comments-section,.site-footer,.footer-inner{min-width:0;max-width:100%}
+#content,main{overflow-wrap:anywhere}
+@media(max-width:760px){
+ .wrap{width:calc(100% - 30px)!important;max-width:100%!important}
+ .article-header,.article-body,.article-content{min-width:0;max-width:100%}
+ pre,table{max-width:100%;overflow-x:auto}
+}
+</style>
 </head>
 
 <body id="article-top">

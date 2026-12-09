@@ -863,3 +863,17 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
  .site-footer .footer-main,.footer-main{grid-column:auto!important}
  .site-footer .footer-bottom,.footer-bottom{grid-column:auto!important}
 }
+
+
+/* GLOBAL MOBILE HORIZONTAL-OVERFLOW GUARD — shared public pages */
+html,body{max-width:100%;overflow-x:clip}
+body{width:100%;min-width:0}
+*,*::before,*::after{box-sizing:border-box}
+img,svg,video,iframe{max-width:100%}
+header.shell,main,.shell,.wrap,.site-footer,.footer-inner,main>article{min-width:0;max-width:100%}
+main p,main li,main h1,main h2,main h3,main a{overflow-wrap:anywhere}
+@media(max-width:800px){
+  main:not(.shell),.wrap{width:calc(100% - 30px)!important;max-width:100%!important}
+  main>article{min-width:0;max-width:100%;overflow-wrap:anywhere}
+  .footer-inner{min-width:0}
+}
