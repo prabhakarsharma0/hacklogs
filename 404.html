@@ -220,5 +220,25 @@ html[data-theme="dark"] .empty{color:#d0c9bf!important;border-color:#8d22d5!impo
   });
 })();
 </script>
+
+<script>
+/* Mobile-safe recovery for old, cached or missing clean writeup routes. */
+(function(){
+  try {
+    var path = decodeURIComponent(window.location.pathname || "").replace(/^\\/+|\\/+$/g,"");
+    if (!path || path.indexOf("/") !== -1) return;
+    fetch("/writeups.json",{cache:"no-store"})
+      .then(function(r){if(!r.ok)throw new Error("manifest unavailable");return r.json();})
+      .then(function(files){
+        if(!Array.isArray(files))return;
+        var match = files.find(function(file){
+          return String(file).replace(/\\.md$/i,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"") === path.toLowerCase();
+        });
+        if(match) window.location.replace("/post.html?file="+encodeURIComponent(match));
+      }).catch(function(){});
+  } catch(e) {}
+})();
+</script>
+
 </body>
 </html>
