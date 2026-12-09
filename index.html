@@ -826,38 +826,17 @@ header.shell .nav a{font-size:13px!important}
  .footer-main p,.footer-column a,.footer-bottom{font-size:13px!important}
 }
 </style>
-<style id="hacklogs-homepage-archive-ad-layout">
-.archive-ad{display:none;margin:14px 0 8px;padding:12px 8px 8px;border-top:1px solid var(--line);text-align:center}
+<style id="hacklogs-homepage-ad">
+/* One compact archive ad slot; reveal it only after a creative is inserted. */
+.archive-ad{display:none;width:100%;margin:14px 0 8px;padding:12px 8px 8px;border-top:1px solid var(--line);text-align:center}
 .archive-ad.visible{display:block}
-.archive-ad>span{display:block;margin:0 0 9px;color:var(--muted);font:10px var(--mono);letter-spacing:.14em}
-.archive-ad-content{display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-height:0;height:auto;overflow:visible}
-.archive-ad-content iframe{display:block;max-width:100%;border:0}
-</style>
-
-<style id="hacklogs-homepage-ad-spacing">
-/* Compact homepage ad wrappers without clipping or removing paid ad creatives. */
-.archive-ad{
-  margin:12px 0 14px!important;
-  padding:10px 8px!important;
-}
-.archive-ad>span{margin-bottom:5px!important}
-.archive-ad-content{
-  min-height:0!important;
-  height:auto!important;
-  max-height:250px!important;
-  padding:0!important;
-  overflow:visible!important;
-}
-.archive-ad-content iframe{
-  display:block!important;
-  width:300px!important;
-  max-width:100%!important;
-  height:250px!important;
-  max-height:250px!important;
-  margin:0 auto!important;
-}
-@media(max-width:1099px){
-  .archive-ad{margin:10px 0 12px!important;padding:8px 6px!important}
+.archive-ad>span{display:block;margin:0 0 7px;color:var(--muted);font:10px var(--mono);letter-spacing:.14em}
+.archive-ad-content{display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-height:0;height:auto;max-height:none;padding:0;overflow:visible}
+.archive-ad-content iframe{display:block;width:300px;height:250px;max-width:100%;max-height:none;margin:0 auto;border:0}
+@media(max-width:1099px){.archive-ad{margin:10px 0 8px;padding:9px 6px 6px}}
+@media(max-width:760px){
+  .archive-ad{margin:10px 0 6px;padding:9px 6px 6px}
+  .archive-ad-content iframe{width:320px;height:50px;max-width:100%;max-height:50px}
 }
 </style>
 
