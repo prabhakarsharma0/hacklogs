@@ -1003,9 +1003,7 @@ function makeUniqueCover(title,slug,category){
   }
   async function loadArchive(){
     try{
-      const response=await fetch('/archive.json',{cache:'no-store'});
-      if(!response.ok)throw new Error('Archive manifest unavailable');
-      const docs=await response.json();
+      const docs=await (window.HACKLOGS_ARCHIVE_PROMISE||(window.HACKLOGS_ARCHIVE_PROMISE=fetch('/archive.json',{cache:'no-store'}).then(response=>{if(!response.ok)throw new Error('Archive manifest unavailable');return response.json();})));
       if(!Array.isArray(docs)||!docs.length)throw new Error('No published reports');
       allItems=docs.map(item=>{
         const catLabel=item.category||'Research';
@@ -1062,9 +1060,8 @@ function makeUniqueCover(title,slug,category){
    detail.querySelector('small').textContent=(kind==='cve'?(item.id||'SECURITY ANALYSIS'):(item.research_status||'RESEARCH NOTE'))+' / '+date;
  };
  try{
-   const [a,b]=await Promise.all([fetch('/archive.json'),fetch('/intelligence.json')]);
-   if(!a.ok||!b.ok)throw Error('Content manifest unavailable');
-   const [archive,intel]=await Promise.all([a.json(),b.json()]);
+   const archivePromise=window.HACKLOGS_ARCHIVE_PROMISE||(window.HACKLOGS_ARCHIVE_PROMISE=fetch('/archive.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.json();}));
+   const [archive,intel]=await Promise.all([archivePromise,fetch('/intelligence.json').then(r=>{if(!r.ok)throw Error('Intelligence unavailable');return r.json();})]);
    const cve=(Array.isArray(intel)?intel:[]).find(x=>/^CVE/i.test(x.id||''));
    const bounty=(Array.isArray(archive)?archive:[]).sort((x,y)=>Date.parse(y.date||0)-Date.parse(x.date||0))[0];
    if(cve)setRow('latest-cve',cve,'cve');
