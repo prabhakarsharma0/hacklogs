@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#0b0e0b">
+<meta name="theme-color" content="#0B1014">
 <title>The Dotless “i” That Stole Accounts — HackLogs</title>
 <meta name="description" content="A practical investigation into Unicode normalization account takeover and identity mismatches in authentication flows.">
 <style>
@@ -103,19 +103,46 @@ h1 em{color:var(--lime);font-style:normal}
 @media(max-width:760px){.reading-layout{display:flex;flex-direction:column;gap:25px;padding-top:30px}.sidebar{order:-1}.sidebar-inner{position:static}.toc{display:none}.mobile-toc{display:block;border:1px solid var(--line);background:var(--surface)}.mobile-toc summary{padding:13px 15px;color:var(--lime);font:10px var(--mono);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;list-style:none}.mobile-toc summary::-webkit-details-marker{display:none}.mobile-toc summary:after{content:"+";float:right;color:var(--muted)}.mobile-toc[open] summary:after{content:"−"}.mobile-toc .toc{display:block;border:0;padding:5px 13px 13px}.mobile-toc .toc a{font-size:12px}.sidebar-card{display:none}.article-hero:before{display:none}.hero-bottom{align-items:flex-start;flex-direction:column}.hero-actions{width:100%}.hero-actions .action{flex:1}.article{font-size:15px}.article .lead{font-size:17px}.article h2{margin-top:45px}.related-grid{grid-template-columns:1fr}.nav-links{gap:14px}.nav-links a{font-size:10px}}
 @media(max-width:520px){.page,.nav,.footer-inner{width:calc(100% - 32px)}.nav{min-height:62px}.nav-links a:nth-child(2){display:none}.breadcrumb{padding-top:21px}.article-hero{padding-top:18px}.article-hero h1{font-size:clamp(39px,11vw,54px)}.meta{gap:8px 11px}.hero-actions{display:grid;grid-template-columns:1fr 1fr}.action{padding:0 9px;font-size:9px}.reading-layout{padding-bottom:65px}.article h2{font-size:30px}.article p,.article li{overflow-wrap:anywhere}.code-card pre{font-size:11px;padding:15px}.footer-inner{flex-direction:column}.takeaway{padding:19px}.takeaway p{font-size:20px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}
+
+/* HACKLOGS FINAL VISUAL SYSTEM — shared page treatment */
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel-2:#19262E;--surface:#121B21;--surface-2:#19262E;--ink:#EDF5F5;--text:#EDF5F5;--fg:#EDF5F5;--copy:#C2D0D3;--muted:#A2B3BA;--quiet:#81949B;--line:#293A43;--acid:#C8FF62;--lime:#C8FF62;--gold:#C8FF62;--violet:#C8FF62;--cyan:#A9F0D1;--mint:#A9F0D1;--red:#FF9B54;--accent:#C8FF62;--link:#C8FF62;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+html{background:#0B1014!important;scroll-behavior:smooth}
+body{background:#0B1014!important;color:#EDF5F5!important;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif!important}
+header,.header,.site-header,.site-nav{background:rgba(11,16,20,.96)!important;border-color:#293A43!important;color:#EDF5F5!important;backdrop-filter:blur(14px)}
+.brand,.brand span,.site-brand,.site-brand span{color:#EDF5F5!important}
+.mark,.brand-mark,.site-mark{border-color:#C8FF62!important;color:#C8FF62!important;background:#121B21!important;box-shadow:0 0 22px #C8FF6212!important}
+.navlinks a,.nav-links a,.site-links a,.nav a{color:#B8C8CC!important}
+.navlinks a:hover,.nav-links a:hover,.site-links a:hover,.nav a:hover{color:#C8FF62!important}
+main,.page{color:#EDF5F5!important}
+main>article,main article,.policy-content,.content,.article{color:#D2DEDF!important}
+h1,h2,h3,h4,.section-title{color:#EDF5F5!important}
+h1 em,h2 em,.eyebrow,.kicker,.section-kicker,.updated{color:#C8FF62!important}
+p,li,dd,dt{color:#B8C8CC}
+a{color:#C8FF62}
+hr{border-color:#293A43!important}
+.card,.panel,.article-card,.related-card,.contact-card,.info-card,.content-card,.sidebar-card,.code-card,.takeaway,.responsible,.contact-link,.post-card,.featured-card{background:#121B21!important;border-color:#293A43!important;color:#EDF5F5!important;box-shadow:none!important}
+blockquote{background:#19262E!important;border-left-color:#C8FF62!important;color:#D2DEDF!important}
+pre,.code-block,.code-card pre{background:#080E12!important;border-color:#293A43!important;color:#D8E4E5!important}
+button,.btn,.button,.action,.share-button,.page-btn{border-color:#526342!important}
+button.primary,.btn-primary,.button.primary,.action.primary,.primary{background:#C8FF62!important;color:#0B1014!important;border-color:#C8FF62!important}
+footer,.footer,.site-footer{background:#0B1014!important;border-color:#293A43!important;color:#A2B3BA!important}
+footer a,.footer a,.site-footer a{color:#C8FF62!important}
+input,textarea,select{background:#121B21!important;color:#EDF5F5!important;border-color:#40535B!important}
+::selection{background:#C8FF62;color:#0B1014}
+@media(max-width:760px){header .nav,.header .nav,.site-header .nav{gap:12px}main>article,main article,.policy-content{width:min(100% - 32px,860px)!important;margin-inline:auto!important}h1{overflow-wrap:anywhere}}
 </style>
 </head>
 <body>
 <div class="progress" id="progress"></div>
 <header class="site-header">
   <nav class="nav" aria-label="Main navigation">
-    <a class="brand" href="https://hacklogs.com/"><span class="brand-mark">HL</span><span>HackLogs</span></a>
-    <div class="nav-links"><a href="https://hacklogs.com/#writeups" class="current">RESEARCH</a><a href="https://hacklogs.com/security-intelligence.html">INTELLIGENCE</a><a href="https://hacklogs.com/about.html">ABOUT</a></div>
-    <a class="nav-back" href="https://hacklogs.com/">← BACK TO DESK</a>
+    <a class="brand" href="softswiss-style-preview.html"><span class="brand-mark">HL</span><span>HackLogs</span></a>
+    <div class="nav-links"><a href="https://hacklogs.com/#writeups" class="current">RESEARCH</a><a href="security-intelligence.html">INTELLIGENCE</a><a href="about.html">ABOUT</a></div>
+    <a class="nav-back" href="softswiss-style-preview.html">← BACK TO DESK</a>
   </nav>
 </header>
 <main class="page">
-  <div class="breadcrumb"><a href="https://hacklogs.com/">HACKLOGS</a><span>/</span><a href="https://hacklogs.com/#writeups">RESEARCH ARCHIVE</a><span>/</span>WEB SECURITY</div>
+  <div class="breadcrumb"><a href="softswiss-style-preview.html">HACKLOGS</a><span>/</span><a href="https://hacklogs.com/#writeups">RESEARCH ARCHIVE</a><span>/</span>WEB SECURITY</div>
   <section class="article-hero">
     <div class="eyebrow">Investigation / Web Security</div>
     <h1>The Dotless “i” That <em>Stole Accounts</em></h1>
@@ -196,7 +223,7 @@ if user:
     </div>
   </section>
 </main>
-<footer class="site-footer"><div class="footer-inner"><span>© 2026 HACKLOGS / INDEPENDENT SECURITY RESEARCH</span><div class="footer-links"><a href="https://hacklogs.com/about.html">ABOUT</a><a href="https://hacklogs.com/contact.html">CONTACT</a><a href="https://hacklogs.com/privacy-policy.html">PRIVACY</a><a href="https://hacklogs.com/feed.xml">RSS</a></div></div></footer>
+<footer class="site-footer"><div class="footer-inner"><span>© 2026 HACKLOGS / INDEPENDENT SECURITY RESEARCH</span><div class="footer-links"><a href="about.html">ABOUT</a><a href="contact.html">CONTACT</a><a href="https://hacklogs.com/privacy-policy.html">PRIVACY</a><a href="https://hacklogs.com/feed.xml">RSS</a></div></div></footer>
 <script>
 const progress=document.getElementById('progress');
 function updateProgress(){const max=document.documentElement.scrollHeight-window.innerHeight;const value=max>0?(window.scrollY/max)*100:0;progress.style.width=value+'%'}
