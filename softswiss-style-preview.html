@@ -785,6 +785,39 @@ header.shell .menu{display:none!important}
 @media(max-width:1000px){header.shell{width:calc(100% - 38px)!important;gap:14px!important}header.shell .nav{gap:14px!important;font-size:11px!important}header.shell .headstatus{display:none!important}}
 @media(max-width:800px){header.shell{width:calc(100% - 38px)!important;height:70px!important;min-height:70px!important}header.shell .brandname{font-size:18px!important}header.shell .brandtag{font-size:7px!important}header.shell .brandmark{width:34px!important;height:34px!important;min-width:34px!important}header.shell .menu{display:block!important;background:transparent!important;border:1px solid #35464d!important;border-radius:3px!important;color:#EDF5F5!important;padding:10px 12px!important;font:700 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.1em!important;cursor:pointer!important;box-shadow:none!important}header.shell .nav{display:none!important;position:absolute!important;top:69px!important;left:0!important;right:0!important;z-index:60!important;background:#10191e!important;border:1px solid #293A43!important;border-top:0!important;padding:8px 18px!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}header.shell .nav.open{display:flex!important}header.shell .nav a{padding:14px 0!important;border-bottom:1px solid #293A43!important;font-size:12px!important}header.shell .nav a:last-child{border:0!important}}
 @media(max-width:430px){header.shell{width:calc(100% - 30px)!important}}
+
+
+/* HACKLOGS READABILITY PASS */
+body{font-size:16px!important;line-height:1.75!important}
+p{font-size:16px;line-height:1.8}
+.hero-copy>p,.archive-head>p,.method-head>p,.intel-copy>p,.signal-heading>p{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important}
+header.shell .nav a{font-size:13px!important}
+.brandtag{font-size:10px!important}
+.headstatus,.kicker,.eyebrow{font-size:12px!important}
+.micro,.scroll,.art-index,.art-bottom,.orbit-label{font-size:11px!important}
+.ticker{font-size:12px!important}
+.step small,.report-top,.report-foot{font-size:12px!important}
+.step p,.report p{font-size:15px!important;line-height:1.7!important;color:#C2D0D3!important}
+.report h3{font-size:19px!important;line-height:1.3!important}
+.research-status{font-size:11px!important}
+.filters button{font-size:12px!important}
+.search{font-size:15px!important}
+.signal-kind b{font-size:12px!important}
+.signal-kind small,.signal-detail small{font-size:12px!important;line-height:1.6!important}
+.signal-detail strong{font-size:16px!important}
+.signal-foot,.archive-pagination,.archive-pagination button,.archive-all{font-size:12px!important}
+.intel-action{font-size:13px!important}
+.footer-main p,.footer-column a,.footer-bottom{font-size:13px!important;line-height:1.7!important}
+.footer-column>b,.footer-tag{font-size:12px!important}
+@media(max-width:800px){
+ body{font-size:16px!important}
+ .hero-copy>p,.archive-head>p,.method-head>p,.intel-copy>p,.signal-heading>p{font-size:16px!important}
+ .step p,.report p{font-size:15px!important}
+ .report-top,.report-foot,.step small{font-size:12px!important}
+ .signal-kind b,.signal-kind small,.signal-detail small,.signal-foot{font-size:12px!important}
+ .micro,.scroll,.art-index,.art-bottom,.orbit-label{font-size:11px!important}
+ .footer-main p,.footer-column a,.footer-bottom{font-size:13px!important}
+}
 </style>
 </head>
 <body>
@@ -863,26 +896,27 @@ header.shell .menu{display:none!important}
     if(/cve-|vulnerability|remote code|upload/.test(t))return {key:'cve',label:'VULNERABILITY TRACE'};
     return cat==='mobile'?{key:'android',label:'ANDROID SURFACE'}:cat==='cloud'?{key:'ssrf',label:'CLOUD EXPOSURE'}:{key:'research',label:'FIELD INVESTIGATION'};
   };
-  const artMarkup=item=>{
-    const art={
-      unicode:`<svg viewBox="0 0 320 150" role="img" aria-label="Unicode identity mismatch illustration"><path d="M30 24H290M30 126H290" stroke="#34443B"/><text x="48" y="96" fill="#C8FF62" font-size="76" font-family="Georgia">i</text><text x="112" y="96" fill="#EDF5F5" font-size="76" font-family="Georgia">ı</text><path d="M45 108V116H140V108M78 35V48M142 35V48" stroke="#FF9B54" stroke-width="2"/><circle cx="74" cy="29" r="5" fill="#C8FF62"/><circle cx="139" cy="29" r="5" fill="#FF9B54"/><path d="M184 45H270M184 75H246M184 105H260" stroke="#61736A" stroke-width="3"/><path d="M255 39L270 45L255 51M231 69L246 75L231 81M245 99L260 105L245 111" fill="none" stroke="#C8FF62" stroke-width="2"/></svg>`,
-      sspp:`<svg viewBox="0 0 320 150" role="img" aria-label="Duplicate parameter request illustration"><rect x="26" y="27" width="166" height="36" rx="5" fill="#17251E" stroke="#6C8A50"/><rect x="26" y="78" width="166" height="36" rx="5" fill="#251D19" stroke="#A9683D"/><text x="40" y="50" fill="#C8FF62" font-size="13" font-family="monospace">id=1&amp;id=2</text><text x="40" y="101" fill="#FF9B54" font-size="13" font-family="monospace">role=user&amp;...</text><path d="M202 45H238V75H260M202 96H238V75" fill="none" stroke="#C8FF62" stroke-width="2"/><path d="M252 67L262 75L252 83" fill="none" stroke="#C8FF62" stroke-width="2"/><rect x="264" y="55" width="34" height="40" rx="4" fill="#17251E" stroke="#C8FF62"/><path d="M272 67H290M272 76H290M272 85H284" stroke="#EDF5F5" stroke-width="2"/></svg>`,
-      ssrf:`<svg viewBox="0 0 320 150" role="img" aria-label="Cloud metadata route illustration"><path d="M50 83C50 67 63 55 79 55C85 35 105 25 124 32C139 37 147 50 148 64C166 62 180 75 180 91C180 106 168 117 152 117H81C63 117 50 103 50 83Z" fill="#172A2C" stroke="#8FE3C0" stroke-width="2"/><path d="M148 76H214L246 47M214 76L246 105" fill="none" stroke="#C8FF62" stroke-width="2"/><circle cx="248" cy="45" r="8" fill="#FF9B54"/><circle cx="248" cy="107" r="8" fill="#C8FF62"/><rect x="216" y="61" width="91" height="29" rx="4" fill="#10191E" stroke="#C8FF62"/><text x="224" y="80" fill="#EDF5F5" font-size="11" font-family="monospace">169.254</text></svg>`,
-      android:`<svg viewBox="0 0 320 150" role="img" aria-label="Android application package illustration"><path d="M48 27H140L166 53V123H48Z" fill="#17251E" stroke="#8FE3C0" stroke-width="2"/><path d="M140 27V53H166" fill="none" stroke="#8FE3C0" stroke-width="2"/><text x="63" y="73" fill="#C8FF62" font-size="17" font-family="monospace">APK</text><path d="M63 87H145M63 99H131M63 111H118" stroke="#60796A" stroke-width="3"/><rect x="202" y="34" width="68" height="88" rx="9" fill="#10191E" stroke="#C8FF62" stroke-width="2"/><rect x="210" y="44" width="52" height="65" rx="3" fill="#1A2C26"/><circle cx="236" cy="115" r="3" fill="#C8FF62"/><path d="M180 77H198M191 70L199 77L191 84" fill="none" stroke="#FF9B54" stroke-width="2"/></svg>`,
-      jwt:`<svg viewBox="0 0 320 150" role="img" aria-label="JWT token structure illustration"><rect x="27" y="50" width="77" height="46" rx="6" fill="#23372B" stroke="#C8FF62"/><rect x="121" y="50" width="77" height="46" rx="6" fill="#1C2C32" stroke="#8FE3C0"/><rect x="215" y="50" width="77" height="46" rx="6" fill="#33251D" stroke="#FF9B54"/><text x="45" y="78" fill="#C8FF62" font-size="13" font-family="monospace">HEAD</text><text x="137" y="78" fill="#8FE3C0" font-size="13" font-family="monospace">PAYLOAD</text><text x="231" y="78" fill="#FF9B54" font-size="13" font-family="monospace">SIGN</text><path d="M105 73H119M199 73H213" stroke="#EDF5F5" stroke-width="2"/><path d="M112 67L119 73L112 79M206 67L213 73L206 79" fill="none" stroke="#EDF5F5" stroke-width="2"/><path d="M65 35V25H255V35" fill="none" stroke="#566A5D" stroke-dasharray="3 4"/></svg>`,
-      reset:`<svg viewBox="0 0 320 150" role="img" aria-label="Password reset flow illustration"><rect x="35" y="39" width="84" height="70" rx="7" fill="#17251E" stroke="#8FE3C0"/><rect x="58" y="65" width="38" height="29" rx="5" fill="none" stroke="#C8FF62" stroke-width="3"/><path d="M65 65V56A12 12 0 0 1 89 56V65" fill="none" stroke="#C8FF62" stroke-width="3"/><path d="M120 74H188M179 65L189 74L179 83" fill="none" stroke="#FF9B54" stroke-width="2"/><rect x="196" y="48" width="89" height="52" rx="6" fill="#251D19" stroke="#FF9B54"/><path d="M211 64H270M211 78H257" stroke="#EDF5F5" stroke-width="3"/><path d="M57 25C95 5 145 9 169 29" fill="none" stroke="#C8FF62" stroke-width="2" stroke-dasharray="4 5"/></svg>`,
-      invite:`<svg viewBox="0 0 320 150" role="img" aria-label="Team invitation trust boundary illustration"><circle cx="73" cy="75" r="26" fill="#1A2B25" stroke="#8FE3C0" stroke-width="2"/><circle cx="247" cy="75" r="26" fill="#2A211A" stroke="#FF9B54" stroke-width="2"/><circle cx="73" cy="66" r="7" fill="#C8FF62"/><path d="M58 91C60 77 86 77 88 91" fill="none" stroke="#C8FF62" stroke-width="3"/><circle cx="247" cy="66" r="7" fill="#FF9B54"/><path d="M232 91C234 77 260 77 262 91" fill="none" stroke="#FF9B54" stroke-width="3"/><path d="M105 75H215" stroke="#C8FF62" stroke-width="2" stroke-dasharray="5 5"/><rect x="137" y="54" width="46" height="42" rx="5" fill="#10191E" stroke="#C8FF62"/><path d="M143 62L160 75L177 62" fill="none" stroke="#EDF5F5" stroke-width="2"/></svg>`,
-      traversal:`<svg viewBox="0 0 320 150" role="img" aria-label="Directory traversal illustration"><path d="M35 42H105L118 56H162V112H35Z" fill="#17251E" stroke="#8FE3C0" stroke-width="2"/><path d="M56 62H142M56 77H130M56 92H116" stroke="#6B806F" stroke-width="3"/><path d="M165 77H210L232 54H279" fill="none" stroke="#FF9B54" stroke-width="3"/><path d="M267 44L280 54L267 64" fill="none" stroke="#FF9B54" stroke-width="3"/><rect x="233" y="28" width="60" height="51" rx="5" fill="#2B201A" stroke="#FF9B54"/><text x="242" y="60" fill="#FF9B54" font-size="23" font-family="monospace">../</text><path d="M186 94H275" stroke="#C8FF62" stroke-width="2" stroke-dasharray="3 5"/></svg>`,
-      request:`<svg viewBox="0 0 320 150" role="img" aria-label="HTTP request analysis illustration"><rect x="34" y="24" width="188" height="104" rx="6" fill="#111D20" stroke="#8FE3C0"/><path d="M34 48H222" stroke="#405B51"/><circle cx="48" cy="36" r="3" fill="#FF9B54"/><circle cx="60" cy="36" r="3" fill="#C8FF62"/><text x="49" y="69" fill="#C8FF62" font-size="12" font-family="monospace">GET /api/user</text><text x="49" y="88" fill="#EDF5F5" font-size="10" font-family="monospace">Host: target.local</text><text x="49" y="106" fill="#8FE3C0" font-size="10" font-family="monospace">X-Forwarded-For:</text><circle cx="250" cy="82" r="26" fill="#17251E" stroke="#FF9B54" stroke-width="3"/><path d="M269 101L291 123" stroke="#FF9B54" stroke-width="6" stroke-linecap="round"/></svg>`,
-      merge:`<svg viewBox="0 0 320 150" role="img" aria-label="Account merge identity illustration"><circle cx="69" cy="55" r="19" fill="#1C3028" stroke="#8FE3C0" stroke-width="2"/><circle cx="69" cy="48" r="6" fill="#8FE3C0"/><path d="M54 75C56 61 82 61 84 75" fill="none" stroke="#8FE3C0" stroke-width="3"/><circle cx="69" cy="112" r="19" fill="#33251D" stroke="#FF9B54" stroke-width="2"/><circle cx="69" cy="105" r="6" fill="#FF9B54"/><path d="M54 132C56 118 82 118 84 132" fill="none" stroke="#FF9B54" stroke-width="3"/><path d="M94 55H153L190 75M94 112H153L190 75" fill="none" stroke="#C8FF62" stroke-width="2"/><path d="M180 65L192 75L180 85" fill="none" stroke="#C8FF62" stroke-width="2"/><circle cx="239" cy="75" r="28" fill="#17251E" stroke="#C8FF62" stroke-width="2"/><path d="M224 77L235 88L255 63" fill="none" stroke="#C8FF62" stroke-width="3"/></svg>`,
-      mastg:`<svg viewBox="0 0 320 150" role="img" aria-label="Mobile application security testing standard illustration"><rect x="42" y="27" width="91" height="96" rx="6" fill="#14251e" stroke="#8FE3C0" stroke-width="2"/><path d="M59 48H116M59 64H105M59 80H112M59 96H96" stroke="#6F8976" stroke-width="3"/><path d="M173 38L207 25L241 38V75C241 96 226 111 207 120C188 111 173 96 173 75Z" fill="#1B2B24" stroke="#C8FF62" stroke-width="2"/><path d="M190 72L202 84L225 57" fill="none" stroke="#C8FF62" stroke-width="4"/><path d="M144 75H165M157 67L165 75L157 83" fill="none" stroke="#FF9B54" stroke-width="2"/></svg>`,
-      case:`<svg viewBox="0 0 320 150" role="img" aria-label="Security case investigation evidence illustration"><path d="M36 34H284V118H36Z" fill="#111D20" stroke="#52695B"/><path d="M54 54H111V94H54Z" fill="#1D3027" stroke="#8FE3C0"/><path d="M133 54H190V94H133Z" fill="#2C211A" stroke="#FF9B54"/><path d="M212 54H266V94H212Z" fill="#1D3027" stroke="#C8FF62"/><path d="M111 74H133M190 74H212" stroke="#C8FF62" stroke-width="2"/><circle cx="82" cy="74" r="9" fill="none" stroke="#C8FF62" stroke-width="2"/><path d="M148 65L176 83M176 65L148 83" stroke="#FF9B54" stroke-width="2"/><path d="M226 76L237 86L253 66" fill="none" stroke="#C8FF62" stroke-width="3"/><path d="M54 24H116M204 24H266" stroke="#66796C" stroke-width="2" stroke-dasharray="4 4"/></svg>`,
-      cve:`<svg viewBox="0 0 320 150" role="img" aria-label="Vulnerability investigation illustration"><circle cx="160" cy="75" r="49" fill="#17251E" stroke="#C8FF62" stroke-width="2"/><circle cx="160" cy="75" r="31" fill="none" stroke="#8FE3C0" stroke-dasharray="4 5"/><path d="M160 13V43M160 107V137M98 75H128M192 75H222" stroke="#FF9B54" stroke-width="2"/><path d="M146 75L156 85L177 61" fill="none" stroke="#C8FF62" stroke-width="4"/><path d="M28 35H75M28 45H62M245 105H292M260 115H292" stroke="#60796A" stroke-width="3"/></svg>`,
-      research:`<svg viewBox="0 0 320 150" role="img" aria-label="Security research field investigation illustration"><path d="M40 32H280V118H40Z" fill="#111D20" stroke="#50685B"/><path d="M56 51H151M56 66H190M56 81H132M56 96H173" stroke="#8FE3C0" stroke-width="3"/><circle cx="234" cy="75" r="27" fill="#1D2C21" stroke="#C8FF62" stroke-width="2"/><path d="M234 56V94M215 75H253M220 61L248 89M248 61L220 89" stroke="#FF9B54" stroke-width="2"/></svg>`
-    };
-    const key=item.art&&item.art.key||'research';
-    return (art[key]||art.research);
-  };
+  const artMarkup=item=>makeUniqueCover(item.title,item.slug);
+function makeUniqueCover(title,slug){
+  const seedText=(slug||title||'hacklogs').toLowerCase();
+  let seed=2166136261;
+  for(let i=0;i<seedText.length;i++){seed^=seedText.charCodeAt(i);seed=Math.imul(seed,16777619);}
+  const rand=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967295;};
+  const cx=130+rand()*60,cy=62+rand()*26,base=18+rand()*15;
+  const rays=Array.from({length:18},(_,i)=>{
+    const a=(Math.PI*2*i/18)+rand()*.22,r1=20+rand()*25,r2=75+rand()*48;
+    const x1=cx+Math.cos(a)*r1,y1=cy+Math.sin(a)*r1*.62,x2=cx+Math.cos(a)*r2,y2=cy+Math.sin(a)*r2*.62;
+    return '<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" stroke="'+(i%3===0?'#FF9B54':'#8FE3C0')+'" stroke-opacity="'+(.28+rand()*.5).toFixed(2)+'" stroke-width="'+(1+rand()*1.5).toFixed(1)+'"/>';
+  }).join('');
+  const nodes=Array.from({length:13},(_,i)=>{
+    const a=rand()*Math.PI*2,r=30+rand()*104,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.58,rr=2+rand()*4;
+    return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="'+(i%4===0?'#FF9B54':'#C8FF62')+'" fill-opacity="'+(.55+rand()*.4).toFixed(2)+'"/>';
+  }).join('');
+  const rings=Array.from({length:3},(_,i)=>'<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(base+i*17).toFixed(1)+'" fill="none" stroke="'+(i===1?'#C8FF62':'#8FE3C0')+'" stroke-opacity="'+(.22+i*.09)+'" stroke-width="'+(i===1?1.7:1)+'" stroke-dasharray="'+(i===2?'4 7':'none')+'"/>').join('');
+  const blocks=Array.from({length:5},(_,i)=>{const x=18+i*57+rand()*10,y=116+rand()*17,w=20+rand()*24,h=4+rand()*12;return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+(i%2?'#8FE3C0':'#C8FF62')+'" opacity="'+(.22+rand()*.35).toFixed(2)+'"/>';}).join('');
+  return '<svg viewBox="0 0 320 150" role="img" aria-label="Unique generated technical illustration for '+String(title).replace(/[&<>"]/g,'')+'"><defs><pattern id="grid-'+Math.abs(seed)+'" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#8FE3C0" stroke-opacity=".09"/></pattern></defs><rect width="320" height="150" fill="url(#grid-'+Math.abs(seed)+')"/>'+rays+rings+nodes+blocks+'<path d="M18 18H58M262 18H302M18 132H48M270 132H302" stroke="#C8FF62" stroke-opacity=".55" stroke-width="1.5"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5" fill="#EDF5F5"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="12" fill="none" stroke="#FF9B54" stroke-width="1.5"/></svg>';
+}
+
   const formatDate=s=>{
     const d=new Date(s);
     return Number.isNaN(+d)?'FIELD REPORT':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
