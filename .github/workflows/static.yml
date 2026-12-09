@@ -66,29 +66,29 @@ jobs:
               return re.sub(r"[^a-z0-9]+", "-", stem).strip("-")
 
           def parse_frontmatter(content):
-              match = re.match(
-                  r"^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)",
-                  content
-              )
-
+              match = re.match(r"^---\\s*\\r?\\n([\\s\\S]*?)\\r?\\n---\\s*(?:\\r?\\n|$)", content)
               metadata = {}
-
               if not match:
                   return metadata
-
+              current_key = None
               for line in match.group(1).splitlines():
-                  item = re.match(
-                      r"^([A-Za-z0-9_-]+):\s*(.*?)\s*$",
-                      line
-                  )
-
+                  item = re.match(r"^([A-Za-z0-9_-]+):\\s*(.*?)\\s*$", line)
                   if item:
-                      metadata[item.group(1).lower()] = (
-                          item.group(2).strip().strip("'\"")
-                      )
-
+                      current_key = item.group(1).lower()
+                      metadata[current_key] = item.group(2).strip()
+                  elif current_key and line.startswith((" ", "\\t")) and line.strip() and not line.lstrip().startswith("-"):
+                      metadata[current_key] += " " + line.strip()
+              for key, value in list(metadata.items()):
+                  metadata[key] = value.strip().strip("\'\\\"")
               return metadata
 
+          def make_meta_description(value, max_chars=158):
+              value = re.sub(r"\\s+", " ", str(value or "")).strip()
+              if len(value) > max_chars:
+                  value = value[:max_chars].rsplit(" ", 1)[0].rstrip(" -:|,;")
+              if len(value) < 25:
+                  value = "Cybersecurity research, vulnerability analysis and practical bug bounty guidance from HackLogs."
+              return value
           SEO_TITLE_OVERRIDES = {
               "how-hackers-abuse-team-invitations.md": "Team Invitation Bugs: Role Escalation",
               "how-to-find-real-bugs-in-android-apps-without-a-decompiler.md": "Android App Security Testing Without a Decompiler",
@@ -298,14 +298,14 @@ jobs:
               page_title = f"{seo_title} | HackLogs"
               if len(page_title) > 69:
                   raise SystemExit(f"ERROR: SEO title exceeds 69 characters: {report_file.name}")
-              description = meta.get("description") or "Security intelligence and technical analysis from HackLogs."
+              description = make_meta_description(meta.get("description") or "Security intelligence and technical analysis from HackLogs.")
               url = f"{BASE}/security-intelligence/{slug}/"
               page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(page_title)}</title>", 1)
               page = page.replace('<meta name="description" content="Practical security research and bug bounty writeups.">', f'<meta name="description" content="{html.escape(description, quote=True)}">', 1)
               inject = f"""
           <link rel="canonical" href="{url}">
           <meta property="og:type" content="article">
-          <meta property="og:title" content="{html.escape(title, quote=True)}">
+          <meta property="og:title" content="{html.escape(page_title, quote=True)}">
           <meta property="og:description" content="{html.escape(description, quote=True)}">
           <meta property="og:url" content="{url}">
           <script>
