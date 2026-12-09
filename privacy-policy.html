@@ -995,10 +995,24 @@ footer a{color:#A9F0D1!important}
  h1,main h1,article h1{font-size:36px!important}
 }
 </style>
-<link rel="stylesheet" href="hacklogs-shared-theme.css">
 </head>
 <body>
-<header class="shell"><a class="brand" href="softswiss-style-preview.html" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav" aria-label="Main navigation"><a href="softswiss-style-preview.html">Home</a><a href="softswiss-style-preview.html#research">Playbooks</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / ACTIVE</span><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button></header>
+<header class="shell">
+  <a class="brand" href="softswiss-style-preview.html" aria-label="HackLogs home">
+    <span class="brandmark">H/</span>
+    <span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span>
+  </a>
+  <nav class="nav" id="nav" aria-label="Main navigation">
+    <a href="softswiss-style-preview.html">Home</a>
+    <a href="softswiss-style-preview.html#research">Playbooks</a>
+    <a href="security-intelligence.html">Security Intelligence ↗</a>
+    <a href="about.html">About</a>
+    <a href="contact.html">Contact</a>
+    <a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  </nav>
+  <span class="headstatus">FIELD DESK / ACTIVE</span>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
+</header>
 <main><article>
 <div class="eyebrow">Your Privacy Matters</div>
 <h1>Privacy Policy</h1>
@@ -1026,13 +1040,30 @@ footer a{color:#A9F0D1!important}
 <h2>9. Contact</h2>
 <p>For privacy-related questions, contact us through <a href="https://github.com/prabhakarsharma0" target="_blank" rel="noopener noreferrer">GitHub</a>.</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner"><div class="footer-main"><a class="footer-logo" href="softswiss-style-preview.html">HACK<span>LOGS</span><i>/</i></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div><div class="footer-column"><b>EXPLORE</b><a href="softswiss-style-preview.html">Home</a><a href="softswiss-style-preview.html#research">Playbooks</a><a href="security-intelligence.html">Security Intelligence</a><a href="about.html">About HackLogs</a><a href="contact.html">Contact</a></div><div class="footer-column"><b>POLICIES &amp; UPDATES</b><a href="editorial-policy.html">Editorial Policy</a><a href="disclaimer.html">Disclaimer</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></div><div class="footer-bottom"><span>© <span id="year"></span> HACKLOGS · PRABHAKAR SHARMA</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div></div></footer>
+<footer class="footer">
+  <div class="wrap footer-in">
+    <div class="footer-brand"><strong>HackLogs</strong><span>Independent security research &amp; learning</span></div>
+    <span>© <span id="year"></span> HackLogs · Prabhakar Sharma</span>
+    <span>Test only with permission.</span>
+    <nav class="policy-links" aria-label="Footer navigation">
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="security-intelligence.html">Security Intelligence</a>
+      <a href="privacy-policy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="disclaimer.html">Disclaimer</a>
+      <a href="editorial-policy.html">Editorial Policy</a>
+      <a href="feed.xml">RSS Feed</a>
+    </nav>
+  </div>
+</footer>
+<script>const yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();</script>
 
 
-
-
-
-<script src="hacklogs-shared-motion.js" defer></script>
+<script id="footer-year-sync">document.querySelectorAll("#year").forEach(function(n){n.textContent=new Date().getFullYear()});</script>
+<script id="hacklogs-shared-mobile-menu">
+(()=>{const menu=document.getElementById("menu"),nav=document.getElementById("nav");if(!menu||!nav)return;menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"CLOSE −":"MENU +";});nav.addEventListener("click",e=>{if(e.target.closest("a")&&window.matchMedia("(max-width:800px)").matches){nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="MENU +";}});})();
+</script>
 </body>
 </html>
 
