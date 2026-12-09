@@ -980,6 +980,35 @@ img,svg,video,iframe{max-width:100%}
 }
 
 
+
+/* DESKTOP FIRST-FOLD FIT — keep the hero and field-notes rail in view. */
+@media (min-width:801px){
+  header{height:72px}
+  .hero{
+    min-height:0;
+    padding:22px 0 24px;
+    gap:30px;
+  }
+  .hero h1{margin:20px 0 18px}
+  .hero-actions{margin-top:22px}
+  .scroll{margin-top:25px}
+  .hero-art{
+    height:min(410px,calc(100svh - 370px));
+    min-height:350px;
+    padding:8px 0;
+  }
+  .hunt-console{
+    height:100%;
+    min-height:0;
+    padding:16px 18px 12px;
+  }
+  .hunt-target{margin:13px 0 14px}
+  .hunt-steps{gap:6px}
+  .hunt-steps span,.hunt-endpoint{min-height:31px}
+  .hunt-finding{margin-top:13px;padding:10px}
+  .hunt-foot{margin-top:10px;padding-top:8px}
+  .ticker{padding:12px 0}
+}
 </style>
 </head>
 <body id="top">
