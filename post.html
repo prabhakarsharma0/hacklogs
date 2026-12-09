@@ -1551,6 +1551,35 @@ html[data-theme="dark"] .footer,html[data-theme="dark"] footer{background:#0B101
 html[data-theme="dark"] .footer a,html[data-theme="dark"] footer a{color:#C8FF62!important}
 html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!important}
 </style>
+<style>
+/* ARTICLE PAGE: HIGH-READABILITY DARK THEME */
+body{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important;background:#0B1014!important}
+.article{font-size:18px!important;line-height:1.9!important;color:#D5E0E1!important}
+.article p,.article li{font-size:18px!important;line-height:1.9!important;color:#D5E0E1!important}
+.article h2{font-size:clamp(25px,3vw,34px)!important;line-height:1.25!important;color:#EDF5F5!important}
+.article h3{font-size:22px!important;line-height:1.3!important;color:#EDF5F5!important}
+.article h4{font-size:19px!important;color:#EDF5F5!important}
+.article a{color:#C8FF62!important;text-decoration:underline;text-underline-offset:3px}
+.article blockquote{font-size:17px!important;line-height:1.8!important;color:#D5E0E1!important}
+.article code,.article pre,.article pre code{font-size:14px!important;line-height:1.75!important}
+.article table{font-size:15px!important}
+.article th,.article td{padding:12px!important}
+#title{font-size:clamp(34px,5vw,58px)!important;line-height:1.12!important;color:#EDF5F5!important}
+.description{font-size:18px!important;line-height:1.8!important;color:#C2D0D3!important}
+.meta,.meta span,.category,.research-status,.toc-title,.toc-link,.mobile-toc summary,.share-button,.back{font-size:13px!important;line-height:1.6!important}
+.navlinks a{font-size:13px!important}
+.eyebrow,.kicker,.tag,.category,.severity,.updated,.meta-label{color:#A9F0D1!important}
+.article-cover{width:100%;height:220px;margin:24px 0 30px;overflow:hidden;border:1px solid #293A43;border-radius:8px;background:radial-gradient(ellipse at 50% 50%,#20372e,#10191e 75%)}
+.article-cover svg{display:block;width:100%;height:100%}
+@media(max-width:760px){
+ .article{font-size:17px!important;line-height:1.85!important}
+ .article p,.article li{font-size:17px!important;line-height:1.85!important}
+ .description{font-size:16px!important}
+ .article-cover{height:170px;margin:18px 0 24px}
+ .article code,.article pre,.article pre code{font-size:13px!important}
+ .navlinks a{font-size:12px!important}
+}
+</style>
 </head>
 
 <body>
@@ -1566,7 +1595,7 @@ html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!impo
     </a>
     <nav class="navlinks" aria-label="Main navigation">
       <a href="softswiss-style-preview.html">Home</a>
-      <a href="softswiss-style-preview.html#writeups">Playbooks</a>
+      <a href="softswiss-style-preview.html#writeups">Bug Hunting</a>
       <a href="security-intelligence.html">Security Intelligence</a>
       <a href="about.html">About</a>
       <a href="contact.html">Contact</a>
@@ -1598,6 +1627,7 @@ html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!impo
 
       <p class="description" id="description"></p>
 
+      <div class="article-cover" id="article-cover" aria-hidden="true"></div>
       <div class="meta">
         <span class="category" id="category"></span>
         <span class="meta-dot">·</span>
@@ -1704,6 +1734,26 @@ html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!impo
 
   document.getElementById('year').textContent =
     new Date().getFullYear();
+
+function makeUniqueCover(title,slug){
+  const seedText=(slug||title||'hacklogs').toLowerCase();
+  let seed=2166136261;
+  for(let i=0;i<seedText.length;i++){seed^=seedText.charCodeAt(i);seed=Math.imul(seed,16777619);}
+  const rand=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return (seed>>>0)/4294967295;};
+  const cx=130+rand()*60,cy=62+rand()*26,base=18+rand()*15;
+  const rays=Array.from({length:18},(_,i)=>{
+    const a=(Math.PI*2*i/18)+rand()*.22,r1=20+rand()*25,r2=75+rand()*48;
+    const x1=cx+Math.cos(a)*r1,y1=cy+Math.sin(a)*r1*.62,x2=cx+Math.cos(a)*r2,y2=cy+Math.sin(a)*r2*.62;
+    return '<path d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+'L'+x2.toFixed(1)+' '+y2.toFixed(1)+'" stroke="'+(i%3===0?'#FF9B54':'#8FE3C0')+'" stroke-opacity="'+(.28+rand()*.5).toFixed(2)+'" stroke-width="'+(1+rand()*1.5).toFixed(1)+'"/>';
+  }).join('');
+  const nodes=Array.from({length:13},(_,i)=>{
+    const a=rand()*Math.PI*2,r=30+rand()*104,x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*.58,rr=2+rand()*4;
+    return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+rr.toFixed(1)+'" fill="'+(i%4===0?'#FF9B54':'#C8FF62')+'" fill-opacity="'+(.55+rand()*.4).toFixed(2)+'"/>';
+  }).join('');
+  const rings=Array.from({length:3},(_,i)=>'<circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="'+(base+i*17).toFixed(1)+'" fill="none" stroke="'+(i===1?'#C8FF62':'#8FE3C0')+'" stroke-opacity="'+(.22+i*.09)+'" stroke-width="'+(i===1?1.7:1)+'" stroke-dasharray="'+(i===2?'4 7':'none')+'"/>').join('');
+  const blocks=Array.from({length:5},(_,i)=>{const x=18+i*57+rand()*10,y=116+rand()*17,w=20+rand()*24,h=4+rand()*12;return '<rect x="'+x.toFixed(1)+'" y="'+y.toFixed(1)+'" width="'+w.toFixed(1)+'" height="'+h.toFixed(1)+'" rx="2" fill="'+(i%2?'#8FE3C0':'#C8FF62')+'" opacity="'+(.22+rand()*.35).toFixed(2)+'"/>';}).join('');
+  return '<svg viewBox="0 0 320 150" role="img" aria-label="Unique generated technical illustration for '+String(title).replace(/[&<>"]/g,'')+'"><defs><pattern id="grid-'+Math.abs(seed)+'" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#8FE3C0" stroke-opacity=".09"/></pattern></defs><rect width="320" height="150" fill="url(#grid-'+Math.abs(seed)+')"/>'+rays+rings+nodes+blocks+'<path d="M18 18H58M262 18H302M18 132H48M270 132H302" stroke="#C8FF62" stroke-opacity=".55" stroke-width="1.5"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="5" fill="#EDF5F5"/><circle cx="'+cx.toFixed(1)+'" cy="'+cy.toFixed(1)+'" r="12" fill="none" stroke="#FF9B54" stroke-width="1.5"/></svg>';
+}
 
   // --------------------------------
   // AD BANNERS
@@ -2140,6 +2190,9 @@ html[data-theme="dark"] .empty{color:#A2B3BA!important;border-color:#293A43!impo
         .toLowerCase()
         .replace(/[^a-z0-9]+/g, '-')
         .replace(/^-|-$/g, '');
+
+      const coverEl=document.getElementById('article-cover');
+      if(coverEl) coverEl.innerHTML=makeUniqueCover(title,articleSlug);
 
       const prefix = (window.HACKLOGS_CONTENT_TYPE === 'CVE' || window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' || params.get('folder') === 'content/intelligence') ? '/security-intelligence/' : '/';
       const canonicalUrl = `https://hacklogs.com${prefix}${articleSlug}/`;
