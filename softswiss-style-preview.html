@@ -281,36 +281,63 @@ body{font-size:16px}
  .signal-foot{align-items:flex-start;flex-direction:column;font-size:9px;gap:12px}
 }
 
+
+/* HACKLOGS HUNTING IDENTITY + CONTAINED RADAR */
+.brandmark{position:relative;border-radius:11px 11px 3px 11px;overflow:visible;background:linear-gradient(145deg,#c8ff6210,transparent)}
+.brandmark:after{content:"";position:absolute;width:5px;height:5px;right:5px;top:5px;border-radius:50%;background:var(--acid);box-shadow:0 0 9px var(--acid)}
+.brandtag{letter-spacing:.11em}
+.hero-art{overflow:hidden;contain:layout paint}
+.orbital{container-type:inline-size;overflow:hidden}
+.orbit{top:50%;left:50%;margin:-4.5px 0 0 -4.5px;transform-origin:4.5px 4.5px;transform:rotate(0deg) translateX(34cqw);animation:orbit 11s linear infinite}
+@keyframes orbit{to{transform:rotate(360deg) translateX(34cqw)}}
+.hero-art .orbital:before{transform-origin:center}
+.signal-heading .eyebrow:before{content:"H/";display:inline-grid;place-items:center;width:23px;height:18px;margin-right:9px;border:1px solid #627d47;color:var(--acid);font:10px var(--mono)}
+.signal-row:first-child{border-left:2px solid var(--acid);padding-left:16px}
+.signal-row:first-child .signal-index{font-weight:700}
+.signal-row:nth-child(2) .signal-index{color:#829084}
+@media(max-width:800px){
+ .hero-art{width:100%;max-width:100%;margin-inline:0;overflow:hidden}
+ .orbital{width:min(78%,300px);max-width:100%}
+ .orbit{transform:rotate(0deg) translateX(34cqw)}
+ @keyframes orbit{to{transform:rotate(360deg) translateX(34cqw)}}
+ .signal-row:first-child{padding-left:10px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:900px){
+ .hero-art{overflow:hidden;min-width:0}
+ .orbital{width:min(68%,240px)}
+}
+@media(prefers-reduced-motion:reduce){.orbit{animation:none!important}}
+
 </style>
 </head>
 <body>
-<header class="shell"><a class="brand" href="#"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">INDEPENDENT SECURITY RESEARCH</span></span></a><nav class="nav" id="nav"><a href="#research">Research</a><a href="#method">Method</a><a href="https://hacklogs.com/about.html">About ↗</a><a href="https://hacklogs.com/contact.html">Contact</a></nav><span class="headstatus">FIELD DESK / ACTIVE</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
+<header class="shell"><a class="brand" href="#"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY / SECURITY RESEARCH</span></span></a><nav class="nav" id="nav"><a href="#research">Research</a><a href="#method">Method</a><a href="https://hacklogs.com/about.html">About ↗</a><a href="https://hacklogs.com/contact.html">Contact</a></nav><span class="headstatus">FIELD DESK / ACTIVE</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main>
-<section class="shell hero"><div class="hero-copy"><div class="kicker">Digital investigation desk · Est. 2024</div><h1>Look closer.<br><span>Find the signal.</span></h1><p>Independent cybersecurity research. Real vulnerabilities, controlled validation, and the evidence behind every finding.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RESEARCH / VALIDATE / DISCLOSE</span></div><a class="scroll" href="#featured"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated HackLogs signal radar"><div class="crosshair"></div><div class="crosshair v"></div><div class="orbital"><i class="orbit"></i></div><div class="core"><strong>H/</strong></div><span class="orbit-label one">SIGNAL / DETECTED</span><span class="orbit-label two">TRACE 0xA71C</span><span class="orbit-label three">● LIVE RESEARCH</span><div class="art-index">HACKLOGS / <b>FIELD SYSTEM 01</b><br>OBSERVE THE UNUSUAL</div><div class="art-bottom"><span>INDEPENDENT RESEARCH</span><span>EST. MMXXIV</span></div></div></section>
-<div class="ticker"><span><b>H/</b> FIELD NOTES</span><span>WEB APPLICATION SECURITY</span><span>VULNERABILITY RESEARCH</span><span>ANDROID / MOBILE</span><span>RESPONSIBLE DISCLOSURE</span><span><b>H/</b> FIELD NOTES</span></div>
+<section class="shell hero"><div class="hero-copy"><div class="kicker">Independent bug bounty field desk · Est. 2024</div><h1>Find the flaw.<br><span>Prove impact.</span></h1><p>Bug bounty hunting notes, practical vulnerability research, and verified attack paths — from first signal to responsible disclosure.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RECON / VALIDATE / REPORT</span></div><a class="scroll" href="#featured"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated HackLogs signal radar"><div class="crosshair"></div><div class="crosshair v"></div><div class="orbital"><i class="orbit"></i></div><div class="core"><strong>H/</strong></div><span class="orbit-label one">SIGNAL / DETECTED</span><span class="orbit-label two">TRACE 0xA71C</span><span class="orbit-label three">● LIVE RESEARCH</span><div class="art-index">HACKLOGS / <b>FIELD SYSTEM 01</b><br>OBSERVE THE UNUSUAL</div><div class="art-bottom"><span>INDEPENDENT RESEARCH</span><span>EST. MMXXIV</span></div></div></section>
+<div class="ticker"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span><span><b>H/</b> FIELD NOTES</span></div>
 <section class="shell field-signal reveal" id="featured">
   <div class="signal-heading">
-    <div><span class="eyebrow">HACKLOGS / LIVE RESEARCH INDEX</span><h2>Signals worth<br><em>investigating.</em></h2></div>
-    <p>Fresh vulnerabilities. Real-world attack paths. Two streams of independent security research.</p>
+    <div><span class="eyebrow">HACKLOGS / THE HUNTING DESK</span><h2>Hunt. Verify.<br><em>Disclose.</em></h2></div>
+    <p>A live index of bug bounty investigations, vulnerability findings, and the research behind each report.</p>
   </div>
   <div class="signal-streams">
-    <a class="signal-row" id="latest-cve" href="https://hacklogs.com/security-intelligence.html">
+    <a class="signal-row" id="latest-bounty" href="https://hacklogs.com/#writeups">
       <span class="signal-index">01</span>
-      <span class="signal-kind"><b>CVE / VULNERABILITY RESEARCH</b><small>THREAT INTELLIGENCE</small></span>
+      <span class="signal-kind"><b>LATEST BUG BOUNTY HUNT</b><small>RECON / TEST / REPORT</small></span>
       <span class="signal-detail"><strong>Loading latest CVE investigation…</strong><small>Fetching the latest published report</small></span>
       <span class="signal-arrow">↗</span>
     </a>
     <a class="signal-row" id="latest-bounty" href="https://hacklogs.com/#writeups">
-      <span class="signal-index">02</span>
-      <span class="signal-kind"><b>BUG BOUNTY / FIELD RESEARCH</b><small>PRACTICAL INVESTIGATION</small></span>
+      <span class="signal-index">01</span>
+      <span class="signal-kind"><b>LATEST BUG BOUNTY HUNT</b><small>RECON / TEST / REPORT</small></span>
       <span class="signal-detail"><strong>Loading latest field report…</strong><small>Fetching the latest published writeup</small></span>
       <span class="signal-arrow">↗</span>
     </a>
   </div>
   <div class="signal-foot"><span><i></i> CONTINUOUSLY UPDATED RESEARCH</span><a href="https://hacklogs.com/#writeups">EXPLORE THE COMPLETE ARCHIVE ↗</a></div>
 </section>
-<section class="method reveal" id="method"><div class="shell"><div class="method-head"><div><div class="eyebrow">The research standard / 02</div><h2>Evidence over<br>assumptions.</h2></div><p>A finding is only as strong as the process used to verify it. Three lenses. One defensible result.</p></div><div class="steps"><article class="step" data-ghost="01"><span class="step-icon">⌕</span><small>01 / OBSERVE</small><h3>Find the signal.</h3><p>Map the surface, inspect behavior, and isolate what looks out of place.</p></article><article class="step" data-ghost="02"><span class="step-icon">⌁</span><small>02 / VALIDATE</small><h3>Test the assumption.</h3><p>Reproduce the behavior in a controlled environment. Keep evidence, not guesses.</p></article><article class="step" data-ghost="03"><span class="step-icon">↗</span><small>03 / DISCLOSE</small><h3>Explain the impact.</h3><p>Document the boundary, demonstrate realistic impact, and respect scope.</p></article></div></div></section>
-<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">The collection / 026</div><h2>Research archive.</h2></div><p>Field reports, vulnerability breakdowns, and practical security notes.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / 07</button><button data-filter="web">WEB / 04</button><button data-filter="mobile">MOBILE / 02</button><button data-filter="cloud">CLOUD / 01</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards">
+<section class="method reveal" id="method"><div class="shell"><div class="method-head"><div><div class="eyebrow">The HackLogs hunting method / 02</div><h2>A hunter’s<br>workflow.</h2></div><p>Good reports begin with disciplined recon, controlled validation, and clear evidence.</p></div><div class="steps"><article class="step" data-ghost="01"><span class="step-icon">⌕</span><small>01 / RECON</small><h3>Map the surface.</h3><p>Identify exposed assets, map endpoints, and look for unexpected behavior.</p></article><article class="step" data-ghost="02"><span class="step-icon">⌁</span><small>02 / VALIDATE</small><h3>Prove the weakness.</h3><p>Reproduce the issue safely, confirm the security boundary, and capture reliable evidence.</p></article><article class="step" data-ghost="03"><span class="step-icon">↗</span><small>03 / REPORT</small><h3>Report with clarity.</h3><p>Explain realistic impact, document clear steps, and respect program scope.</p></article></div></div></section>
+<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">The hunting archive / 026</div><h2>Hunting logs.</h2></div><p>Bug bounty writeups, vulnerability investigations, and field notes from the hunt.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / 07</button><button data-filter="web">WEB / 04</button><button data-filter="mobile">MOBILE / 02</button><button data-filter="cloud">CLOUD / 01</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards">
 <a class="report featured" data-cat="web" href="https://hacklogs.com/the-dotless-i-that-stole-accounts-unicode-normalization-ato-explained/"><div class="report-art"><span class="art-orbit"></span><span class="artword">i ≠ ı</span></div><div class="report-body"><div class="report-top"><span>026.09 / 09 DEC</span><b>WEB SECURITY</b></div><h3>The Dotless “i” That Stole Accounts: Unicode Normalization ATO Explained</h3><p>When identity systems see two different characters as the same — or the same as different.</p><div class="report-foot"><span>IDENTITY / NORMALIZATION</span><b>OPEN REPORT ↗</b></div></div></a>
 <a class="report" data-cat="mobile" href="https://hacklogs.com/owasp-mastg-v2-the-mobile-bug-hunters-still-miss/"><div class="report-art"><span class="artword white">APK//</span></div><div class="report-body"><div class="report-top"><span>026.08 / 08 DEC</span><b>MOBILE</b></div><h3>OWASP MASTG v2: The Mobile Bug Hunters Still Miss</h3><p>Updated mobile testing methodology and practical demos.</p><div class="report-foot"><span>ANDROID / TESTING</span><b>↗</b></div></div></a>
 <a class="report" data-cat="web" href="https://hacklogs.com/client-side-path-traversal-cspt-the-bug-that-turns-your-browser-into-the-attacker/"><div class="report-art"><span class="artword red">../</span></div><div class="report-body"><div class="report-top"><span>026.07 / 07 DEC</span><b>WEB SECURITY</b></div><h3>Client-Side Path Traversal: When the Browser Becomes the Attacker</h3><p>Browser requests, trust boundaries, and path traversal.</p><div class="report-foot"><span>BROWSER / CSPT</span><b>↗</b></div></div></a>
@@ -319,7 +346,7 @@ body{font-size:16px}
 <a class="report" data-cat="web" href="https://hacklogs.com/why-account-merging-breaks-security/"><div class="report-art"><span class="artword red">A ⇄ B</span></div><div class="report-body"><div class="report-top"><span>026.03 / 03 DEC</span><b>WEB SECURITY</b></div><h3>Account Merging Vulnerabilities: How They Can Break Security</h3><p>Identity verification, account linking, and access control.</p><div class="report-foot"><span>IDENTITY / ACCESS</span><b>↗</b></div></div></a>
 <a class="report" data-cat="cloud" href="https://hacklogs.com/how-ssrf-attacks-steal-cloud-credentials/"><div class="report-art"><span class="artword">169.254</span></div><div class="report-body"><div class="report-top"><span>026.02 / 02 DEC</span><b>CLOUD</b></div><h3>SSRF Attacks: How Cloud Metadata Can Expose Credentials</h3><p>Cloud metadata, SSRF, and egress controls.</p><div class="report-foot"><span>CLOUD / SSRF</span><b>↗</b></div></div></a>
 <div class="empty" id="empty" hidden>No matching investigations found.</div></div><div style="display:flex;justify-content:space-between;gap:15px;padding-top:22px;font:9px var(--mono);color:#89968a"><span>HACKLOGS / SELECTED FIELD REPORTS</span><a href="https://hacklogs.com/#writeups" style="color:var(--acid)">VIEW COMPLETE ARCHIVE ↗</a></div></section>
-</main><footer class="shell"><strong>HACK<i>LOGS</i></strong><span>LOOK CLOSER. FIND WHAT OTHERS MISS.</span><span>DESIGN PREVIEW / NOT LIVE</span></footer>
+</main><footer class="shell"><strong>HACK<i>LOGS</i></strong><span>RECON. VALIDATE. DISCLOSE.</span><span>DESIGN PREVIEW / NOT LIVE</span></footer>
 <script>
 (()=> {
   const body=document.body;
@@ -410,7 +437,7 @@ body{font-size:16px}
    row.href=url;
    row.querySelector('.signal-detail').innerHTML='<strong></strong><small></small>';
    row.querySelector('.signal-detail strong').textContent=title;
-   row.querySelector('.signal-detail small').textContent=(kind==='cve'?(item.meta.cve_id||item.meta.report_type||'VULNERABILITY REPORT'):(item.meta.category||'FIELD REPORT'))+' / '+date;
+   row.querySelector('.signal-detail small').textContent=(kind==='cve'?(item.meta.cve_id||item.meta.report_type||'VULNERABILITY INTELLIGENCE'):(item.meta.category||'BUG BOUNTY FIELD REPORT'))+' / '+date;
  };
  Promise.all([
    latestFrom('intelligence',m=>(m.report_type||'').toLowerCase()==='cve report'||!!m.cve_id),
