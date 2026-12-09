@@ -385,7 +385,7 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
 .research-card>p{font-size:10px;line-height:1.65}
 .card-foot{display:flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:15px;color:#8995a2;font:8px ui-monospace,monospace;letter-spacing:.08em}
 .card-foot span:last-child{color:var(--accent)}
-.research-empty{grid-column:1/-1;padding:45px 20px;text-align:center;color:var(--muted);border:1px dashed #39434c;font-size:12px}
+[hidden]{display:none!important}\n.research-empty{grid-column:1/-1;padding:45px 20px;text-align:center;color:var(--muted);border:1px dashed #39434c;font-size:12px}
 .research-empty a{color:var(--accent);margin-left:5px}
 .archive-bottom{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-top:18px;color:#718091;font:8px ui-monospace,monospace;letter-spacing:.1em}
 .archive-bottom a{font:11px ui-sans-serif,system-ui;color:#e5ebf1;letter-spacing:0}
@@ -428,9 +428,9 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
     </div>
     <div class="research-toolbar">
       <div class="filter-set" role="group" aria-label="Filter research by category">
-        <button class="research-filter active" data-filter="all" aria-pressed="true">All research <span>06</span></button>
-        <button class="research-filter" data-filter="Web Security" aria-pressed="false">Web <span>03</span></button>
-        <button class="research-filter" data-filter="Cloud Security" aria-pressed="false">Cloud <span>00</span></button>
+        <button class="research-filter active" data-filter="all" aria-pressed="true">All research <span>07</span></button>
+        <button class="research-filter" data-filter="Web Security" aria-pressed="false">Web <span>04</span></button>
+        <button class="research-filter" data-filter="Cloud Security" aria-pressed="false">Cloud <span>01</span></button>
         <button class="research-filter" data-filter="Mobile Security" aria-pressed="false">Mobile <span>02</span></button>
       </div>
       <a class="all-writeups" href="https://hacklogs.com/#writeups">All writeups <span>↗</span></a>
@@ -445,9 +445,10 @@ html.motion-preview .scan:nth-of-type(3) i { animation-delay:1.2s !important; }
       <a class="research-card" data-category="Web Security" href="https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/"><div class="card-meta"><span>WEB SECURITY</span><i>•</i><span>05 DEC 2026</span></div><h3>Server-Side Parameter Pollution: The Bug Hiding in Duplicate Parameters</h3><p>Testing how duplicate parameters and inconsistent parsing can affect server-side authorization decisions.</p><div class="card-foot"><span>MEDIUM</span><span>READ REPORT ↗</span></div></a>
       <a class="research-card" data-category="Mobile Security" href="https://hacklogs.com/how-to-find-real-bugs-in-android-apps-without-a-decompiler/"><div class="card-meta"><span>MOBILE SECURITY</span><i>•</i><span>04 DEC 2026</span></div><h3>Android App Security Testing: Find Bugs Without a Decompiler</h3><p>APK inspection, exported components and safe validation steps for a practical mobile workflow.</p><div class="card-foot"><span>EASY</span><span>READ REPORT ↗</span></div></a>
       <a class="research-card" data-category="Web Security" href="https://hacklogs.com/why-account-merging-breaks-security/"><div class="card-meta"><span>WEB SECURITY</span><i>•</i><span>03 DEC 2026</span></div><h3>Account Merging Vulnerabilities: How They Can Break Security</h3><p>Why weak identity verification in account-merge flows can expose another user's data or entitlements.</p><div class="card-foot"><span>EASY</span><span>READ REPORT ↗</span></div></a>
+      <a class="research-card" data-category="Cloud Security" href="https://hacklogs.com/how-ssrf-attacks-steal-cloud-credentials/"><div class="card-meta"><span>CLOUD SECURITY</span><i>•</i><span>02 DEC 2026</span></div><h3>SSRF Attacks: How Cloud Metadata Can Expose Credentials</h3><p>A controlled lab exploring how server-side request forgery can reach cloud metadata services and why egress controls matter.</p><div class="card-foot"><span>EASY</span><span>READ REPORT ↗</span></div></a>
       <div class="research-empty" hidden>No reports in this category in the featured six. <a href="https://hacklogs.com/#writeups">Browse the full archive ↗</a></div>
     </div>
-    <div class="archive-bottom"><span>SHOWING SELECTED REPORTS / 06</span><a href="https://hacklogs.com/#writeups">Explore the complete research archive <b>↗</b></a></div>
+    <div class="archive-bottom"><span>SHOWING SELECTED REPORTS / 07</span><a href="https://hacklogs.com/#writeups">Explore the complete research archive <b>↗</b></a></div>
   </div>
 </section>
 <section class="closing" id="about"><div class="wrap closing-inner"><div><div class="eyebrow">HackLogs / Independent research</div><h2>Look closer.<br>Think deeper.</h2></div><a class="btn" href="https://hacklogs.com/">Visit HackLogs <span>↗</span></a></div></section>
