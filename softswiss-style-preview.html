@@ -405,7 +405,7 @@ body{font-size:16px}
    const row=document.getElementById(id);if(!row||!item)return;
    const title=item.meta.title;
    const slug=item.url.replace(/\.md$/i,'');
-   const url='https://hacklogs.com/'+slug+'/';
+   const url=kind==='cve'?'https://hacklogs.com/security-intelligence/'+slug+'/':'https://hacklogs.com/'+slug+'/';
    const date=item.meta.date?new Date(item.meta.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'LATEST REPORT';
    row.href=url;
    row.querySelector('.signal-detail').innerHTML='<strong></strong><small></small>';
