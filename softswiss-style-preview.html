@@ -140,6 +140,98 @@ body.motion-ready .report{animation:none!important}
 }
 /* Keep requested motion active; content remains readable without JS. */
 
+
+/* GLOBAL TYPE SCALE — readable first, decorative labels second */
+body{font-size:16px}
+.brandtag{font-size:9px}
+.nav{font-size:12px}
+.headstatus,.kicker,.eyebrow{font-size:12px}
+.micro,.scroll,.art-index,.art-bottom{font-size:10px}
+.ticker{font-size:11px}
+.section-top p,.method-head p,.archive-head p{font-size:15px;line-height:1.75}
+.step small,.report-top,.report-foot{font-size:11px}
+.step p{font-size:14px;line-height:1.75}
+.report h3{font-size:23px;line-height:1.3}
+.report p{font-size:15px;line-height:1.7}
+.search{font-size:16px}
+.filters button{font-size:12px}
+.feature{padding:68px 0 74px}
+.case-strip{display:grid;grid-template-columns:.72fr 1.25fr 1fr;gap:28px;align-items:center;border:1px solid #354239;background:linear-gradient(110deg,#111a13,#0c120e 62%);padding:30px 34px;min-height:230px;position:relative;overflow:hidden}
+.case-strip:before{content:"";position:absolute;inset:0 auto 0 0;width:2px;background:var(--acid);box-shadow:0 0 22px #c8ff6270}
+.case-identity{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.case-live{font:11px var(--mono);letter-spacing:.1em;color:#a9b6a7;white-space:nowrap}
+.case-live i{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acid);margin-right:8px;box-shadow:0 0 12px var(--acid);animation:livePulse 1.8s ease-in-out infinite}
+@keyframes livePulse{50%{opacity:.3;box-shadow:0 0 2px var(--acid)}}
+.case-identity strong{font:800 clamp(48px,5vw,72px)/.9 var(--mono);letter-spacing:-.12em;color:var(--acid)}
+.case-identity strong span{color:#65765a}
+.case-identity small{font:11px/1.7 var(--mono);letter-spacing:.13em;color:#879587}
+.case-summary .eyebrow{font-size:11px}
+.case-summary h2{font-size:clamp(30px,3.3vw,43px);line-height:1;letter-spacing:-.07em;margin:13px 0}
+.case-summary p{font-size:15px;line-height:1.65;color:#aab5aa;margin:0;max-width:440px}
+.case-summary>a{display:inline-flex;gap:15px;margin-top:17px;color:var(--acid);font:11px var(--mono);letter-spacing:.1em}
+.case-summary>a b{font-size:16px}
+.case-evidence{position:relative;border-left:1px solid var(--line);padding-left:25px;min-width:0}
+.evidence-top{display:flex;justify-content:space-between;gap:8px;font:10px var(--mono);letter-spacing:.1em;color:#9ba99a;margin-bottom:10px}
+.evidence-top b{color:var(--acid);font-weight:500}
+.evidence-row{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;margin:6px 0;border:1px solid #354535;background:#0b110d;color:#d2ddce;font:12px var(--mono);position:relative;overflow:hidden}
+.evidence-row em,.evidence-row small{font-style:normal;font-size:10px;color:var(--acid)}
+.evidence-row.conflict{border-color:#995044;color:#ffb0a2}
+.evidence-row.conflict small{color:#ff806d}
+.evidence-row.conflict:after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:28%;background:linear-gradient(90deg,transparent,#ff654f30,transparent);animation:evidenceScan 3.8s ease-in-out infinite}
+@keyframes evidenceScan{to{left:120%}}
+.evidence-foot{display:flex;align-items:center;gap:9px;margin-top:11px;font:9px var(--mono);letter-spacing:.08em;color:#95a18f}
+.trace-line{width:24px;height:1px;background:var(--red);box-shadow:0 0 9px var(--red)}
+.case-strip.motion-in .case-identity{animation:caseSlide .7s ease-out both}
+.case-strip.motion-in .case-summary{animation:caseSlide .7s .12s ease-out both}
+.case-strip.motion-in .case-evidence{animation:caseSlide .7s .24s ease-out both}
+@keyframes caseSlide{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:900px){
+ .case-strip{grid-template-columns:.55fr 1.45fr;gap:22px;padding:25px}
+ .case-evidence{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:18px 0 0}
+ .case-identity strong{font-size:58px}
+}
+@media(max-width:600px){
+ .shell{width:calc(100% - 32px)}
+ .case-strip{grid-template-columns:1fr;gap:18px;padding:20px}
+ .case-identity{display:grid;grid-template-columns:auto 1fr;align-items:center;column-gap:16px;row-gap:7px}
+ .case-live{grid-column:1/-1;font-size:10px}
+ .case-identity strong{font-size:48px}
+ .case-identity small{font-size:10px}
+ .case-summary h2{font-size:34px}
+ .case-summary p{font-size:15px}
+ .case-evidence{grid-column:auto;padding-top:15px}
+ .evidence-row{font-size:12px;padding:11px}
+ .evidence-foot{font-size:9px}
+ .hero-art{max-width:100%;overflow:hidden}
+ .orbit-label{max-width:100px;white-space:normal;line-height:1.5}
+ .orbit-label.one{right:3%;top:7%}
+ .orbit-label.two{left:2%;bottom:12%}
+ .orbit-label.three{right:3%;bottom:5%}
+ .request-line.alert{transform:none}
+ .report h3{font-size:20px}
+ .report p{font-size:14px}
+ .report-top,.report-foot{font-size:9px}
+ .step p{font-size:14px}
+}
+@media(max-width:380px){
+ .case-summary h2{font-size:30px}
+ .case-strip{padding:16px}
+ .case-identity strong{font-size:42px}
+ .orbit-label{font-size:7px;max-width:82px}
+}
+@media(orientation:landscape) and (max-height:500px) and (max-width:900px){
+ .hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:18px;padding:24px 0}
+ .hero h1{font-size:clamp(42px,7vw,64px)}
+ .hero-art{height:250px}
+ .core{width:105px;height:105px}
+ .core strong{font-size:30px}
+ .orbital{width:min(72%,230px)}
+ .scroll{margin-top:18px}
+ .case-strip{grid-template-columns:.55fr 1.45fr;gap:18px}
+ .case-evidence{grid-column:1/-1;border-left:0;border-top:1px solid var(--line);padding:14px 0 0}
+}
+@media(prefers-reduced-motion:reduce){.case-live i,.evidence-row.conflict:after{animation:none!important}.case-strip.motion-in .case-identity,.case-strip.motion-in .case-summary,.case-strip.motion-in .case-evidence{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -147,7 +239,28 @@ body.motion-ready .report{animation:none!important}
 <main>
 <section class="shell hero"><div class="hero-copy"><div class="kicker">Digital investigation desk · Est. 2024</div><h1>Look closer.<br><span>Find the signal.</span></h1><p>Independent cybersecurity research. Real vulnerabilities, controlled validation, and the evidence behind every finding.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RESEARCH / VALIDATE / DISCLOSE</span></div><a class="scroll" href="#featured"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated HackLogs signal radar"><div class="crosshair"></div><div class="crosshair v"></div><div class="orbital"><i class="orbit"></i></div><div class="core"><strong>H/</strong></div><span class="orbit-label one">SIGNAL / DETECTED</span><span class="orbit-label two">TRACE 0xA71C</span><span class="orbit-label three">● LIVE RESEARCH</span><div class="art-index">HACKLOGS / <b>FIELD SYSTEM 01</b><br>OBSERVE THE UNUSUAL</div><div class="art-bottom"><span>INDEPENDENT RESEARCH</span><span>EST. MMXXIV</span></div></div></section>
 <div class="ticker"><span><b>H/</b> FIELD NOTES</span><span>WEB APPLICATION SECURITY</span><span>VULNERABILITY RESEARCH</span><span>ANDROID / MOBILE</span><span>RESPONSIBLE DISCLOSURE</span><span><b>H/</b> FIELD NOTES</span></div>
-<section class="shell feature reveal" id="featured"><div class="section-top"><div><div class="eyebrow">Under the microscope / 01</div><h2>Every detail<br>leaves a trace.</h2></div><p>Not just what broke. Understand the request, the behavior, and the security boundary that failed.</p></div><article class="feature-card"><div class="feature-visual"><span class="big-number">CASE STUDY / <b>SSPP-026</b></span><div class="request-visual"><div class="request-line"><span>GET /account</span><em>200 OK</em></div><div class="request-line"><span>?role=user</span><em>INPUT 01</em></div><div class="request-line alert"><span>&amp;role=admin</span><em>INPUT 02</em></div><div class="request-caption">DUPLICATE PARAMETER / PARSER CONFLICT DETECTED</div></div></div><div class="feature-copy"><span class="label">FEATURED INVESTIGATION · WEB SECURITY</span><h3>One request.<br>Two interpretations.</h3><p>Server-Side Parameter Pollution hides in the gap between how systems receive, parse, and trust duplicate parameters. Follow the evidence from raw request to authorization impact.</p><div class="feature-meta"><span>05 DEC 2026</span><span>DIFFICULTY / <b>MEDIUM</b></span><span>FIELD REPORT / 026.05</span></div><a class="feature-link" href="https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/">READ THE INVESTIGATION ↗</a></div></article></section>
+<section class="shell feature reveal" id="featured">
+  <article class="case-strip">
+    <div class="case-identity">
+      <span class="case-live"><i></i> CURRENT CASE / 026.05</span>
+      <strong>SSPP<span>//</span></strong>
+      <small>WEB SECURITY<br>FIELD REPORT</small>
+    </div>
+    <div class="case-summary">
+      <span class="eyebrow">FEATURED INVESTIGATION</span>
+      <h2>One request.<br>Two interpretations.</h2>
+      <p>Duplicate parameters can create parser conflicts—and unexpected authorization behavior. Follow the evidence from raw request to impact.</p>
+      <a href="https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/">READ THE INVESTIGATION <b>↗</b></a>
+    </div>
+    <div class="case-evidence" aria-label="Duplicate parameter request example">
+      <div class="evidence-top"><span>REQUEST TRACE</span><b>● ANALYZING</b></div>
+      <div class="evidence-row"><span>GET /account</span><em>200 OK</em></div>
+      <div class="evidence-row"><span>?role=user</span><small>INPUT 01</small></div>
+      <div class="evidence-row conflict"><span>&amp;role=admin</span><small>INPUT 02</small></div>
+      <div class="evidence-foot"><span class="trace-line"></span> DUPLICATE KEY / PARSER CONFLICT</div>
+    </div>
+  </article>
+</section>
 <section class="method reveal" id="method"><div class="shell"><div class="method-head"><div><div class="eyebrow">The research standard / 02</div><h2>Evidence over<br>assumptions.</h2></div><p>A finding is only as strong as the process used to verify it. Three lenses. One defensible result.</p></div><div class="steps"><article class="step" data-ghost="01"><span class="step-icon">⌕</span><small>01 / OBSERVE</small><h3>Find the signal.</h3><p>Map the surface, inspect behavior, and isolate what looks out of place.</p></article><article class="step" data-ghost="02"><span class="step-icon">⌁</span><small>02 / VALIDATE</small><h3>Test the assumption.</h3><p>Reproduce the behavior in a controlled environment. Keep evidence, not guesses.</p></article><article class="step" data-ghost="03"><span class="step-icon">↗</span><small>03 / DISCLOSE</small><h3>Explain the impact.</h3><p>Document the boundary, demonstrate realistic impact, and respect scope.</p></article></div></div></section>
 <section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">The collection / 026</div><h2>Research archive.</h2></div><p>Field reports, vulnerability breakdowns, and practical security notes.</p></div><div class="archive-tools"><div class="filters"><button class="active" data-filter="all">ALL / 07</button><button data-filter="web">WEB / 04</button><button data-filter="mobile">MOBILE / 02</button><button data-filter="cloud">CLOUD / 01</button></div><input class="search" id="search" type="search" placeholder="Search investigations ↵" aria-label="Search investigations"></div><div class="cards" id="cards">
 <a class="report featured" data-cat="web" href="https://hacklogs.com/the-dotless-i-that-stole-accounts-unicode-normalization-ato-explained/"><div class="report-art"><span class="art-orbit"></span><span class="artword">i ≠ ı</span></div><div class="report-body"><div class="report-top"><span>026.09 / 09 DEC</span><b>WEB SECURITY</b></div><h3>The Dotless “i” That Stole Accounts: Unicode Normalization ATO Explained</h3><p>When identity systems see two different characters as the same — or the same as different.</p><div class="report-foot"><span>IDENTITY / NORMALIZATION</span><b>OPEN REPORT ↗</b></div></div></a>
