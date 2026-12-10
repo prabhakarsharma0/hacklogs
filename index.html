@@ -1669,7 +1669,7 @@ function makeUniqueCover(title,slug,category){
    const detail=row.querySelector('.signal-detail');if(!detail)return;
    const slug=item.slug||(item.file||'').replace(/\.md$/i,'');
    const url=kind==='cve'?(item.url||('/security-intelligence/'+slug+'/')):(item.url||('/'+slug+'/'));
-   const rawDate=String(item.date||'');const date=/^\\d{4}-\\d{2}-\\d{2}/.test(rawDate)?new Date(rawDate.slice(0,10)+'T00:00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).toUpperCase():'LATEST REPORT';
+   const rawDate=String(item.date||'');const date=/^\d{4}-\d{2}-\d{2}/.test(rawDate)?new Date(rawDate.slice(0,10)+'T00:00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).toUpperCase():'LATEST REPORT';
    row.href=url;detail.innerHTML='<strong></strong><small></small>';
    detail.querySelector('strong').textContent=item.title||'Latest research';
    detail.querySelector('small').textContent=(kind==='cve'?(item.id||'SECURITY ANALYSIS'):(item.research_status||'RESEARCH NOTE'))+' / '+date;

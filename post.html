@@ -1739,7 +1739,7 @@ function makeUniqueCover(title,slug,category){
 
       categoryEl.textContent = meta.category || 'General';
       const rawPublishedDate = String(meta.date || '').trim();
-      const publishedDate = /^\\d{4}-\\d{2}-\\d{2}/.test(rawPublishedDate) ? new Date(rawPublishedDate.slice(0, 10) + 'T00:00:00Z') : new Date(rawPublishedDate);
+      const publishedDate = /^\d{4}-\d{2}-\d{2}/.test(rawPublishedDate) ? new Date(rawPublishedDate.slice(0, 10) + 'T00:00:00Z') : new Date(rawPublishedDate);
       dateEl.textContent = Number.isNaN(publishedDate.getTime()) ? 'PUBLISHED · RESEARCH NOTES' : 'PUBLISHED · ' + publishedDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).toUpperCase();
       difficultyEl.textContent = meta.difficulty ? 'DIFFICULTY · ' + String(meta.difficulty).toUpperCase() : '';
       if (researchStatusEl) researchStatusEl.textContent = meta.cve_id ? (meta.analysis_status || 'CVE Analysis') : (meta.research_status || meta.report_type || (window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' ? 'Security Analysis' : 'Research Note'));
