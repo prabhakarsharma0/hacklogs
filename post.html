@@ -1001,6 +1001,22 @@ main,.wrap,.shell,.article-header,#content,.article-body,.comments-section,.site
 .meta #reading-time{color:#A2B3BA!important}
 @media(max-width:600px){.meta{gap:8px!important}.meta #date,.meta #difficulty{font-size:12px!important;padding:6px 8px!important}}
 </style>
+<style id="hacklogs-shared-cover-art">
+.article-cover{width:100%;height:auto;aspect-ratio:8/3;margin:24px 0 30px;overflow:hidden;border:1px solid #293A43;border-radius:8px;background:#151e16}
+.article-cover>.report-art{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;display:grid;place-items:center;background:#151e16;border:0;border-radius:0}
+.article-cover>.report-art:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#c8ff620c 1px,transparent 1px),linear-gradient(90deg,#c8ff620c 1px,transparent 1px);background-size:20px 20px}
+.article-cover>.report-art .art-orbit{width:clamp(100px,18vw,180px);height:auto;aspect-ratio:1}
+.article-cover>.report-art .artword{font:800 clamp(34px,7vw,72px)/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.1em;color:#c8ff62a8;position:relative;z-index:1}
+.article-cover>.report-art[data-art="cve"] .artword,.article-cover>.report-art[data-art="ssrf"] .artword{color:#ff654fbb}
+@media(max-width:760px){.article-cover{aspect-ratio:8/3;margin:18px 0 24px}.article-cover>.report-art .artword{font-size:clamp(32px,10vw,52px)}}
+</style>
+<style id="hacklogs-footer-brand-watermark">
+.site-footer .footer-main{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:164px!important;padding:18px 20px 16px!important;border:1px solid rgba(200,255,98,.22)!important;background:linear-gradient(125deg,rgba(200,255,98,.075),rgba(18,27,33,.92) 54%,rgba(255,155,84,.055))!important}
+.site-footer .footer-main:before{content:"HACKLOGS/";position:absolute;z-index:0;right:10px;bottom:-7px;white-space:nowrap;font:900 clamp(30px,5.2vw,62px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.105em;color:rgba(200,255,98,.18)!important;pointer-events:none;user-select:none}
+.site-footer .footer-main>*{position:relative;z-index:1}
+.site-footer .footer-logo{filter:drop-shadow(0 0 16px rgba(200,255,98,.13))}
+@media(max-width:800px){.site-footer .footer-main{min-height:148px!important;padding:16px 16px 14px!important}.site-footer .footer-main:before{font-size:clamp(30px,9vw,42px);right:8px;bottom:2px}}
+</style>
 </head>
 
 <body id="article-top">
@@ -1164,39 +1180,12 @@ function articleArtKey(title,category){
  return 'research';
 }
 function makeUniqueCover(title,slug,category){
- const key=articleArtKey(title,category),seedText=(slug||title||'hacklogs').toLowerCase();
- let seed=2166136261;
- for(let i=0;i<seedText.length;i++){seed^=seedText.charCodeAt(i);seed=Math.imul(seed,16777619);}
- const rand=()=>{seed^=seed<<13;seed^=seed>>>17;seed^=seed<<5;return(seed>>>0)/4294967295;};
- const pick=a=>a[Math.floor(rand()*a.length)];
- const esc=s=>String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
- const uid='hl-'+Math.abs(seed),acid='#C8FF62',mint='#8FE3C0',orange='#FF9B54',white='#EDF5F5';
- const colors=[mint,acid,orange],accent=pick(colors);
- const sceneScale=.82+rand()*.24,sceneShiftX=Math.round(rand()*76-38),sceneShiftY=Math.round(rand()*34-17),sceneTilt=Math.round(rand()*10-5);
- const titleText=String(title||'Security Research').replace(/\s+/g,' ').slice(0,30);
- const labels={sspp:'REQUEST CONFLICT',ssrf:'CLOUD BOUNDARY',android:'MOBILE ANALYSIS',jwt:'TOKEN STRUCTURE',reset:'RECOVERY FLOW',invite:'IDENTITY GRAPH',traversal:'PATH RESOLUTION',request:'HTTP INSPECTION',identity:'IDENTITY LOGIC',cve:'VULNERABILITY REPORT',research:'FIELD RESEARCH'};
- const label=labels[key]||labels.research,cx=570+Math.round(rand()*100-50),cy=178+Math.round(rand()*32-16),rot=Math.round(rand()*18-9);
- let motif='';
- if(key==='sspp')motif='<g transform="translate('+(cx-145)+' '+(cy-95)+')"><rect x="0" y="0" width="250" height="54" rx="9" class="panel"/><rect x="0" y="72" width="250" height="54" rx="9" class="panel"/><path d="M22 20h64m-64 14h124M22 92h102m-102 14h174" class="line"/><path d="M275 27h35v72h-35" class="accentLine"/><path d="m300 87 10 12 10-12" class="hotLine"/><circle cx="224" cy="27" r="7" class="hotFill"/><circle cx="224" cy="99" r="7" class="accentFill"/><path d="M125 54v18m-8-9 8 9 8-9" class="hotLine"/></g>';
- else if(key==='ssrf')motif='<g transform="translate('+(cx-150)+' '+(cy-100)+')"><path d="M26 113c-28-3-34-42-5-54 7-37 63-43 82-13 30-8 58 17 46 47 25 12 15 45-13 46H31" class="accentLine"/><path d="M150 78h65v-47h74m-74 47v65h74" class="lineDash"/><rect x="289" y="12" width="48" height="39" rx="7" class="panelHot"/><rect x="289" y="123" width="48" height="39" rx="7" class="panel"/><path d="M302 31h22m-22 12h14m-14 91h22m-22 12h14" class="line"/></g>';
- else if(key==='android')motif='<g transform="translate('+(cx-90)+' '+(cy-130)+') rotate('+rot+' 90 130)"><rect x="0" y="0" width="180" height="260" rx="25" class="accentLine"/><rect x="13" y="22" width="154" height="213" rx="12" class="panel"/><path d="M40 70h100m-100 28h72m-72 28h91m-91 28h57" class="line"/><circle cx="90" cy="247" r="5" class="hotFill"/><path d="M55 48h70" class="hotLine"/></g>';
- else if(key==='jwt')motif='<g transform="translate('+(cx-190)+' '+(cy-68)+')"><rect x="0" y="0" width="112" height="136" rx="12" class="panel"/><rect x="132" y="0" width="112" height="136" rx="12" class="panelHot"/><rect x="264" y="0" width="112" height="136" rx="12" class="panel"/><path d="M22 43h68m-68 18h48m-48 18h61M154 43h68m-68 18h48m-48 18h61M286 43h68m-68 18h48m-48 18h61" class="line"/><path d="M112 68h20m-8-8 8 8-8 8m112-8h20m-8-8 8 8-8 8" class="hotLine"/><text x="22" y="118" class="micro">HEADER</text><text x="154" y="118" class="micro">PAYLOAD</text><text x="286" y="118" class="micro">SIGNATURE</text></g>';
- else if(key==='reset')motif='<g transform="translate('+(cx-120)+' '+(cy-100)+')"><path d="M45 105V72a75 75 0 0 1 150 0v33" class="accentLine"/><rect x="15" y="100" width="210" height="132" rx="18" class="panel"/><circle cx="120" cy="154" r="17" class="hotFill"/><path d="M120 171v29" class="hotLine"/><path d="M260 124c40-42 38-89 0-111m0 0 2 26m-2-26-24 11" class="line"/></g>';
- else if(key==='invite')motif='<g transform="translate('+(cx-175)+' '+(cy-100)+')"><path d="M55 100h240M175 35v130" class="lineDash"/><circle cx="55" cy="100" r="43" class="panel"/><circle cx="175" cy="35" r="43" class="panelHot"/><circle cx="295" cy="100" r="43" class="panel"/><circle cx="175" cy="165" r="35" class="panel"/><path d="M39 101h32m-16-16v32M159 35h32m-16-16v32M279 101h32m-16-16v32" class="hotLine"/><circle cx="175" cy="165" r="8" class="accentFill"/></g>';
- else if(key==='traversal')motif='<g transform="translate('+(cx-165)+' '+(cy-95)+')"><path d="M35 30h95v65h95v65h95" class="accentLine"/><rect x="8" y="8" width="55" height="44" rx="7" class="panel"/><rect x="103" y="73" width="55" height="44" rx="7" class="panel"/><rect x="198" y="138" width="55" height="44" rx="7" class="panelHot"/><rect x="293" y="138" width="55" height="44" rx="7" class="panel"/><path d="M20 29h30m-30 12h20m75 43h30m-30 12h20m75 43h30m-30 12h20" class="line"/><path d="m280 150 13 13 13-13" class="hotLine"/></g>';
- else if(key==='request')motif='<g transform="translate('+(cx-165)+' '+(cy-100)+')"><rect x="0" y="0" width="330" height="200" rx="13" class="panel"/><path d="M0 40h330" class="line"/><circle cx="22" cy="20" r="5" class="hotFill"/><circle cx="42" cy="20" r="5" class="accentFill"/><circle cx="62" cy="20" r="5" class="softFill"/><path d="M28 68h104m-104 24h245m-245 24h173m-173 24h218m-218 24h131" class="line"/><path d="M230 62v42m-9-9 9 9 9-9" class="hotLine"/></g>';
- else if(key==='identity')motif='<g transform="translate('+(cx-170)+' '+(cy-95)+')"><circle cx="55" cy="95" r="48" class="panel"/><circle cx="285" cy="95" r="48" class="panelHot"/><circle cx="170" cy="95" r="68" class="panel"/><path d="M103 95h-48m115 0h-17m85 0h-18" class="lineDash"/><circle cx="170" cy="95" r="25" class="accentLine"/><path d="M157 95h26m-13-13v26" class="hotLine"/></g>';
- else if(key==='cve')motif='<g transform="translate('+(cx-130)+' '+(cy-130)+')"><circle cx="130" cy="130" r="105" class="accentLine"/><circle cx="130" cy="130" r="75" class="lineDash"/><circle cx="130" cy="130" r="43" class="panelHot"/><path d="M130 0v49m0 162v49M0 130h49m162 0h49" class="line"/><path d="m108 108 44 44m0-44-44 44" class="hotLine"/><circle cx="130" cy="130" r="7" class="hotFill"/></g>';
- else motif='<g transform="translate('+(cx-145)+' '+(cy-110)+')"><circle cx="145" cy="110" r="92" class="accentLine"/><circle cx="145" cy="110" r="62" class="lineDash"/><path d="M145 0v44m0 132v44M35 110h44m132 0h44" class="line"/><circle cx="145" cy="110" r="24" class="panelHot"/><path d="M133 110h24m-12-12v24" class="hotLine"/></g>';
- const particles=Array.from({length:24},()=>{const x=rand()*930+15,y=rand()*330+15,r=rand()*2.4+.7;return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="'+r.toFixed(1)+'" fill="'+pick(colors)+'" opacity="'+(.18+rand()*.48).toFixed(2)+'"/>';}).join('');
- const bars=Array.from({length:7},(_,i)=>'<rect x="'+(735+i*22)+'" y="'+(275-(i%3)*9)+'" width="9" height="'+(18+(i%3)*9)+'" rx="2" fill="'+(i%2?mint:acid)+'" opacity="'+(.25+rand()*.45).toFixed(2)+'"/>').join('');
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 360" role="img" aria-label="'+esc(title)+' — HackLogs research artwork" preserveAspectRatio="xMidYMid meet">'+
- '<defs><linearGradient id="'+uid+'-bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#14232A"/><stop offset=".52" stop-color="#0C151B"/><stop offset="1" stop-color="#101D22"/></linearGradient><radialGradient id="'+uid+'-glow"><stop stop-color="'+accent+'" stop-opacity=".18"/><stop offset="1" stop-color="'+accent+'" stop-opacity="0"/></radialGradient><pattern id="'+uid+'-grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#8FE3C0" stroke-opacity=".09"/></pattern><filter id="'+uid+'-blur"><feGaussianBlur stdDeviation="28"/></filter><style>.line{fill:none;stroke:#A9C5C5;stroke-width:2;stroke-linecap:round;opacity:.55}.lineDash{fill:none;stroke:#A9C5C5;stroke-width:2;stroke-dasharray:7 9;opacity:.6}.accentLine{fill:none;stroke:'+accent+';stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}.hotLine{fill:none;stroke:'+orange+';stroke-width:3;stroke-linecap:round;stroke-linejoin:round}.panel{fill:#13232A;stroke:#8FE3C0;stroke-opacity:.55;stroke-width:2}.panelHot{fill:#1B2B30;stroke:'+accent+';stroke-width:2}.accentFill{fill:'+accent+'}.hotFill{fill:'+orange+'}.softFill{fill:#A9F0D1}.micro{font:700 10px ui-monospace,monospace;letter-spacing:2px;fill:#C2D0D3;opacity:.8}</style></defs>'+
- '<rect width="960" height="360" fill="url(#'+uid+'-bg)"/><rect width="960" height="360" fill="url(#'+uid+'-grid)"/><ellipse cx="'+cx+'" cy="'+cy+'" rx="285" ry="220" fill="url(#'+uid+'-glow)" filter="url(#'+uid+'-blur)"/>'+particles+
- '<path d="M36 35h46M36 35v46M924 35h-46m46 0v46M36 325h46m-46 0v-46m888 46h-46m46 0v-46" stroke="'+acid+'" stroke-opacity=".55" fill="none" stroke-width="2"/><g opacity=".96">'+motif+'</g>'+
- '<g transform="translate(58 78)"><text x="0" y="0" fill="'+mint+'" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="3">'+label+'</text><path d="M0 18h235" stroke="'+mint+'" stroke-opacity=".45"/><text x="0" y="58" fill="'+white+'" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700">'+esc(titleText)+'</text><text x="0" y="91" fill="#91A9AE" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">HACKLOGS / FIELD NOTES</text><rect x="0" y="118" width="9" height="9" rx="2" fill="'+accent+'"/><text x="18" y="127" fill="#B6C8C8" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2">'+esc((category||'SECURITY RESEARCH').toUpperCase().slice(0,26))+'</text></g><g>'+bars+'</g><text x="900" y="330" text-anchor="end" fill="#8FA6AA" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2">HL / '+Math.abs(seed).toString(16).slice(0,6).toUpperCase()+'</text></svg>';
+ const key=articleArtKey(title,category);
+ const labels={sspp:'SSPP',ssrf:'SSRF',android:'ANDROID',jwt:'JWT',reset:'RESET',invite:'INVITE',traversal:'PATH',request:'HTTP',identity:'IDENTITY',cve:'CVE',research:'H/'};
+ const label=labels[key]||labels.research;
+ // Use the same artwork markup and category label as homepage archive cards.
+ return '<div class="report-art" data-art="'+key+'"><span class="art-orbit"></span><span class="artword">'+label+'</span></div>';
 }
-
   // --------------------------------
   // AD BANNERS
   // --------------------------------
