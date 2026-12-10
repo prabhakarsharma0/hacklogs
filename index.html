@@ -1669,7 +1669,7 @@ function makeUniqueCover(title,slug,category){
    const detail=row.querySelector('.signal-detail');if(!detail)return;
    const slug=item.slug||(item.file||'').replace(/\.md$/i,'');
    const url=kind==='cve'?(item.url||('/security-intelligence/'+slug+'/')):(item.url||('/'+slug+'/'));
-   const date=item.date?new Date(item.date).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase():'LATEST REPORT';
+   const rawDate=String(item.date||'');const date=/^\\d{4}-\\d{2}-\\d{2}/.test(rawDate)?new Date(rawDate.slice(0,10)+'T00:00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'}).toUpperCase():'LATEST REPORT';
    row.href=url;detail.innerHTML='<strong></strong><small></small>';
    detail.querySelector('strong').textContent=item.title||'Latest research';
    detail.querySelector('small').textContent=(kind==='cve'?(item.id||'SECURITY ANALYSIS'):(item.research_status||'RESEARCH NOTE'))+' / '+date;
@@ -1678,7 +1678,7 @@ function makeUniqueCover(title,slug,category){
    const archivePromise=window.HACKLOGS_ARCHIVE_PROMISE||(window.HACKLOGS_ARCHIVE_PROMISE=fetch('/archive.json',{cache:'no-store'}).then(r=>{if(!r.ok)throw Error('Archive unavailable');return r.json();}));
    const [archive,intel]=await Promise.all([archivePromise,fetch('/intelligence.json').then(r=>{if(!r.ok)throw Error('Intelligence unavailable');return r.json();})]);
    const cve=(Array.isArray(intel)?intel:[]).find(x=>/^CVE/i.test(x.id||''));
-   const bounty=(Array.isArray(archive)?archive:[]).sort((x,y)=>Date.parse(y.date||0)-Date.parse(x.date||0))[0];
+   const bounty=(Array.isArray(archive)?archive:[]).filter(x=>x.content_type!=='intelligence').sort((x,y)=>Date.parse(y.date||0)-Date.parse(x.date||0))[0];
    if(cve)setRow('latest-cve',cve,'cve');
    if(bounty)setRow('latest-bounty',bounty,'bounty');
  }catch(_){document.querySelectorAll('.signal-detail').forEach(el=>{el.innerHTML='<strong>Explore the latest research.</strong><small>Open the complete HackLogs archive</small>';});}

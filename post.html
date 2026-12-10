@@ -497,7 +497,11 @@
       main { padding-top: 28px; }
       .article { font-size: 13px; }
       .article pre { padding: 13px; }
-      .meta { gap: 8px; }
+      .meta { gap: 8px 10px; align-items:center; flex-wrap:wrap; }
+      .meta #date,.meta #difficulty { display:inline-flex; align-items:center; padding:6px 9px; border:1px solid #293A43; border-radius:5px; background:#121B21; color:#C2D0D3; white-space:normal; }
+      .meta .meta-dot { display:none; }
+      .meta #difficulty { color:#C8FF62; border-color:rgba(200,255,98,.28); }
+      .meta #reading-time { color:#A2B3BA; }
       .share-button { margin-left: 0; }
       .footer-inner { flex-direction: column; }
     }
@@ -1734,8 +1738,10 @@ function makeUniqueCover(title,slug,category){
       if (window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' || window.HACKLOGS_CONTENT_TYPE === 'Security Intelligence' || window.HACKLOGS_CONTENT_TYPE === 'CVE') document.getElementById('article-eyebrow').textContent = meta.cve_id ? 'HackLogs / CVE Intelligence' : 'HackLogs / Security Intelligence';
 
       categoryEl.textContent = meta.category || 'General';
-      dateEl.textContent = meta.date || 'Research notes';
-      difficultyEl.textContent = meta.difficulty || '';
+      const rawPublishedDate = String(meta.date || '').trim();
+      const publishedDate = /^\\d{4}-\\d{2}-\\d{2}/.test(rawPublishedDate) ? new Date(rawPublishedDate.slice(0, 10) + 'T00:00:00Z') : new Date(rawPublishedDate);
+      dateEl.textContent = Number.isNaN(publishedDate.getTime()) ? 'PUBLISHED · RESEARCH NOTES' : 'PUBLISHED · ' + publishedDate.toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric', timeZone: 'UTC' }).toUpperCase();
+      difficultyEl.textContent = meta.difficulty ? 'DIFFICULTY · ' + String(meta.difficulty).toUpperCase() : '';
       if (researchStatusEl) researchStatusEl.textContent = meta.cve_id ? (meta.analysis_status || 'CVE Analysis') : (meta.research_status || meta.report_type || (window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' ? 'Security Analysis' : 'Research Note'));
 
       bodyEl.innerHTML = renderMarkdown(markdown);
