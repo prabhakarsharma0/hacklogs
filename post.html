@@ -1005,7 +1005,7 @@ main,.wrap,.shell,.article-header,#content,.article-body,.comments-section,.site
 .article-cover{width:100%;height:auto;aspect-ratio:8/3;margin:24px 0 30px;overflow:hidden;border:1px solid #293A43;border-radius:8px;background:#151e16}
 .article-cover>.report-art{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;display:grid;place-items:center;background:#151e16;border:0;border-radius:0}
 .article-cover>.report-art:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#c8ff620c 1px,transparent 1px),linear-gradient(90deg,#c8ff620c 1px,transparent 1px);background-size:20px 20px}
-.article-cover>.report-art .art-orbit{width:clamp(100px,18vw,180px);height:auto;aspect-ratio:1}
+.article-cover>.report-art .art-orbit{position:absolute;width:clamp(100px,18vw,180px);height:auto;aspect-ratio:1;border:1px solid #c8ff6255;border-radius:50%;box-shadow:0 0 40px #c8ff6212}.article-cover>.report-art .art-orbit:before,.article-cover>.report-art .art-orbit:after{content:"";position:absolute;inset:18px;border:1px dashed #c8ff6244;border-radius:50%}.article-cover>.report-art .art-orbit:after{inset:38px;border-style:solid}
 .article-cover>.report-art .artword{font:800 clamp(34px,7vw,72px)/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.1em;color:#c8ff62a8;position:relative;z-index:1}
 .article-cover>.report-art[data-art="cve"] .artword,.article-cover>.report-art[data-art="ssrf"] .artword{color:#ff654fbb}
 @media(max-width:760px){.article-cover{aspect-ratio:8/3;margin:18px 0 24px}.article-cover>.report-art .artword{font-size:clamp(32px,10vw,52px)}}
