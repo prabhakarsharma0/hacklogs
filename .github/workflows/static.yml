@@ -219,6 +219,8 @@ jobs:
               canonical = f"{BASE}/{slug}/"
 
               page = template
+              # Generated clean article URLs are indexable; only the generic legacy loader stays noindex.
+              page = page.replace('  <meta name="robots" content="noindex,follow">', "", 1)
 
               page = page.replace(
                   "<title>HackLogs — Writeup</title>",
@@ -301,6 +303,7 @@ jobs:
               description = make_meta_description(meta.get("description") or "Security intelligence and technical analysis from HackLogs.")
               url = f"{BASE}/security-intelligence/{slug}/"
               page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(page_title)}</title>", 1)
+              page = page.replace('  <meta name="robots" content="noindex,follow">', "", 1)
               page = page.replace('<meta name="description" content="Practical security research and bug bounty writeups.">', f'<meta name="description" content="{html.escape(description, quote=True)}">', 1)
               inject = f"""
           <link rel="canonical" href="{url}">
