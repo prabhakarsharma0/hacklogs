@@ -48,6 +48,7 @@ jobs:
           STATIC_PAGES = [
               "about.html",
               "contact.html",
+              "copyright.html",
               "privacy-policy.html",
               "terms.html",
               "disclaimer.html",
