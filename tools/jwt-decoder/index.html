@@ -770,46 +770,6 @@ body{font-size:16px;line-height:1.65}
 .report-art[data-art="request"]{background:linear-gradient(120deg,#10191e,#1b302b)}
 @media(max-width:600px){.report-art{min-height:132px}.report-art svg{height:132px}}
 
-
-/* Tools collection content only. Shared site chrome above is copied verbatim from homepage. */
-.tools-main{min-height:65vh}
-.tools-hero{padding:78px 0 48px;position:relative}
-.tools-hero:after{content:"";display:block;width:100%;height:1px;margin-top:52px;background:linear-gradient(90deg,var(--acid),var(--line) 35%,transparent)}
-.tools-eyebrow{font:10px var(--mono);letter-spacing:.16em;color:var(--acid);text-transform:uppercase}
-.tools-hero h1{font-size:clamp(54px,7vw,82px);letter-spacing:-.075em;line-height:1.02;margin:20px 0 18px}
-.tools-hero h1 span{color:var(--acid)}
-.tools-hero p{max-width:690px;color:var(--muted);line-height:1.8;font-size:16px;margin:0}
-.tools-status{display:inline-flex;gap:9px;align-items:center;border:1px solid #40513b;padding:10px 13px;color:var(--mint);font:10px var(--mono);letter-spacing:.12em;margin-top:22px}
-.tools-status i{width:6px;height:6px;background:var(--acid);border-radius:50%}
-.tools-section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:17px;margin:14px 0 22px}
-.tools-section-head h2{font-size:29px;letter-spacing:-.05em;margin:0}
-.tools-section-head span{font:9px var(--mono);color:var(--muted);letter-spacing:.12em}
-.tools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:65px}
-.tool-card{border:1px solid var(--line);background:linear-gradient(145deg,#142019,#10171a);padding:25px;min-height:250px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
-.tool-card:hover{border-color:#8ba84d;transform:translateY(-3px)}
-.tool-mark{width:44px;height:44px;border:1px solid #5b7540;color:var(--acid);display:grid;place-items:center;font:16px var(--mono)}
-.tool-card small{font:10px var(--mono);color:var(--acid);letter-spacing:.12em;margin-top:22px}
-.tool-card h3{font-size:24px;letter-spacing:-.05em;margin:10px 0}
-.tool-card p{font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 22px}
-.tool-card b{margin-top:auto;color:var(--acid);font:10px var(--mono);letter-spacing:.1em}
-.tools-note{border-top:1px solid var(--line);padding:20px 0 45px;color:#A2B3BA;font:10px/1.8 var(--mono);letter-spacing:.04em}
-@media(max-width:800px){
- .tools-hero{padding:55px 0 28px}
- .tools-hero h1{font-size:clamp(48px,12vw,68px)}
- .tools-hero p{font-size:16px}
- .tools-hero:after{margin-top:36px}
- .tools-grid{grid-template-columns:1fr;gap:12px;margin-bottom:48px}
- .tool-card{min-height:220px;padding:22px}
- .tools-section-head{align-items:start;gap:12px;flex-direction:column}
- .tools-section-head h2{font-size:26px}
-}
-@media(max-width:520px){
- .tools-hero{padding-top:46px}
- .tools-hero h1{font-size:clamp(43px,11vw,58px)}
- .tool-card p{font-size:14px}
-}
-
-
 /* JWT tool content — shared site shell is inherited from the homepage stylesheet. */
 .jwt-main{padding:68px 0 92px;min-height:65vh}
 .jwt-main .jwt-eyebrow{font:10px var(--mono);letter-spacing:.16em;color:var(--acid);text-transform:uppercase}
@@ -846,10 +806,11 @@ body{font-size:16px;line-height:1.65}
 @media(max-width:800px){.jwt-main{padding:54px 0 70px}.jwt-main h1{font-size:clamp(46px,10vw,66px)}.jwt-main .intro{font-size:15px}.jwt-main .tool-panel{padding:19px}.jwt-main .results{grid-template-columns:1fr}.jwt-main .claim-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jwt-main .result pre{min-height:130px}}
 @media(max-width:520px){.jwt-main{padding:45px 0 60px}.jwt-main .tool-panel{padding:14px}.jwt-main .label{align-items:flex-start;flex-direction:column}.jwt-main .claim-grid{grid-template-columns:1fr}.jwt-main .guide p,.jwt-main .guide li{font-size:14px}}
 
+
 </style>
 </head>
 <body id="top">
-<header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/tools/" aria-current="page">Tools ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
+<header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="#">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/tools/">Tools ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main class="shell jwt-main">
 <div class="jwt-eyebrow">WEB SECURITY / TOKEN ANALYSIS / TOOL 001</div>
 <h1>JWT Decoder</h1>
@@ -934,13 +895,16 @@ document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("clic
 </script>
 <footer class="site-footer"><div class="shell footer-inner">
   <div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span><i>/</i></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
-  <div class="footer-column"><b>EXPLORE</b><a href="#">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence</a><a href="/tools/">Security Tools</a><a href="/about.html">About HackLogs</a><a href="/contact.html">Contact</a></div>
+  <div class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence</a><a href="/tools/">Security Tools</a><a href="/about.html">About HackLogs</a><a href="/contact.html">Contact</a></div>
   <div class="footer-column"><b>POLICIES &amp; UPDATES</b><a href="/editorial-policy.html">Editorial Policy</a><a href="/copyright.html">Copyright &amp; Takedowns</a><a href="/disclaimer.html">Disclaimer</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/non-affiliation.html">Non-Affiliation Notice</a><a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
   <div class="footer-legal" style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.7">
   <p style="margin:0">HackLogs is an independent publication and is not affiliated with third-party organisations mentioned here. <a href="/non-affiliation.html" style="color:var(--acid)">Read our Non-Affiliation Notice</a>.</p>
 </div>
     <div class="footer-bottom"><span>© 2026 HACKLOGS · PRABHAKAR SHARMA</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
 </div></footer>
+<script>
+(()=>{const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');if(menu&&nav)menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +';});})();
+</script>
 <script>
 (()=>{const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');if(menu&&nav)menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +';});})();
 </script>
