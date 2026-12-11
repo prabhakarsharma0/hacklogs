@@ -1187,20 +1187,195 @@ img,svg,video,iframe{max-width:100%}
 
 </style>
 <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
+<style id="tools-visual-upgrade">
+/* Tools collection visual pass — original CSS artwork, no external image dependency. */
+.tools-main{min-width:0}
+.tools-hero{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(320px,.92fr);
+ align-items:center;
+ gap:clamp(28px,4vw,58px);
+ padding:66px 0 36px!important;
+}
+.tools-hero-copy{min-width:0}
+.tools-hero:after{grid-column:1/-1;margin-top:14px!important}
+.tools-eyebrow{font-size:11px!important;letter-spacing:.17em!important}
+.tools-hero h1{font-size:clamp(50px,6.2vw,76px)!important;line-height:1.02!important;max-width:650px}
+.tools-hero p{font-size:16px!important;line-height:1.85!important;max-width:620px}
+.tools-console{
+ position:relative;isolation:isolate;overflow:hidden;min-width:0;min-height:330px;
+ padding:15px 17px 13px;border:1px solid #34494a;
+ background:radial-gradient(ellipse at 50% 45%,rgba(200,255,98,.09),transparent 48%),linear-gradient(145deg,#14232a,#0b1419 68%,#121d1c);
+ box-shadow:0 24px 70px rgba(0,0,0,.28),inset 0 1px rgba(220,255,240,.05);
+}
+.tools-console:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(143,227,192,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,192,.045) 1px,transparent 1px);background-size:22px 22px;mask-image:linear-gradient(135deg,#000,transparent 90%)}
+.tools-console-top,.tools-console-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#8fa5a9;font:9px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.11em}
+.tools-console-top{padding-bottom:12px;border-bottom:1px solid #2b4146}
+.tools-live{color:#c9d8d1;white-space:nowrap}
+.tools-live i,.tools-float-tag i{display:inline-block;width:6px;height:6px;margin-right:6px;border-radius:50%;background:#C8FF62;box-shadow:0 0 10px #C8FF62;animation:toolsBlink 2s ease-in-out infinite}
+.tools-console-stage{position:relative;margin:5px 0 4px}
+.tools-console-stage svg{display:block;width:100%;height:auto;max-height:230px;overflow:visible}
+.tools-grid-lines{fill:none;stroke:#8FE3C0;stroke-opacity:.11;stroke-width:.7}
+.tools-svg-label{fill:#829b9e;font:8px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1px}
+.tools-svg-center{fill:#C8FF62;font:8px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:1.3px}
+.tools-node{fill:#C8FF62;stroke:#C8FF62;stroke-width:5;stroke-opacity:.18}
+.tools-sweep{fill:none;stroke:#C8FF62;stroke-width:1.5;stroke-opacity:.8;filter:drop-shadow(0 0 5px #C8FF62);animation:toolsSweep 5s ease-in-out infinite}
+.tools-float-tag{position:absolute;padding:6px 8px;border:1px solid #526b4a;background:rgba(9,17,19,.9);color:#c4d7cd;font:8px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;white-space:nowrap}
+.tools-float-one{top:18%;right:1%}
+.tools-float-two{bottom:15%;left:0}
+.tools-float-tag i{width:5px;height:5px}
+.tools-console-bottom{padding-top:11px;border-top:1px solid #2b4146;font-size:8px;color:#83989b}
+.tools-section-head{margin-top:12px!important}
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:17px!important;margin-bottom:60px!important}
+.tool-card{
+ padding:0!important;min-height:0!important;overflow:hidden;min-width:0;
+ background:linear-gradient(145deg,#142027,#0d1519 72%);
+ border-color:#2b3d43;
+}
+.tool-card:hover{border-color:#829f50;transform:translateY(-4px);box-shadow:0 18px 48px rgba(0,0,0,.22)}
+.tool-card-art{position:relative;isolation:isolate;overflow:hidden;height:158px;padding:15px 18px;border-bottom:1px solid #2b3d43;background:radial-gradient(ellipse at 65% 50%,rgba(200,255,98,.1),transparent 55%),linear-gradient(120deg,#152a2c,#0b151a)}
+.tool-card-art:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(143,227,192,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,192,.06) 1px,transparent 1px);background-size:20px 20px}
+.jwt-art{background:radial-gradient(ellipse at 45% 58%,rgba(255,155,84,.12),transparent 58%),linear-gradient(120deg,#1c2526,#10191e)}
+.tool-art-top{display:flex;align-items:center;justify-content:space-between;gap:10px;color:#93a9ac;font:8px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em}
+.tool-art-top b{padding:4px 6px;border:1px solid #6c9552;color:#C8FF62;font-weight:600}
+.header-lines{display:grid;gap:8px;margin-top:17px;max-width:100%}
+.header-lines span{display:grid;grid-template-columns:7px minmax(0,1fr) auto;align-items:center;gap:8px;min-height:23px;padding:0 9px;border:1px solid #34474a;background:rgba(7,15,18,.72);color:#b1c5c5;font:8px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.015em}
+.header-lines span>i{width:5px;height:5px;border-radius:50%;background:#8FE3C0;box-shadow:0 0 7px #8FE3C0}
+.header-lines span:nth-child(3)>i{background:#FF9B54;box-shadow:0 0 7px #FF9B54}
+.header-lines span>b{color:#C8FF62;font-size:7px;font-weight:600}
+.header-lines span:nth-child(3)>b{color:#FFB18F}
+.tool-art-scan{position:absolute;left:0;right:0;top:40px;height:1px;background:linear-gradient(90deg,transparent,#C8FF62,transparent);box-shadow:0 0 10px #C8FF62;animation:toolCardScan 4.2s ease-in-out infinite}
+.jwt-visual{position:relative;margin-top:24px}
+.jwt-segments{display:flex;align-items:center;justify-content:center;gap:6px}
+.jwt-segments span{padding:10px 11px;border:1px solid #698e50;background:#c8ff620d;color:#d8ecc7;font:8px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.05em}
+.jwt-segments span:nth-of-type(2){border-color:#a9784c;background:#ff9b540d;color:#ffd0ae}
+.jwt-segments i{width:16px;height:1px;background:#78978b;position:relative}
+.jwt-segments i:after{content:"";position:absolute;right:0;top:-2px;width:4px;height:4px;border-top:1px solid #78978b;border-right:1px solid #78978b;transform:rotate(45deg)}
+.jwt-connect{display:flex;justify-content:space-around;height:15px;padding:0 17%}
+.jwt-connect span{width:1px;height:100%;background:linear-gradient(#C8FF62,#78978b)}
+.jwt-claim-row{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;color:#9fb5b3;font:8px ui-monospace,SFMono-Regular,Consolas,monospace}
+.jwt-claim-row b{padding:4px 7px;border:1px solid #3e554d;color:#C8FF62;font-weight:600}
+.jwt-claim-row span{color:#cad8d2}
+.jwt-art-foot{position:absolute;bottom:13px;left:18px;right:18px;display:flex;justify-content:space-between;gap:8px;color:#859b9e;font:7px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.12em}
+.tool-card-content{display:flex;flex-direction:column;align-items:flex-start;padding:23px 25px 24px;min-width:0;min-height:212px}
+.tool-card-content small{margin:0!important;font-size:10px!important;line-height:1.6;color:#C8FF62;letter-spacing:.12em}
+.tool-card-content h3{font-size:25px!important;line-height:1.2!important;margin:11px 0 9px!important;letter-spacing:-.05em}
+.tool-card-content p{font-size:15px!important;line-height:1.75!important;color:#B7C8CA!important;margin:0 0 22px!important}
+.tool-card-content b{display:flex;align-items:center;gap:8px;margin-top:auto;color:#C8FF62;font:750 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em}
+.tool-card-content b span{font-size:15px;transition:transform .2s}
+.tool-card:hover .tool-card-content b span{transform:translateX(4px)}
+.tools-note{font-size:10px!important;line-height:1.8!important}
+@keyframes toolsSweep{0%{transform:translateY(-26px);opacity:0}15%{opacity:.9}85%{opacity:.9}100%{transform:translateY(210px);opacity:0}}
+@keyframes toolsBlink{50%{opacity:.35;box-shadow:0 0 3px #C8FF62}}
+@keyframes toolCardScan{0%{transform:translateY(0);opacity:0}15%{opacity:.8}85%{opacity:.8}100%{transform:translateY(98px);opacity:0}}
+@media(max-width:900px){
+ .tools-hero{grid-template-columns:minmax(0,1fr) minmax(270px,.9fr);gap:24px}
+ .tools-hero h1{font-size:clamp(46px,6vw,62px)!important}
+ .tools-console{min-height:300px;padding:13px}
+ .tools-console-stage svg{max-height:205px}
+ .tool-card-content{padding:20px}
+ .tool-card-content h3{font-size:22px!important}
+}
+@media(max-width:720px){
+ .tools-hero{grid-template-columns:minmax(0,1fr);gap:26px;padding:48px 0 28px!important}
+ .tools-hero:after{margin-top:12px!important}
+ .tools-hero h1{font-size:clamp(46px,10vw,64px)!important}
+ .tools-console{min-height:0}
+ .tools-console-stage svg{max-height:none}
+ .tools-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}
+ .tool-card-art{height:150px}
+ .tool-card-content{min-height:0}
+}
+@media(max-width:430px){
+ .tools-main{width:calc(100% - 30px)!important}
+ .tools-hero{padding-top:40px!important}
+ .tools-console{padding:12px 10px}
+ .tools-console-top{font-size:8px}
+ .tools-console-bottom{font-size:7px;letter-spacing:.06em}
+ .tools-float-tag{font-size:7px;padding:5px 6px}
+ .tools-float-one{right:0}
+ .tools-float-two{left:0}
+ .tool-card-art{height:142px;padding:13px 12px}
+ .header-lines span{font-size:7px;gap:6px}
+ .jwt-segments{gap:4px}
+ .jwt-segments span{padding:9px 7px;font-size:7px}
+ .jwt-segments i{width:9px}
+ .jwt-art-foot{left:12px;right:12px;font-size:6px}
+ .tool-card-content{padding:19px 17px 20px}
+ .tool-card-content h3{font-size:22px!important}
+ .tool-card-content p{font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .tools-live i,.tools-sweep,.tool-art-scan{animation:none!important}
+ .tool-card,.tool-card-content b span{transition:none!important}
+}
+</style>
 </head>
 <body id="top">
 <header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="#">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/tools/">Tools ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main class="shell tools-main">
  <section class="tools-hero">
-  <div class="tools-eyebrow">HACKLOGS / SECURITY UTILITIES</div>
-  <h1>Tools for the<br><span>curious hunter.</span></h1>
-  <p>Small, practical security utilities built to make everyday analysis easier. JWT decoding runs locally; the headers checker uses a dedicated scanner Worker to inspect public response headers. No account required.</p>
-  <div class="tools-status"><i></i> 02 TOOL PAGES · FREE · NO ACCOUNT</div>
+  <div class="tools-hero-copy">
+   <div class="tools-eyebrow">HACKLOGS / SECURITY UTILITIES</div>
+   <h1>Tools for the<br><span>curious hunter.</span></h1>
+   <p>Small, practical security utilities built to make everyday analysis easier. JWT decoding runs locally; the headers checker uses a dedicated scanner Worker to inspect public response headers. No account required.</p>
+   <div class="tools-status"><i></i> 02 TOOL PAGES · FREE · NO ACCOUNT</div>
+  </div>
+  <div class="tools-console" aria-label="Animated illustration of a security analysis console">
+   <div class="tools-console-top"><span>FIELD CONSOLE / 002</span><span class="tools-live"><i></i> SYSTEM READY</span></div>
+   <div class="tools-console-stage">
+    <svg viewBox="0 0 480 250" role="img" aria-label="Security scan visualization showing connected request nodes and inspection paths">
+     <defs>
+      <linearGradient id="toolsTrace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FE3C0"/><stop offset="1" stop-color="#C8FF62"/></linearGradient>
+      <radialGradient id="toolsCore"><stop offset="0" stop-color="#C8FF62" stop-opacity=".24"/><stop offset="1" stop-color="#C8FF62" stop-opacity="0"/></radialGradient>
+     </defs>
+     <g class="tools-grid-lines">
+      <path d="M20 25H460M20 75H460M20 125H460M20 175H460M20 225H460M50 10V240M110 10V240M170 10V240M230 10V240M290 10V240M350 10V240M410 10V240"/>
+     </g>
+     <circle cx="242" cy="126" r="100" fill="none" stroke="#8FE3C0" stroke-opacity=".14" stroke-dasharray="3 8"/>
+     <circle cx="242" cy="126" r="72" fill="none" stroke="#C8FF62" stroke-opacity=".24"/>
+     <circle cx="242" cy="126" r="48" fill="url(#toolsCore)" stroke="#C8FF62" stroke-opacity=".42"/>
+     <path class="tools-trace" d="M72 60L161 60L205 103L242 103L290 57L396 57M82 190L155 190L198 151L242 151L293 198L390 198" fill="none" stroke="url(#toolsTrace)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+     <path d="M242 26V226M122 126H362" fill="none" stroke="#8FE3C0" stroke-opacity=".2" stroke-dasharray="4 7"/>
+     <circle class="tools-node" cx="72" cy="60" r="5"/><circle class="tools-node" cx="396" cy="57" r="5"/>
+     <circle class="tools-node" cx="82" cy="190" r="5"/><circle class="tools-node" cx="390" cy="198" r="5"/>
+     <circle cx="242" cy="126" r="18" fill="#C8FF62" fill-opacity=".1" stroke="#C8FF62" stroke-width="1.5"/>
+     <circle cx="242" cy="126" r="5" fill="#C8FF62"/>
+     <text x="28" y="42" class="tools-svg-label">REQUEST</text>
+     <text x="372" y="39" class="tools-svg-label">HEADERS</text>
+     <text x="28" y="215" class="tools-svg-label">TOKEN</text>
+     <text x="365" y="220" class="tools-svg-label">CLAIMS</text>
+     <text x="242" y="160" text-anchor="middle" class="tools-svg-center">INSPECT</text>
+     <path class="tools-sweep" d="M30 86H450" />
+    </svg>
+    <div class="tools-float-tag tools-float-one"><i></i> CSP / HSTS</div>
+    <div class="tools-float-tag tools-float-two"><i></i> JWT / CLAIMS</div>
+   </div>
+   <div class="tools-console-bottom"><span>01 / RECON</span><span>02 / VALIDATE</span><span>03 / UNDERSTAND</span></div>
+  </div>
  </section>
  <div class="tools-section-head"><h2>Security utilities</h2><span>COLLECTION / 001–002</span></div>
  <section class="tools-grid" aria-label="Available cybersecurity tools">
-  <a class="tool-card" href="/tools/security-headers-checker/"><span class="tool-mark">HTTP</span><small>WEB SECURITY · RESPONSE ANALYSIS</small><h3>Security Headers Checker</h3><p>Inspect public HTTP response headers, review CSP, HSTS and browser protections, and spot common hardening gaps.</p><b>OPEN TOOL ↗</b></a>
-  <a class="tool-card" href="/tools/jwt-decoder/"><span class="tool-mark">{ }</span><small>WEB SECURITY · TOKEN ANALYSIS</small><h3>JWT Decoder</h3><p>Decode JSON Web Token headers and payloads, inspect standard claims, and understand token expiry — entirely in your browser.</p><b>OPEN TOOL ↗</b></a>
+  <a class="tool-card" href="/tools/security-headers-checker/">
+   <div class="tool-card-art headers-art" aria-hidden="true">
+    <div class="tool-art-top"><span>HTTP RESPONSE / 01</span><b>200 OK</b></div>
+    <div class="header-lines"><span><i></i> content-security-policy <b>FOUND</b></span><span><i></i> strict-transport-security <b>FOUND</b></span><span><i></i> x-frame-options <b>REVIEW</b></span></div>
+    <div class="tool-art-scan"></div>
+   </div>
+   <div class="tool-card-content"><small>WEB SECURITY · RESPONSE ANALYSIS</small><h3>Security Headers Checker</h3><p>Inspect public HTTP response headers, review CSP, HSTS and browser protections, and spot common hardening gaps.</p><b>OPEN TOOL <span>↗</span></b></div>
+  </a>
+  <a class="tool-card" href="/tools/jwt-decoder/">
+   <div class="tool-card-art jwt-art" aria-hidden="true">
+    <div class="tool-art-top"><span>TOKEN STRUCTURE / 02</span><b>LOCAL</b></div>
+    <div class="jwt-visual">
+     <div class="jwt-segments"><span>HEADER</span><i></i><span>PAYLOAD</span><i></i><span>SIGNATURE</span></div>
+     <div class="jwt-connect"><span></span><span></span><span></span></div>
+     <div class="jwt-claim-row"><b>iss</b><span>example.local</span><b>exp</b><span>timestamp</span></div>
+    </div>
+    <div class="jwt-art-foot"><span>BASE64URL</span><span>DECODE IN BROWSER</span></div>
+   </div>
+   <div class="tool-card-content"><small>WEB SECURITY · TOKEN ANALYSIS</small><h3>JWT Decoder</h3><p>Decode JSON Web Token headers and payloads, inspect standard claims, and understand token expiry — entirely in your browser.</p><b>OPEN TOOL <span>↗</span></b></div>
+  </a>
  </section>
  <div class="tools-note">JWT DECODING STAYS LOCAL / PUBLIC HEADERS ONLY / TEST ONLY WITH AUTHORIZATION.</div>
 </main>
