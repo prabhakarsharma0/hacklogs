@@ -107,3 +107,126 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
  header.shell .nav a,header.shell .navlinks a{font-size:15px!important;font-weight:750!important;padding:14px 0!important}
  header.shell .menu{font-size:12px!important}
 }
+
+
+/* JWT DECODER READABILITY — match the site text scale; avoid tiny control labels. */
+.jwt-main .jwt-eyebrow{
+  font:700 12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.13em!important;
+}
+.jwt-main h1{
+  font-size:clamp(52px,6.5vw,78px)!important;
+  line-height:1.02!important;
+  letter-spacing:-.075em!important;
+}
+.jwt-main .intro{
+  max-width:800px!important;
+  color:#C2D0D3!important;
+  font:500 18px/1.8 Inter,Arial,sans-serif!important;
+}
+.jwt-main .privacy{
+  font:700 12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.08em!important;
+  padding:11px 15px!important;
+}
+.jwt-main .tool-panel{padding:30px!important}
+.jwt-main .label{
+  font:750 13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.09em!important;
+  margin-bottom:14px!important;
+}
+.jwt-main .label span{
+  font-size:12px!important;
+  line-height:1.5!important;
+  letter-spacing:.06em!important;
+}
+.jwt-main textarea{
+  min-height:180px!important;
+  padding:18px!important;
+  font:15px/1.75 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+}
+.jwt-main .btn{
+  padding:14px 19px!important;
+  font:800 13px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.075em!important;
+}
+.jwt-main .error{font-size:15px!important;line-height:1.7!important}
+.jwt-main .result-head{
+  padding:15px 18px!important;
+  font:750 13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.09em!important;
+}
+.jwt-main .result-head button{
+  font:700 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.06em!important;
+}
+.jwt-main pre{
+  padding:20px!important;
+  font:14px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+}
+.jwt-main .claims{padding:22px!important}
+.jwt-main .claims h2{
+  font:750 13px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.1em!important;
+}
+.jwt-main .claim{padding:16px!important}
+.jwt-main .claim small{
+  font:650 12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.08em!important;
+}
+.jwt-main .claim b{
+  margin-top:8px!important;
+  font:650 16px/1.55 Inter,Arial,sans-serif!important;
+}
+.jwt-main .guide{max-width:900px!important;padding-top:56px!important}
+.jwt-main .guide h2{
+  font-size:clamp(28px,3vw,36px)!important;
+  line-height:1.2!important;
+  letter-spacing:-.05em!important;
+  margin:34px 0 14px!important;
+}
+.jwt-main .guide p,.jwt-main .guide li{
+  color:#C2D0D3!important;
+  font:400 16px/1.85 Inter,Arial,sans-serif!important;
+}
+.jwt-main .guide li{padding-left:3px!important;margin:7px 0!important}
+.jwt-main .guide code{
+  font-size:.95em!important;
+  font-weight:650!important;
+}
+.jwt-main .warning{
+  padding:17px 20px!important;
+  color:#E0C7BD!important;
+  font:400 15px/1.8 Inter,Arial,sans-serif!important;
+}
+.jwt-main .warning strong{font-weight:800!important;color:#FFB18F!important}
+@media(max-width:800px){
+  .jwt-main{padding:48px 0 68px!important}
+  .jwt-main h1{font-size:clamp(46px,10vw,66px)!important}
+  .jwt-main .intro{font-size:17px!important;line-height:1.8!important}
+  .jwt-main .tool-panel{padding:22px!important}
+  .jwt-main textarea{min-height:180px!important;font-size:15px!important}
+  .jwt-main .guide p,.jwt-main .guide li{font-size:16px!important}
+  .jwt-main .guide{padding-top:44px!important}
+}
+@media(max-width:520px){
+  .jwt-main{padding:40px 0 58px!important}
+  .jwt-main .intro{font-size:16px!important;line-height:1.8!important}
+  .jwt-main .privacy{font-size:11px!important;line-height:1.7!important;align-items:flex-start!important}
+  .jwt-main .tool-panel{padding:18px!important}
+  .jwt-main .label{font-size:12px!important}
+  .jwt-main .label span{font-size:11px!important}
+  .jwt-main textarea{min-height:190px!important;padding:15px!important;font-size:14px!important}
+  .jwt-main .actions{gap:9px!important}
+  .jwt-main .btn{font-size:12px!important;padding:13px 14px!important}
+  .jwt-main .results{grid-template-columns:minmax(0,1fr)!important}
+  .jwt-main .result-head{font-size:12px!important}
+  .jwt-main .result-head button{font-size:11px!important}
+  .jwt-main pre{padding:16px!important;font-size:13px!important}
+  .jwt-main .claims{padding:17px!important}
+  .jwt-main .claim-grid{grid-template-columns:minmax(0,1fr)!important}
+  .jwt-main .claim b{font-size:15px!important}
+  .jwt-main .guide h2{font-size:28px!important}
+  .jwt-main .guide p,.jwt-main .guide li{font-size:16px!important;line-height:1.8!important}
+  .jwt-main .warning{font-size:14px!important;padding:15px 16px!important}
+}
