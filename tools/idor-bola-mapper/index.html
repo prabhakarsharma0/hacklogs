@@ -139,7 +139,7 @@ html,body{width:100%;max-width:100%;margin:0}
   <div class="bola-eyebrow">API SECURITY / OBJECT AUTHORIZATION / TOOL 003</div>
   <h1>IDOR / BOLA<br><span>Test-Case Mapper.</span></h1>
   <p>Turn captured API traffic into a focused object-authorization test plan. Map endpoints, spot likely object identifiers and prepare manual cross-account checks without sending a single request.</p>
-  <div class="bola-privacy"><i></i><div><strong>Local-only analysis:</strong> HAR files are parsed in this browser. This tool reads request methods, URL paths and parameter names only. It does not read or export cookies, authorization headers, token values or request/response body values. No file is uploaded and no target is contacted.</div></div>
+  <div class="bola-privacy"><i></i><div><strong>Local-only analysis:</strong> HAR files are parsed in this browser. This tool inspects request methods, URL paths and parameter names only. It does not inspect, display or export cookie values, authorization headers, tokens or request/response body values. No file is uploaded and no target is contacted.</div></div>
  </section>
 
  <section class="bola-workspace" aria-labelledby="uploadTitle">
@@ -203,7 +203,7 @@ html,body{width:100%;max-width:100%;margin:0}
    <li>Record the server response and evidence; a hidden button or client-side restriction alone does not establish authorization.</li>
   </ol>
   <h3>HAR privacy and limitations</h3>
-  <p>HAR files can contain session cookies, bearer tokens, personal data and request payloads. This mapper intentionally ignores request/response headers and body values. It keeps only method, host, route pattern, parameter names, capture index and counts in the generated report. Close the page to discard the in-memory analysis, and avoid sharing raw HAR exports.</p>
+  <p>HAR files can contain session cookies, bearer tokens, personal data and request payloads. This mapper intentionally does not inspect or export request/response headers or body values. It keeps only method, host, route pattern, parameter names, capture index and counts in the generated report. Close the page to discard the in-memory analysis, and avoid sharing raw HAR exports.</p>
  </section>
 </main>
 
@@ -304,7 +304,7 @@ html,body{width:100%;max-width:100%;margin:0}
   const method=String(request.method||"GET").toUpperCase().slice(0,12);
   const pathInfo=normalizePath(url.pathname);
   const parameterNames=new Set();
-  url.searchParams.forEach((value,name)=>parameterNames.add(name));
+  for(const name of url.searchParams.keys())parameterNames.add(name);
   collectNames(request.queryString).forEach(name=>parameterNames.add(name));
   const postParams=request.postData&&request.postData.params;
   collectNames(postParams).forEach(name=>parameterNames.add(name));
