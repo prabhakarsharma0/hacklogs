@@ -12,7 +12,17 @@
 <meta property="og:url" content="https://hacklogs.com/tools/security-headers-checker/">
 <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=headers-checker-2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HackLogs HTTP Security Headers Checker","applicationCategory":"SecurityApplication","operatingSystem":"Any device with a modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free utility that inspects public HTTP response security headers and provides a heuristic baseline review."}</script>
-<style>
+ <style>
+/* Mobile sizing reset: declared widths include padding and borders. */
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;margin:0}
+.shc-main,.shc-main *{min-width:0}
+.shc-main{width:min(1240px,calc(100% - 64px));max-width:1240px;margin-left:auto;margin-right:auto}
+.shc-note,.shc-panel,.shc-results,.shc-guide{max-width:100%;min-width:0}
+.shc-input-row{width:100%;max-width:100%;min-width:0}
+.shc-input-row input{display:block;width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+.shc-meta-card{grid-template-columns:repeat(2,minmax(0,1fr))}
+.shc-meta-item{min-width:0}
 .shc-main{padding:70px 0 92px}.shc-hero{max-width:930px;padding:5px 0 34px}
 .shc-eyebrow{font:700 12px/1.6 var(--mono);letter-spacing:.16em;color:var(--acid);text-transform:uppercase}
 .shc-hero h1{max-width:900px;font-size:clamp(48px,7vw,82px);line-height:.98;letter-spacing:-.075em;font-weight:850;margin:19px 0 20px}
@@ -114,13 +124,17 @@
  .shc-input-row .shc-btn{width:100%}
 }
 @media(max-width:520px){
- .shc-main.shell{width:calc(100% - 30px)}
- .shc-input-row{grid-template-columns:minmax(0,1fr)}
- .shc-input-row input,
- .shc-input-row .shc-btn,
- .shc-input-row .shc-btn:first-of-type{grid-column:1;width:100%}
- .shc-input-row .shc-btn{min-height:50px}
- .shc-panel{padding:18px 15px}
+ .shc-main.shell,.shc-main{width:calc(100% - 32px);max-width:calc(100% - 32px);padding-top:38px}
+ .shc-input-row{display:grid;grid-template-columns:minmax(0,1fr);width:100%;gap:10px}
+ .shc-input-row input,.shc-input-row .shc-btn,.shc-input-row .shc-btn:first-of-type{grid-column:1;width:100%;max-width:100%;min-width:0}
+ .shc-input-row input{font-size:16px;padding:13px 12px}
+ .shc-input-row .shc-btn{min-height:50px;white-space:normal}
+ .shc-panel{width:100%;max-width:100%;padding:18px 15px}
+ .shc-panel-top{min-width:0}
+ .shc-panel-top h2{font-size:22px}
+ .shc-result-top,.shc-check-grid,.shc-observations,.shc-guide .shc-guide-grid{min-width:0}
+ .shc-meta-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .shc-meta-item strong,.shc-redirect,.shc-check .shc-value,.shc-observation code{overflow-wrap:anywhere;word-break:break-word}
 }
 </style>
 </head>
