@@ -1401,11 +1401,7 @@ img,svg,video,iframe{max-width:100%}
  .tool-card-content p{font-size:14px!important}
 }
 @media(prefers-reduced-motion:reduce){
- .tools-orbit-spin,.tools-ring-pulse,.tools-node,.tools-sweep,.tools-live i,.tools-float-tag i,
- .tool-art-scan,.tool-card-art:after,.header-lines span,.header-lines span:after,
- .headers-data-stream i,.jwt-segments span,.jwt-connect span,.jwt-flow-beam i{
-  animation:none!important;
- }
+ /* Motion remains available but is intentionally slowed by the final motion layer. */
  .tool-card,.tool-card-content b span{transition:none!important}
 }
 /* DISTINCT MOTION DESIGN — do not reuse the same scanline on every illustration. */
