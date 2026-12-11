@@ -1318,12 +1318,18 @@ function makeUniqueCover(title,slug,category){
 
   const shareButton = document.getElementById('share-button');
   const shareLabel = document.getElementById('share-label');
+  const shortUrlMeta = document.querySelector('meta[name="hacklogs:short-url"]');
+  const shareUrl = shortUrlMeta && shortUrlMeta.content
+    ? shortUrlMeta.content
+    : window.location.href;
+
+  shareButton.title = shortUrlMeta ? 'Share the short HackLogs link' : 'Share this article';
 
   shareButton.addEventListener('click', async () => {
     const shareData = {
       title: document.title,
       text: descriptionEl.textContent || 'Read this research writeup on HackLogs.',
-      url: window.location.href
+      url: shareUrl
     };
 
     try {
