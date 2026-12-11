@@ -1,30 +1,143 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0B1014">
-<title>Free Cybersecurity Tools | HackLogs</title>
-<meta name="description" content="Free browser-based cybersecurity tools from HackLogs. Decode JWT tokens locally, inspect claims, and learn how common security formats work.">
+<meta name="description" content="Free browser-based cybersecurity tools from HackLogs. Decode JWT tokens locally, inspect claims, and use practical security utilities without uploading your input.">
 <link rel="canonical" href="https://hacklogs.com/tools/">
-<meta property="og:type" content="website"><meta property="og:title" content="HackLogs Tools — Free Browser-Based Security Utilities"><meta property="og:description" content="Practical security utilities that run in your browser. No account, no upload, no server-side processing."><meta property="og:url" content="https://hacklogs.com/tools/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="HackLogs Tools — Free Browser-Based Security Utilities">
+<meta property="og:description" content="Practical security utilities that run in your browser. No account, no upload, no server-side processing.">
+<meta property="og:url" content="https://hacklogs.com/tools/">
+<title>Free Cybersecurity Tools | HackLogs</title>
 <style>
-:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#C8FF62;--mint:#8FE3C0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.shell{width:min(1120px,calc(100% - 44px));margin:auto}
-header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:20px;letter-spacing:-1px}.brand span{color:var(--acid)}nav{display:flex;gap:27px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}nav a:hover,.back:hover{color:var(--acid)}
-.hero{padding:78px 0 45px}.eyebrow{font:10px var(--mono);letter-spacing:.16em;color:var(--acid);text-transform:uppercase}.hero h1{font-size:clamp(52px,8vw,88px);letter-spacing:-.085em;line-height:.92;margin:22px 0}.hero h1 span{color:var(--acid)}.hero p{max-width:620px;color:var(--muted);line-height:1.8;font-size:15px}.status{display:inline-flex;gap:9px;align-items:center;border:1px solid #40513b;padding:9px 12px;color:var(--mint);font:9px var(--mono);letter-spacing:.12em;margin-top:17px}.status i{width:6px;height:6px;background:var(--acid);border-radius:50%}
-.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:17px;margin:28px 0 20px}.section-head h2{font-size:27px;letter-spacing:-.05em;margin:0}.section-head span{font:9px var(--mono);color:var(--muted);letter-spacing:.12em}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:90px}.tool{border:1px solid var(--line);background:linear-gradient(145deg,#142019,#10171a);padding:23px;min-height:245px;display:flex;flex-direction:column;transition:.2s}.tool:hover{border-color:#8ba84d;transform:translateY(-3px)}.tool-mark{width:43px;height:43px;border:1px solid #5b7540;color:var(--acid);display:grid;place-items:center;font:16px var(--mono)}.tool small{font:9px var(--mono);color:var(--acid);letter-spacing:.12em;margin-top:22px}.tool h3{font-size:23px;letter-spacing:-.05em;margin:9px 0}.tool p{font-size:13px;line-height:1.7;color:var(--muted);margin:0 0 22px}.tool b{margin-top:auto;color:var(--acid);font:10px var(--mono);letter-spacing:.1em}.note{border-top:1px solid var(--line);padding:20px 0 45px;color:#85939a;font:10px/1.8 var(--mono)}
-@media(max-width:720px){.shell{width:calc(100% - 34px)}header{height:68px}nav{gap:13px;font-size:8px}.hero{padding:55px 0 30px}.grid{grid-template-columns:1fr}.tool{min-height:215px}.section-head{align-items:start;gap:12px;flex-direction:column}}
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#C8FF62;--red:#FF9B54;--mint:#8FE3C0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input{font:inherit}
+.shell{width:min(1240px,calc(100% - 64px));margin:auto}
+header{height:82px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:11px}
+.brandmark{width:39px;height:39px;border:1px solid #8eb34d;border-radius:10px;display:grid;place-items:center;color:var(--acid);font:800 14px var(--mono);box-shadow:0 0 25px #c8ff6214,inset 0 0 16px #c8ff6214}
+.brandname{font-size:20px;font-weight:850;letter-spacing:-1.3px}
+.brandname i{font-style:normal;color:var(--acid)}
+.brandtag{display:block;color:#879489;font:8px var(--mono);letter-spacing:.14em;margin-top:3px}
+.nav{display:flex;gap:34px;font:10px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#b4beb4}
+.nav a{padding:12px 0;position:relative}
+.nav a:after{content:"";position:absolute;bottom:4px;left:0;width:0;height:1px;background:var(--acid);transition:width .25s}
+.nav a:hover:after{width:100%}
+.nav a:hover{color:var(--acid)}
+.headstatus{font:9px var(--mono);letter-spacing:.12em;color:var(--acid);white-space:nowrap}
+.headstatus:before{content:"";display:inline-block;width:6px;height:6px;background:var(--acid);border-radius:50%;margin:0 9px 1px 0;box-shadow:0 0 9px var(--acid)}
+.menu{display:none}
+.tools-main{min-height:65vh}
+.tools-hero{padding:78px 0 48px;position:relative}
+.tools-hero:after{content:"";display:block;width:100%;height:1px;margin-top:52px;background:linear-gradient(90deg,var(--acid),var(--line) 35%,transparent)}
+.eyebrow{font:10px var(--mono);letter-spacing:.16em;color:var(--acid);text-transform:uppercase}
+.tools-hero h1{font-size:clamp(54px,7vw,82px);letter-spacing:-.075em;line-height:1.02;margin:20px 0 18px}
+.tools-hero h1 span{color:var(--acid)}
+.tools-hero p{max-width:690px;color:var(--muted);line-height:1.8;font-size:16px;margin:0}
+.status{display:inline-flex;gap:9px;align-items:center;border:1px solid #40513b;padding:10px 13px;color:var(--mint);font:10px var(--mono);letter-spacing:.12em;margin-top:22px}
+.status i{width:6px;height:6px;background:var(--acid);border-radius:50%}
+.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--line);padding-bottom:17px;margin:14px 0 22px}
+.section-head h2{font-size:29px;letter-spacing:-.05em;margin:0}
+.section-head span{font:9px var(--mono);color:var(--muted);letter-spacing:.12em}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:65px}
+.tool{border:1px solid var(--line);background:linear-gradient(145deg,#142019,#10171a);padding:25px;min-height:250px;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.tool:hover{border-color:#8ba84d;transform:translateY(-3px)}
+.tool-mark{width:44px;height:44px;border:1px solid #5b7540;color:var(--acid);display:grid;place-items:center;font:16px var(--mono)}
+.tool small{font:10px var(--mono);color:var(--acid);letter-spacing:.12em;margin-top:22px}
+.tool h3{font-size:24px;letter-spacing:-.05em;margin:10px 0}
+.tool p{font-size:15px;line-height:1.75;color:var(--muted);margin:0 0 22px}
+.tool b{margin-top:auto;color:var(--acid);font:10px var(--mono);letter-spacing:.1em}
+.note{border-top:1px solid var(--line);padding:20px 0 45px;color:#A2B3BA;font:10px/1.8 var(--mono);letter-spacing:.04em}
+.site-footer{margin-top:0;border-top:1px solid var(--line);background:#090e11}
+.footer-inner{display:grid;grid-template-columns:1.5fr 1fr 1fr;column-gap:60px;row-gap:35px;padding-top:48px;padding-bottom:22px}
+.footer-main{display:flex;flex-direction:column;align-items:flex-start}
+.footer-logo{font-size:25px;font-weight:900;letter-spacing:-.08em}
+.footer-logo span{color:var(--acid)}
+.footer-logo i{font-style:normal;color:var(--red);margin-left:3px}
+.footer-main p{font-size:13px;line-height:1.7;color:var(--muted);margin:15px 0 18px}
+.footer-tag{font:9px var(--mono);letter-spacing:.13em;color:var(--acid)}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:11px}
+.footer-column>b{font:9px var(--mono);letter-spacing:.14em;color:var(--fg);margin-bottom:5px}
+.footer-column a{font-size:12px;color:var(--muted);transition:color .2s}
+.footer-column a:hover{color:var(--acid)}
+.footer-legal{grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.7}
+.footer-legal p{margin:0}
+.footer-legal a{color:var(--acid)}
+.footer-bottom{grid-column:1/-1;border-top:1px solid var(--line);padding-top:17px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:8px var(--mono);letter-spacing:.1em;color:#78878b}
+.footer-bottom a{color:var(--acid)}
+@media(max-width:1100px){.nav{gap:18px;font-size:9px}.headstatus{display:none}}
+@media(max-width:800px){
+ .shell{width:calc(100% - 38px)}
+ header{height:70px}
+ .brandname{font-size:18px}
+ .brandtag{font-size:7px}
+ .brandmark{width:34px;height:34px}
+ .headstatus{display:none}
+ .menu{display:block;background:none;border:1px solid var(--line);color:var(--fg);padding:9px 11px;font:9px var(--mono);letter-spacing:.1em}
+ .nav{display:none;position:absolute;top:69px;left:0;right:0;background:#101713;border:1px solid var(--line);padding:8px 16px;flex-direction:column;gap:0}
+ .nav.open{display:flex}
+ .nav a{padding:15px 0;border-bottom:1px solid var(--line)}
+ .nav a:last-child{border:0}
+ .tools-hero{padding:55px 0 28px}
+ .tools-hero h1{font-size:clamp(48px,12vw,68px)}
+ .tools-hero p{font-size:16px}
+ .tools-hero:after{margin-top:36px}
+ .grid{grid-template-columns:1fr;gap:12px;margin-bottom:48px}
+ .tool{min-height:220px;padding:22px}
+ .section-head{align-items:start;gap:12px;flex-direction:column}
+ .section-head h2{font-size:26px}
+ .footer-inner{grid-template-columns:1fr 1fr;gap:30px 24px;padding-top:36px}
+ .footer-main{grid-column:1/-1}
+}
+@media(max-width:480px){.footer-inner{grid-template-columns:1fr}.footer-main{grid-column:auto}.footer-legal{grid-column:auto}.footer-bottom{font-size:8px;gap:12px}}
 </style>
 </head>
-<body>
-<header class="shell"><a class="brand" href="/">HACK<span>LOGS</span> / TOOLS</a><nav><a href="/">Home</a><a href="/security-intelligence.html">Intelligence</a><a href="/about.html">About</a></nav></header>
-<main class="shell">
-<section class="hero"><div class="eyebrow">HACKLOGS / SECURITY UTILITIES</div><h1>Tools for the<br><span>curious hunter.</span></h1><p>Small, practical security utilities built to make everyday analysis easier. Tools run locally in your browser wherever possible — your input is not uploaded to HackLogs.</p><div class="status"><i></i> 01 TOOL LIVE · FREE · NO ACCOUNT</div></section>
-<div class="section-head"><h2>Browser tools</h2><span>COLLECTION / 001</span></div>
-<section class="grid" aria-label="Available cybersecurity tools">
-<a class="tool" href="/tools/jwt-decoder/"><span class="tool-mark">{ }</span><small>WEB SECURITY · TOKEN ANALYSIS</small><h3>JWT Decoder</h3><p>Decode JSON Web Token headers and payloads, inspect standard claims, and understand token expiry — entirely in your browser.</p><b>OPEN TOOL ↗</b></a>
-</section>
-<div class="note">PRIVACY FIRST / NO TOKEN UPLOADS / ALWAYS TEST ONLY WITH AUTHORIZATION.</div>
+<body id="top">
+<header class="shell">
+ <a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a>
+ <nav class="nav" id="nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/tools/" aria-current="page">Tools ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
+ <span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
+</header>
+<main class="shell tools-main">
+ <section class="tools-hero"><div class="eyebrow">HACKLOGS / SECURITY UTILITIES</div><h1>Tools for the<br><span>curious hunter.</span></h1><p>Small, practical security utilities built to make everyday analysis easier. Tools run locally in your browser wherever possible — your input is not uploaded to HackLogs.</p><div class="status"><i></i> 01 TOOL LIVE · FREE · NO ACCOUNT</div></section>
+ <div class="section-head"><h2>Browser tools</h2><span>COLLECTION / 001</span></div>
+ <section class="grid" aria-label="Available cybersecurity tools">
+  <a class="tool" href="/tools/jwt-decoder/"><span class="tool-mark">{ }</span><small>WEB SECURITY · TOKEN ANALYSIS</small><h3>JWT Decoder</h3><p>Decode JSON Web Token headers and payloads, inspect standard claims, and understand token expiry — entirely in your browser.</p><b>OPEN TOOL ↗</b></a>
+ </section>
+ <div class="note">PRIVACY FIRST / NO TOKEN UPLOADS / ALWAYS TEST ONLY WITH AUTHORIZATION.</div>
 </main>
-</body></html>
+<footer class="site-footer"><div class="shell footer-inner">
+ <div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span><i>/</i></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
+ <div class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence</a><a href="/tools/">Security Tools</a><a href="/about.html">About HackLogs</a><a href="/contact.html">Contact</a></div>
+ <div class="footer-column"><b>POLICIES &amp; UPDATES</b><a href="/editorial-policy.html">Editorial Policy</a><a href="/copyright.html">Copyright &amp; Takedowns</a><a href="/disclaimer.html">Disclaimer</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/non-affiliation.html">Non-Affiliation Notice</a><a href="/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+ <div class="footer-legal"><p>HackLogs is an independent publication and is not affiliated with third-party organisations mentioned here. <a href="/non-affiliation.html">Read our Non-Affiliation Notice</a>.</p></div>
+ <div class="footer-bottom"><span>© <span id="year">2026</span> HACKLOGS · PRABHAKAR SHARMA</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
+</div></footer>
+<script>
+(()=> {
+ const menu=document.getElementById('menu'),nav=document.getElementById('nav');
+ if(menu&&nav){
+  menu.addEventListener('click',()=>{
+   const open=nav.classList.toggle('open');
+   menu.setAttribute('aria-expanded',String(open));
+   menu.textContent=open?'CLOSE −':'MENU +';
+  });
+  nav.addEventListener('click',event=>{
+   if(event.target.closest('a')&&window.matchMedia('(max-width:800px)').matches){
+    nav.classList.remove('open');menu.setAttribute('aria-expanded','false');menu.textContent='MENU +';
+   }
+  });
+ }
+ const year=document.getElementById('year');
+ if(year)year.textContent=new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
