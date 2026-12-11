@@ -60,6 +60,7 @@ jobs:
           TOOL_PAGES = [
               "tools/",
               "tools/jwt-decoder/",
+              "tools/security-headers-checker/",
           ]
 
           if not WRITEUPS.is_dir():
