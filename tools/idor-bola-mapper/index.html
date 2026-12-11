@@ -245,7 +245,7 @@ html,body{width:100%;max-width:100%;margin:0}
   const list=Array.from(files||[]);
   if(list.length>MAX_FILES){showError("Choose no more than 3 HAR files at a time.");return;}
   for(const file of list){
-   if(!file.name.toLowerCase().endsWith(".har")&&!file.type.includes("json")){
+   if(!/\.(har|json)$/i.test(file.name)&&!file.type.includes("json")){
     showError("Only HAR or JSON-export files are accepted.");return;
    }
    if(file.size>MAX_FILE_BYTES){showError(file.name+" is larger than the 15 MB per-file limit.");return;}
@@ -455,6 +455,8 @@ html,body{width:100%;max-width:100%;margin:0}
  async function analyzeFiles(){
   hideError();
   if(!selectedFiles.length){showError("Choose at least one HAR file first.");return;}
+  $("results").hidden=true;
+  lastReport=null;
   $("analyzeBtn").disabled=true;
   $("analyzeBtn").textContent="ANALYZING LOCALLY…";
   const records=[],captureNames=[];
