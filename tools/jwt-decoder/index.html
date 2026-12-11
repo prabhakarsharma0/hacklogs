@@ -874,6 +874,314 @@ header.shell .nav a{font-size:13px!important}
 @media(max-width:800px){.site-footer .footer-main{min-height:148px!important;padding:16px 16px 14px!important}.site-footer .footer-main:before{font-size:clamp(30px,9vw,42px);right:8px;bottom:2px}}
 
 </style>
+<style id="hacklogs-shared-header-v2">
+
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#C8FF62;--red:#FF9B54;--mint:#8FE3C0}
+header.shell{width:min(1240px,calc(100% - 64px))!important;max-width:none!important;height:82px!important;min-height:82px!important;margin:0 auto!important;padding:0!important;display:flex!important;align-items:center!important;justify-content:space-between!important;gap:24px!important;position:sticky!important;top:0!important;z-index:50!important;border:0!important;border-bottom:1px solid #293A43!important;background:rgba(11,16,20,.96)!important;backdrop-filter:blur(14px)!important;box-shadow:none!important}
+header.shell .brand{display:flex!important;align-items:center!important;gap:11px!important;flex:0 0 auto!important;color:#EDF5F5!important;text-decoration:none!important;font-family:Arial,Helvetica,sans-serif!important;font-size:inherit!important;letter-spacing:normal!important;text-transform:none!important}
+header.shell .brandmark{width:39px!important;height:39px!important;min-width:39px!important;border:1px solid #8eb34d!important;border-radius:10px!important;display:grid!important;place-items:center!important;color:#C8FF62!important;font:800 14px ui-monospace,SFMono-Regular,Consolas,monospace!important;box-shadow:0 0 25px #c8ff6214,inset 0 0 16px #c8ff6214!important}
+header.shell .brandname{display:block!important;color:#EDF5F5!important;font:850 20px/1 Arial,Helvetica,sans-serif!important;letter-spacing:-1.3px!important}
+header.shell .brandname i{font-style:normal!important;color:#C8FF62!important}
+header.shell .brandtag{display:block!important;margin-top:5px!important;color:#A2B3BA!important;font:8px/1.2 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.14em!important}
+header.shell .nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(14px,2vw,28px)!important;flex:1 1 auto!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;max-width:none!important;min-height:0!important;font:650 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.07em!important;text-transform:uppercase!important}
+header.shell .nav a{display:inline-block!important;position:relative!important;padding:12px 0!important;color:#C2D0D3!important;font:inherit!important;text-decoration:none!important;white-space:nowrap!important;text-transform:uppercase!important;letter-spacing:inherit!important}
+header.shell .nav a:after{content:""!important;position:absolute!important;left:0!important;bottom:4px!important;width:0!important;height:1px!important;background:#C8FF62!important;transition:width .22s ease!important}
+header.shell .nav a:hover,header.shell .nav a:focus-visible{color:#C8FF62!important}
+header.shell .nav a:hover:after,header.shell .nav a:focus-visible:after{width:100%!important}
+header.shell .headstatus{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;color:#C8FF62!important;font:600 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.1em!important;white-space:nowrap!important}
+header.shell .headstatus:before{content:""!important;display:inline-block!important;width:6px!important;height:6px!important;margin:0 8px 1px 0!important;border-radius:50%!important;background:#C8FF62!important;box-shadow:0 0 9px #C8FF62!important}
+header.shell .menu{display:none!important}
+@media(max-width:1000px){header.shell{width:calc(100% - 38px)!important;gap:14px!important}header.shell .nav{gap:14px!important;font-size:11px!important}header.shell .headstatus{display:none!important}}
+@media(max-width:800px){header.shell{width:calc(100% - 38px)!important;height:70px!important;min-height:70px!important}header.shell .brandname{font-size:18px!important}header.shell .brandtag{font-size:7px!important}header.shell .brandmark{width:34px!important;height:34px!important;min-width:34px!important}header.shell .menu{display:block!important;background:transparent!important;border:1px solid #35464d!important;border-radius:3px!important;color:#EDF5F5!important;padding:10px 12px!important;font:700 11px/1 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.1em!important;cursor:pointer!important;box-shadow:none!important}header.shell .nav{display:none!important;position:absolute!important;top:69px!important;left:0!important;right:0!important;z-index:60!important;background:#10191e!important;border:1px solid #293A43!important;border-top:0!important;padding:8px 18px!important;flex-direction:column!important;align-items:stretch!important;gap:0!important}header.shell .nav.open{display:flex!important}header.shell .nav a{padding:14px 0!important;border-bottom:1px solid #293A43!important;font-size:12px!important}header.shell .nav a:last-child{border:0!important}}
+@media(max-width:430px){header.shell{width:calc(100% - 30px)!important}}
+
+
+/* HACKLOGS READABILITY PASS */
+body{font-size:16px!important;line-height:1.75!important}
+p{font-size:16px;line-height:1.8}
+.hero-copy>p,.archive-head>p,.method-head>p,.intel-copy>p,.signal-heading>p{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important}
+header.shell .nav a{font-size:13px!important}
+.brandtag{font-size:10px!important}
+.headstatus,.kicker,.eyebrow{font-size:12px!important}
+.micro,.scroll,.art-index,.art-bottom,.orbit-label{font-size:11px!important}
+.ticker{font-size:12px!important}
+.step small,.report-top,.report-foot{font-size:12px!important}
+.step p,.report p{font-size:15px!important;line-height:1.7!important;color:#C2D0D3!important}
+.report h3{font-size:19px!important;line-height:1.3!important}
+.research-status{font-size:11px!important}
+.filters button{font-size:12px!important}
+.search{font-size:15px!important}
+.signal-kind b{font-size:12px!important}
+.signal-kind small,.signal-detail small{font-size:12px!important;line-height:1.6!important}
+.signal-detail strong{font-size:16px!important}
+.signal-foot,.archive-pagination,.archive-pagination button,.archive-all{font-size:12px!important}
+.intel-action{font-size:13px!important}
+.footer-main p,.footer-column a,.footer-bottom{font-size:13px!important;line-height:1.7!important}
+.footer-column>b,.footer-tag{font-size:12px!important}
+@media(max-width:800px){
+ body{font-size:16px!important}
+ .hero-copy>p,.archive-head>p,.method-head>p,.intel-copy>p,.signal-heading>p{font-size:16px!important}
+ .step p,.report p{font-size:15px!important}
+ .report-top,.report-foot,.step small{font-size:12px!important}
+ .signal-kind b,.signal-kind small,.signal-detail small,.signal-foot{font-size:12px!important}
+ .micro,.scroll,.art-index,.art-bottom,.orbit-label{font-size:11px!important}
+ .footer-main p,.footer-column a,.footer-bottom{font-size:13px!important}
+}
+
+</style>
+<style id="hacklogs-homepage-ad">
+
+/* One compact archive ad slot; reveal it only after a creative is inserted. */
+.archive-ad{display:none;width:100%;margin:14px 0 8px;padding:12px 8px 8px;border-top:1px solid var(--line);text-align:center}
+.archive-ad.visible{display:block}
+.archive-ad>span{display:block;margin:0 0 7px;color:var(--muted);font:10px var(--mono);letter-spacing:.14em}
+.archive-ad-content{display:flex;align-items:center;justify-content:center;width:100%;max-width:100%;min-height:0;height:auto;max-height:none;padding:0;overflow:visible}
+.archive-ad-content iframe{display:block;width:728px;height:90px;max-width:100%;max-height:none;margin:0 auto;border:0}
+.archive-smart-link{display:inline-block;margin:9px auto 0;color:var(--muted);font:10px/1.5 var(--mono);letter-spacing:.1em;text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}.archive-smart-link:hover{color:var(--signal)}
+
+@media(max-width:1099px){.archive-ad{margin:10px 0 8px;padding:9px 6px 6px}}
+@media(max-width:760px){
+  .archive-ad{margin:10px 0 6px;padding:9px 6px 6px}
+  .archive-ad-content iframe{width:320px;height:50px;max-width:100%;max-height:50px}
+}
+/* HACKLOGS READABILITY SYSTEM — shared header, actions and footer */
+header.shell .brandname{font-size:23px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:-.055em!important}
+header.shell .brandtag{font-size:9px!important;font-weight:700!important;line-height:1.45!important;letter-spacing:.12em!important;color:#C2D0D3!important}
+header.shell .nav a,header.shell .navlinks a{font-size:14px!important;font-weight:750!important;line-height:1.5!important;letter-spacing:.035em!important;color:#D5E0E1!important}
+header.shell .menu{font-size:12px!important;font-weight:850!important;padding:11px 14px!important}
+header.shell .headstatus{font-size:11px!important;font-weight:750!important;color:#C2D0D3!important}
+.cta,.hero-actions .cta,button.cta,.button,.intel-action,.share-button{font-size:14px!important;font-weight:850!important;line-height:1.35!important;letter-spacing:.045em!important}
+.cta,.hero-actions .cta{padding:17px 20px!important;gap:20px!important}
+.site-footer .footer-inner,.footer-inner{padding-top:54px!important;padding-bottom:28px!important}
+.site-footer .footer-main p,.footer-main p{font-size:15px!important;font-weight:550!important;line-height:1.8!important;color:#C2D0D3!important;max-width:340px!important}
+.site-footer .footer-logo,.footer-logo{font-size:29px!important;font-weight:900!important;letter-spacing:-.045em!important}
+.site-footer .footer-tag,.footer-tag{font-size:11px!important;font-weight:800!important;line-height:1.6!important;letter-spacing:.12em!important;color:#C8FF62!important}
+.site-footer .footer-column,.footer-column{gap:13px!important}
+.site-footer .footer-column>b,.footer-column>b{font-size:12px!important;font-weight:850!important;line-height:1.6!important;letter-spacing:.12em!important;color:#EDF5F5!important;margin-bottom:7px!important}
+.site-footer .footer-column a,.footer-column a{font-size:15px!important;font-weight:650!important;line-height:1.6!important;color:#C2D0D3!important}
+.site-footer .footer-bottom,.footer-bottom{font-size:11px!important;font-weight:700!important;line-height:1.8!important;letter-spacing:.055em!important;color:#A2B3BA!important;padding-top:20px!important}
+@media(max-width:1000px){header.shell .nav{gap:clamp(12px,1.6vw,20px)!important}header.shell .nav a{font-size:13px!important}}
+@media(max-width:800px){
+ header.shell .brandname{font-size:21px!important}
+ header.shell .brandtag{font-size:9px!important}
+ header.shell .nav a,header.shell .navlinks a{font-size:15px!important;font-weight:750!important;padding:14px 0!important}
+ header.shell .menu{font-size:12px!important}
+ .site-footer .footer-inner,.footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:20px!important;row-gap:27px!important;padding-top:38px!important}
+ .site-footer .footer-main,.footer-main{grid-column:1/-1!important}
+ .site-footer .footer-main p,.footer-main p{font-size:15px!important}
+ .site-footer .footer-column a,.footer-column a{font-size:14px!important;line-height:1.7!important}
+ .site-footer .footer-column>b,.footer-column>b{font-size:11px!important}
+ .site-footer .footer-bottom,.footer-bottom{font-size:10px!important;flex-direction:column!important;gap:9px!important}
+}
+@media(max-width:380px){
+ .site-footer .footer-inner,.footer-inner{grid-template-columns:minmax(0,1fr)!important}
+ .site-footer .footer-main,.footer-main{grid-column:auto!important}
+ .site-footer .footer-bottom,.footer-bottom{grid-column:auto!important}
+}
+.hero-copy>p{max-width:500px!important;font-size:18px!important;font-weight:550!important;line-height:1.75!important;color:#D5E0E1!important;letter-spacing:0!important}
+@media(max-width:800px){.hero-copy>p{font-size:16px!important;line-height:1.75!important}}
+
+
+
+</style>
+<style id="hacklogs-mobile-overflow-and-filter-fix">
+
+/* Mobile viewport containment and readable archive filters */
+html,body{max-width:100%;overflow-x:clip}
+body{width:100%;min-width:0}
+main,.shell,header.shell,.archive,.archive-tools,.cards,.field-signal,.signal-streams,.site-footer,.footer-inner{min-width:0;max-width:100%}
+img,svg,video,iframe{max-width:100%}
+@media(max-width:520px){
+  .archive-tools{width:100%;min-width:0;align-items:stretch;gap:12px}
+  .filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:100%;min-width:0;gap:8px}
+  .filters button{display:block;width:100%;min-width:0;padding:11px 8px!important;font-size:11px!important;line-height:1.35;letter-spacing:.045em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .archive-pagination{width:100%;min-width:0;max-width:100%;flex-wrap:wrap;justify-content:center}
+  .archive-pagination #page-status{white-space:normal;overflow-wrap:anywhere}
+  .archive-all{margin-left:0}
+  .page-numbers{min-width:0;max-width:100%}
+  .signal-row,.signal-detail,.signal-kind,.intel-panel,.intel-copy{min-width:0}
+  .report,.report-body,.report-foot{min-width:0}
+}
+
+</style>
+<style id="hacklogs-bug-hunting-visual">
+
+/* Full-width, continuous field-notes rail: no dead space after the last label. */
+.ticker{display:block;width:100%;overflow:hidden;padding:17px 0;border-block:1px solid var(--line);white-space:nowrap}
+.ticker-track{display:flex;width:max-content;animation:fieldNotesMarquee 32s linear infinite;will-change:transform}
+.ticker-set{display:flex;flex:none;align-items:center}
+.ticker-set span{flex:none;padding:0 30px;border-right:1px solid var(--line)}
+.ticker:hover .ticker-track{animation-play-state:paused}
+@keyframes fieldNotesMarquee{to{transform:translateX(-50%)}}
+
+/* Replace the abstract radar/orbit with a bug-hunting investigation console. */
+.hero-art{height:490px;display:block;position:relative;isolation:isolate;padding:12px 0}
+.hunt-console{position:relative;width:min(100%,560px);height:100%;min-height:430px;margin:auto;padding:20px 22px 15px;border:1px solid #354943;background:linear-gradient(145deg,#142129 0%,#0c151b 58%,#101b20 100%);box-shadow:0 24px 75px #0007,inset 0 1px #d9f7ff0b;overflow:hidden}
+.hunt-console:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#8fe3c008 1px,transparent 1px),linear-gradient(90deg,#8fe3c008 1px,transparent 1px);background-size:27px 27px;mask-image:linear-gradient(145deg,#000,transparent 78%);pointer-events:none}
+.hunt-top,.hunt-target,.hunt-foot{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:10px;font:9px var(--mono);letter-spacing:.1em;color:#93a8ad}
+.hunt-top{padding-bottom:15px;border-bottom:1px solid #2b4149}
+.hunt-top b{font-weight:500;color:var(--acid);border:1px solid #718c4a66;padding:5px 7px}
+.hunt-live{color:#c4d4d7}.hunt-live i,.hunt-foot i{display:inline-block;width:6px;height:6px;margin-right:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 12px #c8ff62;animation:liveBlink 1.8s ease-in-out infinite}
+.hunt-target{display:grid;grid-template-columns:1fr auto;margin:17px 0 18px;gap:5px 12px}
+.hunt-target small{grid-column:1/-1;color:#7e999f;font:9px var(--mono);letter-spacing:.14em}
+.hunt-target strong{font:700 clamp(20px,2.4vw,27px) var(--mono);letter-spacing:-.07em;color:#edf6f4}
+.hunt-target>span{align-self:center;color:var(--mint);font:9px var(--mono);letter-spacing:.08em}
+.hunt-target>span i{color:#6f898c;font-style:normal}
+.hunt-work{display:grid;grid-template-columns:112px 1fr;gap:13px;position:relative;z-index:1}
+.hunt-steps{display:flex;flex-direction:column;gap:8px}
+.hunt-steps span{display:flex;align-items:center;gap:8px;min-height:34px;padding:0 8px;border:1px solid #2a3c43;color:#82969b;font:9px var(--mono);letter-spacing:.06em}
+.hunt-steps span i{display:grid;place-items:center;width:17px;height:17px;border:1px solid #41555b;border-radius:50%;font-style:normal;font-size:9px}
+.hunt-steps .done{color:#a8c4b9}.hunt-steps .done i{color:var(--mint);border-color:#679a80}
+.hunt-steps .active{border-color:#9dbb5d66;color:var(--acid);background:#c8ff6209}.hunt-steps .active i{border-color:var(--acid)}
+.hunt-endpoints{position:relative;display:flex;flex-direction:column;gap:7px;padding:1px 0;overflow:hidden}
+.hunt-endpoint{display:grid;grid-template-columns:9px 1fr auto;align-items:center;gap:9px;min-height:34px;padding:0 10px;border:1px solid #263a42;background:#0a1419d9;color:#9fb3b8;font:10px var(--mono)}
+.hunt-endpoint>i{width:6px;height:6px;border-radius:50%;background:#6f9291;box-shadow:0 0 8px #6f929166}
+.hunt-endpoint>b{font-size:9px;font-weight:500;color:#89c9a9}
+.hunt-endpoint.flagged{border-color:#b6d85b88;background:#b8e95a0d;color:#e4f0d5;animation:flagPulse 3.8s ease-in-out infinite}
+.hunt-endpoint.flagged>i{background:var(--acid);box-shadow:0 0 13px var(--acid)}
+.hunt-endpoint.flagged>b{color:var(--acid);letter-spacing:.08em}
+.hunt-scanline{position:absolute;left:0;right:0;height:2px;top:0;background:linear-gradient(90deg,transparent,#c8ff62,transparent);box-shadow:0 0 16px #c8ff62aa;animation:endpointScan 4.6s ease-in-out infinite;pointer-events:none}
+.hunt-finding{position:relative;z-index:1;display:flex;align-items:center;gap:12px;margin-top:17px;padding:12px;border:1px solid #9abf5944;background:linear-gradient(90deg,#c8ff620d,transparent)}
+.finding-icon{width:30px;height:30px;flex:none;display:grid;place-items:center;border:1px solid #c8ff6277;color:var(--acid);font:800 17px var(--mono)}
+.hunt-finding>div:nth-child(2){display:flex;flex-direction:column;gap:3px}
+.hunt-finding small{font:8px var(--mono);letter-spacing:.1em;color:#9db18c}
+.hunt-finding strong{font:700 13px var(--mono);letter-spacing:.04em;color:#e6f1e6}
+.hunt-finding span{font:9px var(--mono);color:#8fa4a5}
+.finding-state{margin-left:auto;padding:5px 7px;border:1px solid #7d9e4c66;color:var(--acid);font:8px var(--mono);letter-spacing:.08em;white-space:nowrap}
+.hunt-foot{margin-top:13px;padding-top:10px;border-top:1px solid #2b4149;font-size:8px;letter-spacing:.07em}
+.hunt-foot span:last-child{color:#71888e}
+.hunt-foot i{width:5px;height:5px;margin-right:5px}
+.hunt-packet{position:absolute;width:5px;height:5px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);opacity:0;pointer-events:none}
+.hunt-packet.p1{top:46%;left:43%;animation:packetTravel 3.8s ease-in-out infinite}
+.hunt-packet.p2{top:56%;left:43%;animation:packetTravel 3.8s 1.9s ease-in-out infinite}
+@keyframes liveBlink{50%{opacity:.35;box-shadow:0 0 3px #c8ff62}}
+@keyframes endpointScan{0%{transform:translateY(0);opacity:0}12%{opacity:1}78%{opacity:1}100%{transform:translateY(158px);opacity:0}}
+@keyframes flagPulse{0%,100%{box-shadow:inset 0 0 0 #c8ff6200}50%{box-shadow:inset 0 0 22px #c8ff6212}}
+@keyframes packetTravel{0%{transform:translate(0,0);opacity:0}15%{opacity:1}85%{opacity:.8}100%{transform:translate(160px,35px);opacity:0}}
+@media(max-width:800px){
+ .ticker{padding:14px 0}
+ .ticker-set span{padding:0 19px;font-size:9px}
+ .hero-art{height:auto;min-height:0;padding:4px 0 10px;margin:0}
+ .hunt-console{min-height:405px;padding:16px 14px 13px}
+ .hunt-work{grid-template-columns:92px minmax(0,1fr);gap:9px}
+ .hunt-steps span{font-size:8px;padding:0 6px}
+ .hunt-endpoint{font-size:9px;gap:6px;padding:0 7px}
+ .hunt-target strong{font-size:21px}
+ .hunt-finding{gap:8px;padding:10px}
+ .hunt-finding strong{font-size:11px}
+ .finding-state{font-size:7px;padding:5px}
+ .hunt-foot{font-size:7px;letter-spacing:.025em}
+}
+@media(max-width:420px){
+ .hunt-console{min-height:390px;padding:14px 11px 11px}
+ .hunt-top{font-size:8px;gap:5px}
+ .hunt-top b{font-size:7px;padding:4px}
+ .hunt-work{grid-template-columns:82px minmax(0,1fr);gap:7px}
+ .hunt-steps span{font-size:7px;gap:5px}
+ .hunt-endpoint{font-size:8px}
+ .hunt-endpoint>b{font-size:8px}
+ .hunt-finding small{font-size:7px}
+ .hunt-finding span{font-size:8px}
+ .finding-icon{width:26px;height:26px}
+ .finding-state{letter-spacing:0}
+ .hunt-foot span:last-child{font-size:6px}
+}
+
+
+
+/* DESKTOP FIRST-FOLD FIT — keep the hero and field-notes rail in view. */
+@media (min-width:801px){
+  header{height:72px}
+  .hero{
+    min-height:0;
+    padding:22px 0 24px;
+    gap:30px;
+  }
+  .hero h1{margin:20px 0 18px}
+  .hero-actions{margin-top:22px}
+  .scroll{margin-top:25px}
+  .hero-art{
+    height:min(410px,calc(100svh - 370px));
+    min-height:350px;
+    padding:8px 0;
+  }
+  .hunt-console{
+    height:100%;
+    min-height:0;
+    padding:16px 18px 12px;
+  }
+  .hunt-target{margin:13px 0 14px}
+  .hunt-steps{gap:6px}
+  .hunt-steps span,.hunt-endpoint{min-height:31px}
+  .hunt-finding{margin-top:13px;padding:10px}
+  .hunt-foot{margin-top:10px;padding-top:8px}
+  .ticker{padding:12px 0}
+}
+
+/* FINAL POLISH: seamless marquee, stronger contrast, tighter first fold. */
+.ticker{color:#d3e0e2!important;font-size:clamp(11px,.9vw,13px)!important;letter-spacing:.105em!important;padding:14px 0!important}
+.ticker-track{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;min-width:max-content!important;animation:fieldNotesMarquee 26s linear infinite!important;transform:translate3d(0,0,0)}
+.ticker-set{display:flex!important;flex:0 0 max-content!important;min-width:100vw;justify-content:space-around!important;align-items:center!important;gap:0!important}
+.ticker-set span{display:block;flex:none;padding:0 clamp(13px,2vw,30px)!important;border-right:1px solid #34464e!important;color:#d3e0e2!important;font-size:inherit!important;line-height:1.5!important;letter-spacing:inherit!important}
+.ticker-set b{color:var(--acid)!important;font-weight:700!important}
+@keyframes fieldNotesMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-25%,0,0)}}
+@media(min-width:801px){
+ .hero{min-height:0!important;padding:14px 0 17px!important;gap:26px!important}
+ .hero h1{margin:16px 0 16px!important}
+ .hero-actions{margin-top:19px!important}
+ .scroll{margin-top:20px!important}
+ .hero-art{height:min(390px,calc(100svh - 385px))!important;min-height:330px!important}
+}
+@media(max-width:800px){
+ .hero{padding:30px 0 28px!important;gap:16px!important}
+ .hero h1{margin:18px 0 16px!important}
+ .hero-actions{margin-top:19px!important}
+ .scroll{margin-top:24px!important}
+ .ticker{padding:12px 0!important}
+ .ticker-set{justify-content:flex-start!important}
+ .ticker-set span{padding:0 18px!important;font-size:11px!important}
+}
+@media(max-width:420px){
+ .hero{padding:24px 0 24px!important}
+ .hero h1{margin:16px 0 14px!important}
+ .ticker-set span{padding:0 15px!important;font-size:10px!important}
+}
+
+/* Desktop hunt console: let the full investigation panel determine its height. */
+@media(min-width:801px){
+ .hero-art{
+   height:auto!important;
+   min-height:460px!important;
+   align-self:center!important;
+   overflow:visible!important;
+   padding:12px 0!important;
+ }
+ .hunt-console{
+   height:auto!important;
+   min-height:430px!important;
+   overflow:visible!important;
+   padding-bottom:16px!important;
+ }
+ .hunt-foot{padding-bottom:2px!important}
+}
+
+/* SHARED FOOTER BRAND WATERMARK — visible HACKLOGS wordmark, not a generic monogram */
+.site-footer .footer-main,.footer-main{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:164px!important;padding:18px 20px 16px!important;border:1px solid rgba(200,255,98,.22)!important;background:linear-gradient(125deg,rgba(200,255,98,.075),rgba(18,27,33,.92) 54%,rgba(255,155,84,.055))!important}
+.site-footer .footer-main:before,.footer-main:before{content:"HACKLOGS/";position:absolute;z-index:0;right:10px;bottom:-7px;white-space:nowrap;font:900 clamp(30px,5.2vw,62px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.105em;color:rgba(200,255,98,.15);pointer-events:none;user-select:none}
+.site-footer .footer-main>*,.footer-main>*{position:relative;z-index:1}
+.site-footer .footer-logo,.footer-logo{filter:drop-shadow(0 0 16px rgba(200,255,98,.13))}
+@media(max-width:800px){.site-footer .footer-main,.footer-main{min-height:148px!important;padding:16px 16px 14px!important}.site-footer .footer-main:before,.footer-main:before{font-size:clamp(30px,9vw,42px);right:8px;bottom:2px}}
+
+</style>
+<style id="hacklogs-footer-brand-watermark">
+
+.site-footer .footer-main{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:164px!important;padding:18px 20px 16px!important;border:1px solid rgba(200,255,98,.22)!important;background:linear-gradient(125deg,rgba(200,255,98,.075),rgba(18,27,33,.92) 54%,rgba(255,155,84,.055))!important}
+.site-footer .footer-main:before{content:"HACKLOGS/";position:absolute;z-index:0;right:10px;bottom:-7px;white-space:nowrap;font:900 clamp(30px,5.2vw,62px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.105em;color:rgba(200,255,98,.18)!important;pointer-events:none;user-select:none}
+.site-footer .footer-main>*{position:relative;z-index:1}
+.site-footer .footer-logo{filter:drop-shadow(0 0 16px rgba(200,255,98,.13))}
+@media(max-width:800px){.site-footer .footer-main{min-height:148px!important;padding:16px 16px 14px!important}.site-footer .footer-main:before{font-size:clamp(30px,9vw,42px);right:8px;bottom:2px}}
+
+</style>
 </head>
 <body id="top">
 <header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="#">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/tools/">Tools ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
