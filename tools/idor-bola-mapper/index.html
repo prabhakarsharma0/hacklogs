@@ -1,0 +1,602 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1014">
+<title>IDOR &amp; BOLA Test-Case Mapper — Local HAR Analyzer | HackLogs</title>
+<meta name="description" content="Map API endpoints and object identifiers from HAR files, then build an authorized IDOR and BOLA manual testing checklist. Runs locally in your browser.">
+<link rel="canonical" href="https://hacklogs.com/tools/idor-bola-mapper/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IDOR &amp; BOLA Test-Case Mapper | HackLogs">
+<meta property="og:description" content="Turn locally analyzed HAR traffic into an API object-authorization test plan. No HAR upload, no automated requests.">
+<meta property="og:url" content="https://hacklogs.com/tools/idor-bola-mapper/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HackLogs IDOR and BOLA Test-Case Mapper","applicationCategory":"SecurityApplication","operatingSystem":"Any device with a modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A browser-local HAR analyzer that maps API endpoints and potential object identifiers into a manual authorization testing checklist."}</script>
+<link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;margin:0}
+.bola-main{width:min(1240px,calc(100% - 64px));max-width:1240px;margin:0 auto;padding:66px 0 90px;min-width:0}
+.bola-main *{min-width:0}
+.bola-eyebrow{font:700 11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;color:#C8FF62;letter-spacing:.15em;text-transform:uppercase}
+.bola-hero{max-width:900px;padding-bottom:32px}
+.bola-hero h1{font-size:clamp(46px,6.4vw,76px);line-height:1.02;letter-spacing:-.075em;margin:16px 0 18px;color:#EDF5F5}
+.bola-hero h1 span{color:#C8FF62}
+.bola-hero p{max-width:790px;margin:0;color:#C2D0D3;font-size:17px;line-height:1.85}
+.bola-privacy{display:flex;align-items:flex-start;gap:11px;margin-top:22px;padding:15px 17px;border:1px solid #536b3e;background:rgba(200,255,98,.045);color:#C2D0D3;font-size:14px;line-height:1.7}
+.bola-privacy i{flex:0 0 8px;width:8px;height:8px;margin-top:7px;border-radius:50%;background:#C8FF62;box-shadow:0 0 12px #C8FF62}
+.bola-workspace{border:1px solid #35464b;background:linear-gradient(145deg,#121d22,#0d1519);padding:clamp(18px,3vw,30px)}
+.bola-workspace-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:20px}
+.bola-workspace-head h2{margin:0;font-size:25px;letter-spacing:-.045em}
+.bola-workspace-head span{font:700 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;color:#A2B3BA}
+.bola-drop{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:205px;padding:22px;border:1px dashed #607b57;background:radial-gradient(ellipse at 50% 0%,rgba(200,255,98,.07),transparent 65%),#0b1418;text-align:center;cursor:pointer;transition:border-color .2s,background .2s}
+.bola-drop:hover,.bola-drop.dragover{border-color:#C8FF62;background-color:#111d19}
+.bola-drop-mark{width:47px;height:47px;display:grid;place-items:center;border:1px solid #607e4e;color:#C8FF62;font:23px ui-monospace,SFMono-Regular,Consolas,monospace}
+.bola-drop strong{color:#EDF5F5;font-size:18px}
+.bola-drop small{color:#A2B3BA;font-size:13px;line-height:1.6}
+.bola-drop input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.bola-file-list{display:grid;gap:7px;margin-top:13px}
+.bola-file{display:flex;align-items:center;gap:10px;padding:9px 11px;border:1px solid #293a43;background:#0a1216;color:#b9c8c9;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.bola-file b{color:#C8FF62;font-weight:600}
+.bola-file span:last-child{margin-left:auto;color:#8fa2a7;white-space:nowrap}
+.bola-controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:17px}
+.bola-btn{min-height:46px;padding:0 17px;border:1px solid #C8FF62;background:#C8FF62;color:#0B1014;font:850 11px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;cursor:pointer;transition:transform .18s,filter .18s}
+.bola-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.bola-btn.secondary{border-color:#42565d;background:transparent;color:#D5E0E1}
+.bola-btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.bola-help{margin:12px 0 0;color:#91a5aa;font-size:13px;line-height:1.7}
+.bola-error{margin-top:15px;padding:13px 15px;border:1px solid #945448;background:rgba(255,155,84,.07);color:#ffd0b8;font-size:14px;line-height:1.65}
+.bola-error[hidden],.bola-results[hidden]{display:none!important}
+.bola-results{margin-top:30px}
+.bola-results-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:15px}
+.bola-results-head h2{font-size:29px;margin:0;letter-spacing:-.05em}
+.bola-results-head p{margin:5px 0 0;color:#A2B3BA;font-size:13px;line-height:1.6}
+.bola-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:18px 0 22px}
+.bola-stat{padding:15px 16px;border:1px solid #2c3d43;background:#0d171b}
+.bola-stat small{display:block;color:#8FA3A8;font:700 9px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em}
+.bola-stat strong{display:block;margin-top:7px;color:#EDF5F5;font:750 27px/1.1 ui-monospace,SFMono-Regular,Consolas,monospace}
+.bola-stat.accent strong{color:#C8FF62}
+.bola-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:22px 0 14px;padding:12px 0;border-block:1px solid #293a43}
+.bola-toolbar label{display:flex;align-items:center;gap:9px;color:#9EB0B5;font:700 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.06em}
+.bola-toolbar input,.bola-toolbar select{min-height:40px;max-width:100%;padding:8px 11px;border:1px solid #41535a;background:#0a1216;color:#EDF5F5;font:13px Inter,Arial,sans-serif}
+.bola-toolbar input{width:min(320px,48vw)}
+.bola-endpoints{display:grid;gap:11px}
+.bola-endpoint{border:1px solid #2c3d43;background:linear-gradient(130deg,#111c20,#0c1418);padding:16px 17px;min-width:0}
+.bola-endpoint-top{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.bola-method{padding:4px 7px;border:1px solid #53684a;color:#C8FF62;font:750 9px ui-monospace,SFMono-Regular,Consolas,monospace}
+.bola-priority{padding:4px 7px;border:1px solid #59656a;color:#C2D0D3;font:750 9px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.06em}
+.bola-priority.high{border-color:#a35e47;color:#ffb18f;background:rgba(255,155,84,.07)}
+.bola-priority.medium{border-color:#8b7842;color:#ffda8a;background:rgba(255,218,138,.055)}
+.bola-endpoint h3{margin:11px 0 8px;color:#EDF5F5;font:650 15px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere;word-break:break-word}
+.bola-endpoint-meta{display:flex;flex-wrap:wrap;gap:7px 15px;color:#8FA3A8;font-size:12px;line-height:1.6}
+.bola-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:11px}
+.bola-chip{padding:5px 8px;border:1px solid #394a4f;background:#0b1418;color:#b7c8c8;font:10px ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
+.bola-chip.object{border-color:#64844b;color:#C8FF62}
+.bola-endpoint details{margin-top:13px;border-top:1px solid #2b3d43;padding-top:11px}
+.bola-endpoint summary{color:#C8FF62;font:700 10px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.07em;cursor:pointer}
+.bola-test-list{display:grid;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.bola-test-list li{display:flex;align-items:flex-start;gap:9px;color:#B8C8C9;font-size:13px;line-height:1.65}
+.bola-test-list li:before{content:"";flex:0 0 6px;width:6px;height:6px;margin-top:7px;background:#8FE3C0;border-radius:1px}
+.bola-why{margin-top:10px;padding:10px 12px;border-left:2px solid #C8FF62;background:rgba(200,255,98,.04);color:#AFC0C4;font-size:12px;line-height:1.7}
+.bola-empty{padding:24px;border:1px dashed #41545a;color:#A2B3BA;font-size:14px;line-height:1.7}
+.bola-report-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:17px}
+.bola-report-actions .bola-btn{min-height:42px}
+.bola-note{margin-top:20px;padding:14px 16px;border-left:2px solid #FF9B54;background:rgba(255,155,84,.045);color:#c5b6ae;font-size:13px;line-height:1.7}
+.bola-guide{max-width:950px;padding-top:62px}
+.bola-guide h2{margin:0 0 13px;font-size:clamp(28px,4vw,38px);letter-spacing:-.055em;line-height:1.15}
+.bola-guide h3{margin:28px 0 8px;font-size:20px;letter-spacing:-.03em}
+.bola-guide p,.bola-guide li{color:#C2D0D3;font-size:15px;line-height:1.85}
+.bola-guide ol{padding-left:22px}
+.bola-guide-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:18px}
+.bola-guide-card{padding:17px;border:1px solid #293a43;background:#10191e}
+.bola-guide-card strong{display:block;margin-bottom:7px;color:#EDF5F5;font-size:15px}
+.bola-guide-card p{margin:0;color:#AFC0C5;font-size:14px;line-height:1.7}
+.bola-main :focus-visible{outline:2px solid #C8FF62;outline-offset:3px}
+@media(max-width:800px){
+ .bola-main{width:calc(100% - 38px);padding:48px 0 68px}
+ .bola-hero h1{font-size:clamp(42px,9vw,60px)}
+ .bola-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .bola-results-head{align-items:flex-start;flex-direction:column}
+ .bola-toolbar{align-items:stretch;flex-direction:column}
+ .bola-toolbar label{justify-content:space-between}
+ .bola-toolbar input{width:100%}
+}
+@media(max-width:520px){
+ .bola-main{width:calc(100% - 32px);padding-top:40px}
+ .bola-hero h1{font-size:clamp(39px,10.5vw,51px);line-height:1.04}
+ .bola-hero p{font-size:15px}
+ .bola-privacy{padding:13px;font-size:13px}
+ .bola-workspace{padding:16px 13px}
+ .bola-workspace-head{align-items:flex-start;flex-direction:column;gap:6px}
+ .bola-workspace-head h2{font-size:22px}
+ .bola-drop{min-height:175px;padding:17px 12px}
+ .bola-controls{display:grid;grid-template-columns:1fr}
+ .bola-controls .bola-btn{width:100%}
+ .bola-stats{gap:8px}
+ .bola-stat{padding:12px}
+ .bola-stat strong{font-size:23px}
+ .bola-toolbar label{align-items:flex-start;flex-direction:column;gap:6px}
+ .bola-toolbar input,.bola-toolbar select{width:100%;max-width:100%}
+ .bola-endpoint{padding:14px 12px}
+ .bola-endpoint h3{font-size:13px}
+ .bola-guide{padding-top:48px}
+ .bola-guide-grid{grid-template-columns:1fr}
+ .bola-report-actions{display:grid;grid-template-columns:1fr}
+ .bola-report-actions .bola-btn{width:100%}
+}
+</style>
+</head>
+<body id="top">
+<header class="shell">
+ <a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a>
+ <nav class="nav" id="nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/tools/">Tools ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
+ <span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false" type="button">MENU +</button>
+</header>
+
+<main class="shell bola-main">
+ <section class="bola-hero">
+  <div class="bola-eyebrow">API SECURITY / OBJECT AUTHORIZATION / TOOL 003</div>
+  <h1>IDOR / BOLA<br><span>Test-Case Mapper.</span></h1>
+  <p>Turn captured API traffic into a focused object-authorization test plan. Map endpoints, spot likely object identifiers and prepare manual cross-account checks without sending a single request.</p>
+  <div class="bola-privacy"><i></i><div><strong>Local-only analysis:</strong> HAR files are parsed in this browser. This tool reads request methods, URL paths and parameter names only. It does not read or export cookies, authorization headers, token values or request/response body values. No file is uploaded and no target is contacted.</div></div>
+ </section>
+
+ <section class="bola-workspace" aria-labelledby="uploadTitle">
+  <div class="bola-workspace-head"><h2 id="uploadTitle">Map your API traffic</h2><span>HAR 1.2 · UP TO 3 FILES · LOCAL PROCESSING</span></div>
+  <label class="bola-drop" id="dropZone" for="harFiles">
+   <span class="bola-drop-mark">⇧</span>
+   <strong>Drop HAR files here</strong>
+   <small>or choose exported .har files · up to 15 MB each · maximum 3 files</small>
+   <input id="harFiles" type="file" accept=".har,application/json" multiple>
+  </label>
+  <div class="bola-file-list" id="fileList" aria-live="polite"></div>
+  <div class="bola-controls">
+   <button class="bola-btn" id="analyzeBtn" type="button" disabled>ANALYZE HAR FILES ↗</button>
+   <button class="bola-btn secondary" id="sampleBtn" type="button">LOAD SAMPLE REPORT</button>
+   <button class="bola-btn secondary" id="clearBtn" type="button">CLEAR</button>
+  </div>
+  <p class="bola-help">Export a HAR file from your browser's Network panel or an authorized testing workflow. For meaningful cross-account comparisons, add separate captures made while signed in as each approved test account.</p>
+  <div class="bola-error" id="errorBox" role="alert" hidden></div>
+ </section>
+
+ <section class="bola-results" id="results" aria-live="polite" hidden>
+  <div class="bola-results-head">
+   <div><div class="bola-eyebrow">ANALYSIS / LOCAL REPORT</div><h2>Endpoint map</h2><p id="reportCaption">Derived from request metadata only.</p></div>
+   <span class="bola-priority">HEURISTIC CANDIDATES · NOT VULNERABILITY FINDINGS</span>
+  </div>
+  <div class="bola-stats">
+   <div class="bola-stat"><small>REQUESTS READ</small><strong id="statRequests">0</strong></div>
+   <div class="bola-stat"><small>UNIQUE ENDPOINTS</small><strong id="statEndpoints">0</strong></div>
+   <div class="bola-stat accent"><small>OBJECT-ID CANDIDATES</small><strong id="statCandidates">0</strong></div>
+   <div class="bola-stat"><small>CAPTURES</small><strong id="statCaptures">0</strong></div>
+  </div>
+  <div class="bola-toolbar">
+   <label>FILTER ENDPOINTS <input id="searchInput" type="search" placeholder="Search route or parameter…"></label>
+   <label>TEST PRIORITY <select id="priorityFilter"><option value="all">All endpoints</option><option value="high">High</option><option value="medium">Medium</option><option value="review">Review</option></select></label>
+  </div>
+  <div class="bola-endpoints" id="endpointList"></div>
+  <div class="bola-report-actions">
+   <button class="bola-btn" id="copyBtn" type="button">COPY SUMMARY</button>
+   <button class="bola-btn secondary" id="jsonBtn" type="button">DOWNLOAD JSON</button>
+   <button class="bola-btn secondary" id="csvBtn" type="button">DOWNLOAD CSV</button>
+   <button class="bola-btn secondary" id="mdBtn" type="button">DOWNLOAD MARKDOWN</button>
+  </div>
+  <div class="bola-note">A candidate is not proof of IDOR/BOLA. Validate authorization server-side using accounts and objects you control. Do not modify or replay requests against systems outside your written scope.</div>
+ </section>
+
+ <section class="bola-guide">
+  <div class="bola-eyebrow">FIELD GUIDE / 003</div>
+  <h2>What this mapper looks for</h2>
+  <p>Broken Object Level Authorization (BOLA), often discussed alongside IDOR, occurs when an API fails to enforce whether the current user may access a particular object. A path or parameter that looks like an identifier is only a clue; the server's authorization decision is what matters.</p>
+  <div class="bola-guide-grid">
+   <div class="bola-guide-card"><strong>Object identifiers</strong><p>Highlights common names such as <code>userId</code>, <code>account_id</code>, <code>orderId</code>, <code>tenantId</code> and identifier-like path segments.</p></div>
+   <div class="bola-guide-card"><strong>Method context</strong><p>Separates read and write methods. Mutating methods receive higher manual-review priority when an object identifier is present.</p></div>
+   <div class="bola-guide-card"><strong>Capture comparison</strong><p>Shows which captures contain an endpoint so you can compare traffic recorded with your own approved test accounts.</p></div>
+   <div class="bola-guide-card"><strong>Safe test planning</strong><p>Creates manual checks for ownership, tenant boundaries and read/write authorization. It does not automate replay or change object IDs.</p></div>
+  </div>
+  <h3>Suggested authorized workflow</h3>
+  <ol>
+   <li>Capture comparable API traffic using two test accounts you control, within the program's written scope.</li>
+   <li>Upload the HAR exports and review the endpoints flagged for object identifiers.</li>
+   <li>Use the endpoint templates to plan manual authorization checks in your approved test environment.</li>
+   <li>Record the server response and evidence; a hidden button or client-side restriction alone does not establish authorization.</li>
+  </ol>
+  <h3>HAR privacy and limitations</h3>
+  <p>HAR files can contain session cookies, bearer tokens, personal data and request payloads. This mapper intentionally ignores request/response headers and body values. It keeps only method, host, route pattern, parameter names, capture index and counts in the generated report. Close the page to discard the in-memory analysis, and avoid sharing raw HAR exports.</p>
+ </section>
+</main>
+
+<footer class="site-footer"><div class="shell footer-inner">
+ <div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span><i>/</i></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
+ <div class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence</a><a href="/tools/">Security Tools</a><a href="/about.html">About HackLogs</a><a href="/contact.html">Contact</a></div>
+ <div class="footer-column"><b>POLICIES &amp; UPDATES</b><a href="/editorial-policy.html">Editorial Policy</a><a href="/copyright.html">Copyright &amp; Takedowns</a><a href="/disclaimer.html">Disclaimer</a><a href="/privacy-policy.html">Privacy Policy</a><a href="/terms.html">Terms of Use</a><a href="/non-affiliation.html">Non-Affiliation Notice</a><a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
+ <div class="footer-legal" style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.7"><p style="margin:0">HackLogs is an independent publication and is not affiliated with third-party organisations mentioned here. <a href="/non-affiliation.html" style="color:var(--acid)">Read our Non-Affiliation Notice</a>.</p></div>
+ <div class="footer-bottom"><span>© 2026 HACKLOGS · PRABHAKAR SHARMA</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
+</div></footer>
+
+<script>
+(()=>{
+ "use strict";
+ const $=id=>document.getElementById(id);
+ const MAX_FILES=3,MAX_FILE_BYTES=15*1024*1024,MAX_ENTRIES_PER_FILE=5000;
+ const OBJECT_CONTEXT=/^(users?|accounts?|orders?|invoices?|documents?|tenants?|orgs?|organizations?|projects?|reports?|files?|records?|payments?|customers?|members?|teams?|profiles?|messages?|subscriptions?|carts?|assets?|bookings?|tickets?|devices?|workspaces?)$/i;
+ const STATIC_SEGMENTS=new Set(["me","self","current","new","create","search","settings","profile","count","stats","summary","export","import","list","all"]);
+ const OBJECT_WORDS=/user|account|order|invoice|document|tenant|org|organization|project|report|file|record|payment|customer|member|team|profile|message|subscription|cart|asset|booking|ticket|device|workspace/i;
+ const ID_SUFFIX=/(^|[_-])(id|uuid|guid|key|ref|identifier)(s)?$/i;
+ const WRITE_METHODS=new Set(["POST","PUT","PATCH","DELETE"]);
+ let selectedFiles=[],lastReport=null;
+ const menu=$("menu"),nav=$("nav");
+ if(menu&&nav)menu.addEventListener("click",()=>{
+  const open=nav.classList.toggle("open");
+  menu.setAttribute("aria-expanded",String(open));
+  menu.textContent=open?"CLOSE −":"MENU +";
+ });
+ function showError(message){
+  $("errorBox").textContent=message;
+  $("errorBox").hidden=false;
+ }
+ function hideError(){ $("errorBox").hidden=true; $("errorBox").textContent=""; }
+ function bytesLabel(bytes){
+  return bytes<1024*1024?(bytes/1024).toFixed(0)+" KB":(bytes/1024/1024).toFixed(1)+" MB";
+ }
+ function setFiles(files){
+  hideError();
+  const list=Array.from(files||[]);
+  if(list.length>MAX_FILES){showError("Choose no more than 3 HAR files at a time.");return;}
+  for(const file of list){
+   if(!file.name.toLowerCase().endsWith(".har")&&!file.type.includes("json")){
+    showError("Only HAR or JSON-export files are accepted.");return;
+   }
+   if(file.size>MAX_FILE_BYTES){showError(file.name+" is larger than the 15 MB per-file limit.");return;}
+   if(file.size===0){showError(file.name+" is empty.");return;}
+  }
+  selectedFiles=list;
+  $("fileList").replaceChildren();
+  list.forEach((file,index)=>{
+   const row=document.createElement("div");row.className="bola-file";
+   const b=document.createElement("b");b.textContent="CAPTURE "+String.fromCharCode(65+index);
+   const name=document.createElement("span");name.textContent=file.name;
+   const size=document.createElement("span");size.textContent=bytesLabel(file.size);
+   row.append(b,name,size);$("fileList").append(row);
+  });
+  $("analyzeBtn").disabled=!list.length;
+ }
+ function collectNames(items){
+  if(!Array.isArray(items))return [];
+  return items.map(item=>item&&typeof item.name==="string"?item.name.trim():"").filter(Boolean);
+ }
+ function isObjectParam(name){
+  const key=String(name||"").trim();
+  if(!key)return false;
+  if(ID_SUFFIX.test(key))return true;
+  return OBJECT_WORDS.test(key)&&/(id|uuid|guid|key|ref|identifier|number|no)$/i.test(key.replace(/[_-]/g,""));
+ }
+ function isDynamicSegment(value){
+  if(/^d{1,18}$/.test(value))return "numeric";
+  if(/^[0-9a-f]{8}-[0-9a-f-]{27,}$/i.test(value))return "uuid";
+  if(/^[0-9a-f]{16,}$/i.test(value))return "hex";
+  return "";
+ }
+ function normalizePath(pathname){
+  const parts=pathname.split("/").filter(Boolean);
+  const identifiers=[];
+  const normalized=parts.map((part,index)=>{
+   const prior=index>0?parts[index-1]:"";
+   let kind=isDynamicSegment(part);
+   if(!kind&&OBJECT_CONTEXT.test(prior)&&!STATIC_SEGMENTS.has(part.toLowerCase()))kind="object";
+   if(kind){
+    const context=OBJECT_CONTEXT.test(prior)?prior.replace(/s$/i,""):"object";
+    const name=context.charAt(0).toLowerCase()+context.slice(1)+"Id";
+    identifiers.push({name,location:"path",kind});
+    return "{"+(kind==="object"?"OBJECT_ID":kind.toUpperCase())+"}";
+   }
+   return part;
+  });
+  return {route:"/"+normalized.join("/"),identifiers};
+ }
+ function parseEntry(entry,captureIndex){
+  const request=entry&&entry.request;
+  if(!request||typeof request.url!=="string")return null;
+  let url;
+  try{url=new URL(request.url);}catch(error){return null;}
+  if(!["http:","https:"].includes(url.protocol))return null;
+  const method=String(request.method||"GET").toUpperCase().slice(0,12);
+  const pathInfo=normalizePath(url.pathname);
+  const parameterNames=new Set();
+  url.searchParams.forEach((value,name)=>parameterNames.add(name));
+  collectNames(request.queryString).forEach(name=>parameterNames.add(name));
+  const postParams=request.postData&&request.postData.params;
+  collectNames(postParams).forEach(name=>parameterNames.add(name));
+  const identifiers=pathInfo.identifiers.slice();
+  parameterNames.forEach(name=>{
+   if(isObjectParam(name))identifiers.push({name,location:"parameter",kind:"named"});
+  });
+  const uniqueIds=[];
+  const seenIds=new Set();
+  identifiers.forEach(item=>{
+   const key=item.name.toLowerCase()+"|"+item.location;
+   if(!seenIds.has(key)){seenIds.add(key);uniqueIds.push(item);}
+  });
+  return {
+   method,
+   host:url.host.toLowerCase(),
+   route:pathInfo.route,
+   identifiers:uniqueIds,
+   parameterNames:Array.from(parameterNames).sort((a,b)=>a.localeCompare(b)),
+   captureIndex
+  };
+ }
+ function buildReport(records,captureNames,skippedEntries){
+  const map=new Map();
+  records.forEach(record=>{
+   const key=[record.host,record.method,record.route].join("|");
+   if(!map.has(key)){
+    map.set(key,{
+     host:record.host,method:record.method,route:record.route,
+     identifiers:record.identifiers,parameterNames:new Set(),
+     captures:new Set(),requestCount:0
+    });
+   }
+   const item=map.get(key);
+   record.parameterNames.forEach(name=>item.parameterNames.add(name));
+   record.identifiers.forEach(identifier=>{
+    const exists=item.identifiers.some(old=>old.name.toLowerCase()===identifier.name.toLowerCase()&&old.location===identifier.location);
+    if(!exists)item.identifiers.push(identifier);
+   });
+   item.captures.add(record.captureIndex);
+   item.requestCount++;
+  });
+  const endpoints=Array.from(map.values()).map(item=>{
+   const ids=item.identifiers;
+   const priority=!ids.length?"review":(WRITE_METHODS.has(item.method)?"high":"medium");
+   const reason=!ids.length?"No obvious object identifier was detected. Review the route's business context.":(priority==="high"?"A write-capable method and an object identifier appear together. Prioritize manual authorization review.":"An object identifier appears in the path or parameter names. Check whether access is scoped to the authenticated user.");
+   return {
+    host:item.host,method:item.method,route:item.route,
+    identifiers:ids,
+    parameterNames:Array.from(item.parameterNames).sort((a,b)=>a.localeCompare(b)),
+    captures:Array.from(item.captures).sort((a,b)=>a-b).map(index=>captureNames[index]||("Capture "+(index+1))),
+    requestCount:item.requestCount,priority,reason
+   };
+  }).sort((a,b)=>{
+   const rank={high:0,medium:1,review:2};
+   return rank[a.priority]-rank[b.priority]||a.host.localeCompare(b.host)||a.route.localeCompare(b.route)||a.method.localeCompare(b.method);
+  });
+  return {
+   generatedAt:new Date().toISOString(),
+   privacy:"Local metadata-only analysis. Request headers, cookies, authorization values and request/response body values were not read or exported.",
+   summary:{
+    requestsRead:records.length,
+    uniqueEndpoints:endpoints.length,
+    objectIdCandidates:endpoints.filter(item=>item.identifiers.length>0).length,
+    captures:captureNames.length,
+    skippedEntries
+   },
+   endpoints
+  };
+ }
+ function testsFor(endpoint){
+  const tests=[
+   "Capture a baseline request using an authorized test account that owns the object.",
+   "Repeat the same workflow with a second test account you control; compare authorization outcomes without using real user data.",
+   "For the object identifier shown above, verify the server checks ownership on every request, not only in the interface.",
+   "If multiple tenants or organizations are in scope, verify an account cannot cross that boundary.",
+   "Record the exact response, account role and expected result. A candidate route alone is not a vulnerability."
+  ];
+  if(WRITE_METHODS.has(endpoint.method)){
+   tests.push("For this write-capable method, confirm unauthorized updates or deletes are rejected and do not change state.");
+  }else{
+   tests.push("For this read-oriented method, confirm unauthorized object data is not returned.");
+  }
+  if(endpoint.captures.length>1)tests.push("This endpoint appears in multiple captures: compare the same workflow across those approved accounts.");
+  return tests;
+ }
+ function addNode(parent,tag,className,text){
+  const node=document.createElement(tag);
+  if(className)node.className=className;
+  if(text!==undefined)node.textContent=text;
+  parent.append(node);
+  return node;
+ }
+ function renderEndpoint(endpoint){
+  const card=document.createElement("article");card.className="bola-endpoint";
+  const top=addNode(card,"div","bola-endpoint-top","");
+  addNode(top,"span","bola-method",endpoint.method);
+  addNode(top,"span","bola-priority "+endpoint.priority,endpoint.priority.toUpperCase()+" PRIORITY");
+  const title=addNode(card,"h3","",endpoint.route);
+  title.title=endpoint.route;
+  addNode(card,"div","bola-endpoint-meta","HOST · "+endpoint.host+"   /   REQUESTS · "+endpoint.requestCount+"   /   CAPTURES · "+endpoint.captures.join(", "));
+  const chipRow=addNode(card,"div","bola-chips","");
+  if(endpoint.identifiers.length){
+   endpoint.identifiers.forEach(identifier=>addNode(chipRow,"span","bola-chip object",identifier.name+" · "+identifier.location));
+  }else{
+   addNode(chipRow,"span","bola-chip","No obvious object-ID name");
+  }
+  endpoint.parameterNames.filter(name=>!endpoint.identifiers.some(item=>item.name.toLowerCase()===name.toLowerCase())).slice(0,10)
+   .forEach(name=>addNode(chipRow,"span","bola-chip","param: "+name));
+  const details=addNode(card,"details","","");
+  addNode(details,"summary","","OPEN MANUAL TEST CHECKLIST");
+  const list=addNode(details,"ul","bola-test-list","");
+  testsFor(endpoint).forEach(test=>addNode(list,"li","",test));
+  addNode(details,"div","bola-why",endpoint.reason);
+  return card;
+ }
+ function renderReport(report){
+  lastReport=report;
+  $("statRequests").textContent=report.summary.requestsRead.toLocaleString();
+  $("statEndpoints").textContent=report.summary.uniqueEndpoints.toLocaleString();
+  $("statCandidates").textContent=report.summary.objectIdCandidates.toLocaleString();
+  $("statCaptures").textContent=report.summary.captures.toLocaleString();
+  $("reportCaption").textContent=report.summary.skippedEntries
+   ?"Metadata only · "+report.summary.skippedEntries+" malformed/unsupported entries skipped."
+   :"Metadata only · no request headers, cookie values or body values included.";
+  $("searchInput").value="";
+  $("priorityFilter").value="all";
+  renderEndpointList();
+  $("results").hidden=false;
+ }
+ function renderEndpointList(){
+  if(!lastReport)return;
+  const query=$("searchInput").value.trim().toLowerCase();
+  const filter=$("priorityFilter").value;
+  const list=$("endpointList");list.replaceChildren();
+  const visible=lastReport.endpoints.filter(endpoint=>{
+   const haystack=[endpoint.host,endpoint.method,endpoint.route,...endpoint.parameterNames,...endpoint.identifiers.map(item=>item.name)].join(" ").toLowerCase();
+   const matchesQuery=!query||haystack.includes(query);
+   const matchesFilter=filter==="all"||endpoint.priority===filter;
+   return matchesQuery&&matchesFilter;
+  });
+  if(!visible.length){
+   addNode(list,"div","bola-empty","No endpoints match these filters. Try another search or choose All endpoints.");
+   return;
+  }
+  visible.forEach(endpoint=>list.append(renderEndpoint(endpoint)));
+ }
+ async function analyzeFiles(){
+  hideError();
+  if(!selectedFiles.length){showError("Choose at least one HAR file first.");return;}
+  $("analyzeBtn").disabled=true;
+  $("analyzeBtn").textContent="ANALYZING LOCALLY…";
+  const records=[],captureNames=[];
+  let skipped=0;
+  try{
+   for(let index=0;index<selectedFiles.length;index++){
+    const file=selectedFiles[index];
+    const text=await file.text();
+    let har;
+    try{har=JSON.parse(text);}catch(error){throw new Error(file.name+" is not valid HAR/JSON.");}
+    if(!har||!har.log||!Array.isArray(har.log.entries))throw new Error(file.name+" does not contain a HAR log.entries array.");
+    captureNames.push("Capture "+String.fromCharCode(65+index));
+    const entries=har.log.entries.slice(0,MAX_ENTRIES_PER_FILE);
+    if(har.log.entries.length>MAX_ENTRIES_PER_FILE)skipped+=har.log.entries.length-MAX_ENTRIES_PER_FILE;
+    entries.forEach(entry=>{
+     const parsed=parseEntry(entry,index);
+     if(parsed)records.push(parsed);else skipped++;
+    });
+   }
+   if(!records.length)throw new Error("No supported HTTP(S) request entries were found in the selected HAR files.");
+   const report=buildReport(records,captureNames,skipped);
+   renderReport(report);
+   $("results").scrollIntoView({behavior:"smooth",block:"start"});
+  }catch(error){
+   showError(error.message||"The HAR files could not be analyzed.");
+  }finally{
+   $("analyzeBtn").disabled=!selectedFiles.length;
+   $("analyzeBtn").textContent="ANALYZE HAR FILES ↗";
+  }
+ }
+ function demoReport(){
+  const names=["Capture A","Capture B"];
+  const records=[
+   {method:"GET",host:"app.example.test",route:"/api/users/{NUMERIC}",identifiers:[{name:"userId",location:"path",kind:"numeric"}],parameterNames:["include"],captureIndex:0},
+   {method:"GET",host:"app.example.test",route:"/api/users/{NUMERIC}",identifiers:[{name:"userId",location:"path",kind:"numeric"}],parameterNames:["include"],captureIndex:1},
+   {method:"PATCH",host:"app.example.test",route:"/api/orders/{NUMERIC}",identifiers:[{name:"orderId",location:"path",kind:"numeric"}],parameterNames:["notify"],captureIndex:0},
+   {method:"GET",host:"app.example.test",route:"/api/invoices",identifiers:[{name:"accountId",location:"parameter",kind:"named"}],parameterNames:["accountId","status"],captureIndex:1},
+   {method:"DELETE",host:"app.example.test",route:"/api/documents/{UUID}",identifiers:[{name:"documentId",location:"path",kind:"uuid"}],parameterNames:[],captureIndex:0},
+   {method:"POST",host:"app.example.test",route:"/api/auth/login",identifiers:[],parameterNames:["email","password"],captureIndex:0},
+   {method:"GET",host:"app.example.test",route:"/api/projects/{NUMERIC}/members",identifiers:[{name:"projectId",location:"path",kind:"numeric"}],parameterNames:["page"],captureIndex:1}
+  ];
+  hideError();
+  renderReport(buildReport(records,names,0));
+  $("results").scrollIntoView({behavior:"smooth",block:"start"});
+ }
+ function clearAll(){
+  selectedFiles=[];
+  lastReport=null;
+  $("harFiles").value="";
+  $("fileList").replaceChildren();
+  $("endpointList").replaceChildren();
+  $("results").hidden=true;
+  $("analyzeBtn").disabled=true;
+  $("analyzeBtn").textContent="ANALYZE HAR FILES ↗";
+  hideError();
+ }
+ function csvEscape(value){
+  const text=String(value??"");
+  return '"'+text.replace(/"/g,'""')+'"';
+ }
+ function download(name,type,text){
+  const blob=new Blob([text],{type});
+  const url=URL.createObjectURL(blob);
+  const link=document.createElement("a");
+  link.href=url;link.download=name;document.body.append(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+ }
+ function reportMarkdown(report){
+  const lines=[
+   "# HackLogs IDOR / BOLA Test-Case Mapper",
+   "",
+   "- Generated: "+report.generatedAt,
+   "- Requests read: "+report.summary.requestsRead,
+   "- Unique endpoints: "+report.summary.uniqueEndpoints,
+   "- Object-ID candidates: "+report.summary.objectIdCandidates,
+   "- Captures: "+report.summary.captures,
+   "",
+   "> Candidate priority is heuristic. This report does not confirm vulnerabilities.",
+   "> "+report.privacy,
+   ""
+  ];
+  report.endpoints.forEach(endpoint=>{
+   lines.push("## "+endpoint.method+" "+endpoint.host+endpoint.route);
+   lines.push("- Priority: "+endpoint.priority.toUpperCase());
+   lines.push("- Requests: "+endpoint.requestCount);
+   lines.push("- Captures: "+endpoint.captures.join(", "));
+   lines.push("- Object identifiers: "+(endpoint.identifiers.map(item=>item.name+" ("+item.location+")").join(", ")||"None detected"));
+   lines.push("- Parameter names: "+(endpoint.parameterNames.join(", ")||"None"));
+   lines.push("- Reason: "+endpoint.reason);
+   lines.push("- Manual checks:");
+   testsFor(endpoint).forEach(test=>lines.push("  - "+test));
+   lines.push("");
+  });
+  return lines.join("\n");
+ }
+ function reportCsv(report){
+  const rows=[["host","method","route_pattern","priority","request_count","captures","object_identifier_names","parameter_names","heuristic_reason"]];
+  report.endpoints.forEach(endpoint=>rows.push([
+   endpoint.host,endpoint.method,endpoint.route,endpoint.priority,endpoint.requestCount,
+   endpoint.captures.join("; "),endpoint.identifiers.map(item=>item.name+" ("+item.location+")").join("; "),
+   endpoint.parameterNames.join("; "),endpoint.reason
+  ]));
+  return rows.map(row=>row.map(csvEscape).join(",")).join("\r\n");
+ }
+ $("harFiles").addEventListener("change",event=>setFiles(event.target.files));
+ $("analyzeBtn").addEventListener("click",analyzeFiles);
+ $("sampleBtn").addEventListener("click",demoReport);
+ $("clearBtn").addEventListener("click",clearAll);
+ $("searchInput").addEventListener("input",renderEndpointList);
+ $("priorityFilter").addEventListener("change",renderEndpointList);
+ $("dropZone").addEventListener("dragover",event=>{event.preventDefault();$("dropZone").classList.add("dragover");});
+ $("dropZone").addEventListener("dragleave",()=> $("dropZone").classList.remove("dragover"));
+ $("dropZone").addEventListener("drop",event=>{
+  event.preventDefault();$("dropZone").classList.remove("dragover");
+  setFiles(event.dataTransfer.files);
+ });
+ $("copyBtn").addEventListener("click",async()=>{
+  if(!lastReport)return;
+  const summary=[
+   "HackLogs IDOR / BOLA Test-Case Mapper",
+   "Requests: "+lastReport.summary.requestsRead,
+   "Unique endpoints: "+lastReport.summary.uniqueEndpoints,
+   "Object-ID candidates: "+lastReport.summary.objectIdCandidates,
+   "",
+   ...lastReport.endpoints.slice(0,30).map(item=>item.priority.toUpperCase()+" · "+item.method+" "+item.host+item.route+" · "+item.identifiers.map(id=>id.name).join(", ")),
+   "",
+   "Heuristic candidates only. Validate manually using authorized test accounts."
+  ].join("\n");
+  try{await navigator.clipboard.writeText(summary);$("copyBtn").textContent="COPIED";}
+  catch(error){$("copyBtn").textContent="COPY UNAVAILABLE";}
+  setTimeout(()=>$("copyBtn").textContent="COPY SUMMARY",1400);
+ });
+ $("jsonBtn").addEventListener("click",()=>{
+  if(lastReport)download("hacklogs-idor-bola-report.json","application/json",JSON.stringify(lastReport,null,2));
+ });
+ $("csvBtn").addEventListener("click",()=>{
+  if(lastReport)download("hacklogs-idor-bola-endpoints.csv","text/csv;charset=utf-8",reportCsv(lastReport));
+ });
+ $("mdBtn").addEventListener("click",()=>{
+  if(lastReport)download("hacklogs-idor-bola-test-plan.md","text/markdown;charset=utf-8",reportMarkdown(lastReport));
+ });
+})();
+</script>
+</body>
+</html>
