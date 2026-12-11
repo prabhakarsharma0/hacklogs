@@ -10,7 +10,7 @@
 <meta property="og:type" content="website"><meta property="og:title" content="HTTP Security Headers Checker | HackLogs">
 <meta property="og:description" content="Inspect public HTTP response headers and review common browser-security protections with the free HackLogs checker.">
 <meta property="og:url" content="https://hacklogs.com/tools/security-headers-checker/">
-<link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=headers-checker-1">
+<link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=headers-checker-2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HackLogs HTTP Security Headers Checker","applicationCategory":"SecurityApplication","operatingSystem":"Any device with a modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free utility that inspects public HTTP response security headers and provides a heuristic baseline review."}</script>
 <style>
 .shc-main{padding:70px 0 92px}.shc-hero{max-width:930px;padding:5px 0 34px}
@@ -93,6 +93,34 @@
  .shc-section-title{display:block}.shc-section-title span{display:block;margin-top:6px}
  .shc-observations,.shc-guide .shc-guide-grid{grid-template-columns:1fr}
  .shc-check{padding:16px}.shc-guide h2{font-size:29px}.shc-guide p,.shc-guide li{font-size:15px}
+}
+
+/* LAYOUT ALIGNMENT — match the Tools collection container and mobile gutters. */
+.shc-main.shell{
+ width:min(1240px,calc(100% - 64px));
+ max-width:1240px;
+ margin-left:auto;
+ margin-right:auto;
+ box-sizing:border-box;
+}
+.shc-panel{width:100%;min-width:0}
+.shc-input-row{align-items:stretch}
+.shc-input-row input{min-width:0}
+.shc-btn{white-space:nowrap}
+@media(max-width:800px){
+ .shc-main.shell{width:calc(100% - 38px)}
+ .shc-input-row{grid-template-columns:minmax(0,1fr) minmax(0,auto)}
+ .shc-input-row input{grid-column:1/-1}
+ .shc-input-row .shc-btn{width:100%}
+}
+@media(max-width:520px){
+ .shc-main.shell{width:calc(100% - 30px)}
+ .shc-input-row{grid-template-columns:minmax(0,1fr)}
+ .shc-input-row input,
+ .shc-input-row .shc-btn,
+ .shc-input-row .shc-btn:first-of-type{grid-column:1;width:100%}
+ .shc-input-row .shc-btn{min-height:50px}
+ .shc-panel{padding:18px 15px}
 }
 </style>
 </head>
