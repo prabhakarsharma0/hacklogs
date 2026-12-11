@@ -1305,8 +1305,107 @@ img,svg,video,iframe{max-width:100%}
  .tool-card-content h3{font-size:22px!important}
  .tool-card-content p{font-size:14px!important}
 }
+/* Visible motion pass: stronger animated details inside the hero and both tool previews. */
+.tools-orbit-spin{
+ transform-box:view-box;transform-origin:242px 126px;
+ animation:toolsOrbitSpin 13s linear infinite!important;
+}
+.tools-ring-pulse{transform-box:fill-box;transform-origin:center;animation:toolsRingPulse 2.8s ease-in-out infinite!important}
+.tools-node{animation:toolsNodePulse 2.2s ease-in-out infinite alternate!important}
+.tools-node:nth-of-type(2){animation-delay:.45s!important}
+.tools-node:nth-of-type(3){animation-delay:.9s!important}
+.tools-node:nth-of-type(4){animation-delay:1.35s!important}
+.tools-sweep{animation:toolsSweep 3.2s linear infinite!important;will-change:transform,opacity}
+.tools-live i,.tools-float-tag i{animation:toolsBlink .9s ease-in-out infinite!important}
+.tool-art-scan{height:2px;animation:toolCardScan 2.4s linear infinite!important;will-change:transform,opacity}
+.tool-card-art:after{
+ content:"";position:absolute;z-index:0;top:0;bottom:0;left:-45%;width:28%;
+ background:linear-gradient(90deg,transparent,rgba(200,255,98,.1),transparent);
+ transform:skewX(-18deg);animation:toolArtGlow 5.5s ease-in-out infinite;
+ pointer-events:none;
+}
+.header-lines{position:relative;z-index:1}
+.header-lines span{position:relative;overflow:hidden;animation:headerRowGlow 3.6s ease-in-out infinite}
+.header-lines span:nth-child(2){animation-delay:.7s}
+.header-lines span:nth-child(3){animation-delay:1.4s}
+.header-lines span:after{
+ content:"";position:absolute;top:0;bottom:0;left:-45%;width:30%;
+ background:linear-gradient(90deg,transparent,rgba(143,227,192,.17),transparent);
+ animation:headerRowSweep 3.8s ease-in-out infinite;pointer-events:none;
+}
+.header-lines span:nth-child(2):after{animation-delay:.8s}
+.header-lines span:nth-child(3):after{animation-delay:1.6s}
+.headers-data-stream{
+ display:flex;align-items:flex-end;gap:5px;height:13px;margin-top:9px;padding-left:15px;
+}
+.headers-data-stream i{
+ display:block;width:5px;height:4px;border-radius:2px 2px 0 0;background:#8FE3C0;
+ box-shadow:0 0 7px rgba(143,227,192,.3);
+ animation:headersBars 1.1s ease-in-out infinite alternate;
+}
+.headers-data-stream i:nth-child(3n){animation-delay:.2s;background:#C8FF62}
+.headers-data-stream i:nth-child(3n + 1){animation-delay:.4s}
+.headers-data-stream i:nth-child(4n){animation-delay:.65s}
+.jwt-segments span{animation:jwtSegmentFloat 2.4s ease-in-out infinite}
+.jwt-segments span:nth-of-type(2){animation-delay:.35s}
+.jwt-segments span:nth-of-type(3){animation-delay:.7s}
+.jwt-connect span{animation:jwtConnectGlow 1.8s ease-in-out infinite}
+.jwt-connect span:nth-child(2){animation-delay:.35s}
+.jwt-connect span:nth-child(3){animation-delay:.7s}
+.jwt-flow-beam{height:2px;max-width:80%;margin:11px auto 0;overflow:hidden;background:#354b42}
+.jwt-flow-beam i{display:block;width:28%;height:100%;background:#FF9B54;box-shadow:0 0 12px #FF9B54;animation:jwtBeamTravel 1.8s ease-in-out infinite}
+.tool-card:focus-visible{outline:2px solid #C8FF62;outline-offset:4px}
+@keyframes toolsOrbitSpin{to{transform:rotate(360deg)}}
+@keyframes toolsRingPulse{0%,100%{opacity:.48;transform:scale(.94)}50%{opacity:1;transform:scale(1.07)}}
+@keyframes toolsNodePulse{from{opacity:.42}to{opacity:1}}
+@keyframes toolArtGlow{0%,100%{left:-45%;opacity:0}18%,78%{opacity:1}55%{left:120%}}
+@keyframes headerRowGlow{0%,100%{border-color:#34474a}50%{border-color:#68854a}}
+@keyframes headerRowSweep{0%,100%{left:-45%;opacity:0}18%,75%{opacity:1}55%{left:120%}}
+@keyframes headersBars{from{height:3px;opacity:.45}to{height:12px;opacity:1}}
+@keyframes jwtSegmentFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes jwtConnectGlow{0%,100%{opacity:.35}50%{opacity:1;box-shadow:0 0 8px rgba(200,255,98,.38)}}
+@keyframes jwtBeamTravel{from{transform:translateX(-120%)}to{transform:translateX(430%)}}
+@media(max-width:720px){
+ .tools-hero{gap:22px!important}
+ .tools-console{width:100%;min-height:260px!important;padding:14px 13px!important}
+ .tools-console-stage{margin:6px 0!important}
+ .tools-console-stage svg{width:100%;height:auto;max-height:none!important}
+ .tools-float-one{top:15%}
+ .tools-float-two{bottom:12%}
+ .tool-card-art{height:174px!important;padding:15px 17px!important}
+ .header-lines{gap:9px!important;margin-top:18px!important}
+ .header-lines span{min-height:26px!important;font-size:8px!important}
+ .headers-data-stream{height:15px!important;margin-top:10px!important}
+ .tool-card-content{padding:22px 20px 23px!important}
+ .tool-card-content h3{font-size:24px!important}
+ .tool-card-content p{font-size:15px!important;line-height:1.75!important}
+}
+@media(max-width:430px){
+ .tools-main{width:calc(100% - 32px)!important}
+ .tools-hero h1{font-size:clamp(44px,11vw,58px)!important;line-height:1.04!important}
+ .tools-hero p{font-size:15px!important}
+ .tools-console{min-height:238px!important;padding:11px 9px!important}
+ .tools-console-stage svg{max-height:190px!important}
+ .tools-console-bottom{font-size:6px!important;letter-spacing:.04em!important}
+ .tools-float-tag{font-size:7px!important}
+ .tool-card-art{height:166px!important;padding:13px 12px!important}
+ .header-lines span{grid-template-columns:6px minmax(0,1fr) auto;gap:5px!important;padding:0 7px!important;font-size:7px!important}
+ .header-lines span>b{font-size:6px!important}
+ .headers-data-stream{padding-left:10px!important}
+ .jwt-visual{margin-top:21px!important}
+ .jwt-segments{gap:5px!important}
+ .jwt-segments span{font-size:7px!important;padding:9px 8px!important}
+ .jwt-segments i{width:11px!important}
+ .tool-card-content{padding:20px 17px 21px!important}
+ .tool-card-content h3{font-size:22px!important}
+ .tool-card-content p{font-size:14px!important}
+}
 @media(prefers-reduced-motion:reduce){
- .tools-live i,.tools-sweep,.tool-art-scan{animation:none!important}
+ .tools-orbit-spin,.tools-ring-pulse,.tools-node,.tools-sweep,.tools-live i,.tools-float-tag i,
+ .tool-art-scan,.tool-card-art:after,.header-lines span,.header-lines span:after,
+ .headers-data-stream i,.jwt-segments span,.jwt-connect span,.jwt-flow-beam i{
+  animation:none!important;
+ }
  .tool-card,.tool-card-content b span{transition:none!important}
 }
 </style>
@@ -1333,8 +1432,9 @@ img,svg,video,iframe{max-width:100%}
       <path d="M20 25H460M20 75H460M20 125H460M20 175H460M20 225H460M50 10V240M110 10V240M170 10V240M230 10V240M290 10V240M350 10V240M410 10V240"/>
      </g>
      <circle cx="242" cy="126" r="100" fill="none" stroke="#8FE3C0" stroke-opacity=".14" stroke-dasharray="3 8"/>
+     <circle class="tools-orbit-spin" cx="242" cy="126" r="87" fill="none" stroke="#C8FF62" stroke-opacity=".72" stroke-width="1.8" stroke-dasharray="24 13 4 13"/>
      <circle cx="242" cy="126" r="72" fill="none" stroke="#C8FF62" stroke-opacity=".24"/>
-     <circle cx="242" cy="126" r="48" fill="url(#toolsCore)" stroke="#C8FF62" stroke-opacity=".42"/>
+     <circle class="tools-ring-pulse" cx="242" cy="126" r="48" fill="url(#toolsCore)" stroke="#C8FF62" stroke-opacity=".42"/>
      <path class="tools-trace" d="M72 60L161 60L205 103L242 103L290 57L396 57M82 190L155 190L198 151L242 151L293 198L390 198" fill="none" stroke="url(#toolsTrace)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
      <path d="M242 26V226M122 126H362" fill="none" stroke="#8FE3C0" stroke-opacity=".2" stroke-dasharray="4 7"/>
      <circle class="tools-node" cx="72" cy="60" r="5"/><circle class="tools-node" cx="396" cy="57" r="5"/>
@@ -1360,6 +1460,7 @@ img,svg,video,iframe{max-width:100%}
    <div class="tool-card-art headers-art" aria-hidden="true">
     <div class="tool-art-top"><span>HTTP RESPONSE / 01</span><b>200 OK</b></div>
     <div class="header-lines"><span><i></i> content-security-policy <b>FOUND</b></span><span><i></i> strict-transport-security <b>FOUND</b></span><span><i></i> x-frame-options <b>REVIEW</b></span></div>
+    <div class="headers-data-stream" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <div class="tool-art-scan"></div>
    </div>
    <div class="tool-card-content"><small>WEB SECURITY · RESPONSE ANALYSIS</small><h3>Security Headers Checker</h3><p>Inspect public HTTP response headers, review CSP, HSTS and browser protections, and spot common hardening gaps.</p><b>OPEN TOOL <span>↗</span></b></div>
@@ -1371,6 +1472,7 @@ img,svg,video,iframe{max-width:100%}
      <div class="jwt-segments"><span>HEADER</span><i></i><span>PAYLOAD</span><i></i><span>SIGNATURE</span></div>
      <div class="jwt-connect"><span></span><span></span><span></span></div>
      <div class="jwt-claim-row"><b>iss</b><span>example.local</span><b>exp</b><span>timestamp</span></div>
+     <div class="jwt-flow-beam" aria-hidden="true"><i></i></div>
     </div>
     <div class="jwt-art-foot"><span>BASE64URL</span><span>DECODE IN BROWSER</span></div>
    </div>
