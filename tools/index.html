@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0B1014">
-<meta name="description" content="Free cybersecurity tools from HackLogs: decode JWTs locally and inspect public HTTP security headers with practical security utilities.">
+<meta name="description" content="Free browser-based cybersecurity tools from HackLogs: decode JWTs, inspect HTTP security headers and map IDOR/BOLA test cases from HAR files locally.">
 <link rel="canonical" href="https://hacklogs.com/tools/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HackLogs Tools — Free Browser-Based Security Utilities">
-<meta property="og:description" content="Decode JWTs locally and inspect public HTTP response security headers with free practical security tools.">
+<meta property="og:description" content="Decode JWTs, inspect public HTTP security headers and map API object-authorization test cases from HAR exports. Free browser-based tools from HackLogs.">
 <meta property="og:url" content="https://hacklogs.com/tools/">
 <title>Free Cybersecurity Tools | HackLogs</title>
 <style>
@@ -1502,6 +1502,33 @@ img,svg,video,iframe{max-width:100%}
  .tool-card-art{height:172px!important}
  .headers-art-caption{font-size:7px}
 }
+/* Three-tool collection layout and the API authorization preview. */
+.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:15px!important}
+.tool-card-content{padding:20px 19px 22px!important}
+.tool-card-content h3{font-size:22px!important}
+.tool-card-content p{font-size:14px!important}
+.bola-art{background:radial-gradient(ellipse at 58% 50%,rgba(143,227,192,.13),transparent 60%),linear-gradient(120deg,#14252b,#10181d)!important}
+.bola-mini-flow{position:relative;display:grid;grid-template-columns:1fr 34px 1fr;align-items:center;gap:8px;margin-top:22px}
+.bola-mini-source,.bola-mini-target{display:grid;grid-template-columns:7px minmax(0,1fr);align-items:center;gap:6px;padding:9px 8px;border:1px solid #40554d;background:rgba(7,15,18,.78);color:#a9bcbd;font:7px ui-monospace,SFMono-Regular,Consolas,monospace}
+.bola-mini-source>i,.bola-mini-target>i{grid-row:span 2;width:5px;height:5px;border-radius:50%;background:#8FE3C0;box-shadow:0 0 8px #8FE3C0}
+.bola-mini-target>i{background:#C8FF62;box-shadow:0 0 8px #C8FF62}
+.bola-mini-source b,.bola-mini-target b{color:#EDF5F5;font-size:9px;letter-spacing:.06em}
+.bola-mini-links{display:flex;flex-direction:column;gap:5px}
+.bola-mini-links i{display:block;height:1px;background:#8FE3C0;opacity:.7;animation:bolaCardLink 2s ease-in-out infinite alternate}
+.bola-mini-links i:nth-child(2){animation-delay:.35s}
+.bola-mini-links i:nth-child(3){animation-delay:.7s}
+.bola-mini-result{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:1px;padding:6px 9px;border:1px solid #5e7048;background:#c8ff620b;color:#93a7a6;font:7px ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.09em}
+.bola-mini-result b{color:#C8FF62;font-size:8px}
+@keyframes bolaCardLink{from{opacity:.2;transform:scaleX(.55);transform-origin:left}to{opacity:1;transform:scaleX(1);transform-origin:left}}
+@media(max-width:1000px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:720px){.tools-grid{grid-template-columns:minmax(0,1fr)!important}}
+@media(max-width:430px){
+ .tool-card-content{padding:19px 17px 20px!important}
+ .bola-mini-flow{gap:6px;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr)}
+ .bola-mini-source,.bola-mini-target{padding:8px 6px;font-size:6px}
+ .bola-mini-source b,.bola-mini-target b{font-size:8px}
+}
+@media(prefers-reduced-motion:reduce){.bola-mini-links i{animation-duration:8s!important}}
 </style>
 </head>
 <body id="top">
@@ -1511,8 +1538,8 @@ img,svg,video,iframe{max-width:100%}
   <div class="tools-hero-copy">
    <div class="tools-eyebrow">HACKLOGS / SECURITY UTILITIES</div>
    <h1>Tools for the<br><span>curious hunter.</span></h1>
-   <p>Small, practical security utilities built to make everyday analysis easier. JWT decoding runs locally; the headers checker uses a dedicated scanner Worker to inspect public response headers. No account required.</p>
-   <div class="tools-status"><i></i> 02 TOOL PAGES · FREE · NO ACCOUNT</div>
+   <p>Small, practical security utilities built for everyday bug bounty work. Decode JWTs locally, inspect public HTTP security headers and map API object-authorization tests from HAR exports. No account required.</p>
+   <div class="tools-status"><i></i> 03 TOOL PAGES · FREE · NO ACCOUNT</div>
   </div>
   <div class="tools-console" aria-label="Animated illustration of a security analysis console">
    <div class="tools-console-top"><span>FIELD CONSOLE / 002</span><span class="tools-live"><i></i> SYSTEM READY</span></div>
@@ -1573,8 +1600,21 @@ img,svg,video,iframe{max-width:100%}
    </div>
    <div class="tool-card-content"><small>WEB SECURITY · TOKEN ANALYSIS</small><h3>JWT Decoder</h3><p>Decode JSON Web Token headers and payloads, inspect standard claims, and understand token expiry — entirely in your browser.</p><b>OPEN TOOL <span>↗</span></b></div>
   </a>
+  <a class="tool-card" href="/tools/idor-bola-mapper/">
+   <div class="tool-card-art bola-art" aria-hidden="true">
+    <div class="tool-art-top"><span>API OBJECT MAP / 03</span><b>LOCAL HAR</b></div>
+    <div class="bola-mini-flow">
+     <div class="bola-mini-source"><i></i><span>CAPTURE A</span><b>USER A</b></div>
+     <div class="bola-mini-links"><i></i><i></i><i></i></div>
+     <div class="bola-mini-target"><i></i><span>OBJECT ID</span><b>{ID}</b></div>
+     <div class="bola-mini-result"><span>AUTHORIZATION</span><b>CHECK</b></div>
+    </div>
+    <div class="tool-art-foot"><span>OWNERSHIP</span><span>TENANT BOUNDARY</span></div>
+   </div>
+   <div class="tool-card-content"><small>API SECURITY · AUTHORIZATION</small><h3>IDOR / BOLA Test-Case Mapper</h3><p>Analyze HAR exports locally, map API object identifiers and build a manual cross-account authorization checklist.</p><b>OPEN TOOL <span>↗</span></b></div>
+  </a>
  </section>
- <div class="tools-note">JWT DECODING STAYS LOCAL / PUBLIC HEADERS ONLY / TEST ONLY WITH AUTHORIZATION.</div>
+ <div class="tools-note">JWT DECODING STAYS LOCAL / HAR ANALYSIS STAYS LOCAL / PUBLIC HEADERS ONLY / TEST ONLY WITH AUTHORIZATION.</div>
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
   <div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span><i>/</i></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
