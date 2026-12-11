@@ -1,0 +1,5 @@
+name = "hacklogs-security-headers"
+main = "index.js"
+compatibility_date = "2026-12-11"
+compatibility_flags = ["global_fetch_strictly_public"]
+workers_dev = true
