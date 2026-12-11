@@ -57,6 +57,11 @@ jobs:
               "security-intelligence.html",
           ]
 
+          TOOL_PAGES = [
+              "tools/",
+              "tools/jwt-decoder/",
+          ]
+
           if not WRITEUPS.is_dir():
               raise SystemExit("ERROR: content/writeups folder not found")
 
@@ -226,6 +231,22 @@ jobs:
           """)
 
               print(f"Added static page: {canonical}")
+
+          # Browser-based tools have clean directory URLs and are included separately.
+          for tool_path in TOOL_PAGES:
+              tool_file = Path(tool_path) / "index.html"
+              if not tool_file.is_file():
+                  raise SystemExit(f"ERROR: Tool page not found: {tool_file}")
+              canonical = f"{BASE}/{tool_path}"
+              lastmod = get_lastmod(tool_file, today)
+              sitemap_urls.append(f"""
+            <url>
+              <loc>{escape(canonical)}</loc>
+              <lastmod>{lastmod}</lastmod>
+              <priority>0.8</priority>
+            </url>
+          """)
+              print(f"Added tool page: {canonical}")
 
           # Generate clean article pages
           for file in files:
