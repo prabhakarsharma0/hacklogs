@@ -9,7 +9,8 @@ This Worker is separate from the existing `hacklogs-oauth` Worker. Do not replac
 1. Cloudflare Dashboard → **Workers & Pages** → **Create application** → **Create Worker**.
 2. Name it `hacklogs-security-headers`.
 3. Deploy the starter Worker, choose **Edit code**, and replace it with all of `index.js` from this folder.
-4. Open the Worker's **Settings → Runtime → Compatibility date and flags** and add the `global_fetch_strictly_public` compatibility flag. This is important: it restricts outbound global fetches to public destinations. Set the compatibility date to `2026-12-11` (or a later date after checking compatibility).\n5. Save and deploy. Keep the `workers.dev` subdomain enabled.
+4. In the Worker settings, set a current compatibility date and add the `global_fetch_strictly_public` compatibility flag if you are using the supplied Wrangler configuration. Cloudflare documents this as public-Internet routing behavior; do not treat it as a complete SSRF or abuse-prevention control.
+5. Save and deploy. Keep the `workers.dev` subdomain enabled.
 
 Expected endpoint for this account:
 `https://hacklogs-security-headers.psaibtech.workers.dev`
