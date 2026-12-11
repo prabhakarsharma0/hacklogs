@@ -65,6 +65,37 @@ jobs:
               stem = Path(filename).stem.lower()
               return re.sub(r"[^a-z0-9]+", "-", stem).strip("-")
 
+          def make_short_slug(filename, metadata, used):
+              # Prefer a real CVE identifier when the report has one.
+              cve = re.sub(r"[^a-z0-9-]+", "-", str(metadata.get("cve_id", "")).lower()).strip("-")
+              if cve.startswith("cve-") and len(cve) <= 32:
+                  candidate = cve
+              else:
+                  words = make_slug(filename).split("-")
+                  stop = {
+                      "how", "to", "the", "a", "an", "and", "or", "of", "for",
+                      "in", "on", "with", "without", "that", "what", "where",
+                      "when", "why", "is", "are", "was", "were", "this", "these",
+                      "those", "day", "internet", "lets", "let", "from", "into",
+                      "can", "your", "my", "i", "it", "its", "app", "apps",
+                      "application", "bug", "security", "vulnerability"
+                  }
+                  meaningful = [word for word in words if word not in stop]
+                  if not meaningful:
+                      meaningful = words
+                  candidate = "-".join(meaningful[:2])[:32].strip("-")
+                  if len(candidate) < 4 and len(meaningful) > 2:
+                      candidate = "-".join(meaningful[:3])[:32].strip("-")
+              if not candidate:
+                  candidate = "research"
+              base = candidate
+              suffix = 2
+              while candidate in used:
+                  candidate = f"{base[:27].rstrip('-')}-{suffix}"
+                  suffix += 1
+              used.add(candidate)
+              return candidate
+
           def parse_frontmatter(content):
               match = re.match(r"^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)", content)
               metadata = {}
@@ -159,6 +190,8 @@ jobs:
           print(f"SUCCESS: Generated homepage archive with {len(archive_items)} reports.")
 
           used_slugs = set()
+          used_short_slugs = set()
+          redirect_lines = []
           sitemap_urls = []
 
           # Homepage
@@ -206,6 +239,8 @@ jobs:
 
               content = file.read_text(encoding="utf-8")
               metadata = parse_frontmatter(content)
+              short_slug = make_short_slug(file.name, metadata, used_short_slugs)
+              short_url = f"{BASE}/r/{short_slug}"
 
               title = metadata.get("title") or file.stem.replace("-", " ")
               seo_title = make_seo_title(metadata.get("seo_title") or SEO_TITLE_OVERRIDES.get(file.name) or title)
@@ -236,6 +271,7 @@ jobs:
 
               injection = f"""
           <link rel="canonical" href="{canonical}">
+          <meta name="hacklogs:short-url" content="{short_url}">
           <meta property="og:type" content="article">
           <meta property="og:title" content="{html.escape(page_title, quote=True)}">
           <meta property="og:description" content="{html.escape(description, quote=True)}">
@@ -269,6 +305,8 @@ jobs:
 
               output_file = output_dir / "index.html"
               output_file.write_text(page, encoding="utf-8")
+              redirect_lines.append(f"/r/{short_slug} {canonical} 301")
+              print(f"Short link: {short_url} -> {canonical}")
 
               lastmod = get_lastmod(file, today)
 
@@ -295,6 +333,8 @@ jobs:
               intelligence_slugs.add(slug)
               raw = report_file.read_text(encoding="utf-8")
               meta = parse_frontmatter(raw)
+              short_slug = make_short_slug(report_file.name, meta, used_short_slugs)
+              short_url = f"{BASE}/r/{short_slug}"
               title = meta.get("title") or meta.get("cve_id") or report_file.stem
               seo_title = make_seo_title(meta.get("seo_title") or SEO_TITLE_OVERRIDES.get(report_file.name) or title)
               page_title = f"{seo_title} | HackLogs"
@@ -307,6 +347,7 @@ jobs:
               page = page.replace('<meta name="description" content="Practical security research and bug bounty writeups.">', f'<meta name="description" content="{html.escape(description, quote=True)}">', 1)
               inject = f"""
           <link rel="canonical" href="{url}">
+          <meta name="hacklogs:short-url" content="{short_url}">
           <meta property="og:type" content="article">
           <meta property="og:title" content="{html.escape(page_title, quote=True)}">
           <meta property="og:description" content="{html.escape(description, quote=True)}">
@@ -321,6 +362,8 @@ jobs:
               output = Path("security-intelligence") / slug / "index.html"
               output.parent.mkdir(parents=True, exist_ok=True)
               output.write_text(page, encoding="utf-8")
+              redirect_lines.append(f"/r/{short_slug} {url} 301")
+              print(f"Short link: {short_url} -> {url}")
               intelligence_items.append({"id":meta.get("cve_id",meta.get("report_type","Security Analysis")),"title":title,"description":description,"severity":meta.get("severity","Analysis"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/security-intelligence/"+slug+"/","file":report_file.name})
               sitemap_urls.append(f"""
             <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(report_file,today)}</lastmod><priority>0.7</priority></url>
@@ -551,6 +594,20 @@ jobs:
           )
 
           Path("sitemap.xml").write_text(xml, encoding="utf-8")
+
+          # Preserve any hand-maintained Pages redirects and append one short
+          # branded redirect for every writeup and intelligence report.
+          redirects_file = Path("_redirects")
+          existing_redirects = redirects_file.read_text(encoding="utf-8").splitlines() if redirects_file.exists() else []
+          existing_sources = {line.split()[0] for line in existing_redirects if line.strip() and not line.lstrip().startswith("#") and len(line.split()) >= 2}
+          for rule in redirect_lines:
+              source = rule.split()[0]
+              if source not in existing_sources:
+                  existing_redirects.append(rule)
+                  existing_sources.add(source)
+          redirects_file.write_text("\\n".join(existing_redirects).rstrip() + "\\n", encoding="utf-8")
+          print(f"SUCCESS: Generated {len(redirect_lines)} branded short links in _redirects.")
+
 
           print(f"\nSUCCESS: Generated {len(files)} article pages.")
           print(f"SUCCESS: Added {len(STATIC_PAGES)} static pages.")
