@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1014">
+<title>JWT Decoder Online — Decode JSON Web Tokens Free | HackLogs</title>
+<meta name="description" content="Decode JWT headers and payloads online for free. Inspect claims, issuer, audience and expiry locally in your browser. Tokens are never uploaded.">
+<link rel="canonical" href="https://hacklogs.com/tools/jwt-decoder/">
+<meta property="og:type" content="website"><meta property="og:title" content="Free JWT Decoder — HackLogs"><meta property="og:description" content="Decode JWT header and payload locally. Inspect claims and token expiry without uploading your token."><meta property="og:url" content="https://hacklogs.com/tools/jwt-decoder/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HackLogs JWT Decoder","applicationCategory":"DeveloperApplication","operatingSystem":"Any device with a modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free browser-based JSON Web Token decoder. Decoding happens locally and does not verify token signatures."}</script>
+<style>
+:root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#172229;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#C8FF62;--mint:#8FE3C0;--red:#ff9b72;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,Arial,sans-serif}a{color:inherit;text-decoration:none}.shell{width:min(1000px,calc(100% - 42px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;font-size:19px;letter-spacing:-1px}.brand span{color:var(--acid)}.back{font:10px var(--mono);color:var(--muted);letter-spacing:.1em}
+main{padding:54px 0 80px}.eyebrow{font:10px var(--mono);letter-spacing:.15em;color:var(--acid)}h1{font-size:clamp(42px,7vw,68px);letter-spacing:-.08em;line-height:.95;margin:17px 0}.intro{color:var(--muted);font-size:14px;line-height:1.8;max-width:700px}.privacy{display:inline-flex;gap:8px;align-items:center;border:1px solid #43553c;color:var(--mint);padding:9px 12px;font:9px var(--mono);letter-spacing:.1em;margin:17px 0 28px}.privacy i{width:6px;height:6px;border-radius:50%;background:var(--acid)}
+.tool-panel{border:1px solid #35443b;background:var(--panel);padding:24px}.label{display:flex;justify-content:space-between;gap:12px;align-items:center;font:10px var(--mono);letter-spacing:.12em;color:var(--acid);margin-bottom:12px}.label span{color:var(--muted);font-size:9px}textarea{width:100%;min-height:145px;resize:vertical;background:#0a1013;color:var(--fg);border:1px solid var(--line);padding:15px;font:12px/1.7 var(--mono);outline:none}textarea:focus{border-color:#8cae4e}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}.btn{border:1px solid #637d42;background:var(--acid);color:#0b1108;padding:12px 16px;font:800 10px var(--mono);letter-spacing:.1em;cursor:pointer}.btn.secondary{background:transparent;color:var(--fg);border-color:var(--line)}.btn:hover{filter:brightness(1.08)}.error{color:var(--red);font-size:12px;line-height:1.6;margin-top:13px}.results{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.result{border:1px solid var(--line);background:#0d1418;min-width:0}.result-head{padding:13px 15px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;font:10px var(--mono);letter-spacing:.12em;color:var(--acid)}.result-head button{border:0;background:none;color:var(--muted);cursor:pointer;font:9px var(--mono)}pre{margin:0;padding:17px;white-space:pre-wrap;overflow-wrap:anywhere;min-height:170px;color:#d8e5dd;font:12px/1.7 var(--mono)}.claims{margin-top:14px;border:1px solid var(--line);background:#0d1418;padding:18px}.claims h2{font:10px var(--mono);letter-spacing:.12em;color:var(--acid);margin:0 0 14px}.claim-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.claim{background:var(--panel2);padding:12px;min-width:0}.claim small{display:block;color:var(--muted);font:9px var(--mono);letter-spacing:.1em}.claim b{display:block;margin-top:8px;font-size:12px;overflow-wrap:anywhere}.guide{padding-top:48px}.guide h2{font-size:28px;letter-spacing:-.05em}.guide p,.guide li{color:var(--muted);font-size:13px;line-height:1.85}.guide code{color:var(--acid);font-family:var(--mono)}.warning{border-left:2px solid var(--red);padding:12px 15px;background:#1b1715;color:#d7b6a8;font-size:12px;line-height:1.7;margin-top:18px}
+@media(max-width:680px){.shell{width:calc(100% - 32px)}header{height:68px}main{padding-top:40px}.tool-panel{padding:15px}.results{grid-template-columns:1fr}.claim-grid{grid-template-columns:1fr 1fr}.result pre{min-height:120px}}
+</style>
+</head>
+<body>
+<header class="shell"><a class="brand" href="/">HACK<span>LOGS</span> / TOOLS</a><a class="back" href="/tools/">← ALL TOOLS</a></header>
+<main class="shell">
+<div class="eyebrow">WEB SECURITY / TOKEN ANALYSIS / TOOL 001</div>
+<h1>JWT Decoder</h1>
+<p class="intro">Decode a JSON Web Token to inspect its header and payload. Useful for understanding claims such as issuer, audience and expiration while debugging authentication flows.</p>
+<div class="privacy"><i></i> RUNS LOCALLY IN YOUR BROWSER · TOKEN IS NOT UPLOADED</div>
+<section class="tool-panel" aria-label="JWT decoder">
+<div class="label">PASTE JSON WEB TOKEN <span>HEADER.PAYLOAD.SIGNATURE</span></div>
+<textarea id="token" spellcheck="false" autocomplete="off" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.signature"></textarea>
+<div class="actions"><button class="btn" id="decode">DECODE TOKEN ↗</button><button class="btn secondary" id="clear">CLEAR</button><button class="btn secondary" id="sample">LOAD SAMPLE</button></div>
+<div id="error" class="error" role="alert" aria-live="polite"></div>
+<div id="output" hidden>
+<div class="results">
+<section class="result"><div class="result-head">HEADER <button data-copy="header">COPY JSON</button></div><pre id="header"></pre></section>
+<section class="result"><div class="result-head">PAYLOAD <button data-copy="payload">COPY JSON</button></div><pre id="payload"></pre></section>
+</div>
+<section class="claims"><h2>STANDARD CLAIMS</h2><div class="claim-grid" id="claims"></div></section>
+</div>
+</section>
+<section class="guide">
+<h2>How to decode a JWT</h2>
+<p>A JSON Web Token (JWT) is commonly represented as three Base64URL-encoded sections separated by periods: a header, a payload and a signature. The header usually identifies the signing algorithm and token type. The payload contains claims — statements about a subject and other token metadata.</p>
+<ol>
+<li>Copy the JWT from your own application, test environment or authorized debugging session.</li>
+<li>Paste the complete token into the field above.</li>
+<li>Select <code>Decode Token</code> to inspect the header, payload and common time-based claims.</li>
+</ol>
+<h2>What can you inspect?</h2>
+<p><code>iss</code> identifies the issuer, <code>sub</code> identifies the subject, <code>aud</code> describes the intended audience, and <code>exp</code>, <code>iat</code> and <code>nbf</code> represent expiration, issued-at and not-before timestamps.</p>
+<div class="warning"><strong>Important security note:</strong> This tool only decodes the token. It does not verify the signature, validate the issuer or audience, or establish that the token is trustworthy. Never share live production tokens or paste secrets into tools you do not control. Use only tokens you are authorized to inspect.</div>
+<h2>Frequently asked questions</h2>
+<p><strong>Does decoding a JWT verify it?</strong><br>No. Decoding only reveals the encoded header and payload. Signature verification requires the correct cryptographic key and algorithm.</p>
+<p><strong>Is my JWT uploaded?</strong><br>No. The decoding happens in your browser using local JavaScript. The token is not sent to a HackLogs server.</p>
+<p><strong>Can I edit the payload here?</strong><br>This decoder is read-only. Changing a payload would invalidate the original signature unless the token is correctly signed again by an authorized issuer.</p>
+</section>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const sample="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.signature";
+function decodePart(part){
+ let b64=part.replace(/-/g,"+").replace(/_/g,"/");
+ b64+="=".repeat((4-b64.length%4)%4);
+ const binary=atob(b64),bytes=Uint8Array.from(binary,c=>c.charCodeAt(0));
+ return JSON.parse(new TextDecoder("utf-8",{fatal:true}).decode(bytes));
+}
+function pretty(value){return JSON.stringify(value,null,2)}
+function showClaim(key,value){
+ if(value===undefined)return;
+ let display=value;
+ if(["exp","iat","nbf"].includes(key)&&typeof value==="number"){
+  const d=new Date(value*1000);display=d.toLocaleString()+" ("+d.toISOString()+")";
+ }
+ const el=document.createElement("div");el.className="claim";
+ const small=document.createElement("small");small.textContent=key.toUpperCase();
+ const strong=document.createElement("b");strong.textContent=String(display);
+ el.append(small,strong);$("claims").append(el);
+}
+function decode(){
+ $("error").textContent="";$("output").hidden=true;
+ const raw=$("token").value.trim();
+ if(!raw){$("error").textContent="Paste a JWT to decode.";return}
+ const parts=raw.split(".");
+ if(parts.length!==3){$("error").textContent="Invalid JWT format. A compact signed JWT must contain three dot-separated sections.";return}
+ try{
+  const header=decodePart(parts[0]),payload=decodePart(parts[1]);
+  $("header").textContent=pretty(header);$("payload").textContent=pretty(payload);
+  $("claims").replaceChildren();
+  ["iss","sub","aud","exp","iat","nbf","jti"].forEach(k=>showClaim(k,payload[k]));
+  if(!$("claims").children.length){const p=document.createElement("p");p.textContent="No standard claims found.";p.style.color="var(--muted)";$("claims").append(p)}
+  $("output").hidden=false;
+ }catch(e){$("error").textContent="Could not decode the token. Check that the first two sections contain valid Base64URL-encoded JSON."}
+}
+$("decode").addEventListener("click",decode);
+$("clear").addEventListener("click",()=>{$("token").value="";$("error").textContent="";$("output").hidden=true;$("token").focus()});
+$("sample").addEventListener("click",()=>{$("token").value=sample;decode()});
+document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("click",async()=>{
+ const value=$(btn.dataset.copy).textContent;
+ try{await navigator.clipboard.writeText(value);btn.textContent="COPIED";setTimeout(()=>btn.textContent="COPY JSON",1400)}
+ catch(e){btn.textContent="COPY UNAVAILABLE"}
+}));
+})();
+</script>
+</body></html>
