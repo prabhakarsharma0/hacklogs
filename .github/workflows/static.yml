@@ -305,7 +305,7 @@ jobs:
 
               output_file = output_dir / "index.html"
               output_file.write_text(page, encoding="utf-8")
-              redirect_lines.append(f"/r/{short_slug} {canonical} 301")
+              redirect_lines.append((short_slug, canonical))
               print(f"Short link: {short_url} -> {canonical}")
 
               lastmod = get_lastmod(file, today)
@@ -362,7 +362,7 @@ jobs:
               output = Path("security-intelligence") / slug / "index.html"
               output.parent.mkdir(parents=True, exist_ok=True)
               output.write_text(page, encoding="utf-8")
-              redirect_lines.append(f"/r/{short_slug} {url} 301")
+              redirect_lines.append((short_slug, url))
               print(f"Short link: {short_url} -> {url}")
               intelligence_items.append({"id":meta.get("cve_id",meta.get("report_type","Security Analysis")),"title":title,"description":description,"severity":meta.get("severity","Analysis"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/security-intelligence/"+slug+"/","file":report_file.name})
               sitemap_urls.append(f"""
@@ -595,18 +595,27 @@ jobs:
 
           Path("sitemap.xml").write_text(xml, encoding="utf-8")
 
-          # Preserve any hand-maintained Pages redirects and append one short
-          # branded redirect for every writeup and intelligence report.
-          redirects_file = Path("_redirects")
-          existing_redirects = redirects_file.read_text(encoding="utf-8").splitlines() if redirects_file.exists() else []
-          existing_sources = {line.split()[0] for line in existing_redirects if line.strip() and not line.lstrip().startswith("#") and len(line.split()) >= 2}
-          for rule in redirect_lines:
-              source = rule.split()[0]
-              if source not in existing_sources:
-                  existing_redirects.append(rule)
-                  existing_sources.add(source)
-          redirects_file.write_text("\n".join(existing_redirects).rstrip() + "\n", encoding="utf-8")
-          print(f"SUCCESS: Generated {len(redirect_lines)} branded short links in _redirects.")
+          # GitHub Pages does not process Cloudflare Pages _redirects rules.
+          # Generate tiny redirect documents so every short path works on this
+          # static GitHub Pages deployment without changing existing article URLs.
+          for short_slug, destination in redirect_lines:
+              redirect_page = Path("r") / short_slug / "index.html"
+              redirect_page.parent.mkdir(parents=True, exist_ok=True)
+              safe_destination = html.escape(destination, quote=True)
+              redirect_page.write_text(
+                  "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
+                  "<meta name='viewport' content='width=device-width,initial-scale=1'>"
+                  "<meta name='robots' content='noindex,follow'>"
+                  f"<link rel='canonical' href='{safe_destination}'>"
+                  "<meta http-equiv='refresh' content='0;url=" + safe_destination + "'>"
+                  "<title>Opening HackLogs research…</title></head><body>"
+                  "<p>Opening the HackLogs report… "
+                  f"<a href='{safe_destination}'>Continue to the report</a>.</p>"
+                  f"<script>window.location.replace({json.dumps(destination)});</script>"
+                  "</body></html>",
+                  encoding="utf-8"
+              )
+          print(f"SUCCESS: Generated {len(redirect_lines)} branded short-link pages under /r/.")
 
 
           print(f"\nSUCCESS: Generated {len(files)} article pages.")
