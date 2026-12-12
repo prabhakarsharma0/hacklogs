@@ -1698,17 +1698,19 @@ function makeUniqueCover(title,slug,category){
       if(coverEl){coverEl.dataset.art=articleArtKey(title,meta.category);coverEl.innerHTML=makeUniqueCover(title,articleSlug,meta.category);}
 
       const prefix = (window.HACKLOGS_CONTENT_TYPE === 'CVE' || window.HACKLOGS_CONTENT_TYPE === 'Security Intelligence' || window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' || params.get('folder') === 'content/intelligence') ? '/security-intelligence/' : '/';
-      const canonicalUrl = `https://hacklogs.com${prefix}${articleSlug}/`;
+      let canonicalLink = document.querySelector('link[rel="canonical"]');
+      const canonicalUrl = canonicalLink && canonicalLink.href
+        ? canonicalLink.href
+        : `https://hacklogs.com${prefix}${articleSlug}/`;
 
-      // Normalize legacy ?file= links to the generated clean article URL.
+      // Normalize legacy ?file= links to the page's canonical URL.
       if (params.has('file')) {
-        history.replaceState(null, '', `${prefix}${articleSlug}/${window.location.hash}`);
+        history.replaceState(null, '', canonicalUrl.replace('https://hacklogs.com', '') + window.location.hash);
       }
 
       document.title = `${title} — HackLogs`;
 
       // Canonical URL
-      let canonicalLink = document.querySelector('link[rel="canonical"]');
 
       if (!canonicalLink) {
         canonicalLink = document.createElement('link');

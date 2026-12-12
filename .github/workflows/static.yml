@@ -75,9 +75,15 @@ jobs:
               return re.sub(r"[^a-z0-9]+", "-", stem).strip("-")
 
           def make_short_slug(filename, metadata, used):
-              # Prefer a real CVE identifier when the report has one.
+              # Keep this current high-profile XSS report on a memorable short path.
+              short_overrides = {
+                  "the-xss-that-waited-how-customer-data-executed-inside-the-admin-panel.md": "blind-xss",
+              }
+              override = short_overrides.get(Path(filename).name.lower())
               cve = re.sub(r"[^a-z0-9-]+", "-", str(metadata.get("cve_id", "")).lower()).strip("-")
-              if cve.startswith("cve-") and len(cve) <= 32:
+              if override:
+                  candidate = override
+              elif cve.startswith("cve-") and len(cve) <= 32:
                   candidate = cve
               else:
                   words = make_slug(filename).split("-")
@@ -201,6 +207,7 @@ jobs:
           used_slugs = set()
           used_short_slugs = set()
           redirect_lines = []
+          legacy_redirects = []
           sitemap_urls = []
 
           # Homepage
@@ -265,7 +272,7 @@ jobs:
               content = file.read_text(encoding="utf-8")
               metadata = parse_frontmatter(content)
               short_slug = make_short_slug(file.name, metadata, used_short_slugs)
-              short_url = f"{BASE}/r/{short_slug}"
+              short_url = f"{BASE}/s/{short_slug}/"
 
               title = metadata.get("title") or file.stem.replace("-", " ")
               seo_title = make_seo_title(metadata.get("seo_title") or SEO_TITLE_OVERRIDES.get(file.name) or title)
@@ -276,7 +283,8 @@ jobs:
                   "Practical security research and bug bounty writeup on HackLogs."
               )
 
-              canonical = f"{BASE}/{slug}/"
+              # The concise route serves the article directly and is its canonical URL.
+              canonical = short_url
 
               page = template
               # Generated clean article URLs are indexable; only the generic legacy loader stays noindex.
@@ -325,13 +333,15 @@ jobs:
                   1
               )
 
-              output_dir = Path(slug)
+              output_dir = Path("s") / short_slug
               output_dir.mkdir(parents=True, exist_ok=True)
 
               output_file = output_dir / "index.html"
               output_file.write_text(page, encoding="utf-8")
-              redirect_lines.append((short_slug, canonical))
-              print(f"Short link: {short_url} -> {canonical}")
+              # Preserve the former long URL as a compatibility redirect.
+              legacy_redirects.append((Path(slug) / "index.html", short_url))
+              redirect_lines.append((short_slug, short_url))
+              print(f"Generated short article page: {short_url}")
 
               lastmod = get_lastmod(file, today)
 
@@ -359,14 +369,14 @@ jobs:
               raw = report_file.read_text(encoding="utf-8")
               meta = parse_frontmatter(raw)
               short_slug = make_short_slug(report_file.name, meta, used_short_slugs)
-              short_url = f"{BASE}/r/{short_slug}"
+              short_url = f"{BASE}/s/{short_slug}/"
               title = meta.get("title") or meta.get("cve_id") or report_file.stem
               seo_title = make_seo_title(meta.get("seo_title") or SEO_TITLE_OVERRIDES.get(report_file.name) or title)
               page_title = f"{seo_title} | HackLogs"
               if len(page_title) > 69:
                   raise SystemExit(f"ERROR: SEO title exceeds 69 characters: {report_file.name}")
               description = make_meta_description(meta.get("description") or "Security intelligence and technical analysis from HackLogs.")
-              url = f"{BASE}/security-intelligence/{slug}/"
+              url = short_url
               page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(page_title)}</title>", 1)
               page = page.replace('  <meta name="robots" content="noindex,follow">', "", 1)
               page = page.replace('<meta name="description" content="Practical security research and bug bounty writeups.">', f'<meta name="description" content="{html.escape(description, quote=True)}">', 1)
@@ -384,11 +394,13 @@ jobs:
           </script>
           """
               page = page.replace("</head>", inject + "\n</head>", 1)
-              output = Path("security-intelligence") / slug / "index.html"
+              output = Path("s") / short_slug / "index.html"
               output.parent.mkdir(parents=True, exist_ok=True)
               output.write_text(page, encoding="utf-8")
-              redirect_lines.append((short_slug, url))
-              print(f"Short link: {short_url} -> {url}")
+              # Preserve the former Security Intelligence URL as a compatibility redirect.
+              legacy_redirects.append((Path("security-intelligence") / slug / "index.html", short_url))
+              redirect_lines.append((short_slug, short_url))
+              print(f"Generated short intelligence page: {short_url}")
               intelligence_items.append({"id":meta.get("cve_id",meta.get("report_type","Security Analysis")),"title":title,"description":description,"severity":meta.get("severity","Analysis"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/security-intelligence/"+slug+"/","file":report_file.name})
               sitemap_urls.append(f"""
             <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(report_file,today)}</lastmod><priority>0.7</priority></url>
@@ -620,14 +632,13 @@ jobs:
 
           Path("sitemap.xml").write_text(xml, encoding="utf-8")
 
-          # GitHub Pages does not process Cloudflare Pages _redirects rules.
-          # Generate tiny redirect documents so every short path works on this
-          # static GitHub Pages deployment without changing existing article URLs.
-          for short_slug, destination in redirect_lines:
-              redirect_page = Path("r") / short_slug / "index.html"
-              redirect_page.parent.mkdir(parents=True, exist_ok=True)
+          # Create compatibility redirects only for old paths. The /s/ pages above serve
+          # the full article directly, so the short URL stays visible in the address bar.
+          def write_legacy_redirect(path, destination):
+              path = Path(path)
+              path.parent.mkdir(parents=True, exist_ok=True)
               safe_destination = html.escape(destination, quote=True)
-              redirect_page.write_text(
+              path.write_text(
                   "<!doctype html><html lang='en'><head><meta charset='utf-8'>"
                   "<meta name='viewport' content='width=device-width,initial-scale=1'>"
                   "<meta name='robots' content='noindex,follow'>"
@@ -635,12 +646,18 @@ jobs:
                   "<meta http-equiv='refresh' content='0;url=" + safe_destination + "'>"
                   "<title>Opening HackLogs research…</title></head><body>"
                   "<p>Opening the HackLogs report… "
-                  f"<a href='{safe_destination}'>Continue to the report</a>.</p>"
+                  f"<a href='{safe_destination}'>Continue to the short article URL</a>.</p>"
                   f"<script>window.location.replace({json.dumps(destination)});</script>"
                   "</body></html>",
                   encoding="utf-8"
               )
-          print(f"SUCCESS: Generated {len(redirect_lines)} branded short-link pages under /r/.")
+
+          for legacy_path, destination in legacy_redirects:
+              write_legacy_redirect(legacy_path, destination)
+          for short_slug, destination in redirect_lines:
+              # Old /r/ links remain valid and forward to the real /s/ article page.
+              write_legacy_redirect(Path("r") / short_slug / "index.html", destination)
+          print(f"SUCCESS: Generated {len(legacy_redirects)} legacy article redirects and {len(redirect_lines)} compatible /r/ links; full articles are served under /s/.")
 
 
           print(f"\nSUCCESS: Generated {len(files)} article pages.")
