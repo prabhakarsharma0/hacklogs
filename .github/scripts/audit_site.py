@@ -188,7 +188,7 @@ def render_homepage_highlights() -> None:
             raise SystemExit(f"ERROR: Homepage highlight #{row_id} has no local article URL")
         opening, count = re.subn(
             r'(href\s*=\s*)"[^"]*"',
-            lambda m: m.group(1) + m.group(2) + html.escape(destination, quote=True) + m.group(2),
+            'href="' + html.escape(destination, quote=True) + '"',
             opening,
             count=1,
             flags=re.IGNORECASE,
