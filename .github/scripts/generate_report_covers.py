@@ -23,14 +23,14 @@ def topic(item):
         (r"parameter pollution|sspp|duplicate parameter","parameters"),
         (r"unicode|dotless|normalization|account takeover","identity"),
         (r"polymorphic api key|api key confusion|key confusion","api-key"),
-        (r"cross.site scripting|\\bxss\\b|admin panel","xss"),
+        (r"cross.site scripting|\bxss\b|admin panel","xss"),
         (r"account merging|account merge","merge"),
-        (r"active directory|\\bad bug\\b|system access","directory"),
+        (r"active directory|\bad bug\b|system access","directory"),
         (r"file upload|arbitrary upload","upload"),
-        (r"nemesiis|microsoft iis|\\biis\\b","iis"),
+        (r"nemesiis|microsoft iis|\biis\b","iis"),
         (r"syncjacking|entra","entra"),
         (r"django|geodjango","django"),
-        (r"rsa|cryptograph|\\b2048\\b","crypto"),
+        (r"rsa|cryptograph|\b2048\b","crypto"),
     ]
     for pattern, kind in rules:
         if re.search(pattern, value):
@@ -38,7 +38,7 @@ def topic(item):
     return "research"
 
 def create_svg(item, slug):
-    title_raw = re.sub(r"\\s+", " ", str(item.get("title") or "Security research")).strip()
+    title_raw = re.sub(r"\s+", " ", str(item.get("title") or "Security research")).strip()
     title = html.escape(title_raw[:62])
     category = html.escape(str(item.get("category") or "Bug Hunting").upper()[:26])
     digest = hashlib.sha256((slug + "|" + title_raw).encode("utf-8")).digest()
@@ -118,9 +118,9 @@ def main():
                 raise SystemExit(f"ERROR: Article page is missing for cover {slug}")
         source = page.read_text(encoding="utf-8")
         source = source.replace(BASE+"/assets/hacklogs-og-new.jpg", BASE+image_path)
-        source = re.sub(r'<script>window\\.HACKLOGS_COVER_IMAGE\\s*=.*?</script>\\s*', "", source, flags=re.I|re.S)
+        source = re.sub(r'<script>window\.HACKLOGS_COVER_IMAGE\s*=.*?</script>\s*', "", source, flags=re.I|re.S)
         variable = "<script>window.HACKLOGS_COVER_IMAGE = " + json.dumps(image_path) + ";</script>"
-        source, n = re.subn(r"</head\\s*>", variable+"\\n</head>", source, count=1, flags=re.I)
+        source, n = re.subn(r"</head\s*>", variable+"\n</head>", source, count=1, flags=re.I)
         if n != 1:
             raise SystemExit(f"ERROR: Could not inject cover metadata into {slug}")
         page.write_text(source, encoding="utf-8")
@@ -132,15 +132,15 @@ def main():
         item["cover_image"] = image_path
 
     archive_json = json.dumps(archive, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
-    archive_file.write_text(json.dumps(archive, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
-    intel_file.write_text(json.dumps(intelligence, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
+    archive_file.write_text(json.dumps(archive, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
+    intel_file.write_text(json.dumps(intelligence, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
 
     home_path = ROOT/"index.html"
     home = home_path.read_text(encoding="utf-8")
-    home, n = re.subn(r'(<script\\s+id="hacklogs-archive-data"\\s+type="application/json">)[\\s\\S]*?(</script>)', lambda m:m.group(1)+archive_json+m.group(2), home, count=1, flags=re.I)
+    home, n = re.subn(r'(<script\s+id="hacklogs-archive-data"\s+type="application/json">)[\s\S]*?(</script>)', lambda m:m.group(1)+archive_json+m.group(2), home, count=1, flags=re.I)
     if n != 1:
         raise SystemExit("ERROR: Homepage archive JSON placeholder not found")
-    art_re = re.compile(r'(<div class="report-art"[^>]*>)[\\s\\S]*?(</div>)', re.I)
+    art_re = re.compile(r'(<div class="report-art"[^>]*>)[\s\S]*?(</div>)', re.I)
     for item in archive[:6]:
         title = html.escape(str(item.get("title") or "Security report") + " — topic-specific cover artwork", quote=True)
         img = '<img class="report-cover-image" src="' + html.escape(item["cover_image"], quote=True) + '" alt="' + title + '" loading="lazy" decoding="async">'
@@ -154,7 +154,7 @@ def main():
     cards = []
     for item in intelligence:
         title = html.escape(str(item.get("title") or "CVE report"))
-        desc = html.escape(re.sub(r"\\s+"," ",str(item.get("description") or "CVE impact and mitigation analysis"))[:220])
+        desc = html.escape(re.sub(r"\s+"," ",str(item.get("description") or "CVE impact and mitigation analysis"))[:220])
         report_id = html.escape(str(item.get("id") or "CVE Explained"))
         severity = html.escape(str(item.get("severity") or "Analysis"))
         cvss = html.escape(str(item.get("cvss") or ""))
@@ -163,11 +163,11 @@ def main():
         image = html.escape(item["cover_image"], quote=True)
         score = f'<span>CVSS {cvss}</span>' if cvss else ""
         cards.append(f'<a class="card" href="{url}"><div class="intel-card-cover"><img src="{image}" alt="{title} — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>{report_id}</span><span class="severity">{severity}</span>{score}</div><h3>{title}</h3><p>{desc}</p><div class="foot"><span>{date}</span><span>Read explanation →</span></div></a>')
-    intel_html, n = re.subn(r'(<div class="grid" id="reports">)[\\s\\S]*?(</div><section class="intel-ad")', lambda m:m.group(1)+"".join(cards)+m.group(2), intel_html, count=1, flags=re.I)
+    intel_html, n = re.subn(r'(<div class="grid" id="reports">)[\s\S]*?(</div><section class="intel-ad")', lambda m:m.group(1)+"".join(cards)+m.group(2), intel_html, count=1, flags=re.I)
     if n != 1:
         raise SystemExit("ERROR: CVE Explained card container could not be updated")
     intel_json = json.dumps(intelligence, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
-    intel_html, n = re.subn(r'(<script\\s+id="hacklogs-intelligence-data"\\s+type="application/json">)[\\s\\S]*?(</script>)', lambda m:m.group(1)+intel_json+m.group(2), intel_html, count=1, flags=re.I)
+    intel_html, n = re.subn(r'(<script\s+id="hacklogs-intelligence-data"\s+type="application/json">)[\s\S]*?(</script>)', lambda m:m.group(1)+intel_json+m.group(2), intel_html, count=1, flags=re.I)
     if n != 1:
         raise SystemExit("ERROR: CVE Explained embedded report data was not found")
     intel_path.write_text(intel_html, encoding="utf-8")
