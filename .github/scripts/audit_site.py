@@ -159,8 +159,13 @@ def audit_shared_footer(pages: list[Path]) -> int:
     if not chrome_css.is_file():
         raise SystemExit("ERROR: Shared footer stylesheet is missing")
     css = chrome_css.read_text(encoding="utf-8")
-    if not re.search(r"\.site-footer\s*\{[^}]*display\s*:\s*block\s*!important", css, re.IGNORECASE | re.DOTALL):
-        raise SystemExit("ERROR: Shared footer stylesheet does not reset legacy display rules")
+    footer_rule = re.search(r"\.site-footer\s*\{([^}]*)\}", css, re.IGNORECASE | re.DOTALL)
+    if (
+        not footer_rule
+        or not re.search(r"display\s*:\s*block\s*!important", footer_rule.group(1), re.IGNORECASE)
+        or not re.search(r"font\s*:\s*400\s+16px/1\.5\s+Inter,Arial,sans-serif\s*!important", footer_rule.group(1), re.IGNORECASE)
+    ):
+        raise SystemExit("ERROR: Shared footer stylesheet does not reset legacy display and inherited typography")
 
     footer_pattern = re.compile(
         r'<footer\b[^>]*\bclass=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer>',
