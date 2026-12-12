@@ -25,10 +25,10 @@ def normalize_style_ids(page: Path) -> bool:
     def replace(match: re.Match[str]) -> str:
         nonlocal changed
         opening, css, closing = match.groups()
-        id_match = re.search(r"""\bid\s*=\s*(["'])(.*?)\1""", opening, re.IGNORECASE)
+        id_match = re.search(r'\bid\s*=\s*"([^"]+)"', opening, re.IGNORECASE)
         if not id_match:
             return match.group(0)
-        original_id = id_match.group(2)
+        original_id = id_match.group(1)
         normalized_css = re.sub(r"\s+", " ", css).strip()
         known = seen.setdefault(original_id, set())
         if normalized_css in known:
@@ -37,7 +37,7 @@ def normalize_style_ids(page: Path) -> bool:
         duplicate_number = len(known) + 1
         known.add(normalized_css)
         if duplicate_number > 1:
-            replacement = f'id={id_match.group(1)}{original_id}-{duplicate_number}{id_match.group(1)}'
+            replacement = f'id="{original_id}-{duplicate_number}"'
             opening = opening[:id_match.start()] + replacement + opening[id_match.end():]
             changed = True
         return opening + css + closing
@@ -176,7 +176,7 @@ def render_homepage_highlights() -> None:
 
     def apply_row(source: str, row_id: str, item: dict, kind: str) -> str:
         anchor_re = re.compile(
-            r"""(<a\b(?=[^>]*\bid=["']""" + re.escape(row_id) + r"""["'])[^>]*>)([\s\S]*?)(</a>)""",
+            r'(<a\b(?=[^>]*\bid="' + re.escape(row_id) + r'")[^>]*>)([\s\S]*?)(</a>)',
             re.IGNORECASE,
         )
         match = anchor_re.search(source)
@@ -187,7 +187,7 @@ def render_homepage_highlights() -> None:
         if not destination.startswith("/") or destination.startswith("//"):
             raise SystemExit(f"ERROR: Homepage highlight #{row_id} has no local article URL")
         opening, count = re.subn(
-            r"""(\bhref\s*=\s*)(["'])[^"']*\2""",
+            r'(href\s*=\s*)"[^"]*"',
             lambda m: m.group(1) + m.group(2) + html.escape(destination, quote=True) + m.group(2),
             opening,
             count=1,
@@ -199,7 +199,7 @@ def render_homepage_highlights() -> None:
         title = html.escape(str(item.get("title") or "Latest research"))
         detail = html.escape(status.upper() + " / " + pretty_date(item.get("date")))
         detail_re = re.compile(
-            r"""(<span\s+class=["']signal-detail["']\s*>\s*<strong>)[\s\S]*?(</strong>\s*<small>)[\s\S]*?(</small>\s*</span>)""",
+            r'(<span\s+class="signal-detail"\s*>\s*<strong>)[\s\S]*?(</strong>\s*<small>)[\s\S]*?(</small>\s*</span>)',
             re.IGNORECASE,
         )
         body, details = detail_re.subn(lambda m: m.group(1) + title + m.group(2) + detail + m.group(3), body, count=1)
@@ -288,7 +288,7 @@ def main() -> None:
     intel_audit.feed(intel_html)
     if intel_audit.report_cards != len(intelligence):
         raise SystemExit(f"ERROR: {intel_audit.report_cards} server-rendered Intelligence cards for {len(intelligence)} reports")
-    data = re.search(r"""<script\s+id=["']hacklogs-intelligence-data["']\s+type=["']application/json["']>([\s\S]*?)</script>""", intel_html, re.IGNORECASE)
+    data = re.search(r'<script\s+id="hacklogs-intelligence-data"\s+type="application/json">([\s\S]*?)</script>', intel_html, re.IGNORECASE)
     if not data or len(json.loads(data.group(1))) != len(intelligence):
         raise SystemExit("ERROR: Server-rendered Intelligence data is missing or out of sync")
 
