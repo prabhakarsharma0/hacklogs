@@ -206,6 +206,7 @@ jobs:
 
           used_slugs = set()
           used_short_slugs = set()
+          writeup_short_urls = {}
           redirect_lines = []
           legacy_redirects = []
           sitemap_urls = []
@@ -273,6 +274,7 @@ jobs:
               metadata = parse_frontmatter(content)
               short_slug = make_short_slug(file.name, metadata, used_short_slugs)
               short_url = f"{BASE}/s/{short_slug}/"
+              writeup_short_urls[file.name] = f"/s/{short_slug}/"
               archive_entry = next((item for item in archive_items if item.get("slug") == slug), None)
               if archive_entry is None:
                   raise SystemExit(f"ERROR: Homepage archive entry missing for {file.name}")
@@ -659,7 +661,27 @@ jobs:
                       published = published.replace(tzinfo=timezone.utc)
               except (ValueError, AttributeError):
                   published = datetime.fromisoformat(get_lastmod(file, today) + "T00:00:00+00:00")
-              rss_items.append((published, title, description, BASE + "/" + slug + "/", meta.get("category", "Cybersecurity Research")))
+              rss_link = BASE + writeup_short_urls.get(file.name, "/" + slug + "/")
+              rss_items.append((published, title, description, rss_link, meta.get("category", "Cybersecurity Research")))
+
+          # Include every Security Intelligence report in the same feed, using its short URL.
+          for report_file in intelligence_files:
+              raw = report_file.read_text(encoding="utf-8")
+              meta = parse_rss_metadata(raw)
+              title = meta.get("title") or meta.get("cve_id") or report_file.stem.replace("-", " ")
+              description = meta.get("description") or "Security intelligence and vulnerability analysis from HackLogs."
+              date_value = meta.get("date")
+              try:
+                  published = datetime.fromisoformat(date_value.replace("Z", "+00:00")) if date_value else datetime.fromisoformat(get_lastmod(report_file, today) + "T00:00:00+00:00")
+                  if published.tzinfo is None:
+                      published = published.replace(tzinfo=timezone.utc)
+              except (ValueError, AttributeError):
+                  published = datetime.fromisoformat(get_lastmod(report_file, today) + "T00:00:00+00:00")
+              rss_link = BASE + intelligence_short_urls.get(report_file.name, "/")
+              rss_items.append((published, title, description, rss_link, "Security Intelligence"))
+
+          if len(rss_items) != len(files) + len(intelligence_files):
+              raise SystemExit(f"ERROR: RSS feed item count mismatch: {len(rss_items)} != {len(files) + len(intelligence_files)}")
 
           for published, title, description, link, category in sorted(rss_items, key=lambda item: item[0], reverse=True):
               item = ET.SubElement(channel, "item")
