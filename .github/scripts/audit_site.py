@@ -154,18 +154,49 @@ def resolve_site_file(page: Path, raw_url: str) -> tuple[Path | None, str | None
 
 
 def audit_shared_footer(pages: list[Path]) -> int:
-    """Require identical footer markup and one canonical stylesheet on every real page."""
+    """Require one generated footer and one stylesheet, with no legacy page-specific footer CSS."""
     chrome_css = ROOT / "assets" / "hacklogs-chrome.css"
     if not chrome_css.is_file():
         raise SystemExit("ERROR: Shared footer stylesheet is missing")
+
+    def has_footer_selector(css_source: str) -> bool:
+        css_source = re.sub(r"/\*[\s\S]*?\*/", "", css_source)
+        for match in re.finditer(r"([^{}]+)\{", css_source):
+            prelude = match.group(1).strip()
+            if not prelude or prelude.startswith("@"):
+                continue
+            for selector in prelude.split(","):
+                selector = selector.strip().lower()
+                if (
+                    re.search(r"(^|[\s>+~])footer(?=$|[\s.#:[>+~])", selector)
+                    or re.search(r"\.site-footer(?:-[a-z0-9_-]+)?\b", selector)
+                    or re.search(r"\.footer(?:-(?:inner|main|column|logo|tag|legal|bottom|links))?\b", selector)
+                    or re.search(r"#footer(?:-[a-z0-9_-]+)?\b", selector)
+                ):
+                    return True
+        return False
+
     css = chrome_css.read_text(encoding="utf-8")
-    footer_rule = re.search(r"\.site-footer\s*\{([^}]*)\}", css, re.IGNORECASE | re.DOTALL)
+    marker = "/* HACKLOGS SHARED FOOTER — SINGLE SOURCE OF TRUTH */"
+    if css.count(marker) != 1:
+        raise SystemExit("ERROR: Shared footer CSS must have exactly one canonical block")
+    legacy_chrome_css = css.split(marker, 1)[0]
+    if has_footer_selector(legacy_chrome_css):
+        raise SystemExit("ERROR: Legacy footer CSS remains before the canonical shared footer block")
+
+    footer_rule = re.search(r"\.site-footer\s*\{([^}]*)\}", css.split(marker, 1)[1], re.IGNORECASE | re.DOTALL)
     if (
         not footer_rule
         or not re.search(r"display\s*:\s*block\s*!important", footer_rule.group(1), re.IGNORECASE)
         or not re.search(r"font\s*:\s*400\s+16px/1\.5\s+Inter,Arial,sans-serif\s*!important", footer_rule.group(1), re.IGNORECASE)
     ):
-        raise SystemExit("ERROR: Shared footer stylesheet does not reset legacy display and inherited typography")
+        raise SystemExit("ERROR: Canonical shared footer layout/typography reset is incomplete")
+
+    for css_file in ROOT.rglob("*.css"):
+        if css_file == chrome_css:
+            continue
+        if has_footer_selector(css_file.read_text(encoding="utf-8", errors="replace")):
+            raise SystemExit(f"ERROR: Footer CSS must live only in assets/hacklogs-chrome.css ({css_file.relative_to(ROOT)})")
 
     footer_pattern = re.compile(
         r'<footer\b[^>]*\bclass=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer>',
@@ -173,7 +204,7 @@ def audit_shared_footer(pages: list[Path]) -> int:
     )
     all_footer_pattern = re.compile(r"<footer\b[\s\S]*?</footer>", re.IGNORECASE)
     chrome_link_pattern = re.compile(
-        r'<link\b(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css\?v=20261212-footer-v2["\'])[^>]*>',
+        r'<link\b(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css\?v=20261212-footer-clean-1["\'])[^>]*>',
         re.IGNORECASE,
     )
 
@@ -188,6 +219,10 @@ def audit_shared_footer(pages: list[Path]) -> int:
             continue
         if re.fullmatch(r"google[0-9a-f]+\.html", page.name, re.IGNORECASE):
             continue
+
+        for inline_css in re.findall(r"<style\b[^>]*>([\s\S]*?)</style\s*>", source, re.IGNORECASE):
+            if has_footer_selector(inline_css):
+                raise SystemExit(f"ERROR: Legacy inline footer CSS remains in {relative}")
 
         footers = all_footer_pattern.findall(source)
         shared_footers = footer_pattern.findall(source)
@@ -214,7 +249,6 @@ def audit_shared_footer(pages: list[Path]) -> int:
     if not audited:
         raise SystemExit("ERROR: Shared footer audit did not find any public content pages")
     return audited
-
 
 def render_homepage_highlights() -> None:
     archive = json.loads((ROOT / "archive.json").read_text(encoding="utf-8"))
@@ -411,7 +445,7 @@ def main() -> None:
         f"{seo_titles_checked} SEO titles checked (maximum 59 characters), "
         f"{len(intelligence)} Intelligence reports, {len(tools)} tool ad slots, "
         f"{len(sitemap_urls)} sitemap URLs, and {len(feed_items)} RSS items. "
-        "No broken internal links/assets, duplicate IDs, unlabelled inputs, unnamed buttons, "
+        "No legacy page-specific footer CSS, broken internal links/assets, duplicate IDs, unlabelled inputs, unnamed buttons, "
         "or forbidden popunder/smartlink code."
     )
 

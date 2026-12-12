@@ -804,18 +804,25 @@ jobs:
                   continue
               original_html = html_page.read_text(encoding="utf-8")
               updated_html = original_html
-              has_footer = bool(footer_pattern.search(updated_html))
-              if has_footer:
-                  updated_html = footer_pattern.sub(shared_footer, updated_html)
-              updated_html = header_nav_pattern.sub(normalize_header_nav, updated_html)
-              updated_html = brand_link_pattern.sub(r'\1"/"', updated_html, count=1)
-              if has_footer:
+              redirect_only = bool(re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', updated_html, re.IGNORECASE))
+              redirect_only = redirect_only or bool(re.fullmatch(r"google[0-9a-f]+\.html", html_page.name, re.IGNORECASE))
+              if not redirect_only:
+                  has_footer = bool(footer_pattern.search(updated_html))
+                  if has_footer:
+                      updated_html = footer_pattern.sub(shared_footer, updated_html)
+                  else:
+                      body_close = re.search(r"</body\s*>", updated_html, re.IGNORECASE)
+                      if not body_close:
+                          raise SystemExit(f"ERROR: Cannot inject shared footer; body closing tag missing in {html_page}")
+                      updated_html = updated_html[:body_close.start()] + shared_footer + "\n" + updated_html[body_close.start():]
+                  updated_html = header_nav_pattern.sub(normalize_header_nav, updated_html)
+                  updated_html = brand_link_pattern.sub(r'\1"/"', updated_html, count=1)
                   updated_html = chrome_link_pattern.sub("", updated_html)
                   if not re.search(r"</head>", updated_html, re.IGNORECASE):
                       raise SystemExit(f"ERROR: Cannot normalize shared chrome stylesheet in {html_page}")
                   updated_html = re.sub(
                       r"</head>",
-                      '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261212-footer-v2">\n</head>',
+                      '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261212-footer-clean-1">\n</head>',
                       updated_html,
                       count=1,
                       flags=re.IGNORECASE,
