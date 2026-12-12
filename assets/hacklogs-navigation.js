@@ -31,7 +31,7 @@
     clearTimer(closeTimers, group);
   }
 
-  function setGroupOpen(group, open) {
+  function setGroupOpen(group, open, immediate = isMobile()) {
     if (!group) return;
     clearGroupTimers(group);
     const trigger = group.querySelector(".site-nav-trigger");
@@ -43,24 +43,35 @@
       panel.hidden = false;
       panel.inert = false;
       trigger.setAttribute("aria-expanded", "true");
-    } else {
-      group.classList.remove("is-open");
-      trigger.setAttribute("aria-expanded", "false");
-      panel.inert = true;
-      const timer = window.setTimeout(() => {
-        if (!group.classList.contains("is-open")) panel.hidden = true;
-        closeTimers.delete(group);
-      }, 330);
-      closeTimers.set(group, timer);
+      return;
     }
+
+    group.classList.remove("is-open");
+    trigger.setAttribute("aria-expanded", "false");
+    panel.inert = true;
+
+    // Mobile is an accordion: hide immediately so panels never overlap.
+    if (immediate) {
+      panel.hidden = true;
+      return;
+    }
+
+    const timer = window.setTimeout(() => {
+      if (!group.classList.contains("is-open")) panel.hidden = true;
+      closeTimers.delete(group);
+    }, 260);
+    closeTimers.set(group, timer);
   }
 
-  function closeGroups(keep) {
-    groups.forEach(group => { if (group !== keep) setGroupOpen(group, false); });
+  function closeGroups(keep, immediate = isMobile()) {
+    groups.forEach(group => {
+      if (group !== keep) setGroupOpen(group, false, immediate);
+    });
   }
+
   function openGroup(group) {
-    closeGroups(group);
-    setGroupOpen(group, true);
+    closeGroups(group, isMobile());
+    setGroupOpen(group, true, true);
   }
 
   // Freeze the document scroll without fixing <body>; the sticky header must stay visible.
@@ -128,6 +139,9 @@
 
   function openNav() {
     if (!isMobile()) return;
+    // Every opening starts from a predictable top-level mobile menu state.
+    closeGroups(null, true);
+    nav.scrollTop = 0;
     nav.classList.add("open");
     if (menu) { menu.setAttribute("aria-expanded", "true"); menu.textContent = "CLOSE −"; }
     lockPageScroll();
@@ -135,7 +149,8 @@
   function closeNav() {
     nav.classList.remove("open");
     if (menu) { menu.setAttribute("aria-expanded", "false"); menu.textContent = "MENU +"; }
-    closeGroups();
+    closeGroups(null, true);
+    nav.scrollTop = 0;
     unlockPageScroll();
   }
 
@@ -160,8 +175,19 @@
     if (trigger) {
       event.preventDefault();
       const group = trigger.closest("[data-menu-group]");
-      if (group.classList.contains("is-open")) setGroupOpen(group, false);
-      else openGroup(group);
+      const wasOpen = group.classList.contains("is-open");
+      if (isMobile()) {
+        // One active accordion section only; same tap closes, another tap switches.
+        closeGroups(group, true);
+        setGroupOpen(group, !wasOpen, true);
+        if (!wasOpen) {
+          requestAnimationFrame(() => trigger.scrollIntoView({block: "nearest", behavior: "smooth"}));
+        }
+      } else if (wasOpen) {
+        setGroupOpen(group, false, false);
+      } else {
+        openGroup(group);
+      }
       return;
     }
     if (event.target.closest("a")) {
@@ -193,7 +219,7 @@
     }
     group.addEventListener("focusout", event => {
       if (!group.contains(event.relatedTarget) && !isMobile()) {
-        const timer = window.setTimeout(() => setGroupOpen(group, false), 250);
+        const timer = window.setTimeout(() => setGroupOpen(group, false, false), 250);
         closeTimers.set(group, timer);
       }
     });
