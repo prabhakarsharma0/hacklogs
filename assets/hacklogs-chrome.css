@@ -829,3 +829,121 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
   .site-footer .footer-column a{font-size:13.5px!important}
   .site-footer .footer-connect{gap:9px 14px!important}
 }
+
+
+/* HOMEPAGE FIELD INTELLIGENCE — remove compounded section spacing. */
+.archive{padding-bottom:28px!important}
+#featured.field-signal{padding-top:32px!important}
+@media(max-width:800px){
+  .archive{padding-bottom:22px!important}
+  #featured.field-signal{padding-top:22px!important}
+}
+@media(max-width:430px){
+  .archive{padding-bottom:18px!important}
+  #featured.field-signal{padding-top:18px!important}
+}
+
+/* MOBILE NAV — one close control and one bounded, independently scrollable panel. */
+@media(max-width:920px){
+  .site-header-inner{
+    height:72px!important;
+    min-height:72px!important;
+    position:relative!important;
+  }
+  .site-menu-toggle{
+    position:relative!important;
+    z-index:10003!important;
+    flex:0 0 auto!important;
+  }
+  .site-nav-mobile-head{display:none!important}
+  .site-nav{
+    display:none!important;
+    position:absolute!important;
+    top:calc(100% + 7px)!important;
+    left:0!important;
+    right:0!important;
+    width:auto!important;
+    height:calc(100dvh - 91px)!important;
+    max-height:none!important;
+    min-height:0!important;
+    margin:0!important;
+    padding:10px 14px 18px!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    overscroll-behavior:contain!important;
+    -webkit-overflow-scrolling:touch!important;
+    touch-action:pan-y!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-start!important;
+    gap:2px!important;
+    border:1px solid #34464B!important;
+    border-radius:9px!important;
+    background:#0D151A!important;
+    box-shadow:0 22px 55px #000C!important;
+    z-index:10002!important;
+    scrollbar-gutter:stable!important;
+  }
+  .site-nav.open{display:flex!important}
+  .site-nav-link,.site-nav-trigger{
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-height:48px!important;
+    padding:13px 10px!important;
+    justify-content:space-between!important;
+    border-bottom:1px solid #293A43!important;
+    border-radius:3px!important;
+    font-size:14px!important;
+    line-height:1.4!important;
+    touch-action:manipulation!important;
+  }
+  .site-nav-group{
+    display:block!important;
+    flex:0 0 auto!important;
+    width:100%!important;
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  .site-mega,.site-mega[hidden]{
+    position:static!important;
+    top:auto!important;
+    left:auto!important;
+    width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:4px 0 10px!important;
+    padding:12px!important;
+    overflow:visible!important;
+    opacity:1!important;
+    transform:none!important;
+    pointer-events:auto!important;
+    transition:none!important;
+    animation:none!important;
+    box-shadow:none!important;
+  }
+  .site-mega[hidden]{display:none!important}
+  .site-nav-group.is-open>.site-mega{display:block!important}
+  .site-mega-grid,.site-mega-tools .site-mega-grid{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  .site-mega-column{
+    min-width:0!important;
+    padding:0 0 11px!important;
+    border-right:0!important;
+    border-bottom:1px solid #293A43!important;
+  }
+  .site-mega-column:last-child{padding:0!important;border:0!important}
+  .site-mega-card,.site-mega-report,.site-mega-view,.site-mega-cta{
+    min-height:44px!important;
+    touch-action:manipulation!important;
+  }
+  .site-nav-backdrop{inset:72px 0 0!important}
+  body{overscroll-behavior:none!important}
+}
+@media(max-width:420px){
+  .site-header-inner{height:72px!important;min-height:72px!important}
+  .site-nav{height:calc(100dvh - 91px)!important}
+  .site-nav-backdrop{inset:72px 0 0!important}
+}

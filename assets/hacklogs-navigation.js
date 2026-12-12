@@ -181,11 +181,6 @@
   backdrop.addEventListener("click", closeNav);
 
   nav.addEventListener("click", event => {
-    if (event.target.closest("#site-nav-close")) {
-      event.preventDefault();
-      closeNav();
-      return;
-    }
     const trigger = event.target.closest(".site-nav-trigger");
     if (trigger) {
       event.preventDefault();
