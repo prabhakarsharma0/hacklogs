@@ -657,7 +657,9 @@ jobs:
           for short_slug, destination in redirect_lines:
               # Old /r/ links remain valid and forward to the real /s/ article page.
               write_legacy_redirect(Path("r") / short_slug / "index.html", destination)
-          print(f"SUCCESS: Generated {len(legacy_redirects)} legacy article redirects and {len(redirect_lines)} compatible /r/ links; full articles are served under /s/.")
+          # Keep the compact URL issued before the memorable alias override was introduced.
+          write_legacy_redirect(Path("r") / "xss-waited" / "index.html", BASE + "/s/blind-xss/")
+          print(f"SUCCESS: Generated {len(legacy_redirects)} legacy article redirects and {len(redirect_lines) + 1} compatible /r/ links; full articles are served under /s/.")
 
 
           print(f"\nSUCCESS: Generated {len(files)} article pages.")
