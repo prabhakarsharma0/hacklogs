@@ -27,7 +27,7 @@ collections:
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "intelligence"
-    label: "Security Intelligence"
+    label: "CVE Explained"
     folder: "content/intelligence"
     create: true
     slug: "{{slug}}"

@@ -388,6 +388,36 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
 @media(max-width:420px){.site-header-inner{width:calc(100% - 24px)!important}.site-brand{gap:8px!important}.site-brand-mark{width:34px!important;height:34px!important}.site-brand-copy>b{font-size:18px!important}.site-brand-copy small{font-size:7px!important;letter-spacing:.11em!important}.site-menu-toggle{min-height:37px!important;padding:0 10px!important;font-size:10px!important}}
 @media(prefers-reduced-motion:reduce){.site-header *,.site-header *:before,.site-header *:after{transition:none!important}}
 
+
+/* REPORT-SPECIFIC ARTWORK AND ARCHIVE SEARCH */
+.report-art{overflow:hidden!important}
+.report-art .report-cover-image,.article-cover img,.intel-card-cover img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.report-art .report-cover-image{min-height:100%!important}
+.article-cover{overflow:hidden!important}
+.intel-card-cover{width:100%!important;aspect-ratio:16/8.4!important;margin:0 0 15px!important;overflow:hidden!important;border:1px solid #293A43!important;border-radius:7px!important;background:#10191E!important}
+.intel-card-cover img{transition:transform .35s ease!important}
+.card:hover .intel-card-cover img{transform:scale(1.025)!important}
+.archive-search{position:relative!important;display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;width:min(370px,100%)!important;padding:0 13px!important;border:1px solid #34464B!important;border-radius:7px!important;background:#10191E!important;transition:border-color .18s ease,box-shadow .18s ease!important}
+.archive-search:focus-within{border-color:#C8FF62!important;box-shadow:0 0 0 3px #C8FF6217!important}
+.archive-search .search-icon{color:#C8FF62!important;font:700 21px/1 ui-monospace,monospace!important}
+.archive-search input.search{width:100%!important;min-width:0!important;min-height:44px!important;padding:10px 0!important;border:0!important;outline:none!important;background:transparent!important;color:#EDF5F5!important;font:500 14px/1.45 Inter,Arial,sans-serif!important}
+.archive-search input.search::placeholder{color:#8FA1A7!important;opacity:1!important}
+.archive-search .search-clear{width:28px!important;height:28px!important;flex:0 0 28px!important;border:0!important;border-radius:50%!important;background:#26352F!important;color:#C8FF62!important;font:800 17px/1 Inter,Arial,sans-serif!important;cursor:pointer!important}
+.archive-search .search-clear[hidden]{display:none!important}
+.archive .filters{gap:8px!important;flex-wrap:wrap!important}
+.archive .filters button{padding:9px 13px!important;border:1px solid #34464B!important;border-radius:999px!important;background:#111A1F!important;color:#AEBFC2!important;font:800 10px/1.3 ui-monospace,monospace!important;letter-spacing:.07em!important;cursor:pointer!important}
+.archive .filters button:hover{border-color:#8FE3C0!important;color:#EDF5F5!important}
+.archive .filters button.active,.archive .filters button[aria-pressed="true"]{border-color:#C8FF62!important;background:#C8FF6214!important;color:#C8FF62!important}
+.archive .report{min-height:0!important}
+.archive .report-art{height:158px!important;min-height:158px!important}
+.archive .report-body{min-height:0!important;padding:17px 18px 15px!important}
+.archive .report h3{font-size:18px!important;line-height:1.3!important;margin:10px 0 7px!important}
+.archive .report p{font-size:13px!important;line-height:1.6!important;margin:0 0 12px!important}
+.hero h1{font-size:clamp(58px,6.4vw,92px)!important;line-height:.98!important}
+.hero-actions .cta{font-size:13px!important;letter-spacing:.06em!important}
+.hero-actions .cta-secondary{display:inline-flex!important;align-items:center!important;gap:12px!important;padding:15px 17px!important;border:1px solid #51634D!important;border-radius:5px!important;color:#C8FF62!important;background:#10191E!important;font:800 11px/1.3 ui-monospace,monospace!important;letter-spacing:.06em!important;text-decoration:none!important}
+@media(max-width:800px){.archive-search{width:100%!important}.archive .report-art{height:150px!important;min-height:150px!important}.archive .report-body{padding:15px!important}.hero-actions{flex-wrap:wrap!important}.hero-actions .cta,.hero-actions .cta-secondary{min-height:48px!important}}
+
 /* HACKLOGS SHARED FOOTER — SINGLE SOURCE OF TRUTH */
 .site-footer{
   display:block!important;position:relative!important;float:none!important;clear:both!important;

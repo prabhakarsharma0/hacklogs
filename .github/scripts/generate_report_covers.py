@@ -1,0 +1,181 @@
+#!/usr/bin/env python3
+"""Generate a distinct, topic-specific cover asset for each HackLogs article and CVE."""
+from __future__ import annotations
+import hashlib, html, json, random, re
+from pathlib import Path
+from urllib.parse import urlsplit
+
+ROOT = Path.cwd()
+BASE = "https://hacklogs.com"
+
+def topic(item):
+    value = " ".join(str(item.get(k) or "") for k in ("title","description","category","id","cve_id")).lower()
+    rules = [
+        (r"cspt|path traversal|directory traversal","path"),
+        (r"dirty stream|android file|android app","android"),
+        (r"team invitation|invite|membership","invite"),
+        (r"ssrf|cloud metadata|cloud credential","cloud"),
+        (r"password reset|forgot password|recovery","recovery"),
+        (r"jwt|token|cookie|session","token"),
+        (r"http|request smuggling|header","http"),
+        (r"sql injection|hacked an application","database"),
+        (r"mastg|mobile application security","mobile-test"),
+        (r"parameter pollution|sspp|duplicate parameter","parameters"),
+        (r"unicode|dotless|normalization|account takeover","identity"),
+        (r"polymorphic api key|api key confusion|key confusion","api-key"),
+        (r"cross.site scripting|\\bxss\\b|admin panel","xss"),
+        (r"account merging|account merge","merge"),
+        (r"active directory|\\bad bug\\b|system access","directory"),
+        (r"file upload|arbitrary upload","upload"),
+        (r"nemesiis|microsoft iis|\\biis\\b","iis"),
+        (r"syncjacking|entra","entra"),
+        (r"django|geodjango","django"),
+        (r"rsa|cryptograph|\\b2048\\b","crypto"),
+    ]
+    for pattern, kind in rules:
+        if re.search(pattern, value):
+            return kind
+    return "research"
+
+def create_svg(item, slug):
+    title_raw = re.sub(r"\\s+", " ", str(item.get("title") or "Security research")).strip()
+    title = html.escape(title_raw[:62])
+    category = html.escape(str(item.get("category") or "Bug Hunting").upper()[:26])
+    digest = hashlib.sha256((slug + "|" + title_raw).encode("utf-8")).digest()
+    seed = int.from_bytes(digest[:4], "big")
+    rng = random.Random(seed)
+    colors = ["#C8FF62","#8FE3C0","#FF9B54","#5BCFE6"]
+    accent, secondary = colors[seed % 4], colors[(seed // 7 + 1) % 4]
+    kind = topic(item)
+    motifs = {
+      "path": f'<g><path d="M650 210h160l30 34h170v190H650Z" fill="#14272D" stroke="{accent}" stroke-width="6"/><path d="M700 285h250M700 330h180M700 375h210" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M995 125l70 70-70 70m70-70H920" fill="none" stroke="{secondary}" stroke-width="11"/></g>',
+      "android": f'<g transform="rotate({rng.randint(-8,8)} 900 315)"><rect x="780" y="95" width="210" height="400" rx="36" fill="#101A20" stroke="{accent}" stroke-width="7"/><rect x="800" y="137" width="170" height="305" rx="15" fill="#1A2D32"/><path d="M850 190q35-55 70 0M850 225h70M850 270h70M850 315h70" fill="none" stroke="{secondary}" stroke-width="8" stroke-linecap="round"/><circle cx="885" cy="465" r="9" fill="{accent}"/></g>',
+      "invite": f'<g><circle cx="750" cy="240" r="55" fill="#20343A" stroke="{accent}" stroke-width="6"/><circle cx="1030" cy="240" r="55" fill="#20343A" stroke="{secondary}" stroke-width="6"/><circle cx="890" cy="425" r="55" fill="#20343A" stroke="{accent}" stroke-width="6"/><path d="M805 240h170M780 290l75 90m150-90-75 90" stroke="#9AB2B7" stroke-width="8"/><path d="M855 425l25 26 55-65" stroke="{accent}" stroke-width="12" fill="none" stroke-linecap="round"/></g>',
+      "cloud": f'<g><path d="M720 360c-75-20-75-120 5-150 25-100 175-100 210-20 95-5 130 110 50 165Z" fill="#162A31" stroke="{accent}" stroke-width="7"/><rect x="830" y="340" width="250" height="125" rx="15" fill="#10191F" stroke="{secondary}" stroke-width="6"/><path d="M870 385h160m-160 36h100" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M1030 205l65 65-65 65" fill="none" stroke="{accent}" stroke-width="9"/></g>',
+      "recovery": f'<g><path d="M820 240v-65a90 90 0 0 1 180 0v65" stroke="{accent}" stroke-width="14" fill="none"/><rect x="775" y="230" width="270" height="200" rx="25" fill="#14272D" stroke="{secondary}" stroke-width="6"/><circle cx="910" cy="305" r="27" fill="{accent}"/><path d="M910 332v48" stroke="{accent}" stroke-width="13"/><path d="M1030 110q120 65 40 170" fill="none" stroke="#8FA8AC" stroke-width="8" stroke-dasharray="12 14"/></g>',
+      "token": f'<g><rect x="650" y="220" width="125" height="170" rx="18" fill="#14272D" stroke="{secondary}" stroke-width="5"/><rect x="805" y="220" width="125" height="170" rx="18" fill="#14272D" stroke="{accent}" stroke-width="5"/><rect x="960" y="220" width="125" height="170" rx="18" fill="#14272D" stroke="{secondary}" stroke-width="5"/><path d="M672 270h80m-80 38h54m101-38h80m-80 38h54m101-38h80m-80 38h54" stroke="#A5BBC0" stroke-width="8" stroke-linecap="round"/><path d="M775 300h30m-11-12 11 12-11 12m155-12h11" stroke="{accent}" stroke-width="7" fill="none"/></g>',
+      "http": f'<g><rect x="650" y="170" width="420" height="280" rx="20" fill="#14272D" stroke="{secondary}" stroke-width="6"/><path d="M650 225h420" stroke="#60777D" stroke-width="5"/><circle cx="687" cy="198" r="8" fill="{accent}"/><circle cx="715" cy="198" r="8" fill="{secondary}"/><path d="M700 275h205m-205 50h320m-320 50h245" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M1005 250v135m-20-20 20 20 20-20" fill="none" stroke="{accent}" stroke-width="10"/></g>',
+      "database": f'<g><ellipse cx="870" cy="185" rx="145" ry="55" fill="#20343A" stroke="{accent}" stroke-width="6"/><path d="M725 185v225c0 75 290 75 290 0V185" fill="#14272D" stroke="{secondary}" stroke-width="6"/><path d="M725 270c0 72 290 72 290 0m-290 70c0 72 290 72 290 0" fill="none" stroke="#87A2A8" stroke-width="6"/><path d="M1035 245l70 70-70 70m70-70h-85" fill="none" stroke="{accent}" stroke-width="10"/></g>',
+      "mobile-test": f'<g><rect x="790" y="105" width="220" height="400" rx="34" fill="#101A20" stroke="{accent}" stroke-width="7"/><rect x="812" y="150" width="176" height="300" rx="12" fill="#1A2D32"/><path d="M845 210h110m-110 55h75m-75 55h110m-110 55h60" stroke="#9FB7BC" stroke-width="9" stroke-linecap="round"/><circle cx="950" cy="378" r="20" fill="{accent}"/><path d="M940 378l8 9 17-22" stroke="#0D171B" stroke-width="6" fill="none"/></g>',
+      "parameters": f'<g><rect x="650" y="205" width="400" height="90" rx="15" fill="#14272D" stroke="{secondary}" stroke-width="5"/><rect x="650" y="335" width="400" height="90" rx="15" fill="#14272D" stroke="{accent}" stroke-width="5"/><path d="M700 250h195m-195 130h140" stroke="#A5BBC0" stroke-width="10" stroke-linecap="round"/><path d="M850 295v38m-18-18 18 18 18-18" stroke="{accent}" stroke-width="9" fill="none"/><circle cx="1000" cy="250" r="15" fill="{accent}"/><circle cx="1000" cy="380" r="15" fill="{secondary}"/></g>',
+      "identity": f'<g><circle cx="890" cy="300" r="145" fill="#14272D" stroke="{accent}" stroke-width="6"/><circle cx="890" cy="300" r="95" fill="none" stroke="{secondary}" stroke-width="5" stroke-dasharray="12 13"/><text x="890" y="345" fill="#EDF5F5" text-anchor="middle" font-size="112" font-family="Arial" font-weight="700">İ</text><path d="M1040 150l55-55m-55 205 55 55" stroke="{secondary}" stroke-width="9"/></g>',
+      "api-key": f'<g><circle cx="790" cy="300" r="80" fill="#14272D" stroke="{accent}" stroke-width="9"/><circle cx="790" cy="300" r="26" fill="none" stroke="{secondary}" stroke-width="9"/><path d="M870 300h220v42h-50v40h-45v-40H870" stroke="{accent}" stroke-width="12" fill="none" stroke-linejoin="round"/><path d="M1010 150l75 75m-75 0 75-75" stroke="{secondary}" stroke-width="9"/></g>',
+      "xss": f'<g><rect x="650" y="165" width="430" height="280" rx="18" fill="#14272D" stroke="{secondary}" stroke-width="6"/><path d="M650 225h430" stroke="#60777D" stroke-width="5"/><rect x="700" y="275" width="310" height="115" rx="13" fill="#1B3036" stroke="{accent}" stroke-width="4"/><path d="M750 315h120m-120 38h80" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M935 290l60 70m0-70-60 70" stroke="#FF9B54" stroke-width="12" stroke-linecap="round"/></g>',
+      "merge": f'<g><circle cx="760" cy="245" r="58" fill="#20343A" stroke="{secondary}" stroke-width="6"/><circle cx="1030" cy="245" r="58" fill="#20343A" stroke="{accent}" stroke-width="6"/><path d="M680 440c0-105 160-105 160 0m110 0c0-105 160-105 160 0" stroke="#9CB3B8" stroke-width="9" fill="none"/><path d="M825 305h140m-24-24 24 24-24 24" stroke="{accent}" stroke-width="10" fill="none"/></g>',
+      "directory": f'<g><rect x="690" y="150" width="390" height="85" rx="14" fill="#14272D" stroke="{accent}" stroke-width="5"/><rect x="650" y="375" width="180" height="85" rx="14" fill="#14272D" stroke="{secondary}" stroke-width="5"/><rect x="910" y="375" width="180" height="85" rx="14" fill="#14272D" stroke="{secondary}" stroke-width="5"/><path d="M885 235v70H740v70m145-70h255v70" stroke="{accent}" stroke-width="8" fill="none"/><path d="M840 185h100" stroke="#A5BBC0" stroke-width="10" stroke-linecap="round"/></g>',
+      "upload": f'<g><path d="M770 120h170l90 90v265H770Z" fill="#14272D" stroke="{accent}" stroke-width="6"/><path d="M940 120v90h90" stroke="{secondary}" stroke-width="6" fill="none"/><path d="M850 390V260m-48 48 48-48 48 48" fill="none" stroke="{accent}" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M1040 300l58 60-58 60" stroke="#FF9B54" stroke-width="10" fill="none"/></g>',
+      "iis": f'<g><rect x="680" y="130" width="400" height="85" rx="14" fill="#14272D" stroke="{accent}" stroke-width="5"/><rect x="680" y="270" width="400" height="85" rx="14" fill="#14272D" stroke="{secondary}" stroke-width="5"/><rect x="680" y="410" width="400" height="85" rx="14" fill="#14272D" stroke="{accent}" stroke-width="5"/><path d="M730 170h180m-180 140h240m-240 140h150" stroke="#A5BBC0" stroke-width="10" stroke-linecap="round"/><path d="M880 215v55m-18-18 18 18 18-18m0 85v55m-18-18 18 18 18-18" stroke="{accent}" stroke-width="9" fill="none"/></g>',
+      "entra": f'<g><path d="M710 330c-65-20-60-120 10-140 32-100 180-105 215-20 95 0 125 115 50 165" fill="#14272D" stroke="{accent}" stroke-width="6"/><circle cx="825" cy="300" r="45" fill="#20343A" stroke="{secondary}" stroke-width="5"/><circle cx="1010" cy="300" r="45" fill="#20343A" stroke="{secondary}" stroke-width="5"/><path d="M870 300h90m-20-20 20 20-20 20" stroke="{accent}" stroke-width="10" fill="none"/></g>',
+      "django": f'<g><path d="M700 170l175-55 190 75-20 220-180 85-180-90Z" fill="#14272D" stroke="{accent}" stroke-width="5"/><path d="M745 220l280 165M730 390l300-170" stroke="#87A2A8" stroke-width="5" fill="none"/><path d="M865 270c0-48 72-48 72 0 0 50-36 80-36 80s-36-30-36-80Z" fill="{secondary}" stroke="{accent}" stroke-width="4"/><circle cx="901" cy="270" r="10" fill="#0D171B"/></g>',
+      "crypto": f'<g><circle cx="890" cy="310" r="155" fill="none" stroke="{secondary}" stroke-width="6" stroke-dasharray="16 14"/><circle cx="890" cy="310" r="102" fill="#14272D" stroke="{accent}" stroke-width="7"/><rect x="820" y="275" width="140" height="90" rx="16" fill="#1D3238" stroke="{secondary}" stroke-width="5"/><circle cx="890" cy="310" r="14" fill="{accent}"/><path d="M890 326v24M890 105v55m0 300v55" stroke="{accent}" stroke-width="9"/></g>',
+      "research": f'<g><circle cx="890" cy="310" r="150" fill="none" stroke="{accent}" stroke-width="6"/><circle cx="890" cy="310" r="102" fill="none" stroke="{secondary}" stroke-width="5" stroke-dasharray="13 14"/><circle cx="890" cy="310" r="48" fill="#1A2D32" stroke="{accent}" stroke-width="5"/><path d="M890 110v105m0 190v105M690 310h105m190 0h105" stroke="#A5BBC0" stroke-width="7"/></g>',
+    }
+    motif = motifs[kind]
+    particles = []
+    for _ in range(22):
+        x, y = rng.randint(460,1160), rng.randint(35,590)
+        particles.append(f'<circle cx="{x}" cy="{y}" r="{rng.randint(2,6)}" fill="{colors[rng.randrange(4)]}" opacity=".28"/>')
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="{html.escape(title_raw, quote=True)} cover artwork">
+<defs><linearGradient id="bg{seed}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172A30"/><stop offset=".55" stop-color="#0B1419"/><stop offset="1" stop-color="#111E23"/></linearGradient><pattern id="grid{seed}" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#8FE3C0" stroke-opacity=".08"/></pattern><radialGradient id="glow{seed}"><stop stop-color="{accent}" stop-opacity=".23"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient></defs>
+<rect width="1200" height="630" fill="url(#bg{seed})"/><rect width="1200" height="630" fill="url(#grid{seed})"/><ellipse cx="{875+rng.randint(-30,30)}" cy="{315+rng.randint(-30,30)}" rx="405" ry="315" fill="url(#glow{seed})"/>
+<path d="M38 38h55M38 38v55M1162 38h-55m55 0v55M38 592h55m-55 0v-55m1124 55h-55m55 0v-55" stroke="{accent}" stroke-opacity=".65" stroke-width="3" fill="none"/>
+{''.join(particles)}<g>{motif}</g>
+<g transform="translate(72 112)"><text x="0" y="0" fill="{secondary}" font-family="monospace" font-size="17" font-weight="700" letter-spacing="4">HACKLOGS / {kind.upper()}</text><path d="M0 24h360" stroke="{secondary}" stroke-opacity=".5" stroke-width="2"/><text x="0" y="86" fill="#EDF5F5" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700">{title}</text><text x="0" y="130" fill="#A5BBC0" font-family="monospace" font-size="15" letter-spacing="3">{category}</text><rect x="0" y="164" width="12" height="12" rx="3" fill="{accent}"/><text x="26" y="177" fill="#8FA8AC" font-family="monospace" font-size="13" letter-spacing="3">RECON · VALIDATE · DISCLOSE</text></g>
+<text x="1148" y="590" text-anchor="end" fill="#8FA8AC" font-family="monospace" font-size="13" letter-spacing="3">HL / {seed:08X}</text></svg>'''
+
+def route_slug(url):
+    parts = [p for p in urlsplit(str(url or "")).path.split("/") if p]
+    if parts and parts[0] in {"s","r"}:
+        parts = parts[1:]
+    return parts[-1] if parts else ""
+
+def main():
+    archive_file, intel_file = ROOT/"archive.json", ROOT/"intelligence.json"
+    archive = json.loads(archive_file.read_text(encoding="utf-8"))
+    intelligence = json.loads(intel_file.read_text(encoding="utf-8"))
+    if not archive:
+        raise SystemExit("ERROR: No archive records found for cover generation")
+    cover_map, seen = {}, set()
+    cover_dir = ROOT/"assets"/"covers"
+    cover_dir.mkdir(parents=True, exist_ok=True)
+
+    for item in archive:
+        slug = route_slug(item.get("url"))
+        if not slug or slug in seen:
+            raise SystemExit(f"ERROR: Missing or duplicate clean article slug: {slug}")
+        seen.add(slug)
+        image_path = f"/assets/covers/{slug}.svg"
+        (cover_dir/f"{slug}.svg").write_text(create_svg(item,slug), encoding="utf-8")
+        item["cover_image"] = image_path
+        cover_map[str(item.get("url") or "")] = image_path
+
+        page = ROOT/slug/"index.html"
+        if not page.is_file():
+            legacy = ROOT/"s"/slug/"index.html"
+            if legacy.is_file():
+                page = legacy
+            else:
+                raise SystemExit(f"ERROR: Article page is missing for cover {slug}")
+        source = page.read_text(encoding="utf-8")
+        source = source.replace(BASE+"/assets/hacklogs-og-new.jpg", BASE+image_path)
+        source = re.sub(r'<script>window\\.HACKLOGS_COVER_IMAGE\\s*=.*?</script>\\s*', "", source, flags=re.I|re.S)
+        variable = "<script>window.HACKLOGS_COVER_IMAGE = " + json.dumps(image_path) + ";</script>"
+        source, n = re.subn(r"</head\\s*>", variable+"\\n</head>", source, count=1, flags=re.I)
+        if n != 1:
+            raise SystemExit(f"ERROR: Could not inject cover metadata into {slug}")
+        page.write_text(source, encoding="utf-8")
+
+    for item in intelligence:
+        image_path = cover_map.get(str(item.get("url") or ""))
+        if not image_path:
+            raise SystemExit(f"ERROR: CVE report has no matching archive cover: {item.get('title')}")
+        item["cover_image"] = image_path
+
+    archive_json = json.dumps(archive, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
+    archive_file.write_text(json.dumps(archive, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
+    intel_file.write_text(json.dumps(intelligence, ensure_ascii=False, indent=2)+"\\n", encoding="utf-8")
+
+    home_path = ROOT/"index.html"
+    home = home_path.read_text(encoding="utf-8")
+    home, n = re.subn(r'(<script\\s+id="hacklogs-archive-data"\\s+type="application/json">)[\\s\\S]*?(</script>)', lambda m:m.group(1)+archive_json+m.group(2), home, count=1, flags=re.I)
+    if n != 1:
+        raise SystemExit("ERROR: Homepage archive JSON placeholder not found")
+    art_re = re.compile(r'(<div class="report-art"[^>]*>)[\\s\\S]*?(</div>)', re.I)
+    for item in archive[:6]:
+        title = html.escape(str(item.get("title") or "Security report") + " — topic-specific cover artwork", quote=True)
+        img = '<img class="report-cover-image" src="' + html.escape(item["cover_image"], quote=True) + '" alt="' + title + '" loading="lazy" decoding="async">'
+        home, n = art_re.subn(lambda m, value=img:m.group(1)+value+m.group(2), home, count=1)
+        if n != 1:
+            raise SystemExit("ERROR: Could not replace a static homepage report cover")
+    home_path.write_text(home, encoding="utf-8")
+
+    intel_path = ROOT/"security-intelligence.html"
+    intel_html = intel_path.read_text(encoding="utf-8")
+    cards = []
+    for item in intelligence:
+        title = html.escape(str(item.get("title") or "CVE report"))
+        desc = html.escape(re.sub(r"\\s+"," ",str(item.get("description") or "CVE impact and mitigation analysis"))[:220])
+        report_id = html.escape(str(item.get("id") or "CVE Explained"))
+        severity = html.escape(str(item.get("severity") or "Analysis"))
+        cvss = html.escape(str(item.get("cvss") or ""))
+        date = html.escape(str(item.get("date") or "Date not listed"))
+        url = html.escape(str(item.get("url") or "#"), quote=True)
+        image = html.escape(item["cover_image"], quote=True)
+        score = f'<span>CVSS {cvss}</span>' if cvss else ""
+        cards.append(f'<a class="card" href="{url}"><div class="intel-card-cover"><img src="{image}" alt="{title} — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>{report_id}</span><span class="severity">{severity}</span>{score}</div><h3>{title}</h3><p>{desc}</p><div class="foot"><span>{date}</span><span>Read explanation →</span></div></a>')
+    intel_html, n = re.subn(r'(<div class="grid" id="reports">)[\\s\\S]*?(</div><section class="intel-ad")', lambda m:m.group(1)+"".join(cards)+m.group(2), intel_html, count=1, flags=re.I)
+    if n != 1:
+        raise SystemExit("ERROR: CVE Explained card container could not be updated")
+    intel_json = json.dumps(intelligence, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
+    intel_html, n = re.subn(r'(<script\\s+id="hacklogs-intelligence-data"\\s+type="application/json">)[\\s\\S]*?(</script>)', lambda m:m.group(1)+intel_json+m.group(2), intel_html, count=1, flags=re.I)
+    if n != 1:
+        raise SystemExit("ERROR: CVE Explained embedded report data was not found")
+    intel_path.write_text(intel_html, encoding="utf-8")
+
+    if len({item["cover_image"] for item in archive}) != len(archive):
+        raise SystemExit("ERROR: Report cover assets are not unique")
+    print(f"SUCCESS: Generated {len(archive)} unique topic-specific cover images; synced homepage, article covers, CVE cards, archive JSON and social preview images.")
+
+if __name__ == "__main__":
+    main()
+

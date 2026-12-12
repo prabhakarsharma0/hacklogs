@@ -993,7 +993,7 @@ main, .wrap, .shell, .article-header, #content, .article-body, .comments-section
 
       <p class="description" id="description"></p>
 
-      <div class="article-cover" id="article-cover" aria-hidden="true"></div>
+      <div class="article-cover" id="article-cover"></div>
       <div class="meta">
         <span class="category" id="category"></span>
         <span class="meta-dot">·</span>
@@ -1608,7 +1608,7 @@ function makeUniqueCover(title,slug,category){
         .replace(/^-|-$/g, '');
 
       const coverEl=document.getElementById('article-cover');
-      if(coverEl){coverEl.dataset.art=articleArtKey(title,meta.category);coverEl.innerHTML=makeUniqueCover(title,articleSlug,meta.category);}
+      if(coverEl&&window.HACKLOGS_COVER_IMAGE){const coverImage=document.createElement('img');coverImage.src=window.HACKLOGS_COVER_IMAGE;coverImage.alt=title+' — topic-specific cover artwork';coverImage.loading='eager';coverImage.decoding='async';coverEl.replaceChildren(coverImage);}
 
       const prefix = (window.HACKLOGS_CONTENT_TYPE === 'CVE' || window.HACKLOGS_CONTENT_TYPE === 'Security Intelligence' || window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' || params.get('folder') === 'content/intelligence') ? '/security-intelligence/' : '/';
       let canonicalLink = document.querySelector('link[rel="canonical"]');
