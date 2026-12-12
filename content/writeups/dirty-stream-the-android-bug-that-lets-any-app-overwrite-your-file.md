@@ -1,8 +1,6 @@
 ---
 title: "Dirty Stream: The Android Bug That Lets Any App Overwrite Your File"
-seo_title: " A simple path traversal bug in Android lets a bad app overwrite
-  files in other apps. I will show you how it works, how to find it, and how to
-  report it."
+seo_title: "Dirty Stream: Android File Overwrite"
 description: ""
 focus_keyword: Dirty Stream Android Path Traversal
 category: Mobile Security

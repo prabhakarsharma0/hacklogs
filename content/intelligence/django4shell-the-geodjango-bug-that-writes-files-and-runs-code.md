@@ -2,7 +2,7 @@
 report_type: CVE Report
 cve_id: CVE-2026-124827
 title: "Django4Shell: The GeoDjango Bug That Writes Files and Runs Code"
-seo_title: Django4Shell (CVE-2026-124827) Explained
+seo_title: "Django4Shell: GeoDjango RCE Explained"
 description: A high-severity flaw in Django's GeoDjango RasterField lets an
   authenticated attacker write files anywhere on the server, leading to remote
   code execution.

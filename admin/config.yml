@@ -17,7 +17,7 @@ collections:
     slug: "{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string", hint: "Keep the main title clear and concise. Long titles will wrap on the article page." }
-      - { label: "SEO Title", name: "seo_title", widget: "string", required: false, hint: "Optional search title; keep it under 59 characters. HackLogs is added automatically. The visible article heading stays unchanged." }
+      - { label: "SEO Title", name: "seo_title", widget: "string", required: false, hint: "Optional search title; maximum 48 characters. HackLogs is appended automatically, keeping the full browser title under 60 characters. The visible article heading stays unchanged." }
       - { label: "SEO Description", name: "description", widget: "string", required: false, hint: "Write one complete sentence (about 140–160 characters). Do not add the label 'SEO Description:'." }
       - { label: "Focus Keyword", name: "focus_keyword", widget: "string", required: false }
       - { label: "Category", name: "category", widget: "select", options: ["Web Security", "Cloud Security", "Binary Exploitation", "Mobile Security"] }
@@ -35,7 +35,7 @@ collections:
       - { label: "Report Type", name: "report_type", widget: "select", options: ["CVE Report", "Security Analysis"] }
       - { label: "CVE ID", name: "cve_id", widget: "string", required: false }
       - { label: "Title", name: "title", widget: "string", hint: "Keep the main title clear and concise. Long titles will wrap on the article page." }
-      - { label: "SEO Title", name: "seo_title", widget: "string", required: false, hint: "Optional search title; keep it under 59 characters. HackLogs is added automatically. The visible article heading stays unchanged." }
+      - { label: "SEO Title", name: "seo_title", widget: "string", required: false, hint: "Optional search title; maximum 48 characters. HackLogs is appended automatically, keeping the full browser title under 60 characters. The visible article heading stays unchanged." }
       - { label: "SEO Description", name: "description", widget: "string", hint: "Write one complete sentence (about 140–160 characters). Do not add the label 'SEO Description:'." }
       - { label: "Severity", name: "severity", widget: "select", options: ["Critical", "High", "Medium", "Low", "Analysis"], required: false }
       - { label: "CVSS Score", name: "cvss", widget: "string", required: false }

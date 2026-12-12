@@ -136,11 +136,18 @@ jobs:
                   value = "Cybersecurity research, vulnerability analysis and practical bug bounty guidance from HackLogs."
               return value
           SEO_TITLE_OVERRIDES = {
+              "how-to-hack-jwt-tokens-and-cookies-how-login-really-works-and-where-it-breaks.md": "JWT Authentication Security Testing",
+              "how-ssrf-attacks-steal-cloud-credentials.md": "SSRF: Cloud Credential Exposure",
+              "nemesiis-the-three-gadget-chain-behind-the-9-8-iis-rce.md": "NemesIIS: IIS RCE Chain Explained",
+              "the-two-keys-that-broke-the-cloud-polymorphic-api-key-confusion.md": "Cloud API Key Confusion Explained",
+              "dirty-stream-the-android-bug-that-lets-any-app-overwrite-your-file.md": "Dirty Stream: Android File Overwrite",
+              "cve-2026-118148-the-ad-bug-that-gives-system-access.md": "CVE-2026-118148: Active Directory RCE",
+              "owasp-mastg-v2-the-mobile-bug-hunters-still-miss.md": "OWASP MASTG v2: Mobile Security",
               "how-hackers-abuse-team-invitations.md": "Team Invitation Bugs: Role Escalation",
-              "how-to-find-real-bugs-in-android-apps-without-a-decompiler.md": "Android App Security Testing Without a Decompiler",
+              "how-to-find-real-bugs-in-android-apps-without-a-decompiler.md": "Android App Security Testing",
               "how-to-hack-forgot-password-pages.md": "Password Reset Vulnerabilities in Web Apps",
               "http-like-a-bug-hunter-—-hand-written-requests-hidden-headers-and-a-bug-i-built-myself.md": "HTTP Request Analysis for Bug Bounty",
-              "i-hacked-an-application…-and-what-i-found-was-worse-than-expected.md": "SQL Injection: Lessons from an Authorized Assessment",
+              "i-hacked-an-application…-and-what-i-found-was-worse-than-expected.md": "SQL Injection: Lessons from Testing",
               "server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters.md": "Server-Side Parameter Pollution (SSPP)",
               "the-dotless-i-that-stole-accounts-unicode-normalization-ato-explained.md": "Unicode Normalization ATO: Account Takeover",
               "why-account-merging-breaks-security.md": "Account Merging Vulnerabilities",
@@ -149,11 +156,16 @@ jobs:
               "the-day-the-internet-thought-rsa-2048-was-broken-and-what-actually-happened.md": "RSA-2048 Claim: What Actually Happened",
           }
 
-          def make_seo_title(value, max_chars=58):
+          def make_seo_title(value, max_chars=48):
               value = re.sub(r"\s+", " ", str(value or "")).strip()
               if len(value) <= max_chars:
                   return value
               shortened = value[:max_chars].rsplit(" ", 1)[0].rstrip(" -:|,–—")
+              trailing_words = {"a", "an", "the", "and", "or", "of", "for", "to", "in", "on", "with", "by", "how", "what", "why", "when", "where", "from", "into", "that"}
+              words = shortened.split()
+              while words and words[-1].lower() in trailing_words:
+                  words.pop()
+              shortened = " ".join(words)
               return shortened or value[:max_chars].rstrip()
 
           def get_lastmod(path, today):
@@ -283,8 +295,8 @@ jobs:
               title = metadata.get("title") or file.stem.replace("-", " ")
               seo_title = make_seo_title(metadata.get("seo_title") or SEO_TITLE_OVERRIDES.get(file.name) or title)
               page_title = f"{seo_title} | HackLogs"
-              if len(page_title) > 69:
-                  raise SystemExit(f"ERROR: SEO title exceeds 69 characters: {file.name}")
+              if len(page_title) > 59:
+                  raise SystemExit(f"ERROR: Final SEO title (including HackLogs brand) exceeds 59 characters: {file.name}")
               description = metadata.get("description") or (
                   "Practical security research and bug bounty writeup on HackLogs."
               )
@@ -381,8 +393,8 @@ jobs:
               title = meta.get("title") or meta.get("cve_id") or report_file.stem
               seo_title = make_seo_title(meta.get("seo_title") or SEO_TITLE_OVERRIDES.get(report_file.name) or title)
               page_title = f"{seo_title} | HackLogs"
-              if len(page_title) > 69:
-                  raise SystemExit(f"ERROR: SEO title exceeds 69 characters: {report_file.name}")
+              if len(page_title) > 59:
+                  raise SystemExit(f"ERROR: Final SEO title (including HackLogs brand) exceeds 59 characters: {report_file.name}")
               description = make_meta_description(meta.get("description") or "Security intelligence and technical analysis from HackLogs.")
               url = short_url
               page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(page_title)}</title>", 1)

@@ -305,8 +305,18 @@ def main() -> None:
         if source.count("assets/hacklogs-ads.js") != 1:
             raise SystemExit(f"ERROR: Expected one ad loader on {name}")
 
+    seo_titles_checked = 0
     for page in short_pages:
         source = page.read_text(encoding="utf-8")
+        title_match = re.search(r"<title\b[^>]*>([\s\S]*?)</title>", source, re.IGNORECASE)
+        if not title_match:
+            raise SystemExit(f"ERROR: Missing HTML title in {page.relative_to(ROOT)}")
+        page_title = html.unescape(re.sub(r"<[^>]+>", "", title_match.group(1))).strip()
+        if len(page_title) > 59:
+            raise SystemExit(f"ERROR: SEO title is {len(page_title)} chars (maximum 59): {page.relative_to(ROOT)} — {page_title}")
+        if not page_title.endswith("| HackLogs"):
+            raise SystemExit(f"ERROR: SEO title is missing the HackLogs brand suffix: {page.relative_to(ROOT)}")
+        seo_titles_checked += 1
         for required in ('id="desktop-banner"', 'id="mobile-banner"', 'class="native-ad-box"'):
             if required not in source:
                 raise SystemExit(f"ERROR: Article ad placement missing {required} in {page.relative_to(ROOT)}")
@@ -332,6 +342,7 @@ def main() -> None:
     print(
         "SITE AUDIT PASSED: "
         f"{len(pages)} public HTML pages, {len(archive)} short article routes, "
+        f"{seo_titles_checked} SEO titles checked (maximum 59 characters), "
         f"{len(intelligence)} Intelligence reports, {len(tools)} tool ad slots, "
         f"{len(sitemap_urls)} sitemap URLs, and {len(feed_items)} RSS items. "
         "No broken internal links/assets, duplicate IDs, unlabelled inputs, unnamed buttons, "
