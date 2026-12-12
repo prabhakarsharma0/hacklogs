@@ -105,7 +105,8 @@ jobs:
                   candidate = "research"
               base = candidate
               suffix = 2
-              while candidate in used:
+              reserved_root_paths = {"about","contact","copyright","cve-intelligence","disclaimer","editorial-policy","non-affiliation","privacy-policy","security-intelligence","terms","post","admin","tools","assets","s","r","content","partials","images","feed","sitemap"}
+              while candidate in used or candidate in reserved_root_paths or Path(candidate).exists() or Path(candidate + ".html").exists():
                   candidate = f"{base[:27].rstrip('-')}-{suffix}"
                   suffix += 1
               used.add(candidate)
@@ -285,12 +286,12 @@ jobs:
               content = file.read_text(encoding="utf-8")
               metadata = parse_frontmatter(content)
               short_slug = make_short_slug(file.name, metadata, used_short_slugs)
-              short_url = f"{BASE}/s/{short_slug}/"
-              writeup_short_urls[file.name] = f"/s/{short_slug}/"
+              short_url = f"{BASE}/{short_slug}/"
+              writeup_short_urls[file.name] = f"/{short_slug}/"
               archive_entry = next((item for item in archive_items if item.get("slug") == slug), None)
               if archive_entry is None:
                   raise SystemExit(f"ERROR: Homepage archive entry missing for {file.name}")
-              archive_entry["url"] = f"/s/{short_slug}/"
+              archive_entry["url"] = f"/{short_slug}/"
 
               title = metadata.get("title") or file.stem.replace("-", " ")
               seo_title = make_seo_title(metadata.get("seo_title") or SEO_TITLE_OVERRIDES.get(file.name) or title)
@@ -351,7 +352,7 @@ jobs:
                   1
               )
 
-              output_dir = Path("s") / short_slug
+              output_dir = Path(short_slug)
               output_dir.mkdir(parents=True, exist_ok=True)
 
               output_file = output_dir / "index.html"
@@ -388,8 +389,8 @@ jobs:
               raw = report_file.read_text(encoding="utf-8")
               meta = parse_frontmatter(raw)
               short_slug = make_short_slug(report_file.name, meta, used_short_slugs)
-              short_url = f"{BASE}/s/{short_slug}/"
-              intelligence_short_urls[report_file.name] = f"/s/{short_slug}/"
+              short_url = f"{BASE}/{short_slug}/"
+              intelligence_short_urls[report_file.name] = f"/{short_slug}/"
               title = meta.get("title") or meta.get("cve_id") or report_file.stem
               seo_title = make_seo_title(meta.get("seo_title") or SEO_TITLE_OVERRIDES.get(report_file.name) or title)
               page_title = f"{seo_title} | HackLogs"
@@ -414,14 +415,14 @@ jobs:
           </script>
           """
               page = page.replace("</head>", inject + "\n</head>", 1)
-              output = Path("s") / short_slug / "index.html"
+              output = Path(short_slug) / "index.html"
               output.parent.mkdir(parents=True, exist_ok=True)
               output.write_text(page, encoding="utf-8")
               # Preserve the former Security Intelligence URL as a compatibility redirect.
               legacy_redirects.append((Path("security-intelligence") / slug / "index.html", short_url))
               redirect_lines.append((short_slug, short_url))
               print(f"Generated short intelligence page: {short_url}")
-              intelligence_items.append({"id":meta.get("cve_id",meta.get("report_type","Security Analysis")),"title":title,"description":description,"severity":meta.get("severity","Analysis"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/s/"+short_slug+"/","file":report_file.name})
+              intelligence_items.append({"id":meta.get("cve_id",meta.get("report_type","Security Analysis")),"title":title,"description":description,"severity":meta.get("severity","Analysis"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/"+short_slug+"/","file":report_file.name})
               sitemap_urls.append(f"""
             <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(report_file,today)}</lastmod><priority>0.7</priority></url>
           """)
@@ -741,11 +742,13 @@ jobs:
           for legacy_path, destination in legacy_redirects:
               write_legacy_redirect(legacy_path, destination)
           for short_slug, destination in redirect_lines:
-              # Old /r/ links remain valid and forward to the real /s/ article page.
+              # Keep existing compact paths working while canonical URLs live at /<slug>/.
+              write_legacy_redirect(Path("s") / short_slug / "index.html", destination)
               write_legacy_redirect(Path("r") / short_slug / "index.html", destination)
-          # Keep the compact URL issued before the memorable alias override was introduced.
-          write_legacy_redirect(Path("r") / "xss-waited" / "index.html", BASE + "/s/blind-xss/")
-          print(f"SUCCESS: Generated {len(legacy_redirects)} legacy article redirects and {len(redirect_lines) + 1} compatible /r/ links; full articles are served under /s/.")
+          # Preserve the compact XSS alias and redirect the retired CVE intelligence route.
+          write_legacy_redirect(Path("r") / "xss-waited" / "index.html", BASE + "/blind-xss/")
+          write_legacy_redirect(Path("cve-intelligence") / "-" / "index.html", BASE + "/security-intelligence.html")
+          print(f"SUCCESS: Generated {len(legacy_redirects)} legacy article redirects, {len(redirect_lines) * 2 + 1} /s/ and /r/ compatibility redirects, and the retired CVE route redirect; canonical reports use root-level clean URLs.")
 
 
           print(f"\nSUCCESS: Generated {len(files)} article pages.")
@@ -757,6 +760,11 @@ jobs:
           if not footer_template_path.is_file():
               raise SystemExit("ERROR: Shared footer partial is missing")
           shared_footer = footer_template_path.read_text(encoding="utf-8").replace("__YEAR__", str(today)[:4])
+          header_template_path = Path("partials/site-header.html")
+          if not header_template_path.is_file():
+              raise SystemExit("ERROR: Shared header partial is missing")
+          shared_header = header_template_path.read_text(encoding="utf-8").strip()
+          header_pattern = re.compile(r"<header\b[\s\S]*?</header>", re.IGNORECASE)
           footer_pattern = re.compile(
               r"""<footer\b[^>]*class=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>[\s\S]*?</footer>""",
               re.IGNORECASE,
@@ -807,6 +815,13 @@ jobs:
               redirect_only = bool(re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', updated_html, re.IGNORECASE))
               redirect_only = redirect_only or bool(re.fullmatch(r"google[0-9a-f]+\.html", html_page.name, re.IGNORECASE))
               if not redirect_only:
+                  if header_pattern.search(updated_html):
+                      updated_html = header_pattern.sub(shared_header, updated_html, count=1)
+                  else:
+                      body_open = re.search(r"<body\b[^>]*>", updated_html, re.IGNORECASE)
+                      if not body_open:
+                          raise SystemExit(f"ERROR: Cannot inject shared header; body tag missing in {html_page}")
+                      updated_html = updated_html[:body_open.end()] + "\n" + shared_header + "\n" + updated_html[body_open.end():]
                   has_footer = bool(footer_pattern.search(updated_html))
                   if has_footer:
                       updated_html = footer_pattern.sub(shared_footer, updated_html)
@@ -818,11 +833,13 @@ jobs:
                   updated_html = header_nav_pattern.sub(normalize_header_nav, updated_html)
                   updated_html = brand_link_pattern.sub(r'\1"/"', updated_html, count=1)
                   updated_html = chrome_link_pattern.sub("", updated_html)
+                  navigation_script_pattern = re.compile(r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-navigation\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""", re.IGNORECASE)
+                  updated_html = navigation_script_pattern.sub("", updated_html)
                   if not re.search(r"</head>", updated_html, re.IGNORECASE):
                       raise SystemExit(f"ERROR: Cannot normalize shared chrome stylesheet in {html_page}")
                   updated_html = re.sub(
                       r"</head>",
-                      '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261212-footer-clean-1">\n</head>',
+                      '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261212-global-shell-1">\n  <script src="/assets/hacklogs-navigation.js?v=20261212-global-nav-1" defer></script>\n</head>',
                       updated_html,
                       count=1,
                       flags=re.IGNORECASE,
@@ -870,6 +887,9 @@ jobs:
                   preview_path.unlink()
                   print(f"Excluded internal preview page: {preview_name}")
           PY
+
+      - name: Generate unique, topic-specific report cover art
+        run: python .github/scripts/generate_report_covers.py
 
       - name: Exclude build-only partial templates from the public artifact
         shell: bash

@@ -204,11 +204,14 @@ def audit_shared_footer(pages: list[Path]) -> int:
     )
     all_footer_pattern = re.compile(r"<footer\b[\s\S]*?</footer>", re.IGNORECASE)
     chrome_link_pattern = re.compile(
-        r'<link\b(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css\?v=20261212-footer-clean-1["\'])[^>]*>',
+        r'<link\b(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css\?v=20261212-global-shell-1["\'])[^>]*>',
         re.IGNORECASE,
     )
 
     canonical_markup: str | None = None
+    canonical_header: str | None = None
+    header_pattern = re.compile(r'<header\b[^>]*class=["\'][^"\']*\bsite-header\b[^"\']*["\'][^>]*>[\s\S]*?</header>', re.IGNORECASE)
+    nav_loader_pattern = re.compile(r'<script\b(?=[^>]*\bsrc=["\']/assets/hacklogs-navigation\.js\?v=20261212-global-nav-1["\'])[^>]*>\s*</script>', re.IGNORECASE)
     audited = 0
     for page in pages:
         relative = page.relative_to(ROOT).as_posix()
@@ -231,6 +234,17 @@ def audit_shared_footer(pages: list[Path]) -> int:
                 f"ERROR: {relative} must contain exactly one canonical shared footer "
                 f"(found {len(footers)} footer tags, {len(shared_footers)} shared footers)"
             )
+
+        headers = header_pattern.findall(source)
+        if len(headers) != 1:
+            raise SystemExit(f"ERROR: {relative} must contain exactly one shared site header (found {len(headers)})")
+        normalized_header = re.sub(r"\s+", " ", headers[0]).strip()
+        if canonical_header is None:
+            canonical_header = normalized_header
+        elif normalized_header != canonical_header:
+            raise SystemExit(f"ERROR: Shared navigation markup differs in {relative}")
+        if len(nav_loader_pattern.findall(source)) != 1:
+            raise SystemExit(f"ERROR: {relative} must load one shared navigation controller")
 
         normalized_markup = re.sub(r"\s+", " ", shared_footers[0]).strip()
         if canonical_markup is None:
@@ -372,22 +386,30 @@ def main() -> None:
 
     archive = json.loads((ROOT / "archive.json").read_text(encoding="utf-8"))
     intelligence = json.loads((ROOT / "intelligence.json").read_text(encoding="utf-8"))
-    short_pages = list((ROOT / "s").glob("*/index.html"))
-    if len(short_pages) != len(archive):
-        raise SystemExit(f"ERROR: {len(archive)} archive records but {len(short_pages)} short article routes")
+    short_pages = []
+    cover_paths = []
     for item in archive:
         destination = str(item.get("url") or "")
-        if not destination.startswith("/s/"):
-            raise SystemExit(f"ERROR: Archive entry has a non-short URL: {item.get('title')}")
+        if not re.fullmatch(r"/[a-z0-9-]+/", destination):
+            raise SystemExit(f"ERROR: Archive entry does not use a clean root-level URL: {item.get('title')} — {destination}")
         target, _ = resolve_site_file(ROOT / "index.html", destination)
         if target is None or not target.is_file():
-            raise SystemExit(f"ERROR: Missing article route: {destination}")
+            raise SystemExit(f"ERROR: Missing clean article route: {destination}")
+        short_pages.append(target)
+        cover = str(item.get("cover_image") or "")
+        if not cover.startswith("/assets/covers/") or not (ROOT / cover.lstrip("/")).is_file():
+            raise SystemExit(f"ERROR: Missing topic-specific cover image for {item.get('title')}")
+        cover_paths.append(cover)
+    if len(set(cover_paths)) != len(archive):
+        raise SystemExit("ERROR: Every report must have its own unique cover image")
 
     intel_html = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
     intel_audit = PageAudit()
     intel_audit.feed(intel_html)
     if intel_audit.report_cards != len(intelligence):
-        raise SystemExit(f"ERROR: {intel_audit.report_cards} server-rendered Intelligence cards for {len(intelligence)} reports")
+        raise SystemExit(f"ERROR: {intel_audit.report_cards} server-rendered CVE Explained cards for {len(intelligence)} reports")
+    if any(not item.get("cover_image") for item in intelligence):
+        raise SystemExit("ERROR: One or more CVE Explained records are missing topic-specific covers")
     data = re.search(r'<script\s+id="hacklogs-intelligence-data"\s+type="application/json">([\s\S]*?)</script>', intel_html, re.IGNORECASE)
     if not data or len(json.loads(data.group(1))) != len(intelligence):
         raise SystemExit("ERROR: Server-rendered Intelligence data is missing or out of sync")
@@ -443,8 +465,8 @@ def main() -> None:
         "SITE AUDIT PASSED: "
         f"{len(pages)} public HTML pages, {shared_footer_pages} pages with identical shared footers, {len(archive)} short article routes, "
         f"{seo_titles_checked} SEO titles checked (maximum 59 characters), "
-        f"{len(intelligence)} Intelligence reports, {len(tools)} tool ad slots, "
-        f"{len(sitemap_urls)} sitemap URLs, and {len(feed_items)} RSS items. "
+        f"{len(intelligence)} CVE Explained reports, {len(tools)} tool ad slots, "
+        f"{len(sitemap_urls)} sitemap URLs, {len(feed_items)} RSS items, and {len(set(cover_paths))} unique report covers. "
         "No legacy page-specific footer CSS, broken internal links/assets, duplicate IDs, unlabelled inputs, unnamed buttons, "
         "or forbidden popunder/smartlink code."
     )
