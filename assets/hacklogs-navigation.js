@@ -75,12 +75,33 @@
     const body = document.body, html = document.documentElement;
     savedStyles = {
       htmlOverflow: html.style.overflow,
+      bodyPosition: body.style.position,
+      bodyTop: body.style.top,
+      bodyLeft: body.style.left,
+      bodyRight: body.style.right,
+      bodyWidth: body.style.width,
       bodyOverflow: body.style.overflow,
-      bodyOverscroll: body.style.overscrollBehavior
+      bodyOverscroll: body.style.overscrollBehavior,
+      headerPosition: header.style.position,
+      headerTop: header.style.top,
+      headerLeft: header.style.left,
+      headerRight: header.style.right,
+      headerWidth: header.style.width
     };
     html.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = "-" + savedScrollY + "px";
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
     body.style.overflow = "hidden";
     body.style.overscrollBehavior = "none";
+    // A fixed body would otherwise pull a sticky header off-screen when already scrolled.
+    header.style.position = "fixed";
+    header.style.top = "0";
+    header.style.left = "0";
+    header.style.right = "0";
+    header.style.width = "100%";
     document.addEventListener("touchmove", preventBackgroundScroll, {capture: true, passive: false});
     document.addEventListener("wheel", preventBackgroundScroll, {capture: true, passive: false});
     backdrop.hidden = false;
@@ -95,8 +116,18 @@
     document.removeEventListener("touchmove", preventBackgroundScroll, true);
     document.removeEventListener("wheel", preventBackgroundScroll, true);
     html.style.overflow = savedStyles.htmlOverflow;
+    body.style.position = savedStyles.bodyPosition;
+    body.style.top = savedStyles.bodyTop;
+    body.style.left = savedStyles.bodyLeft;
+    body.style.right = savedStyles.bodyRight;
+    body.style.width = savedStyles.bodyWidth;
     body.style.overflow = savedStyles.bodyOverflow;
     body.style.overscrollBehavior = savedStyles.bodyOverscroll;
+    header.style.position = savedStyles.headerPosition;
+    header.style.top = savedStyles.headerTop;
+    header.style.left = savedStyles.headerLeft;
+    header.style.right = savedStyles.headerRight;
+    header.style.width = savedStyles.headerWidth;
     const restoreY = savedScrollY;
     savedStyles = null;
     window.scrollTo(0, restoreY);
