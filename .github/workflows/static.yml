@@ -852,6 +852,10 @@ jobs:
                   print(f"Excluded internal preview page: {preview_name}")
           PY
 
+      - name: Exclude build-only partial templates from the public artifact
+        shell: bash
+        run: rm -rf partials
+
       # Upload exactly once per fresh workflow run. Do not rerun this job within the same run,
       # because Pages artifacts from earlier attempts can remain and cause duplicate-name failures.
       - name: Upload artifact
