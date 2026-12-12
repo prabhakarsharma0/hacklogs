@@ -611,7 +611,31 @@ main{margin:34px auto!important}
 }
 </style>
 <script id="hacklogs-article-menu">
-(()=>{const button=document.getElementById('article-menu'),nav=document.getElementById('article-nav');if(!button||!nav)return;button.addEventListener('click',()=>{const open=nav.classList.toggle('open');button.setAttribute('aria-expanded',String(open));button.textContent=open?'CLOSE −':'MENU +';});nav.addEventListener('click',e=>{if(e.target.closest('a')){nav.classList.remove('open');button.setAttribute('aria-expanded','false');button.textContent='MENU +';}});})();
+(()=>{
+  const bindArticleMenu=()=>{
+    const button=document.getElementById('article-menu');
+    const nav=document.getElementById('article-nav');
+    if(!button||!nav||button.dataset.menuBound==='true')return;
+    button.dataset.menuBound='true';
+    button.addEventListener('click',()=>{
+      const open=nav.classList.toggle('open');
+      button.setAttribute('aria-expanded',String(open));
+      button.textContent=open?'CLOSE −':'MENU +';
+    });
+    nav.addEventListener('click',event=>{
+      if(event.target.closest('a')){
+        nav.classList.remove('open');
+        button.setAttribute('aria-expanded','false');
+        button.textContent='MENU +';
+      }
+    });
+  };
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',bindArticleMenu,{once:true});
+  }else{
+    bindArticleMenu();
+  }
+})();
 </script>
 
 
