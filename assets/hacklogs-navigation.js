@@ -81,12 +81,7 @@
       bodyRight: body.style.right,
       bodyWidth: body.style.width,
       bodyOverflow: body.style.overflow,
-      bodyOverscroll: body.style.overscrollBehavior,
-      headerPosition: header.style.position,
-      headerTop: header.style.top,
-      headerLeft: header.style.left,
-      headerRight: header.style.right,
-      headerWidth: header.style.width
+      bodyOverscroll: body.style.overscrollBehavior
     };
     html.style.overflow = "hidden";
     body.style.position = "fixed";
@@ -96,12 +91,9 @@
     body.style.width = "100%";
     body.style.overflow = "hidden";
     body.style.overscrollBehavior = "none";
-    // A fixed body would otherwise pull a sticky header off-screen when already scrolled.
-    header.style.position = "fixed";
-    header.style.top = "0";
-    header.style.left = "0";
-    header.style.right = "0";
-    header.style.width = "100%";
+    // The stylesheet intentionally uses !important for the sticky header.
+    // A state class provides an equally strong override while the mobile menu is open.
+    header.classList.add("site-nav-lock");
     document.addEventListener("touchmove", preventBackgroundScroll, {capture: true, passive: false});
     document.addEventListener("wheel", preventBackgroundScroll, {capture: true, passive: false});
     backdrop.hidden = false;
@@ -123,11 +115,7 @@
     body.style.width = savedStyles.bodyWidth;
     body.style.overflow = savedStyles.bodyOverflow;
     body.style.overscrollBehavior = savedStyles.bodyOverscroll;
-    header.style.position = savedStyles.headerPosition;
-    header.style.top = savedStyles.headerTop;
-    header.style.left = savedStyles.headerLeft;
-    header.style.right = savedStyles.headerRight;
-    header.style.width = savedStyles.headerWidth;
+    header.classList.remove("site-nav-lock");
     const restoreY = savedScrollY;
     savedStyles = null;
     window.scrollTo(0, restoreY);
