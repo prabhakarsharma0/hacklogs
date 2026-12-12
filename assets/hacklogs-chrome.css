@@ -645,3 +645,16 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
     min-height:44px!important;touch-action:manipulation!important;
   }
 }
+
+/* Critical mobile flex fix: submenu expansion must not push its own trigger off-screen. */
+@media(max-width:920px){
+  .site-nav{
+    justify-content:flex-start!important;
+    align-content:flex-start!important;
+    align-items:stretch!important;
+  }
+  .site-nav-group{flex:0 0 auto!important;align-self:stretch!important}
+  .site-nav-mobile-head{flex:0 0 auto!important}
+  .site-nav-link{flex:0 0 auto!important}
+  .site-nav-trigger{flex:0 0 auto!important}
+}

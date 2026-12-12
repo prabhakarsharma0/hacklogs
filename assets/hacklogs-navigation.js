@@ -180,9 +180,7 @@
         // One active accordion section only; same tap closes, another tap switches.
         closeGroups(group, true);
         setGroupOpen(group, !wasOpen, true);
-        if (!wasOpen) {
-          requestAnimationFrame(() => trigger.scrollIntoView({block: "nearest", behavior: "smooth"}));
-        }
+        // Keep the accordion anchored in place; the drawer itself remains the scroll container.
       } else if (wasOpen) {
         setGroupOpen(group, false, false);
       } else {
