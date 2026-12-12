@@ -152,6 +152,65 @@ def resolve_site_file(page: Path, raw_url: str) -> tuple[Path | None, str | None
     return candidate, parsed.fragment or None
 
 
+
+def audit_shared_footer(pages: list[Path]) -> int:
+    """Require identical footer markup and one canonical stylesheet on every real page."""
+    chrome_css = ROOT / "assets" / "hacklogs-chrome.css"
+    if not chrome_css.is_file():
+        raise SystemExit("ERROR: Shared footer stylesheet is missing")
+    css = chrome_css.read_text(encoding="utf-8")
+    if not re.search(r"\.site-footer\s*\{[^}]*display\s*:\s*block\s*!important", css, re.IGNORECASE | re.DOTALL):
+        raise SystemExit("ERROR: Shared footer stylesheet does not reset legacy display rules")
+
+    footer_pattern = re.compile(
+        r'<footer\b[^>]*\bclass=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer>',
+        re.IGNORECASE,
+    )
+    all_footer_pattern = re.compile(r"<footer\b[\s\S]*?</footer>", re.IGNORECASE)
+    chrome_link_pattern = re.compile(
+        r'<link\b(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css\?v=20261212-footer["\'])[^>]*>',
+        re.IGNORECASE,
+    )
+
+    canonical_markup: str | None = None
+    audited = 0
+    for page in pages:
+        relative = page.relative_to(ROOT).as_posix()
+        source = page.read_text(encoding="utf-8", errors="replace")
+
+        # Redirect-only aliases and Google Search Console verification are not content pages.
+        if re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', source, re.IGNORECASE):
+            continue
+        if re.fullmatch(r"google[0-9a-f]+\.html", page.name, re.IGNORECASE):
+            continue
+
+        footers = all_footer_pattern.findall(source)
+        shared_footers = footer_pattern.findall(source)
+        if len(footers) != 1 or len(shared_footers) != 1:
+            raise SystemExit(
+                f"ERROR: {relative} must contain exactly one canonical shared footer "
+                f"(found {len(footers)} footer tags, {len(shared_footers)} shared footers)"
+            )
+
+        normalized_markup = re.sub(r"\s+", " ", shared_footers[0]).strip()
+        if canonical_markup is None:
+            canonical_markup = normalized_markup
+        elif normalized_markup != canonical_markup:
+            raise SystemExit(f"ERROR: Footer markup differs from the canonical footer in {relative}")
+
+        chrome_links = chrome_link_pattern.findall(source)
+        if len(chrome_links) != 1:
+            raise SystemExit(
+                f"ERROR: {relative} must load exactly one current shared chrome stylesheet "
+                f"(found {len(chrome_links)})"
+            )
+        audited += 1
+
+    if not audited:
+        raise SystemExit("ERROR: Shared footer audit did not find any public content pages")
+    return audited
+
+
 def render_homepage_highlights() -> None:
     archive = json.loads((ROOT / "archive.json").read_text(encoding="utf-8"))
     intelligence = json.loads((ROOT / "intelligence.json").read_text(encoding="utf-8"))
@@ -243,6 +302,8 @@ def main() -> None:
             raise SystemExit(f"ERROR: Inputs without accessible labels in {page.relative_to(ROOT)}: {audit.inputs_without_label[:5]}")
         if audit.buttons_without_name:
             raise SystemExit(f"ERROR: Unnamed buttons in {page.relative_to(ROOT)}")
+
+    shared_footer_pages = audit_shared_footer(pages)
 
     broken_links: list[tuple[str, str]] = []
     broken_assets: list[tuple[str, str]] = []
@@ -341,7 +402,7 @@ def main() -> None:
 
     print(
         "SITE AUDIT PASSED: "
-        f"{len(pages)} public HTML pages, {len(archive)} short article routes, "
+        f"{len(pages)} public HTML pages, {shared_footer_pages} pages with identical shared footers, {len(archive)} short article routes, "
         f"{seo_titles_checked} SEO titles checked (maximum 59 characters), "
         f"{len(intelligence)} Intelligence reports, {len(tools)} tool ad slots, "
         f"{len(sitemap_urls)} sitemap URLs, and {len(feed_items)} RSS items. "

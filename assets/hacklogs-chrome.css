@@ -53,7 +53,26 @@ header.shell .nav a{font-size:13px!important}
  .footer-main p,.footer-column a,.footer-bottom{font-size:13px!important}
 }
 
-.site-footer{width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important;border-top:1px solid #293A43!important;background:#090e11!important}
+/* Reset legacy page-level footer rules before applying the one shared layout. */
+.site-footer{
+ display:block!important;
+ position:relative!important;
+ float:none!important;
+ clear:both!important;
+ width:100%!important;
+ max-width:none!important;
+ min-width:0!important;
+ margin:0!important;
+ padding:0!important;
+ box-sizing:border-box!important;
+ border-top:1px solid #293A43!important;
+ background:#090e11!important;
+ color:#C2D0D3!important;
+ text-align:left!important;
+ letter-spacing:normal!important;
+ line-height:normal!important;
+}
+.site-footer,.site-footer *{box-sizing:border-box!important}
 .site-footer .footer-inner,.footer-inner{width:min(1240px,calc(100% - 64px))!important;margin:0 auto!important;display:grid!important;grid-template-columns:1.5fr 1fr 1fr!important;column-gap:60px!important;row-gap:35px!important;padding-top:54px!important;padding-bottom:28px!important}
 .site-footer .footer-main,.footer-main{display:flex!important;flex-direction:column!important;align-items:flex-start!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:164px!important;padding:18px 20px 16px!important;border:1px solid rgba(200,255,98,.22)!important;background:linear-gradient(125deg,rgba(200,255,98,.075),rgba(18,27,33,.92) 54%,rgba(255,155,84,.055))!important}
 .site-footer .footer-main:before,.footer-main:before{content:"HACKLOGS/"!important;position:absolute!important;z-index:0!important;right:10px!important;bottom:-7px!important;white-space:nowrap!important;font:900 clamp(30px,5.2vw,62px)/1 Arial,Helvetica,sans-serif!important;letter-spacing:-.105em!important;color:rgba(200,255,98,.18)!important;pointer-events:none!important;user-select:none!important}
@@ -71,7 +90,8 @@ header.shell .nav a{font-size:13px!important}
 .site-footer .footer-legal p,.footer-legal p{margin:0!important;font:inherit!important}
 .site-footer .footer-legal a,.footer-legal a{color:#C8FF62!important}
 .site-footer .footer-bottom,.footer-bottom{grid-column:1/-1!important;border-top:1px solid #293A43!important;padding-top:20px!important;display:flex!important;align-items:center!important;justify-content:space-between!important;flex-wrap:wrap!important;gap:16px!important;color:#A2B3BA!important;font:700 11px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.055em!important}
-.site-footer .footer-bottom a,.footer-bottom a{color:#C8FF62!important}
+.site-footer .footer-bottom>span,.site-footer .footer-bottom>a{color:inherit!important}
+.site-footer .footer-bottom>a,.site-footer .footer-bottom a,.footer-bottom a{color:#C8FF62!important}
 body{font-family:Inter,Arial,sans-serif!important;-webkit-font-smoothing:antialiased!important}
 main h1,main h2,main h3,main h4{font-family:Inter,Arial,sans-serif!important}
 .wrap{width:min(1240px,calc(100% - 64px))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
