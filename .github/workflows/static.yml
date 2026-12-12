@@ -647,6 +647,43 @@ jobs:
           print(f"SUCCESS: Added {len(STATIC_PAGES)} static pages.")
           print(f"SUCCESS: Sitemap contains {len(sitemap_urls)} URLs.")
 
+          # Normalize the shared footer and stylesheet reference on all published pages.
+          footer_template_path = Path("partials/site-footer.html")
+          if not footer_template_path.is_file():
+              raise SystemExit("ERROR: Shared footer partial is missing")
+          shared_footer = footer_template_path.read_text(encoding="utf-8").replace("__YEAR__", str(today.year))
+          footer_pattern = re.compile(
+              r"""<footer\b[^>]*class=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>[\s\S]*?</footer>""",
+              re.IGNORECASE,
+          )
+          chrome_link_pattern = re.compile(
+              r"""<link\b(?=[^>]*\bhref=["']/assets/hacklogs-chrome\.css(?:\?[^"']*)?["'])[^>]*>\s*""",
+              re.IGNORECASE,
+          )
+          normalized_footer_pages = 0
+          for html_page in Path(".").rglob("*.html"):
+              if html_page == footer_template_path or "admin" in html_page.parts or ".git" in html_page.parts:
+                  continue
+              if html_page.name.endswith("-preview.html"):
+                  continue
+              original_html = html_page.read_text(encoding="utf-8")
+              if not footer_pattern.search(original_html):
+                  continue
+              updated_html = footer_pattern.sub(shared_footer, original_html)
+              updated_html = chrome_link_pattern.sub("", updated_html)
+              if not re.search(r"</head>", updated_html, re.IGNORECASE):
+                  raise SystemExit(f"ERROR: Cannot normalize shared chrome stylesheet in {html_page}")
+              updated_html = re.sub(
+                  r"</head>",
+                  '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261212-footer">\\n</head>',
+                  updated_html,
+                  count=1,
+                  flags=re.IGNORECASE,
+              )
+              html_page.write_text(updated_html, encoding="utf-8")
+              normalized_footer_pages += 1
+          print(f"SUCCESS: Applied the canonical footer and shared chrome stylesheet to {normalized_footer_pages} HTML pages.")
+
           PY
 
       # Upload exactly once per fresh workflow run. Do not rerun this job within the same run,
