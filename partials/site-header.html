@@ -59,7 +59,35 @@
           </div>
         </section>
       </div>
-      <a class="site-nav-link" href="/tools/">Tools</a>
+      <div class="site-nav-group" data-menu-group="tools">
+        <button class="site-nav-trigger" type="button" aria-expanded="false" aria-controls="tools-menu">Tools <span aria-hidden="true">⌄</span></button>
+        <section class="site-mega site-mega-tools" id="tools-menu" hidden>
+          <div class="site-mega-grid">
+            <div class="site-mega-column">
+              <span class="site-mega-eyebrow">SECURITY TESTING TOOLS</span>
+              <a class="site-mega-card" href="/tools/jwt-decoder/"><span class="site-mega-icon">⌘</span><span><b>JWT Decoder</b><small>Inspect token headers, claims and expiry</small></span><em>01</em></a>
+              <a class="site-mega-card" href="/tools/security-headers-checker/"><span class="site-mega-icon">▤</span><span><b>Security Headers Checker</b><small>Review browser security response headers</small></span><em>02</em></a>
+              <a class="site-mega-card" href="/tools/idor-bola-mapper/"><span class="site-mega-icon">◎</span><span><b>IDOR / BOLA Mapper</b><small>Organise object-level access-control tests</small></span><em>03</em></a>
+              <a class="site-mega-view" href="/tools/">Explore all HackLogs tools ↗</a>
+            </div>
+            <div class="site-mega-column">
+              <span class="site-mega-eyebrow">PRACTICAL WORKFLOW</span>
+              <div class="site-mega-latest">
+                <a class="site-mega-report" href="/tools/jwt-decoder/"><b>Decode before you test</b><small>Read claims and verify what the application trusts.</small></a>
+                <a class="site-mega-report" href="/tools/security-headers-checker/"><b>Check the browser boundary</b><small>Review CSP, HSTS and other response headers.</small></a>
+                <a class="site-mega-report" href="/tools/idor-bola-mapper/"><b>Map object access</b><small>Record owner, role and object-level responses.</small></a>
+              </div>
+            </div>
+            <div class="site-mega-column site-mega-feature">
+              <span class="site-mega-eyebrow">FIELD TOOLKIT</span>
+              <b>Small tools for focused testing.</b>
+              <p>Browser-based helpers for authorised security research. Test inputs stay in your browser unless a tool explicitly says otherwise.</p>
+              <a class="site-mega-cta" href="/tools/">Open the Tools Hub <span>↗</span></a>
+              <a class="site-mega-text-link" href="/#method">Review the field method ↗</a>
+            </div>
+          </div>
+        </section>
+      </div>
       <a class="site-nav-link" href="/about.html">About</a>
       <a class="site-nav-link" href="/contact.html">Contact</a>
       <a class="site-nav-link site-nav-link-external" href="https://www.linkedin.com/in/prabhakarsharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>

@@ -1,67 +1,195 @@
 (() => {
   "use strict";
+  const header = document.getElementById("site-header");
   const nav = document.getElementById("nav");
   const menu = document.getElementById("menu");
-  if (!nav) return;
+  if (!header || !nav) return;
+
   const groups = [...nav.querySelectorAll("[data-menu-group]")];
-  const mobile = () => window.matchMedia("(max-width: 920px)").matches;
-  function closeGroups(keep) {
-    groups.forEach(group => {
-      if (group === keep) return;
+  const isMobile = () => window.matchMedia("(max-width: 920px)").matches;
+  const canHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches && !isMobile();
+  const openTimers = new WeakMap();
+  const closeTimers = new WeakMap();
+  let savedScrollY = 0;
+  let savedStyles = null;
+
+  // Sibling to the sticky header: the overlay is not trapped by its backdrop-filter.
+  const backdrop = document.createElement("button");
+  backdrop.type = "button";
+  backdrop.className = "site-nav-backdrop";
+  backdrop.setAttribute("aria-label", "Close navigation");
+  backdrop.hidden = true;
+  header.insertAdjacentElement("afterend", backdrop);
+
+  function clearTimer(map, group) {
+    const timer = map.get(group);
+    if (timer) window.clearTimeout(timer);
+    map.delete(group);
+  }
+  function clearGroupTimers(group) {
+    clearTimer(openTimers, group);
+    clearTimer(closeTimers, group);
+  }
+
+  function setGroupOpen(group, open) {
+    if (!group) return;
+    clearGroupTimers(group);
+    const trigger = group.querySelector(".site-nav-trigger");
+    const panel = group.querySelector(".site-mega");
+    if (!trigger || !panel) return;
+    if (open) {
+      group.classList.add("is-open");
+      panel.hidden = false;
+      panel.inert = false;
+      trigger.setAttribute("aria-expanded", "true");
+    } else {
       group.classList.remove("is-open");
-      const trigger = group.querySelector(".site-nav-trigger");
-      const panel = group.querySelector(".site-mega");
-      if (trigger) trigger.setAttribute("aria-expanded","false");
-      if (panel) panel.hidden = true;
-    });
+      trigger.setAttribute("aria-expanded", "false");
+      panel.inert = true;
+      const timer = window.setTimeout(() => {
+        if (!group.classList.contains("is-open")) panel.hidden = true;
+        closeTimers.delete(group);
+      }, 330);
+      closeTimers.set(group, timer);
+    }
+  }
+
+  function closeGroups(keep) {
+    groups.forEach(group => { if (group !== keep) setGroupOpen(group, false); });
   }
   function openGroup(group) {
     closeGroups(group);
-    group.classList.add("is-open");
-    const trigger = group.querySelector(".site-nav-trigger");
-    const panel = group.querySelector(".site-mega");
-    if (trigger) trigger.setAttribute("aria-expanded","true");
-    if (panel) panel.hidden = false;
+    setGroupOpen(group, true);
+  }
+
+  function lockPageScroll() {
+    if (savedStyles) return;
+    savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
+    const body = document.body, html = document.documentElement;
+    savedStyles = {
+      htmlOverflow: html.style.overflow,
+      bodyPosition: body.style.position, bodyTop: body.style.top,
+      bodyLeft: body.style.left, bodyRight: body.style.right,
+      bodyWidth: body.style.width, bodyOverflow: body.style.overflow,
+      bodyOverscroll: body.style.overscrollBehavior
+    };
+    html.style.overflow = "hidden";
+    body.style.position = "fixed";
+    body.style.top = "-" + savedScrollY + "px";
+    body.style.left = "0";
+    body.style.right = "0";
+    body.style.width = "100%";
+    body.style.overflow = "hidden";
+    body.style.overscrollBehavior = "none";
+    backdrop.hidden = false;
+    requestAnimationFrame(() => backdrop.classList.add("is-visible"));
+  }
+
+  function unlockPageScroll() {
+    if (!savedStyles) return;
+    const body = document.body, html = document.documentElement;
+    backdrop.classList.remove("is-visible");
+    backdrop.hidden = true;
+    html.style.overflow = savedStyles.htmlOverflow;
+    body.style.position = savedStyles.bodyPosition;
+    body.style.top = savedStyles.bodyTop;
+    body.style.left = savedStyles.bodyLeft;
+    body.style.right = savedStyles.bodyRight;
+    body.style.width = savedStyles.bodyWidth;
+    body.style.overflow = savedStyles.bodyOverflow;
+    body.style.overscrollBehavior = savedStyles.bodyOverscroll;
+    const restoreY = savedScrollY;
+    savedStyles = null;
+    window.scrollTo(0, restoreY);
+  }
+
+  function openNav() {
+    if (!isMobile()) return;
+    nav.classList.add("open");
+    if (menu) { menu.setAttribute("aria-expanded", "true"); menu.textContent = "CLOSE −"; }
+    lockPageScroll();
   }
   function closeNav() {
     nav.classList.remove("open");
-    if (menu) { menu.setAttribute("aria-expanded","false"); menu.textContent = "MENU +"; }
+    if (menu) { menu.setAttribute("aria-expanded", "false"); menu.textContent = "MENU +"; }
     closeGroups();
+    unlockPageScroll();
   }
+
+  // Capture menu click to prevent older per-page handlers from toggling it twice.
   document.addEventListener("click", event => {
     const button = event.target.closest("#menu");
-    if (!button) return;
+    if (!button || button !== menu) return;
     event.preventDefault();
     event.stopImmediatePropagation();
-    const open = !nav.classList.contains("open");
-    nav.classList.toggle("open",open);
-    button.setAttribute("aria-expanded",String(open));
-    button.textContent = open ? "CLOSE −" : "MENU +";
-    if (!open) closeGroups();
+    if (nav.classList.contains("open")) closeNav();
+    else openNav();
   }, true);
+  backdrop.addEventListener("click", closeNav);
+
   nav.addEventListener("click", event => {
     const trigger = event.target.closest(".site-nav-trigger");
     if (trigger) {
       event.preventDefault();
       const group = trigger.closest("[data-menu-group]");
-      if (group.classList.contains("is-open")) closeGroups(); else openGroup(group);
+      if (group.classList.contains("is-open")) setGroupOpen(group, false);
+      else openGroup(group);
       return;
     }
     if (event.target.closest("a")) {
       closeGroups();
-      if (mobile()) closeNav();
+      if (isMobile()) closeNav();
     }
   });
-  groups.forEach(group => {
-    group.addEventListener("mouseenter", () => { if (!mobile()) openGroup(group); });
-    group.addEventListener("mouseleave", () => { if (!mobile()) closeGroups(); });
-    const trigger = group.querySelector(".site-nav-trigger");
-    if (trigger) trigger.addEventListener("focus", () => openGroup(group));
-  });
-  document.addEventListener("click", event => { if (!event.target.closest(".site-header")) closeGroups(); });
-  document.addEventListener("keydown", event => { if (event.key === "Escape") { closeGroups(); if (mobile()) closeNav(); } });
 
-  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+  groups.forEach(group => {
+    const trigger = group.querySelector(".site-nav-trigger");
+    const panel = group.querySelector(".site-mega");
+
+    group.addEventListener("pointerenter", () => {
+      if (!canHover()) return;
+      clearGroupTimers(group);
+      const timer = window.setTimeout(() => openGroup(group), 95);
+      openTimers.set(group, timer);
+    });
+    group.addEventListener("pointerleave", () => {
+      if (!canHover()) return;
+      clearTimer(openTimers, group);
+      const timer = window.setTimeout(() => setGroupOpen(group, false), 360);
+      closeTimers.set(group, timer);
+    });
+    if (panel) {
+      panel.addEventListener("pointerenter", () => clearTimer(closeTimers, group));
+    }
+    if (trigger) {
+      trigger.addEventListener("pointerenter", () => clearTimer(closeTimers, group));
+      trigger.addEventListener("focus", () => { if (!isMobile()) openGroup(group); });
+    }
+    group.addEventListener("focusout", event => {
+      if (!group.contains(event.relatedTarget) && !isMobile()) {
+        const timer = window.setTimeout(() => setGroupOpen(group, false), 250);
+        closeTimers.set(group, timer);
+      }
+    });
+  });
+
+  document.addEventListener("click", event => {
+    if (!header.contains(event.target) && !backdrop.contains(event.target)) closeGroups();
+  });
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape") {
+      closeGroups();
+      if (isMobile() && nav.classList.contains("open")) closeNav();
+    }
+  });
+  window.addEventListener("resize", () => {
+    if (!isMobile() && nav.classList.contains("open")) closeNav();
+    if (!isMobile()) unlockPageScroll();
+  });
+
+  const esc = value => String(value ?? "").replace(/[&<>"']/g, ch => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+  }[ch]));
   const cat = value => {
     const s = String(value || "").toLowerCase();
     if (/mobile|android|apk/.test(s)) return "mobile";
@@ -69,28 +197,35 @@
     if (/web|api|identity|authentication/.test(s)) return "web";
     return "other";
   };
-  const latestHtml = (items, fallback) => items.slice(0,4).map(item => {
+  const latestHtml = (items, fallback, kind) => items.slice(0,4).map(item => {
     const label = esc(item.title || item.id || "Security report");
     const meta = esc([item.id,item.severity || item.category,item.date].filter(Boolean).join(" · "));
     return '<a class="site-mega-report" href="' + esc(item.url || fallback) + '"><b>' + label + '</b><small>' + meta + '</small></a>';
-  }).join("") || '<a class="site-mega-report" href="' + fallback + '"><b>View all reports</b><small>Open the full archive</small></a>';
+  }).join("") || '<a class="site-mega-report" href="' + fallback + '"><b>View all ' + kind + '</b><small>Open the complete archive</small></a>';
+
   Promise.all([
     fetch("/archive.json",{cache:"no-store"}).then(r=>r.ok?r.json():[]),
     fetch("/intelligence.json",{cache:"no-store"}).then(r=>r.ok?r.json():[])
   ]).then(([archive,intel]) => {
     if (Array.isArray(archive)) {
       const counts={web:0,mobile:0,cloud:0};
-      archive.filter(item=>item.content_type!=="intelligence").forEach(item=>{const key=cat(item.category);if(counts[key]!==undefined)counts[key]++;});
-      Object.entries(counts).forEach(([key,count])=>document.querySelectorAll('[data-category-count="'+key+'"]').forEach(node=>node.textContent=String(count).padStart(2,"0")));
-      const recent=document.querySelector('[data-nav-latest="bug"]');
-      if(recent)recent.innerHTML=latestHtml(archive.filter(item=>item.content_type!=="intelligence"),"/#research");
+      archive.filter(item=>item.content_type!=="intelligence").forEach(item=>{
+        const key=cat(item.category); if (Object.prototype.hasOwnProperty.call(counts,key)) counts[key]++;
+      });
+      Object.entries(counts).forEach(([key,count])=>{
+        document.querySelectorAll('[data-category-count="'+key+'"]').forEach(node=>node.textContent=String(count).padStart(2,"0"));
+      });
+      const latest=document.querySelector('[data-nav-latest="bug"]');
+      if(latest)latest.innerHTML=latestHtml(archive.filter(item=>item.content_type!=="intelligence"),"/#research","writeups");
     }
     if (Array.isArray(intel)) {
       const counts={critical:0,high:0,medium:0,low:0};
-      intel.forEach(item=>{const key=String(item.severity||"").toLowerCase();if(counts[key]!==undefined)counts[key]++;});
-      Object.entries(counts).forEach(([key,count])=>document.querySelectorAll('[data-severity-count="'+key+'"]').forEach(node=>node.textContent=String(count).padStart(2,"0")));
-      const recent=document.querySelector('[data-nav-latest="cve"]');
-      if(recent)recent.innerHTML=latestHtml(intel,"/security-intelligence.html");
+      intel.forEach(item=>{const key=String(item.severity||"").toLowerCase();if(Object.prototype.hasOwnProperty.call(counts,key))counts[key]++;});
+      Object.entries(counts).forEach(([key,count])=>{
+        document.querySelectorAll('[data-severity-count="'+key+'"]').forEach(node=>node.textContent=String(count).padStart(2,"0"));
+      });
+      const latest=document.querySelector('[data-nav-latest="cve"]');
+      if(latest)latest.innerHTML=latestHtml(intel,"/security-intelligence.html","CVE reports");
     }
   }).catch(()=>{});
 })();
