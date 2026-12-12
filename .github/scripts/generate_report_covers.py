@@ -144,13 +144,19 @@ def main():
     home, n = re.subn(r'(<script\s+id="hacklogs-archive-data"\s+type="application/json">)[\s\S]*?(</script>)', lambda m:m.group(1)+archive_json+m.group(2), home, count=1, flags=re.I)
     if n != 1:
         raise SystemExit("ERROR: Homepage archive JSON placeholder not found")
-    art_re = re.compile(r'(<div class="report-art"[^>]*>)[\s\S]*?(</div>)', re.I)
-    for item in archive[:6]:
+    art_re = re.compile(r'(<div class="report-art"[^>]*>)[\\s\\S]*?(</div>)', re.I)
+    def replace_home_cover(match):
+        item = next(home_cover_items, None)
+        if item is None:
+            return match.group(0)
         title = html.escape(str(item.get("title") or "Security report") + " — topic-specific cover artwork", quote=True)
-        img = '<img class="report-cover-image" src="' + html.escape(item["cover_image"], quote=True) + '" alt="' + title + '" loading="lazy" decoding="async">'
-        home, n = art_re.subn(lambda m, value=img:m.group(1)+value+m.group(2), home, count=1)
-        if n != 1:
-            raise SystemExit("ERROR: Could not replace a static homepage report cover")
+        image = '<img class="report-cover-image" src="' + html.escape(item["cover_image"], quote=True) + '" alt="' + title + '" loading="lazy" decoding="async">'
+        return match.group(1) + image + match.group(2)
+
+    home_cover_items = iter(archive[:6])
+    home, replaced = art_re.subn(replace_home_cover, home, count=min(6, len(archive)))
+    if replaced != min(6, len(archive)):
+        raise SystemExit("ERROR: Could not replace every static homepage report cover")
     home_path.write_text(home, encoding="utf-8")
 
     intel_path = ROOT/"security-intelligence.html"
