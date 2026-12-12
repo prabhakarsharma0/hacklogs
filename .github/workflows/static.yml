@@ -738,6 +738,45 @@ jobs:
                   html_page.write_text(updated_html, encoding="utf-8")
                   normalized_chrome_pages += 1
           print(f"SUCCESS: Applied canonical navigation and shared footer/chrome to {normalized_chrome_pages} HTML pages.")
+
+          ad_pages = {
+              "about.html",
+              "contact.html",
+              "copyright.html",
+              "disclaimer.html",
+              "editorial-policy.html",
+              "non-affiliation.html",
+              "privacy-policy.html",
+              "terms.html",
+              "tools/index.html",
+              "tools/jwt-decoder/index.html",
+              "tools/security-headers-checker/index.html",
+              "tools/idor-bola-mapper/index.html",
+          }
+          ad_partial_path = Path("partials/site-bottom-ad.html")
+          if not ad_partial_path.is_file():
+              raise SystemExit("ERROR: Shared bottom ad partial is missing")
+          bottom_ad_markup = ad_partial_path.read_text(encoding="utf-8").strip()
+          ad_script_tag = '<script src="/assets/hacklogs-ads.js?v=20261212-1" defer></script>'
+          ad_slot_pattern = re.compile(r"""id=["']site-bottom-ad["']""", re.IGNORECASE)
+          normalized_ad_pages = 0
+          for page_name in sorted(ad_pages):
+              ad_page = Path(page_name)
+              if not ad_page.is_file():
+                  raise SystemExit(f"ERROR: Ad placement page is missing: {page_name}")
+              page_html = ad_page.read_text(encoding="utf-8")
+              if not footer_pattern.search(page_html):
+                  raise SystemExit(f"ERROR: Footer anchor missing for ad placement: {page_name}")
+              if not ad_slot_pattern.search(page_html):
+                  footer_match = footer_pattern.search(page_html)
+                  page_html = page_html[:footer_match.start()] + bottom_ad_markup + "\n" + page_html[footer_match.start():]
+              if ad_script_tag not in page_html:
+                  if not re.search(r"</body>", page_html, re.IGNORECASE):
+                      raise SystemExit(f"ERROR: Body closing tag missing for ad script: {page_name}")
+                  page_html = re.sub(r"</body>", "  " + ad_script_tag + "\n</body>", page_html, count=1, flags=re.IGNORECASE)
+              ad_page.write_text(page_html, encoding="utf-8")
+              normalized_ad_pages += 1
+          print(f"SUCCESS: Added one lazy responsive ad slot to {normalized_ad_pages} informational and tools pages.")
           PY
 
       # Upload exactly once per fresh workflow run. Do not rerun this job within the same run,

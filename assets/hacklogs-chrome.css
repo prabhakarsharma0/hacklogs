@@ -230,3 +230,49 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
   .jwt-main .guide p,.jwt-main .guide li{font-size:16px!important;line-height:1.8!important}
   .jwt-main .warning{font-size:14px!important;padding:15px 16px!important}
 }
+
+
+/* HACKLOGS RESPONSIVE BOTTOM AD — hidden until a real creative is inserted */
+.site-bottom-ad{
+  display:none;
+  width:min(100% - 38px, 900px);
+  margin:38px auto 30px;
+  padding:15px 8px 0;
+  border-top:1px solid #293A43;
+  text-align:center;
+  box-sizing:border-box;
+}
+.site-bottom-ad.is-visible{display:block}
+.site-bottom-ad-label{
+  display:block;
+  margin:0 0 9px;
+  color:#A2B3BA;
+  font:10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.14em;
+}
+.site-bottom-ad-slot{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  max-width:100%;
+  min-height:0;
+  margin:0 auto;
+  overflow:visible;
+}
+.site-bottom-ad-slot iframe,
+.site-bottom-ad-slot ins,
+.site-bottom-ad-slot img{
+  display:block;
+  width:300px;
+  max-width:100%;
+  height:250px;
+  margin:0 auto;
+  border:0;
+}
+@media(max-width:760px){
+  .site-bottom-ad{width:calc(100% - 30px);margin:28px auto 24px;padding-top:12px}
+  .site-bottom-ad-slot iframe,
+  .site-bottom-ad-slot ins,
+  .site-bottom-ad-slot img{width:320px;max-width:100%;height:50px;max-height:50px}
+}
