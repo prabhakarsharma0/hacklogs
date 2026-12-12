@@ -198,8 +198,7 @@ jobs:
                   "slug": make_slug(file.name),
                   "content_type": "writeup",
                   "cve_id": meta.get("cve_id", ""),
-                  "severity": meta.get("severity", ""),
-                  "url": intelligence_short_urls[report_file.name]
+                  "severity": meta.get("severity", "")
               })
           archive_items.sort(key=lambda item: item.get("date", ""), reverse=True)
           Path("archive.json").write_text(json.dumps(archive_items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -425,7 +424,8 @@ jobs:
                   "slug": make_slug(report_file.name),
                   "content_type": "intelligence",
                   "cve_id": meta.get("cve_id", ""),
-                  "severity": meta.get("severity", "")
+                  "severity": meta.get("severity", ""),
+                  "url": intelligence_short_urls[report_file.name]
               })
           archive_items.sort(key=lambda item: item.get("date", ""), reverse=True)
           Path("archive.json").write_text(
