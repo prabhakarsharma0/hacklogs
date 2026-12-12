@@ -80,6 +80,7 @@
       bodyLeft: body.style.left,
       bodyRight: body.style.right,
       bodyWidth: body.style.width,
+      bodyPaddingTop: body.style.paddingTop,
       bodyOverflow: body.style.overflow,
       bodyOverscroll: body.style.overscrollBehavior
     };
@@ -89,6 +90,8 @@
     body.style.left = "0";
     body.style.right = "0";
     body.style.width = "100%";
+    // Preserve the header's original flow space while the header itself is fixed.
+    body.style.paddingTop = header.offsetHeight + "px";
     body.style.overflow = "hidden";
     body.style.overscrollBehavior = "none";
     // The stylesheet intentionally uses !important for the sticky header.
@@ -113,6 +116,7 @@
     body.style.left = savedStyles.bodyLeft;
     body.style.right = savedStyles.bodyRight;
     body.style.width = savedStyles.bodyWidth;
+    body.style.paddingTop = savedStyles.bodyPaddingTop;
     body.style.overflow = savedStyles.bodyOverflow;
     body.style.overscrollBehavior = savedStyles.bodyOverscroll;
     header.classList.remove("site-nav-lock");
