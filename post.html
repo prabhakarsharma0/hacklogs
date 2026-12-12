@@ -238,10 +238,7 @@
       overflow-wrap: anywhere;
     }
 
-    .article h1,
-    .article h2,
-    .article h3,
-    .article h4 {
+    .article h1, .article h2, .article h3, .article h4 {
       color: var(--ink);
       line-height: 1.3;
       letter-spacing: -.035em;
@@ -273,8 +270,7 @@
       text-underline-offset: 3px;
     }
 
-    .article ul,
-    .article ol {
+    .article ul, .article ol {
       padding-left: 25px;
       margin: 17px 0;
     }
@@ -327,8 +323,7 @@
       margin: 20px 0;
     }
 
-    .article th,
-    .article td {
+    .article th, .article td {
       padding: 10px 13px;
       border: 1px solid var(--line);
       text-align: left;
@@ -384,8 +379,7 @@
       transition: .2s ease;
     }
 
-    .toc-link:hover,
-    .toc-link.active {
+    .toc-link:hover, .toc-link.active {
       border-left-color: var(--violet);
       background: rgba(169,155,255,.08);
       color: var(--violet);
@@ -464,18 +458,9 @@
 
     .retry:hover { border-color: var(--cyan); }
 
-    footer {
-      padding: 20px 0;
-      border-top: 1px solid var(--line);
-      color: var(--quiet);
-      font-size: 10px;
-    }
+    
 
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-    }
+    
 
     @media(max-width:850px) {
       .article-layout {
@@ -500,12 +485,12 @@
       .article { font-size: 13px; }
       .article pre { padding: 13px; }
       .meta { gap: 8px 10px; align-items:center; flex-wrap:wrap; }
-      .meta #date,.meta #difficulty { display:inline-flex; align-items:center; padding:6px 9px; border:1px solid #293A43; border-radius:5px; background:#121B21; color:#C2D0D3; white-space:normal; }
+      .meta #date, .meta #difficulty { display:inline-flex; align-items:center; padding:6px 9px; border:1px solid #293A43; border-radius:5px; background:#121B21; color:#C2D0D3; white-space:normal; }
       .meta .meta-dot { display:none; }
       .meta #difficulty { color:#C8FF62; border-color:rgba(200,255,98,.28); }
       .meta #reading-time { color:#A2B3BA; }
       .share-button { margin-left: 0; }
-      .footer-inner { flex-direction: column; }
+      
     }
 </style>
 
@@ -544,34 +529,34 @@
 /* ARTICLE PAGE: HIGH-READABILITY DARK THEME */
 body{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important;background:#0B1014!important}
 .article{font-size:18px!important;line-height:1.9!important;color:#D5E0E1!important}
-.article p,.article li{font-size:18px!important;line-height:1.9!important;color:#D5E0E1!important}
+.article p, .article li{font-size:18px!important;line-height:1.9!important;color:#D5E0E1!important}
 .article h2{font-size:clamp(25px,3vw,34px)!important;line-height:1.25!important;color:#EDF5F5!important}
 .article h3{font-size:22px!important;line-height:1.3!important;color:#EDF5F5!important}
 .article h4{font-size:19px!important;color:#EDF5F5!important}
 .article a{color:#C8FF62!important;text-decoration:underline;text-underline-offset:3px}
 .article blockquote{font-size:17px!important;line-height:1.8!important;color:#D5E0E1!important}
-.article code,.article pre,.article pre code{font-size:14px!important;line-height:1.75!important}
+.article code, .article pre, .article pre code{font-size:14px!important;line-height:1.75!important}
 .article table{font-size:15px!important}
-.article th,.article td{padding:12px!important}
+.article th, .article td{padding:12px!important}
 #title{font-size:clamp(34px,5vw,58px)!important;line-height:1.12!important;color:#EDF5F5!important}
 .description{font-size:18px!important;line-height:1.8!important;color:#C2D0D3!important}
-.meta,.meta span,.category,.research-status,.toc-title,.toc-link,.mobile-toc summary,.share-button,.back{font-size:13px!important;line-height:1.6!important}
+.meta, .meta span, .category, .research-status, .toc-title, .toc-link, .mobile-toc summary, .share-button, .back{font-size:13px!important;line-height:1.6!important}
 .navlinks a{font-size:13px!important}
-.eyebrow,.kicker,.tag,.category,.severity,.updated,.meta-label{color:#A9F0D1!important}
+.eyebrow, .kicker, .tag, .category, .severity, .updated, .meta-label{color:#A9F0D1!important}
 .article-cover{width:100%;height:auto;aspect-ratio:8/3;margin:24px 0 30px;overflow:hidden;border:1px solid #293A43;border-radius:8px;background:radial-gradient(ellipse at 50% 50%,#20372e,#10191e 75%)}
 .article-cover svg{display:block;width:100%;height:100%;object-fit:contain}
 @media(max-width:760px){
  .article{font-size:17px!important;line-height:1.85!important}
- .article p,.article li{font-size:17px!important;line-height:1.85!important}
+ .article p, .article li{font-size:17px!important;line-height:1.85!important}
  .description{font-size:16px!important}
  .article-cover{height:auto;aspect-ratio:8/3;margin:18px 0 24px}
- .article code,.article pre,.article pre code{font-size:13px!important}
+ .article code, .article pre, .article pre code{font-size:13px!important}
  .navlinks a{font-size:12px!important}
 }
 </style>
 <style id="hacklogs-article-theme-v3">
 :root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--ink:#EDF5F5;--muted:#A2B3BA;--quiet:#81949B;--line:#293A43;--acid:#C8FF62;--mint:#8FE3C0;--red:#FF9B54;--sans:Inter,Arial,Helvetica,sans-serif;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
-html,body{background:#0B1014!important;color:#EDF5F5!important;font-family:Inter,Arial,Helvetica,sans-serif!important}
+html, body{background:#0B1014!important;color:#EDF5F5!important;font-family:Inter,Arial,Helvetica,sans-serif!important}
 a{color:#C8FF62;text-underline-offset:4px}
 .header{height:auto!important;min-height:0!important;background:rgba(11,16,20,.97)!important;border-bottom:1px solid #293A43!important}
 .header .nav{width:min(1240px,calc(100% - 48px))!important;min-height:78px!important;height:78px!important;margin:0 auto!important;gap:22px!important;flex-wrap:nowrap!important}
@@ -588,16 +573,16 @@ a{color:#C8FF62;text-underline-offset:4px}
 .menu{display:none!important}
 main{margin:34px auto!important}
 .article-header h1{color:#EDF5F5!important}
-.eyebrow,.category,.research-status,.meta-label{color:#8FE3C0!important}
-.description,.article p,.article li{color:#C2D0D3!important}
+.eyebrow, .category, .research-status, .meta-label{color:#8FE3C0!important}
+.description, .article p, .article li{color:#C2D0D3!important}
 .status{background:#121B21!important;border:1px solid #293A43!important;color:#C2D0D3!important;padding:24px!important;border-radius:8px!important;line-height:1.75!important}
 .status strong{display:block;color:#EDF5F5!important;margin-bottom:8px!important;font-size:18px!important}
 .error-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
 .retry{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:0 15px;background:#C8FF62!important;color:#0B1014!important;border:1px solid #C8FF62!important;border-radius:5px;font:700 12px Inter,Arial,sans-serif!important;text-decoration:none!important;cursor:pointer}
 .retry.secondary{background:transparent!important;color:#C2D0D3!important;border-color:#52636b!important}
-.footer{background:#0B1014!important;border-top:1px solid #293A43!important}
-.footer,.footer a{color:#A2B3BA!important}
-.footer a:hover{color:#C8FF62!important}
+
+
+
 @media(max-width:980px){.headstatus{display:none!important}.header .navlinks{gap:12px!important}.header .navlinks a{font-size:12px!important}}
 @media(max-width:760px){
  .header .nav{width:calc(100% - 32px)!important;min-height:66px!important;height:66px!important;gap:12px!important;flex-wrap:wrap!important}
@@ -650,8 +635,8 @@ header.shell .brandtag{display:block!important;margin-top:5px!important;color:#A
 header.shell .nav{display:flex!important;align-items:center!important;justify-content:center!important;gap:clamp(14px,2vw,28px)!important;flex:1 1 auto!important;background:transparent!important;border:0!important;padding:0!important;margin:0!important;max-width:none!important;min-height:0!important;font:650 12px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.07em!important;text-transform:uppercase!important}
 header.shell .nav a{display:inline-block!important;position:relative!important;padding:12px 0!important;color:#C2D0D3!important;font:inherit!important;text-decoration:none!important;white-space:nowrap!important;text-transform:uppercase!important;letter-spacing:inherit!important}
 header.shell .nav a:after{content:""!important;position:absolute!important;left:0!important;bottom:4px!important;width:0!important;height:1px!important;background:#C8FF62!important;transition:width .22s ease!important}
-header.shell .nav a:hover,header.shell .nav a:focus-visible{color:#C8FF62!important}
-header.shell .nav a:hover:after,header.shell .nav a:focus-visible:after{width:100%!important}
+header.shell .nav a:hover, header.shell .nav a:focus-visible{color:#C8FF62!important}
+header.shell .nav a:hover:after, header.shell .nav a:focus-visible:after{width:100%!important}
 header.shell .headstatus{display:inline-flex!important;align-items:center!important;flex:0 0 auto!important;color:#C8FF62!important;font:600 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.1em!important;white-space:nowrap!important}
 header.shell .headstatus:before{content:""!important;display:inline-block!important;width:6px!important;height:6px!important;margin:0 8px 1px 0!important;border-radius:50%!important;background:#C8FF62!important;box-shadow:0 0 9px #C8FF62!important}
 header.shell .menu{display:none!important}
@@ -663,33 +648,33 @@ header.shell .menu{display:none!important}
 /* HACKLOGS READABILITY PASS */
 body{font-size:16px!important;line-height:1.75!important}
 p{font-size:16px;line-height:1.8}
-.hero-copy>p,.archive-head>p,.method-head>p,.intel-copy>p,.signal-heading>p{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important}
+.hero-copy>p, .archive-head>p, .method-head>p, .intel-copy>p, .signal-heading>p{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important}
 header.shell .nav a{font-size:13px!important}
 .brandtag{font-size:10px!important}
-.headstatus,.kicker,.eyebrow{font-size:12px!important}
-.micro,.scroll,.art-index,.art-bottom,.orbit-label{font-size:11px!important}
+.headstatus, .kicker, .eyebrow{font-size:12px!important}
+.micro, .scroll, .art-index, .art-bottom, .orbit-label{font-size:11px!important}
 .ticker{font-size:12px!important}
-.step small,.report-top,.report-foot{font-size:12px!important}
-.step p,.report p{font-size:15px!important;line-height:1.7!important;color:#C2D0D3!important}
+.step small, .report-top, .report-foot{font-size:12px!important}
+.step p, .report p{font-size:15px!important;line-height:1.7!important;color:#C2D0D3!important}
 .report h3{font-size:19px!important;line-height:1.3!important}
 .research-status{font-size:11px!important}
 .filters button{font-size:12px!important}
 .search{font-size:15px!important}
 .signal-kind b{font-size:12px!important}
-.signal-kind small,.signal-detail small{font-size:12px!important;line-height:1.6!important}
+.signal-kind small, .signal-detail small{font-size:12px!important;line-height:1.6!important}
 .signal-detail strong{font-size:16px!important}
-.signal-foot,.archive-pagination,.archive-pagination button,.archive-all{font-size:12px!important}
+.signal-foot, .archive-pagination, .archive-pagination button, .archive-all{font-size:12px!important}
 .intel-action{font-size:13px!important}
-.footer-main p,.footer-column a,.footer-bottom{font-size:13px!important;line-height:1.7!important}
-.footer-column>b,.footer-tag{font-size:12px!important}
+
+
 @media(max-width:800px){
  body{font-size:16px!important}
- .hero-copy>p,.archive-head>p,.method-head>p,.intel-copy>p,.signal-heading>p{font-size:16px!important}
- .step p,.report p{font-size:15px!important}
- .report-top,.report-foot,.step small{font-size:12px!important}
- .signal-kind b,.signal-kind small,.signal-detail small,.signal-foot{font-size:12px!important}
- .micro,.scroll,.art-index,.art-bottom,.orbit-label{font-size:11px!important}
- .footer-main p,.footer-column a,.footer-bottom{font-size:13px!important}
+ .hero-copy>p, .archive-head>p, .method-head>p, .intel-copy>p, .signal-heading>p{font-size:16px!important}
+ .step p, .report p{font-size:15px!important}
+ .report-top, .report-foot, .step small{font-size:12px!important}
+ .signal-kind b, .signal-kind small, .signal-detail small, .signal-foot{font-size:12px!important}
+ .micro, .scroll, .art-index, .art-bottom, .orbit-label{font-size:11px!important}
+ 
 }
 </style>
 <style id="hacklogs-article-ad-layout">
@@ -716,44 +701,7 @@ header.shell .nav a{font-size:13px!important}
 .giscus-frame{width:100%;border:0;background:transparent}
 @media(max-width:760px){.comments-section{margin-top:42px;padding-top:24px}.giscus{padding:12px}}
 </style>
-<style id="hacklogs-home-footer">
-/* Footer layout — scoped so legacy article styles cannot override it */
-.site-footer{display:block;width:100%;margin:0;border-top:1px solid #293A43;background:#090e11;color:#EDF5F5;box-sizing:border-box}
-.site-footer,.site-footer *{box-sizing:border-box}
-.site-footer a{text-decoration:none}
-.site-footer .footer-inner{width:min(1240px,calc(100% - 64px));max-width:1240px;margin:0 auto;padding:48px 0 22px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);column-gap:clamp(22px,4vw,60px);row-gap:35px;align-items:start}
-.site-footer .footer-main,.site-footer .footer-column{min-width:0;display:flex;flex-direction:column;align-items:flex-start}
-.site-footer .footer-logo{display:inline-block;max-width:100%;font-size:25px;font-weight:900;letter-spacing:-.08em;line-height:1.2;color:#EDF5F5}
-.site-footer .footer-logo span{color:#C8FF62}
-.site-footer .footer-logo i{font-style:normal;color:#FF9B54;margin-left:3px}
-.site-footer .footer-main p{max-width:100%;font-size:13px;line-height:1.7;color:#A2B3BA;margin:15px 0 18px}
-.site-footer .footer-tag{font:9px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.13em;color:#C8FF62;overflow-wrap:anywhere}
-.site-footer .footer-column{gap:11px}
-.site-footer .footer-column>b{font:9px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.14em;color:#EDF5F5;margin:0 0 5px}
-.site-footer .footer-column a{max-width:100%;font-size:12px;line-height:1.55;color:#A2B3BA;overflow-wrap:anywhere;transition:color .2s}
-.site-footer .footer-column a:hover{color:#C8FF62}
-.site-footer .footer-bottom{grid-column:1/-1;min-width:0;border-top:1px solid #293A43;padding-top:17px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px 20px;flex-wrap:wrap;font:8px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em;color:#9AA9AE}
-.site-footer .footer-bottom span,.site-footer .footer-bottom a{min-width:0;overflow-wrap:anywhere}
-.site-footer .footer-bottom a{color:#C8FF62}
-@media(max-width:800px){
- .site-footer .footer-inner{width:calc(100% - 40px);grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:22px;row-gap:28px;padding:36px 0 22px}
- .site-footer .footer-main{grid-column:1/-1}
-}
-@media(max-width:520px){
- .site-footer .footer-inner{width:calc(100% - 36px);column-gap:14px;row-gap:24px;padding:32px 0 22px}
- .site-footer .footer-logo{font-size:24px}
- .site-footer .footer-main p{font-size:13px}
- .site-footer .footer-column{gap:10px}
- .site-footer .footer-column>b{font-size:8px;letter-spacing:.1em}
- .site-footer .footer-column a{font-size:12px;line-height:1.6}
- .site-footer .footer-bottom{flex-direction:column;gap:8px;font-size:8px}
-}
-@media(max-width:360px){
- .site-footer .footer-inner{grid-template-columns:minmax(0,1fr);row-gap:22px}
- .site-footer .footer-main{grid-column:auto}
- .site-footer .footer-bottom{grid-column:auto}
-}
-</style>
+
 
 
 <style id="hacklogs-writeup-readability-and-ad-fix">
@@ -765,7 +713,7 @@ header.shell .nav a{font-size:13px!important}
 .bottom-ad .native-ad-box{min-height:0!important;height:auto!important;max-height:none!important}
 .bottom-ad iframe{display:block!important;max-width:100%!important;margin:0 auto!important;border:0!important}
 .article{font-size:16px!important;line-height:1.85!important;color:#C2D0D3!important}
-.article p,.article li{font-size:16px!important;line-height:1.85!important;color:#C2D0D3!important}
+.article p, .article li{font-size:16px!important;line-height:1.85!important;color:#C2D0D3!important}
 .article h1{font-size:clamp(27px,3.2vw,34px)!important;line-height:1.25!important;color:#EDF5F5!important}
 .article h2{font-size:clamp(23px,2.6vw,28px)!important;line-height:1.3!important;color:#EDF5F5!important}
 .article h3{font-size:clamp(19px,2.1vw,22px)!important;line-height:1.35!important;color:#EDF5F5!important}
@@ -775,7 +723,7 @@ header.shell .nav a{font-size:13px!important}
 .description{font-size:16px!important;line-height:1.75!important;color:#C2D0D3!important}
 @media(max-width:760px){
  .article{font-size:16px!important;line-height:1.8!important}
- .article p,.article li{font-size:16px!important;line-height:1.8!important}
+ .article p, .article li{font-size:16px!important;line-height:1.8!important}
  .article h2{margin:34px 0 14px!important}
  .article h3{margin:27px 0 12px!important}
  .bottom-ad{margin:24px auto 18px!important;padding-top:18px!important}
@@ -813,10 +761,7 @@ main.wrap{padding-top:12px!important;padding-bottom:18px!important}
 @media(max-width:760px){.top-ad{margin:6px auto 18px!important}}
 
 /* Bottom ad is compact; never leave a tall reserved area before the footer. */
-.bottom-ad{
-  margin:20px auto 0!important;padding:14px 0 0!important;
-  border-top:1px solid #293A43!important;
-}
+
 .bottom-ad .native-ad-box{
   display:flex!important;align-items:flex-start!important;justify-content:center!important;
   width:100%!important;max-width:336px!important;min-height:0!important;
@@ -835,20 +780,15 @@ main.wrap{padding-top:12px!important;padding-bottom:18px!important}
 }
 
 /* Header and footer utility copy should remain comfortably readable. */
-header.shell .brandtag{font-size:9px!important;line-height:1.35!important}
+
 header.shell .headstatus{font-size:10px!important}
 header.shell .nav a{font-size:13px!important}
-.site-footer .footer-main p{font-size:14px!important;line-height:1.75!important}
-.site-footer .footer-tag{font-size:10px!important;line-height:1.7!important}
-.site-footer .footer-column>b{font-size:11px!important;line-height:1.6!important}
-.site-footer .footer-column a{font-size:14px!important;line-height:1.65!important}
-.site-footer .footer-bottom{font-size:10px!important;line-height:1.8!important;letter-spacing:.06em!important}
-@media(max-width:520px){
-  .site-footer .footer-main p{font-size:14px!important}
-  .site-footer .footer-column>b{font-size:10px!important}
-  .site-footer .footer-column a{font-size:13px!important;line-height:1.7!important}
-  .site-footer .footer-bottom{font-size:10px!important}
-}
+
+
+
+
+
+
 </style>
 
 
@@ -861,8 +801,7 @@ main.wrap{padding-bottom:10px!important}
   margin:8px auto 18px!important;
   padding:0!important;
 }
-.top-ad .ad-label,
-.bottom-ad .ad-label{
+.top-ad .ad-label, .bottom-ad .ad-label{
   margin:0 0 6px!important;
   line-height:1.35!important;
 }
@@ -909,8 +848,7 @@ main.wrap{padding-bottom:10px!important}
   margin:0!important;
   padding:0!important;
 }
-.bottom-ad .native-ad-box iframe,
-.bottom-ad .native-ad-box img{
+.bottom-ad .native-ad-box iframe, .bottom-ad .native-ad-box img{
   display:block!important;
   width:auto!important;
   max-width:100%!important;
@@ -919,7 +857,7 @@ main.wrap{padding-bottom:10px!important}
   margin:0 auto!important;
   border:0!important;
 }
-.site-footer{margin-top:0!important}
+
 @media(max-width:760px){
   main.wrap{padding-bottom:8px!important}
   .top-ad{margin:6px auto 14px!important}
@@ -927,60 +865,55 @@ main.wrap{padding-bottom:10px!important}
   .bottom-ad .native-ad-box{width:min(336px,100%)!important;max-width:336px!important}
 }
 
-/* HACKLOGS READABILITY SYSTEM — shared header, actions and footer */
-header.shell .brandname{font-size:23px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:-.055em!important}
+/* HACKLOGS READABILITY SYSTEM — shared header{font-size:23px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:-.055em!important}
 header.shell .brandtag{font-size:9px!important;font-weight:700!important;line-height:1.45!important;letter-spacing:.12em!important;color:#C2D0D3!important}
-header.shell .nav a,header.shell .navlinks a{font-size:14px!important;font-weight:750!important;line-height:1.5!important;letter-spacing:.035em!important;color:#D5E0E1!important}
+header.shell .nav a, header.shell .navlinks a{font-size:14px!important;font-weight:750!important;line-height:1.5!important;letter-spacing:.035em!important;color:#D5E0E1!important}
 header.shell .menu{font-size:12px!important;font-weight:850!important;padding:11px 14px!important}
 header.shell .headstatus{font-size:11px!important;font-weight:750!important;color:#C2D0D3!important}
-.cta,.hero-actions .cta,button.cta,.button,.intel-action,.share-button{font-size:14px!important;font-weight:850!important;line-height:1.35!important;letter-spacing:.045em!important}
-.cta,.hero-actions .cta{padding:17px 20px!important;gap:20px!important}
-.site-footer .footer-inner,.footer-inner{padding-top:54px!important;padding-bottom:28px!important}
-.site-footer .footer-main p,.footer-main p{font-size:15px!important;font-weight:550!important;line-height:1.8!important;color:#C2D0D3!important;max-width:340px!important}
-.site-footer .footer-logo,.footer-logo{font-size:29px!important;font-weight:900!important;letter-spacing:-.045em!important}
-.site-footer .footer-tag,.footer-tag{font-size:11px!important;font-weight:800!important;line-height:1.6!important;letter-spacing:.12em!important;color:#C8FF62!important}
-.site-footer .footer-column,.footer-column{gap:13px!important}
-.site-footer .footer-column>b,.footer-column>b{font-size:12px!important;font-weight:850!important;line-height:1.6!important;letter-spacing:.12em!important;color:#EDF5F5!important;margin-bottom:7px!important}
-.site-footer .footer-column a,.footer-column a{font-size:15px!important;font-weight:650!important;line-height:1.6!important;color:#C2D0D3!important}
-.site-footer .footer-bottom,.footer-bottom{font-size:11px!important;font-weight:700!important;line-height:1.8!important;letter-spacing:.055em!important;color:#A2B3BA!important;padding-top:20px!important}
+.cta, .hero-actions .cta, button.cta, .button, .intel-action, .share-button{font-size:14px!important;font-weight:850!important;line-height:1.35!important;letter-spacing:.045em!important}
+.cta, .hero-actions .cta{padding:17px 20px!important;gap:20px!important}
+
+
+
+
+
+
+
+
 @media(max-width:1000px){header.shell .nav{gap:clamp(12px,1.6vw,20px)!important}header.shell .nav a{font-size:13px!important}}
 @media(max-width:800px){
  header.shell .brandname{font-size:21px!important}
  header.shell .brandtag{font-size:9px!important}
- header.shell .nav a,header.shell .navlinks a{font-size:15px!important;font-weight:750!important;padding:14px 0!important}
+ header.shell .nav a, header.shell .navlinks a{font-size:15px!important;font-weight:750!important;padding:14px 0!important}
  header.shell .menu{font-size:12px!important}
- .site-footer .footer-inner,.footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:20px!important;row-gap:27px!important;padding-top:38px!important}
- .site-footer .footer-main,.footer-main{grid-column:1/-1!important}
- .site-footer .footer-main p,.footer-main p{font-size:15px!important}
- .site-footer .footer-column a,.footer-column a{font-size:14px!important;line-height:1.7!important}
- .site-footer .footer-column>b,.footer-column>b{font-size:11px!important}
- .site-footer .footer-bottom,.footer-bottom{font-size:10px!important;flex-direction:column!important;gap:9px!important}
+ 
+ 
+ 
+ 
+ 
+ 
 }
-@media(max-width:380px){
- .site-footer .footer-inner,.footer-inner{grid-template-columns:minmax(0,1fr)!important}
- .site-footer .footer-main,.footer-main{grid-column:auto!important}
- .site-footer .footer-bottom,.footer-bottom{grid-column:auto!important}
-}
+
 
 </style>
 
 <style id="hacklogs-article-mobile-overflow-fix">
-html,body{max-width:100%;overflow-x:clip}
+html, body{max-width:100%;overflow-x:clip}
 body{width:100%;min-width:0}
-*,*::before,*::after{box-sizing:border-box}
-img,svg,video,iframe{max-width:100%}
-main,.wrap,.shell,.article-header,#content,.article-body,.comments-section,.site-footer,.footer-inner{min-width:0;max-width:100%}
-#content,main{overflow-wrap:anywhere}
+*, *::before, *::after{box-sizing:border-box}
+img, svg, video, iframe{max-width:100%}
+main, .wrap, .shell, .article-header, #content, .article-body, .comments-section{min-width:0;max-width:100%}
+#content, main{overflow-wrap:anywhere}
 @media(max-width:760px){
  .wrap{width:calc(100% - 30px)!important;max-width:100%!important}
- .article-header,.article-body,.article-content{min-width:0;max-width:100%}
- pre,table{max-width:100%;overflow-x:auto}
+ .article-header, .article-body, .article-content{min-width:0;max-width:100%}
+ pre, table{max-width:100%;overflow-x:auto}
 }
 </style>
 
 <style id="hacklogs-final-readable-content">
 /* One shared reading scale for every generated writeup and CVE report. */
-#body,.article,#body p,#body li,#body dd,#body dt{
+#body, .article, #body p, #body li, #body dd, #body dt{
   font-size:19px!important;
   line-height:1.9!important;
   color:#D5E0E1!important;
@@ -993,11 +926,11 @@ main,.wrap,.shell,.article-header,#content,.article-body,.comments-section,.site
 #body h4{font-size:21px!important;line-height:1.4!important}
 #body blockquote{font-size:18px!important;line-height:1.85!important}
 #body table{font-size:16px!important;line-height:1.7!important}
-#body th,#body td{font-size:16px!important;padding:13px!important}
+#body th, #body td{font-size:16px!important;padding:13px!important}
 #body :not(pre)>code{font-size:.9em!important}
-#body pre,#body pre code{font-size:14px!important;line-height:1.75!important}
+#body pre, #body pre code{font-size:14px!important;line-height:1.75!important}
 @media(max-width:760px){
-  #body,.article,#body p,#body li,#body dd,#body dt{
+  #body, .article, #body p, #body li, #body dd, #body dt{
     font-size:18px!important;
     line-height:1.85!important;
   }
@@ -1006,41 +939,30 @@ main,.wrap,.shell,.article-header,#content,.article-body,.comments-section,.site
   #body h3{font-size:22px!important;line-height:1.35!important}
   #body h4{font-size:20px!important}
   #body blockquote{font-size:17px!important}
-  #body table,#body th,#body td{font-size:15px!important}
-  #body pre,#body pre code{font-size:13px!important}
+  #body table, #body th, #body td{font-size:15px!important}
+  #body pre, #body pre code{font-size:13px!important}
 }
 </style>
 
-<style id="hacklogs-footer-brand-watermark">/* SHARED FOOTER BRAND WATERMARK — visible HACKLOGS wordmark, not a generic monogram */
-.site-footer .footer-main,.footer-main{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:164px!important;padding:18px 20px 16px!important;border:1px solid rgba(200,255,98,.22)!important;background:linear-gradient(125deg,rgba(200,255,98,.075),rgba(18,27,33,.92) 54%,rgba(255,155,84,.055))!important}
-.site-footer .footer-main:before,.footer-main:before{content:"HACKLOGS/";position:absolute;z-index:0;right:10px;bottom:-7px;white-space:nowrap;font:900 clamp(30px,5.2vw,62px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.105em;color:rgba(200,255,98,.15);pointer-events:none;user-select:none}
-.site-footer .footer-main>*,.footer-main>*{position:relative;z-index:1}
-.site-footer .footer-logo,.footer-logo{filter:drop-shadow(0 0 16px rgba(200,255,98,.13))}
-@media(max-width:800px){.site-footer .footer-main,.footer-main{min-height:148px!important;padding:16px 16px 14px!important}.site-footer .footer-main:before,.footer-main:before{font-size:clamp(30px,9vw,42px);right:8px;bottom:2px}}</style>
+
 <style id="hacklogs-readable-article-metadata">
 .meta{gap:10px 12px!important;align-items:center!important;flex-wrap:wrap!important}
-.meta #date,.meta #difficulty{display:inline-flex!important;align-items:center!important;padding:7px 10px!important;border:1px solid #293A43!important;border-radius:5px!important;background:#121B21!important;color:#C2D0D3!important;white-space:normal!important;line-height:1.5!important}
+.meta #date, .meta #difficulty{display:inline-flex!important;align-items:center!important;padding:7px 10px!important;border:1px solid #293A43!important;border-radius:5px!important;background:#121B21!important;color:#C2D0D3!important;white-space:normal!important;line-height:1.5!important}
 .meta #difficulty{color:#C8FF62!important;border-color:rgba(200,255,98,.3)!important}
 .meta .meta-dot{display:none!important}
 .meta #reading-time{color:#A2B3BA!important}
-@media(max-width:600px){.meta{gap:8px!important}.meta #date,.meta #difficulty{font-size:12px!important;padding:6px 8px!important}}
+@media(max-width:600px){.meta{gap:8px!important}.meta #date, .meta #difficulty{font-size:12px!important;padding:6px 8px!important}}
 </style>
 <style id="hacklogs-shared-cover-art">
 .article-cover{width:100%;height:auto;aspect-ratio:8/3;margin:24px 0 30px;overflow:hidden;border:1px solid #293A43;border-radius:8px;background:#151e16}
 .article-cover>.report-art{position:relative;width:100%;height:100%;min-height:0;overflow:hidden;display:grid;place-items:center;background:#151e16;border:0;border-radius:0}
 .article-cover>.report-art:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#c8ff620c 1px,transparent 1px),linear-gradient(90deg,#c8ff620c 1px,transparent 1px);background-size:20px 20px}
-.article-cover>.report-art .art-orbit{position:absolute;width:clamp(100px,18vw,180px);height:auto;aspect-ratio:1;border:1px solid #c8ff6255;border-radius:50%;box-shadow:0 0 40px #c8ff6212}.article-cover>.report-art .art-orbit:before,.article-cover>.report-art .art-orbit:after{content:"";position:absolute;inset:18px;border:1px dashed #c8ff6244;border-radius:50%}.article-cover>.report-art .art-orbit:after{inset:38px;border-style:solid}
+.article-cover>.report-art .art-orbit{position:absolute;width:clamp(100px,18vw,180px);height:auto;aspect-ratio:1;border:1px solid #c8ff6255;border-radius:50%;box-shadow:0 0 40px #c8ff6212}.article-cover>.report-art .art-orbit:before, .article-cover>.report-art .art-orbit:after{content:"";position:absolute;inset:18px;border:1px dashed #c8ff6244;border-radius:50%}.article-cover>.report-art .art-orbit:after{inset:38px;border-style:solid}
 .article-cover>.report-art .artword{font:800 clamp(34px,7vw,72px)/1 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:-.1em;color:#c8ff62a8;position:relative;z-index:1}
-.article-cover>.report-art[data-art="cve"] .artword,.article-cover>.report-art[data-art="ssrf"] .artword{color:#ff654fbb}
+.article-cover>.report-art[data-art="cve"] .artword, .article-cover>.report-art[data-art="ssrf"] .artword{color:#ff654fbb}
 @media(max-width:760px){.article-cover{aspect-ratio:8/3;margin:18px 0 24px}.article-cover>.report-art .artword{font-size:clamp(32px,10vw,52px)}}
 </style>
-<style id="hacklogs-footer-brand-watermark">
-.site-footer .footer-main{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:164px!important;padding:18px 20px 16px!important;border:1px solid rgba(200,255,98,.22)!important;background:linear-gradient(125deg,rgba(200,255,98,.075),rgba(18,27,33,.92) 54%,rgba(255,155,84,.055))!important}
-.site-footer .footer-main:before{content:"HACKLOGS/";position:absolute;z-index:0;right:10px;bottom:-7px;white-space:nowrap;font:900 clamp(30px,5.2vw,62px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.105em;color:rgba(200,255,98,.18)!important;pointer-events:none;user-select:none}
-.site-footer .footer-main>*{position:relative;z-index:1}
-.site-footer .footer-logo{filter:drop-shadow(0 0 16px rgba(200,255,98,.13))}
-@media(max-width:800px){.site-footer .footer-main{min-height:148px!important;padding:16px 16px 14px!important}.site-footer .footer-main:before{font-size:clamp(30px,9vw,42px);right:8px;bottom:2px}}
-</style>
+
 <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
 </head>
 
@@ -1132,40 +1054,7 @@ main,.wrap,.shell,.article-header,#content,.article-body,.comments-section,.site
 
 </main>
 
-<footer class="site-footer">
-  <div class="shell footer-inner">
-    <div class="footer-main">
-      <a class="footer-logo" href="/">HACK<span>LOGS</span><i>/</i></a>
-      <p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p>
-      <span class="footer-tag">RECON · VALIDATE · DISCLOSE</span>
-    </div>
-    <div class="footer-column">
-      <b>EXPLORE</b>
-      <a href="/">Home</a>
-      <a href="/#research">Bug Hunting</a>
-      <a href="/security-intelligence.html">Security Intelligence</a><a href="/tools/">Security Tools</a>
-      <a href="/about.html">About HackLogs</a>
-      <a href="/contact.html">Contact</a>
-    </div>
-    <div class="footer-column">
-      <b>POLICIES &amp; UPDATES</b>
-      <a href="/editorial-policy.html">Editorial Policy</a><a href="/copyright.html">Copyright &amp; Takedowns</a>
-      <a href="/disclaimer.html">Disclaimer</a>
-      <a href="/privacy-policy.html">Privacy Policy</a>
-      <a href="/terms.html">Terms of Use</a><a href="/non-affiliation.html">Non-Affiliation Notice</a>
-      <a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a>
-      <a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a>
-    </div>
-    <div class="footer-legal" style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.7">
-  <p style="margin:0">HackLogs is an independent publication and is not affiliated with third-party organisations mentioned here. <a href="/non-affiliation.html" style="color:var(--acid)">Read our Non-Affiliation Notice</a>.</p>
-</div>
-    <div class="footer-bottom">
-      <span>© <span id="year"></span> HACKLOGS · PRABHAKAR SHARMA</span>
-      <span>TEST ONLY WITH AUTHORIZATION.</span>
-      <a href="#article-top">BACK TO TOP ↑</a>
-    </div>
-  </div>
-</footer>
+
 <script>const yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();</script>
 
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
