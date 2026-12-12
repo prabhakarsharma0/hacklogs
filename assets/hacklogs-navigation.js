@@ -122,7 +122,8 @@
     header.classList.remove("site-nav-lock");
     const restoreY = savedScrollY;
     savedStyles = null;
-    window.scrollTo(0, restoreY);
+    // Wait for body/header layout restoration before returning to the saved offset.
+    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, restoreY)));
   }
 
   function openNav() {

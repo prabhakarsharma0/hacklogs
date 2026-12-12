@@ -211,7 +211,7 @@ def audit_shared_footer(pages: list[Path]) -> int:
     canonical_markup: str | None = None
     canonical_header: str | None = None
     header_pattern = re.compile(r'<header\b[^>]*class=["\'][^"\']*\bsite-header\b[^"\']*["\'][^>]*>[\s\S]*?</header>', re.IGNORECASE)
-    nav_loader_pattern = re.compile(r'<script\b(?=[^>]*\bsrc=["\']/assets/hacklogs-navigation\.js\?v=20261212-global-nav-6["\'])[^>]*>\s*</script>', re.IGNORECASE)
+    nav_loader_pattern = re.compile(r'<script\b(?=[^>]*\bsrc=["\']/assets/hacklogs-navigation\.js\?v=20261212-global-nav-7["\'])[^>]*>\s*</script>', re.IGNORECASE)
     audited = 0
     for page in pages:
         relative = page.relative_to(ROOT).as_posix()
