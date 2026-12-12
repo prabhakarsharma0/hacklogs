@@ -74,6 +74,21 @@
     setGroupOpen(group, true, true);
   }
 
+  function keepMobileTriggerVisible(trigger) {
+    if (!isMobile() || !trigger) return;
+    requestAnimationFrame(() => {
+      const navRect = nav.getBoundingClientRect();
+      const triggerRect = trigger.getBoundingClientRect();
+      const edge = 10;
+      if (triggerRect.top < navRect.top + edge) {
+        nav.scrollTop = Math.max(0, nav.scrollTop - (navRect.top + edge - triggerRect.top));
+      } else if (triggerRect.bottom > navRect.bottom - edge) {
+        nav.scrollTop += triggerRect.bottom - (navRect.bottom - edge);
+      }
+      nav.scrollTop = Math.max(0, Math.min(nav.scrollTop, nav.scrollHeight - nav.clientHeight));
+    });
+  }
+
   // Freeze the document scroll without fixing <body>; the sticky header must stay visible.
   function preventBackgroundScroll(event) {
     if (nav.contains(event.target)) return;
@@ -180,7 +195,7 @@
         // One active accordion section only; same tap closes, another tap switches.
         closeGroups(group, true);
         setGroupOpen(group, !wasOpen, true);
-        // Keep the accordion anchored in place; the drawer itself remains the scroll container.
+        keepMobileTriggerVisible(trigger);
       } else if (wasOpen) {
         setGroupOpen(group, false, false);
       } else {
