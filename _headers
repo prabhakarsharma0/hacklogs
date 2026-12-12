@@ -4,3 +4,18 @@
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
+
+/*
+  Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+
+/archive.json
+  Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+
+/intelligence.json
+  Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+
+/sitemap.xml
+  Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+
+/feed.xml
+  Cache-Control: no-cache, no-store, max-age=0, must-revalidate

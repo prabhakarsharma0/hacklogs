@@ -1593,7 +1593,7 @@ function makeUniqueCover(title,slug,category){
     const pageItems=matched.slice(page*pageSize,(page+1)*pageSize);
     grid.innerHTML=pageItems.map(item=>{
       const folder=item.contentType==='intelligence'?'content/intelligence':'content/writeups';
-      const href=location.hostname.endsWith('raw.githack.com')?'post.html?slug='+encodeURIComponent(item.slug)+'&folder='+encodeURIComponent(folder):(item.contentType==='intelligence'?'/security-intelligence/':'/')+encodeURIComponent(item.slug)+'/';
+      const href=location.hostname.endsWith('raw.githack.com')?'post.html?slug='+encodeURIComponent(item.slug)+'&folder='+encodeURIComponent(folder):(item.url||((item.contentType==='intelligence'?'/security-intelligence/':'/')+encodeURIComponent(item.slug)+'/'));
       return '<a class="report motion-in" data-cat="'+item.cat+'" href="'+href+'">'+
         '<div class="report-art" data-art="'+item.art.key+'">'+artMarkup(item)+'</div>'+
         '<div class="report-body"><div class="report-top"><span>'+formatDate(item.date)+'</span><b>'+escapeHTML(item.catLabel.toUpperCase())+'</b></div>'+
@@ -1628,7 +1628,7 @@ function makeUniqueCover(title,slug,category){
       allItems=docs.map(item=>{
         const catLabel=item.category||'Research';
         const cat=category(catLabel);
-        return {title:item.title,catLabel,date:item.date||'',description:String(item.description||'').replace(/\s+/g,' ').slice(0,180),slug:item.slug,researchStatus:item.research_status||'Research Note',cat,contentType:item.content_type||'writeup',cveId:item.cve_id||'',severity:item.severity||'',art:artFor(item.title,cat)};
+        return {title:item.title,catLabel,date:item.date||'',description:String(item.description||'').replace(/\s+/g,' ').slice(0,180),slug:item.slug,url:item.url||'',researchStatus:item.research_status||'Research Note',cat,contentType:item.content_type||'writeup',cveId:item.cve_id||'',severity:item.severity||'',art:artFor(item.title,cat)};
       }).filter(item=>item.title&&item.slug);
       if(!allItems.length)throw new Error('No valid reports');
       const counts={all:allItems.length,web:allItems.filter(x=>x.cat==='web').length,mobile:allItems.filter(x=>x.cat==='mobile').length,cloud:allItems.filter(x=>x.cat==='cloud').length,intel:allItems.filter(x=>x.cat==='intel').length};

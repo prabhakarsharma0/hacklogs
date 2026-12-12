@@ -198,7 +198,8 @@ jobs:
                   "slug": make_slug(file.name),
                   "content_type": "writeup",
                   "cve_id": meta.get("cve_id", ""),
-                  "severity": meta.get("severity", "")
+                  "severity": meta.get("severity", ""),
+                  "url": intelligence_short_urls[report_file.name]
               })
           archive_items.sort(key=lambda item: item.get("date", ""), reverse=True)
           Path("archive.json").write_text(json.dumps(archive_items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -273,6 +274,10 @@ jobs:
               metadata = parse_frontmatter(content)
               short_slug = make_short_slug(file.name, metadata, used_short_slugs)
               short_url = f"{BASE}/s/{short_slug}/"
+              archive_entry = next((item for item in archive_items if item.get("slug") == slug), None)
+              if archive_entry is None:
+                  raise SystemExit(f"ERROR: Homepage archive entry missing for {file.name}")
+              archive_entry["url"] = f"/s/{short_slug}/"
 
               title = metadata.get("title") or file.stem.replace("-", " ")
               seo_title = make_seo_title(metadata.get("seo_title") or SEO_TITLE_OVERRIDES.get(file.name) or title)
@@ -361,6 +366,7 @@ jobs:
           intelligence_files = sorted(INTELLIGENCE.glob("*.md"))
           intelligence_items = []
           intelligence_slugs = set()
+          intelligence_short_urls = {}
           for report_file in intelligence_files:
               slug = make_slug(report_file.name)
               if not slug or slug in intelligence_slugs:
@@ -370,6 +376,7 @@ jobs:
               meta = parse_frontmatter(raw)
               short_slug = make_short_slug(report_file.name, meta, used_short_slugs)
               short_url = f"{BASE}/s/{short_slug}/"
+              intelligence_short_urls[report_file.name] = f"/s/{short_slug}/"
               title = meta.get("title") or meta.get("cve_id") or report_file.stem
               seo_title = make_seo_title(meta.get("seo_title") or SEO_TITLE_OVERRIDES.get(report_file.name) or title)
               page_title = f"{seo_title} | HackLogs"
@@ -401,7 +408,7 @@ jobs:
               legacy_redirects.append((Path("security-intelligence") / slug / "index.html", short_url))
               redirect_lines.append((short_slug, short_url))
               print(f"Generated short intelligence page: {short_url}")
-              intelligence_items.append({"id":meta.get("cve_id",meta.get("report_type","Security Analysis")),"title":title,"description":description,"severity":meta.get("severity","Analysis"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/security-intelligence/"+slug+"/","file":report_file.name})
+              intelligence_items.append({"id":meta.get("cve_id",meta.get("report_type","Security Analysis")),"title":title,"description":description,"severity":meta.get("severity","Analysis"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/s/"+short_slug+"/","file":report_file.name})
               sitemap_urls.append(f"""
             <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(report_file,today)}</lastmod><priority>0.7</priority></url>
           """)
@@ -511,7 +518,7 @@ jobs:
               if not slug:
                   continue
               is_intel = item.get("content_type") == "intelligence"
-              href = ("/security-intelligence/" if is_intel else "/") + slug + "/"
+              href = item.get("url") or (("/security-intelligence/" if is_intel else "/") + slug + "/")
               art_key, art_word = archive_art(item)
               art_word_html = html_escape.escape(art_word)
               static_cards.append(
@@ -533,8 +540,53 @@ jobs:
 
 
           intelligence_items.sort(key=lambda x:x.get("date",""),reverse=True)
+          intelligence_json = json.dumps(intelligence_items,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
           Path("intelligence.json").write_text(json.dumps(intelligence_items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
-          print(f"SUCCESS: Generated Security Intelligence archive with {len(intelligence_items)} reports.")
+
+          intelligence_page = Path("security-intelligence.html")
+          intelligence_html = intelligence_page.read_text(encoding="utf-8")
+          card_markup = []
+          for item in intelligence_items:
+              title = html_escape.escape(str(item.get("title") or "Untitled report"))
+              description = html_escape.escape(re.sub(r"\s+", " ", str(item.get("description") or "Security intelligence and vulnerability analysis from HackLogs."))[:220])
+              report_id = html_escape.escape(str(item.get("id") or "Security Analysis"))
+              severity = html_escape.escape(str(item.get("severity") or "Analysis"))
+              cvss = html_escape.escape(str(item.get("cvss") or ""))
+              date_label = html_escape.escape(archive_date(item.get("date")))
+              href = html_escape.escape(str(item.get("url") or "#"), quote=True)
+              cvss_markup = f'<span>CVSS {cvss}</span>' if cvss else ""
+              card_markup.append(
+                  f'<a class="card" href="{href}">'
+                  f'<div class="meta"><span>{report_id}</span><span class="severity">{severity}</span>{cvss_markup}</div>'
+                  f'<h3>{title}</h3><p>{description}</p>'
+                  f'<div class="foot"><span>{date_label}</span><span>Read analysis →</span></div></a>'
+              )
+          grid_placeholder = '<div class="grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>'
+          if grid_placeholder not in intelligence_html:
+              raise SystemExit("ERROR: Security Intelligence card placeholder is missing")
+          intelligence_html = intelligence_html.replace(
+              grid_placeholder,
+              '<div class="grid" id="reports">' + "".join(card_markup) + '</div>',
+              1
+          )
+          data_placeholder = '<script id="hacklogs-intelligence-data" type="application/json">[]</script>'
+          if data_placeholder not in intelligence_html:
+              raise SystemExit("ERROR: Security Intelligence data placeholder is missing")
+          intelligence_html = intelligence_html.replace(
+              data_placeholder,
+              '<script id="hacklogs-intelligence-data" type="application/json">' + intelligence_json + '</script>',
+              1
+          )
+          count_placeholder = '<span class="count" id="count">Loading reports...</span>'
+          if count_placeholder not in intelligence_html:
+              raise SystemExit("ERROR: Security Intelligence count placeholder is missing")
+          intelligence_html = intelligence_html.replace(
+              count_placeholder,
+              f'<span class="count" id="count">{len(intelligence_items)} reports</span>',
+              1
+          )
+          intelligence_page.write_text(intelligence_html, encoding="utf-8")
+          print(f"SUCCESS: Generated Security Intelligence archive with {len(intelligence_items)} reports and server-rendered every report card.")
 
           # Keep the old public article URLs working after the move.
           for old_slug in ["cve-2026-1357-unauthenticated-arbitrary-file-upload-remote-code-execution", "the-day-the-internet-thought-rsa-2048-was-broken-and-what-actually-happened"]:
