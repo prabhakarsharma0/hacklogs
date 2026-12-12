@@ -296,3 +296,31 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
     overflow-wrap:anywhere!important;
   }
 }
+
+/* TABLET NAV FALLBACK — avoid squeezed desktop navigation between 801px and 900px. */
+@media(max-width:900px){
+  header.shell{width:calc(100% - 38px)!important;gap:12px!important}
+  header.shell .menu{display:block!important}
+  header.shell .nav{
+    display:none!important;
+    position:absolute!important;
+    top:69px!important;
+    left:0!important;
+    right:0!important;
+    z-index:60!important;
+    background:#10191e!important;
+    border:1px solid #293A43!important;
+    border-top:0!important;
+    padding:8px 18px!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    gap:0!important;
+  }
+  header.shell .nav.open{display:flex!important}
+  header.shell .nav a{
+    padding:14px 0!important;
+    border-bottom:1px solid #293A43!important;
+    font-size:14px!important;
+  }
+  header.shell .nav a:last-child{border:0!important}
+}
