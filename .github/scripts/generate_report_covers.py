@@ -144,7 +144,7 @@ def main():
     home, n = re.subn(r'(<script\s+id="hacklogs-archive-data"\s+type="application/json">)[\s\S]*?(</script>)', lambda m:m.group(1)+archive_json+m.group(2), home, count=1, flags=re.I)
     if n != 1:
         raise SystemExit("ERROR: Homepage archive JSON placeholder not found")
-    art_re = re.compile(r'(<div class="report-art"[^>]*>)[\\s\\S]*?(</div>)', re.I)
+    art_re = re.compile(r'(<div class="report-art"[^>]*>)[\s\S]*?(</div>)', re.I)
     def replace_home_cover(match):
         item = next(home_cover_items, None)
         if item is None:
