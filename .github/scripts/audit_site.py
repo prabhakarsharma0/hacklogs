@@ -204,7 +204,7 @@ def audit_shared_footer(pages: list[Path]) -> int:
     )
     all_footer_pattern = re.compile(r"<footer\b[\s\S]*?</footer>", re.IGNORECASE)
     chrome_link_pattern = re.compile(
-        r'<link\b(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css\?v=20261212-global-shell-3["\'])[^>]*>',
+        r'<link\b(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css\?v=20261212-global-shell-4["\'])[^>]*>',
         re.IGNORECASE,
     )
 
