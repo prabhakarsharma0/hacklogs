@@ -13,7 +13,7 @@
   let savedScrollY = 0;
   let savedStyles = null;
 
-  // Sibling to the sticky header: the overlay is not trapped by its backdrop-filter.
+  // Keep the page overlay outside the sticky header's stacking/containing block.
   const backdrop = document.createElement("button");
   backdrop.type = "button";
   backdrop.className = "site-nav-backdrop";
@@ -37,6 +37,7 @@
     const trigger = group.querySelector(".site-nav-trigger");
     const panel = group.querySelector(".site-mega");
     if (!trigger || !panel) return;
+
     if (open) {
       group.classList.add("is-open");
       panel.hidden = false;
@@ -62,25 +63,26 @@
     setGroupOpen(group, true);
   }
 
+  // Freeze the document scroll without fixing <body>; the sticky header must stay visible.
+  function preventBackgroundScroll(event) {
+    if (nav.contains(event.target)) return;
+    if (event.cancelable) event.preventDefault();
+  }
+
   function lockPageScroll() {
     if (savedStyles) return;
     savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
     const body = document.body, html = document.documentElement;
     savedStyles = {
       htmlOverflow: html.style.overflow,
-      bodyPosition: body.style.position, bodyTop: body.style.top,
-      bodyLeft: body.style.left, bodyRight: body.style.right,
-      bodyWidth: body.style.width, bodyOverflow: body.style.overflow,
+      bodyOverflow: body.style.overflow,
       bodyOverscroll: body.style.overscrollBehavior
     };
     html.style.overflow = "hidden";
-    body.style.position = "fixed";
-    body.style.top = "-" + savedScrollY + "px";
-    body.style.left = "0";
-    body.style.right = "0";
-    body.style.width = "100%";
     body.style.overflow = "hidden";
     body.style.overscrollBehavior = "none";
+    document.addEventListener("touchmove", preventBackgroundScroll, {capture: true, passive: false});
+    document.addEventListener("wheel", preventBackgroundScroll, {capture: true, passive: false});
     backdrop.hidden = false;
     requestAnimationFrame(() => backdrop.classList.add("is-visible"));
   }
@@ -90,12 +92,9 @@
     const body = document.body, html = document.documentElement;
     backdrop.classList.remove("is-visible");
     backdrop.hidden = true;
+    document.removeEventListener("touchmove", preventBackgroundScroll, true);
+    document.removeEventListener("wheel", preventBackgroundScroll, true);
     html.style.overflow = savedStyles.htmlOverflow;
-    body.style.position = savedStyles.bodyPosition;
-    body.style.top = savedStyles.bodyTop;
-    body.style.left = savedStyles.bodyLeft;
-    body.style.right = savedStyles.bodyRight;
-    body.style.width = savedStyles.bodyWidth;
     body.style.overflow = savedStyles.bodyOverflow;
     body.style.overscrollBehavior = savedStyles.bodyOverscroll;
     const restoreY = savedScrollY;
@@ -128,6 +127,11 @@
   backdrop.addEventListener("click", closeNav);
 
   nav.addEventListener("click", event => {
+    if (event.target.closest("#site-nav-close")) {
+      event.preventDefault();
+      closeNav();
+      return;
+    }
     const trigger = event.target.closest(".site-nav-trigger");
     if (trigger) {
       event.preventDefault();
@@ -158,9 +162,7 @@
       const timer = window.setTimeout(() => setGroupOpen(group, false), 360);
       closeTimers.set(group, timer);
     });
-    if (panel) {
-      panel.addEventListener("pointerenter", () => clearTimer(closeTimers, group));
-    }
+    if (panel) panel.addEventListener("pointerenter", () => clearTimer(closeTimers, group));
     if (trigger) {
       trigger.addEventListener("pointerenter", () => clearTimer(closeTimers, group));
       trigger.addEventListener("focus", () => { if (!isMobile()) openGroup(group); });
