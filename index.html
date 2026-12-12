@@ -1059,6 +1059,18 @@ img, svg, video, iframe{max-width:100%}
 
 
 
+
+/* Archive heading: tighten the eyebrow/title stack and keep supporting copy readable. */
+.archive-head{gap:24px!important}
+.archive-head>div>.eyebrow{display:block!important;margin:0 0 5px!important;line-height:1.25!important}
+.archive-head h2{margin:0!important;line-height:1.02!important}
+.archive-head>p{max-width:360px!important;font-size:15px!important;line-height:1.65!important;color:#C2D0D3!important}
+@media(max-width:800px){
+ .archive-head{gap:0!important}
+ .archive-head>div>.eyebrow{margin-bottom:4px!important}
+ .archive-head h2{line-height:1.02!important}
+ .archive-head>p{margin:10px 0 0!important;max-width:100%!important;font-size:15px!important;line-height:1.65!important}
+}
 </style>
 
 <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">

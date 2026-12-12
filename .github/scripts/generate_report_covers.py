@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate a distinct, topic-specific cover asset for each HackLogs article and CVE."""
 from __future__ import annotations
-import hashlib, html, json, random, re
+import hashlib, html, json, random, re, textwrap
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -39,7 +39,11 @@ def topic(item):
 
 def create_svg(item, slug):
     title_raw = re.sub(r"\s+", " ", str(item.get("title") or "Security research")).strip()
-    title = html.escape(title_raw[:62])
+    title_lines = textwrap.wrap(title_raw, width=18, max_lines=3, placeholder="…") or ["Security research"]
+    title_svg = "".join(
+        f'<tspan x="0" dy="{0 if index == 0 else 62}">{html.escape(line)}</tspan>'
+        for index, line in enumerate(title_lines)
+    )
     category = html.escape(str(item.get("category") or "Bug Hunting").upper()[:26])
     digest = hashlib.sha256((slug + "|" + title_raw).encode("utf-8")).digest()
     seed = int.from_bytes(digest[:4], "big")
@@ -80,7 +84,7 @@ def create_svg(item, slug):
 <rect width="1200" height="630" fill="url(#bg{seed})"/><rect width="1200" height="630" fill="url(#grid{seed})"/><ellipse cx="{875+rng.randint(-30,30)}" cy="{315+rng.randint(-30,30)}" rx="405" ry="315" fill="url(#glow{seed})"/>
 <path d="M38 38h55M38 38v55M1162 38h-55m55 0v55M38 592h55m-55 0v-55m1124 55h-55m55 0v-55" stroke="{accent}" stroke-opacity=".65" stroke-width="3" fill="none"/>
 {''.join(particles)}<g>{motif}</g>
-<g transform="translate(72 112)"><text x="0" y="0" fill="{secondary}" font-family="monospace" font-size="17" font-weight="700" letter-spacing="4">HACKLOGS / {kind.upper()}</text><path d="M0 24h360" stroke="{secondary}" stroke-opacity=".5" stroke-width="2"/><text x="0" y="86" fill="#EDF5F5" font-family="Arial,Helvetica,sans-serif" font-size="30" font-weight="700">{title}</text><text x="0" y="130" fill="#A5BBC0" font-family="monospace" font-size="15" letter-spacing="3">{category}</text><rect x="0" y="164" width="12" height="12" rx="3" fill="{accent}"/><text x="26" y="177" fill="#8FA8AC" font-family="monospace" font-size="13" letter-spacing="3">RECON · VALIDATE · DISCLOSE</text></g>
+<g transform="translate(72 112)"><text x="0" y="0" fill="{secondary}" font-family="monospace" font-size="17" font-weight="700" letter-spacing="4">HACKLOGS / {kind.upper()}</text><path d="M0 24h360" stroke="{secondary}" stroke-opacity=".5" stroke-width="2"/><text x="0" y="76" fill="#EDF5F5" font-family="Arial,Helvetica,sans-serif" font-size="58" font-weight="800" letter-spacing="-1.5">{title_svg}</text><text x="0" y="274" fill="#A5BBC0" font-family="monospace" font-size="17" letter-spacing="2">{category}</text><rect x="0" y="310" width="12" height="12" rx="3" fill="{accent}"/><text x="26" y="324" fill="#8FA8AC" font-family="monospace" font-size="15" letter-spacing="2">RECON · VALIDATE · DISCLOSE</text></g>
 <text x="1148" y="590" text-anchor="end" fill="#8FA8AC" font-family="monospace" font-size="13" letter-spacing="3">HL / {seed:08X}</text></svg>'''
 
 def route_slug(url):
