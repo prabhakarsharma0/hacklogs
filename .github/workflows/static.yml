@@ -647,43 +647,78 @@ jobs:
           print(f"SUCCESS: Added {len(STATIC_PAGES)} static pages.")
           print(f"SUCCESS: Sitemap contains {len(sitemap_urls)} URLs.")
 
-          # Normalize the shared footer and stylesheet reference on all published pages.
+          # Normalize shared chrome and primary navigation on every published HTML page.
           footer_template_path = Path("partials/site-footer.html")
           if not footer_template_path.is_file():
               raise SystemExit("ERROR: Shared footer partial is missing")
           shared_footer = footer_template_path.read_text(encoding="utf-8").replace("__YEAR__", str(today)[:4])
           footer_pattern = re.compile(
-              r"""<footer\b[^>]*class=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>[\s\S]*?</footer>""",
+              r"""<footer\\b[^>]*class=["'][^"']*\\bsite-footer\\b[^"']*["'][^>]*>[\\s\\S]*?</footer>""",
               re.IGNORECASE,
           )
           chrome_link_pattern = re.compile(
-              r"""<link\b(?=[^>]*\bhref=["']/assets/hacklogs-chrome\.css(?:\?[^"']*)?["'])[^>]*>\s*""",
+              r"""<link\\b(?=[^>]*\\bhref=["']/assets/hacklogs-chrome\\.css(?:\\?[^"']*)?["'])[^>]*>\\s*""",
               re.IGNORECASE,
           )
-          normalized_footer_pages = 0
+          header_nav_pattern = re.compile(
+              r"""(<nav\\b[^>]*class=["'][^"']*\\bnav\\b[^"']*["'][^>]*>)([\\s\\S]*?)(</nav>)""",
+              re.IGNORECASE,
+          )
+          brand_link_pattern = re.compile(
+              r"""(<a\\b(?=[^>]*\\bclass=["'][^"']*\\bbrand\\b[^"']*["'])[^>]*\\bhref=)["'][^"']*["']""",
+              re.IGNORECASE,
+          )
+
+          def normalize_header_nav(match):
+              nav_html = match.group(2)
+              destinations = [
+                  (r"Home", "/"),
+                  (r"Bug Hunting", "/#research"),
+                  (r"Security Intelligence(?:\\s*↗)?", "/security-intelligence.html"),
+                  (r"Tools(?:\\s*↗)?", "/tools/"),
+                  (r"About", "/about.html"),
+                  (r"Contact", "/contact.html"),
+              ]
+              for label, destination in destinations:
+                  link_pattern = re.compile(
+                      r"""(<a\\b[^>]*\\bhref=)["'][^"']*["'](?=[^>]*>\\s*""" + label + r"""\\s*</a>)""",
+                      re.IGNORECASE,
+                  )
+                  nav_html = link_pattern.sub(
+                      lambda item, target=destination: item.group(1) + '"' + target + '"',
+                      nav_html,
+                      count=1,
+                  )
+              return match.group(1) + nav_html + match.group(3)
+
+          normalized_chrome_pages = 0
           for html_page in Path(".").rglob("*.html"):
               if html_page == footer_template_path or "admin" in html_page.parts or ".git" in html_page.parts:
                   continue
               if html_page.name.endswith("-preview.html"):
                   continue
               original_html = html_page.read_text(encoding="utf-8")
-              if not footer_pattern.search(original_html):
-                  continue
-              updated_html = footer_pattern.sub(shared_footer, original_html)
-              updated_html = chrome_link_pattern.sub("", updated_html)
-              if not re.search(r"</head>", updated_html, re.IGNORECASE):
-                  raise SystemExit(f"ERROR: Cannot normalize shared chrome stylesheet in {html_page}")
-              updated_html = re.sub(
-                  r"</head>",
-                  '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261212-footer">\n</head>',
-                  updated_html,
-                  count=1,
-                  flags=re.IGNORECASE,
-              )
-              html_page.write_text(updated_html, encoding="utf-8")
-              normalized_footer_pages += 1
-          print(f"SUCCESS: Applied the canonical footer and shared chrome stylesheet to {normalized_footer_pages} HTML pages.")
-
+              updated_html = original_html
+              has_footer = bool(footer_pattern.search(updated_html))
+              if has_footer:
+                  updated_html = footer_pattern.sub(shared_footer, updated_html)
+              updated_html = header_nav_pattern.sub(normalize_header_nav, updated_html)
+              updated_html = brand_link_pattern.sub(r'\\1"/"', updated_html, count=1)
+              if has_footer:
+                  updated_html = chrome_link_pattern.sub("", updated_html)
+                  if not re.search(r"</head>", updated_html, re.IGNORECASE):
+                      raise SystemExit(f"ERROR: Cannot normalize shared chrome stylesheet in {html_page}")
+                  updated_html = re.sub(
+                      r"</head>",
+                      '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261212-footer">\\n</head>',
+                      updated_html,
+                      count=1,
+                      flags=re.IGNORECASE,
+                  )
+              if updated_html != original_html:
+                  html_page.write_text(updated_html, encoding="utf-8")
+                  normalized_chrome_pages += 1
+          print(f"SUCCESS: Applied canonical navigation and shared footer/chrome to {normalized_chrome_pages} HTML pages.")
           PY
 
       # Upload exactly once per fresh workflow run. Do not rerun this job within the same run,
