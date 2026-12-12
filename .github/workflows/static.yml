@@ -798,7 +798,7 @@ jobs:
 
           normalized_chrome_pages = 0
           for html_page in Path(".").rglob("*.html"):
-              if html_page == footer_template_path or "admin" in html_page.parts or ".git" in html_page.parts:
+              if "partials" in html_page.parts or "admin" in html_page.parts or ".git" in html_page.parts:
                   continue
               if html_page.name.endswith("-preview.html"):
                   continue
