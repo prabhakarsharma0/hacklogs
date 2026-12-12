@@ -57,9 +57,9 @@ article{background:linear-gradient(145deg,#121B21,#10181D);border:1px solid var(
 .eyebrow{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:3px}
 h1{font-size:clamp(32px,5vw,48px);margin:12px 0}
 h2{font-size:21px;margin-top:30px}
-p,li{color:var(--muted)}
+p, li{color:var(--muted)}
 .updated{font-size:13px;color:var(--accent)}
-footer{border-top:1px solid var(--line);padding:25px 15px;text-align:center;color:var(--muted);font-size:13px}
+
 .footlinks{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin-bottom:12px}
 @media(max-width:600px){main{margin:25px auto}.nav{padding:15px}nav{gap:11px}}
 
@@ -73,70 +73,60 @@ footer{border-top:1px solid var(--line);padding:25px 15px;text-align:center;colo
 /* HACKLOGS GLOBAL READABILITY + CONSISTENT HEADER */
 html{font-size:16px!important}
 body{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important}
-main p,main li,article p,article li,.wrap>p,.content p,.policy-content p,.policy-content li{font-size:17px!important;line-height:1.85!important;color:#C2D0D3!important}
-main h1,article h1{line-height:1.12!important}
-main h2,article h2{line-height:1.25!important}
-main h3,article h3{line-height:1.3!important}
-small,small a,.eyebrow,.updated,.meta,.nav-note,.footer-tag,.footer-column>b,.footer-bottom,.toc-title,.toc-link,.tag,.label,.category,.severity{font-size:13px!important;line-height:1.6!important}
-header .nav a,header .navlinks a,.nav a,.navlinks a{font-size:13px!important;line-height:1.5!important}
+main p, main li, article p, article li, .wrap>p, .content p, .policy-content p, .policy-content li{font-size:17px!important;line-height:1.85!important;color:#C2D0D3!important}
+main h1, article h1{line-height:1.12!important}
+main h2, article h2{line-height:1.25!important}
+main h3, article h3{line-height:1.3!important}
+small, small a, .eyebrow, .updated, .meta, .nav-note, .toc-title, .toc-link, .tag, .label, .category, .severity{font-size:13px!important;line-height:1.6!important}
+header .nav a, header .navlinks a, .nav a, .navlinks a{font-size:13px!important;line-height:1.5!important}
 .brandtag{font-size:10px!important}
 .headstatus{font-size:12px!important}
-button,.button,.cta,.share-button{font-size:14px!important;line-height:1.4!important}
-input,textarea,select{font-size:16px!important}
-footer,.footer{font-size:13px!important;line-height:1.7!important}
-footer a,.footer a,.footer-column a{font-size:13px!important}
+button, .button, .cta, .share-button{font-size:14px!important;line-height:1.4!important}
+input, textarea, select{font-size:16px!important}
+
+
 @media(max-width:800px){
  body{font-size:16px!important}
- main p,main li,article p,article li,.wrap>p,.content p,.policy-content p,.policy-content li{font-size:16px!important;line-height:1.8!important}
- header .nav a,header .navlinks a,.nav a,.navlinks a{font-size:13px!important}
- small,small a,.eyebrow,.updated,.meta,.nav-note,.footer-tag,.footer-column>b,.footer-bottom,.toc-title,.toc-link,.tag,.label,.category,.severity{font-size:12px!important}
+ main p, main li, article p, article li, .wrap>p, .content p, .policy-content p, .policy-content li{font-size:16px!important;line-height:1.8!important}
+ header .nav a, header .navlinks a, .nav a, .navlinks a{font-size:13px!important}
+ small, small a, .eyebrow, .updated, .meta, .nav-note, .toc-title, .toc-link, .tag, .label, .category, .severity{font-size:12px!important}
 }
 @media(max-width:430px){
- main p,main li,article p,article li,.wrap>p,.content p,.policy-content p,.policy-content li{font-size:16px!important}
+ main p, main li, article p, article li, .wrap>p, .content p, .policy-content p, .policy-content li{font-size:16px!important}
 }
 
-/* HACKLOGS READABILITY SYSTEM — shared header, actions and footer */
-header.shell .brandname{font-size:23px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:-.055em!important}
+/* HACKLOGS READABILITY SYSTEM — shared header{font-size:23px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:-.055em!important}
 header.shell .brandtag{font-size:9px!important;font-weight:700!important;line-height:1.45!important;letter-spacing:.12em!important;color:#C2D0D3!important}
-header.shell .nav a,header.shell .navlinks a{font-size:14px!important;font-weight:750!important;line-height:1.5!important;letter-spacing:.035em!important;color:#D5E0E1!important}
+header.shell .nav a, header.shell .navlinks a{font-size:14px!important;font-weight:750!important;line-height:1.5!important;letter-spacing:.035em!important;color:#D5E0E1!important}
 header.shell .menu{font-size:12px!important;font-weight:850!important;padding:11px 14px!important}
 header.shell .headstatus{font-size:11px!important;font-weight:750!important;color:#C2D0D3!important}
-.cta,.hero-actions .cta,button.cta,.button,.intel-action,.share-button{font-size:14px!important;font-weight:850!important;line-height:1.35!important;letter-spacing:.045em!important}
-.cta,.hero-actions .cta{padding:17px 20px!important;gap:20px!important}
-.site-footer .footer-inner,.footer-inner{padding-top:54px!important;padding-bottom:28px!important}
-.site-footer .footer-main p,.footer-main p{font-size:15px!important;font-weight:550!important;line-height:1.8!important;color:#C2D0D3!important;max-width:340px!important}
-.site-footer .footer-logo,.footer-logo{font-size:29px!important;font-weight:900!important;letter-spacing:-.045em!important}
-.site-footer .footer-tag,.footer-tag{font-size:11px!important;font-weight:800!important;line-height:1.6!important;letter-spacing:.12em!important;color:#C8FF62!important}
-.site-footer .footer-column,.footer-column{gap:13px!important}
-.site-footer .footer-column>b,.footer-column>b{font-size:12px!important;font-weight:850!important;line-height:1.6!important;letter-spacing:.12em!important;color:#EDF5F5!important;margin-bottom:7px!important}
-.site-footer .footer-column a,.footer-column a{font-size:15px!important;font-weight:650!important;line-height:1.6!important;color:#C2D0D3!important}
-.site-footer .footer-bottom,.footer-bottom{font-size:11px!important;font-weight:700!important;line-height:1.8!important;letter-spacing:.055em!important;color:#A2B3BA!important;padding-top:20px!important}
+.cta, .hero-actions .cta, button.cta, .button, .intel-action, .share-button{font-size:14px!important;font-weight:850!important;line-height:1.35!important;letter-spacing:.045em!important}
+.cta, .hero-actions .cta{padding:17px 20px!important;gap:20px!important}
+
+
+
+
+
+
+
+
 @media(max-width:1000px){header.shell .nav{gap:clamp(12px,1.6vw,20px)!important}header.shell .nav a{font-size:13px!important}}
 @media(max-width:800px){
  header.shell .brandname{font-size:21px!important}
  header.shell .brandtag{font-size:9px!important}
- header.shell .nav a,header.shell .navlinks a{font-size:15px!important;font-weight:750!important;padding:14px 0!important}
+ header.shell .nav a, header.shell .navlinks a{font-size:15px!important;font-weight:750!important;padding:14px 0!important}
  header.shell .menu{font-size:12px!important}
- .site-footer .footer-inner,.footer-inner{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;column-gap:20px!important;row-gap:27px!important;padding-top:38px!important}
- .site-footer .footer-main,.footer-main{grid-column:1/-1!important}
- .site-footer .footer-main p,.footer-main p{font-size:15px!important}
- .site-footer .footer-column a,.footer-column a{font-size:14px!important;line-height:1.7!important}
- .site-footer .footer-column>b,.footer-column>b{font-size:11px!important}
- .site-footer .footer-bottom,.footer-bottom{font-size:10px!important;flex-direction:column!important;gap:9px!important}
-}
-@media(max-width:380px){
- .site-footer .footer-inner,.footer-inner{grid-template-columns:minmax(0,1fr)!important}
- .site-footer .footer-main,.footer-main{grid-column:auto!important}
- .site-footer .footer-bottom,.footer-bottom{grid-column:auto!important}
+ 
+ 
+ 
+ 
+ 
+ 
 }
 
+
 </style>
-<style id="hacklogs-footer-brand-watermark">/* SHARED FOOTER BRAND WATERMARK */
-.site-footer .footer-main,.footer-main{position:relative!important;isolation:isolate!important;overflow:hidden!important;min-height:164px!important;padding:18px 20px 16px!important;border:1px solid rgba(200,255,98,.22)!important;background:linear-gradient(125deg,rgba(200,255,98,.075),rgba(18,27,33,.92) 54%,rgba(255,155,84,.055))!important}
-.site-footer .footer-main:before,.footer-main:before{content:"HACKLOGS/";position:absolute;z-index:0;right:10px;bottom:-7px;white-space:nowrap;font:900 clamp(30px,5.2vw,62px)/1 Arial,Helvetica,sans-serif;letter-spacing:-.105em;color:rgba(200,255,98,.15);pointer-events:none;user-select:none}
-.site-footer .footer-main>*,.footer-main>*{position:relative;z-index:1}
-.site-footer .footer-logo,.footer-logo{filter:drop-shadow(0 0 16px rgba(200,255,98,.13))}
-@media(max-width:800px){.site-footer .footer-main,.footer-main{min-height:148px!important;padding:16px 16px 14px!important}.site-footer .footer-main:before,.footer-main:before{font-size:clamp(30px,9vw,42px);right:8px;bottom:2px}}</style><link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
+<link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
 </head>
 <body id="top">
 <header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="/tools/">Tools ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
@@ -158,15 +148,7 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
 <h2>6. Contact</h2>
 <p>For questions about this notice or the use of third-party references, contact HackLogs through our <a href="/contact.html">Contact page</a>.</p>
 </article></main>
-<footer class="site-footer"><div class="shell footer-inner">
-  <div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span><i>/</i></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
-  <div class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence</a><a href="/tools/">Security Tools</a><a href="about.html">About HackLogs</a><a href="contact.html">Contact</a></div>
-  <div class="footer-column"><b>POLICIES &amp; UPDATES</b><a href="editorial-policy.html">Editorial Policy</a><a href="/copyright.html">Copyright &amp; Takedowns</a><a href="disclaimer.html">Disclaimer</a><a href="privacy-policy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="/non-affiliation.html">Non-Affiliation Notice</a><a href="https://hacklogs.com/feed.xml">RSS Feed ↗</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
-  <div class="footer-legal" style="grid-column:1/-1;border-top:1px solid var(--line);padding-top:12px;margin-top:2px;color:var(--muted);font-size:11px;line-height:1.7">
-  <p style="margin:0">HackLogs is an independent publication and is not affiliated with third-party organisations mentioned here. <a href="/non-affiliation.html" style="color:var(--acid)">Read our Non-Affiliation Notice</a>.</p>
-</div>
-    <div class="footer-bottom"><span>© <span id="year">2026</span> HACKLOGS · PRABHAKAR SHARMA</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
-</div></footer>
+
 <script>const yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();</script>
 
 
