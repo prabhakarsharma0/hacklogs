@@ -653,19 +653,19 @@ jobs:
               raise SystemExit("ERROR: Shared footer partial is missing")
           shared_footer = footer_template_path.read_text(encoding="utf-8").replace("__YEAR__", str(today)[:4])
           footer_pattern = re.compile(
-              r"""<footer\\b[^>]*class=["'][^"']*\\bsite-footer\\b[^"']*["'][^>]*>[\\s\\S]*?</footer>""",
+              r"""<footer\b[^>]*class=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>[\s\S]*?</footer>""",
               re.IGNORECASE,
           )
           chrome_link_pattern = re.compile(
-              r"""<link\\b(?=[^>]*\\bhref=["']/assets/hacklogs-chrome\\.css(?:\\?[^"']*)?["'])[^>]*>\\s*""",
+              r"""<link\b(?=[^>]*\bhref=["']/assets/hacklogs-chrome\.css(?:\?[^"']*)?["'])[^>]*>\s*""",
               re.IGNORECASE,
           )
           header_nav_pattern = re.compile(
-              r"""(<nav\\b[^>]*class=["'][^"']*\\bnav\\b[^"']*["'][^>]*>)([\\s\\S]*?)(</nav>)""",
+              r"""(<nav\b[^>]*class=["'][^"']*\bnav\b[^"']*["'][^>]*>)([\s\S]*?)(</nav>)""",
               re.IGNORECASE,
           )
           brand_link_pattern = re.compile(
-              r"""(<a\\b(?=[^>]*\\bclass=["'][^"']*\\bbrand\\b[^"']*["'])[^>]*\\bhref=)["'][^"']*["']""",
+              r"""(<a\b(?=[^>]*\bclass=["'][^"']*\bbrand\b[^"']*["'])[^>]*\bhref=)["'][^"']*["']""",
               re.IGNORECASE,
           )
 
@@ -674,14 +674,14 @@ jobs:
               destinations = [
                   (r"Home", "/"),
                   (r"Bug Hunting", "/#research"),
-                  (r"Security Intelligence(?:\\s*↗)?", "/security-intelligence.html"),
-                  (r"Tools(?:\\s*↗)?", "/tools/"),
+                  (r"Security Intelligence(?:\s*↗)?", "/security-intelligence.html"),
+                  (r"Tools(?:\s*↗)?", "/tools/"),
                   (r"About", "/about.html"),
                   (r"Contact", "/contact.html"),
               ]
               for label, destination in destinations:
                   link_pattern = re.compile(
-                      r"""(<a\\b[^>]*\\bhref=)["'][^"']*["'](?=[^>]*>\\s*""" + label + r"""\\s*</a>)""",
+                      r"""(<a\b[^>]*\bhref=)["'][^"']*["'](?=[^>]*>\s*""" + label + r"""\s*</a>)""",
                       re.IGNORECASE,
                   )
                   nav_html = link_pattern.sub(
@@ -703,14 +703,14 @@ jobs:
               if has_footer:
                   updated_html = footer_pattern.sub(shared_footer, updated_html)
               updated_html = header_nav_pattern.sub(normalize_header_nav, updated_html)
-              updated_html = brand_link_pattern.sub(r'\\1"/"', updated_html, count=1)
+              updated_html = brand_link_pattern.sub(r'\1"/"', updated_html, count=1)
               if has_footer:
                   updated_html = chrome_link_pattern.sub("", updated_html)
                   if not re.search(r"</head>", updated_html, re.IGNORECASE):
                       raise SystemExit(f"ERROR: Cannot normalize shared chrome stylesheet in {html_page}")
                   updated_html = re.sub(
                       r"</head>",
-                      '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261212-footer">\\n</head>',
+                      '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261212-footer">\n</head>',
                       updated_html,
                       count=1,
                       flags=re.IGNORECASE,
