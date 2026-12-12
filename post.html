@@ -1166,8 +1166,8 @@ main,.wrap,.shell,.article-header,#content,.article-body,.comments-section,.site
   const researchStatusEl = document.getElementById('research-status');
   const bodyEl = document.getElementById('body');
 
-  document.getElementById('year').textContent =
-    new Date().getFullYear();
+  const yearNode = document.getElementById('year');
+  if (yearNode) yearNode.textContent = new Date().getFullYear();
 
 function articleArtKey(title,category){
  const t=(title||'').toLowerCase(),c=(category||'').toLowerCase();
