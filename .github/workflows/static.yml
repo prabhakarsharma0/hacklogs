@@ -856,6 +856,9 @@ jobs:
         shell: bash
         run: rm -rf partials
 
+      - name: Render homepage highlights and audit the generated website
+        run: python .github/scripts/audit_site.py
+
       # Upload exactly once per fresh workflow run. Do not rerun this job within the same run,
       # because Pages artifacts from earlier attempts can remain and cause duplicate-name failures.
       - name: Upload artifact

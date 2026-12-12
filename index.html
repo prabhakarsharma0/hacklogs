@@ -8,8 +8,8 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-S5T1M15MJ4");</script>
 <link rel="canonical" href="https://hacklogs.com/">
 <link rel="alternate" type="application/rss+xml" title="HackLogs RSS Feed" href="https://hacklogs.com/feed.xml">
-<meta name="description" content="HackLogs is a bug hunting and bug bounty research platform featuring practical vulnerability analysis, verified findings, and responsible disclosure.">
-<meta property="og:type" content="website"><meta property="og:title" content="HackLogs — Bug Hunting & Vulnerability Research"><meta property="og:description" content="Practical bug bounty research, verified vulnerabilities, and evidence-led security investigations — responsibly disclosed."><meta property="og:url" content="https://hacklogs.com/"><meta property="og:image" content="https://hacklogs.com/assets/hacklogs-og-new.jpg">
+<meta name="description" content="HackLogs publishes evidence-led bug bounty writeups, vulnerability analysis, and practical security research focused on responsible disclosure.">
+<meta property="og:type" content="website"><meta property="og:title" content="HackLogs — Bug Hunting & Vulnerability Research"><meta property="og:description" content="Evidence-led bug bounty writeups, vulnerability analysis, and practical security research from HackLogs — focused on responsible disclosure."><meta property="og:url" content="https://hacklogs.com/"><meta property="og:image" content="https://hacklogs.com/assets/hacklogs-og-new.jpg">
 <title>HackLogs — Bug Hunting & Vulnerability Research</title>
 <style>
 :root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#C8FF62;--red:#FF9B54;--mint:#8FE3C0;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
@@ -1077,7 +1077,7 @@ img,svg,video,iframe{max-width:100%}
 <body id="top">
 <header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="/">Home</a><a href="#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/tools/">Tools ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
 <main>
-<section class="shell hero"><div class="hero-copy"><div class="kicker">Bug hunting &amp; bug bounty field desk · Est. 2024</div><h1>Find the flaw.<br><span>Prove impact.</span></h1><p>Practical bug bounty research, verified vulnerabilities, and evidence-led security investigations — responsibly disclosed.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RECON / VALIDATE / REPORT</span></div><a class="scroll" href="#research"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated bug hunting workspace showing authorized scope, endpoint reconnaissance, request validation and a potential access-control finding">
+<section class="shell hero"><div class="hero-copy"><div class="kicker">Bug hunting &amp; bug bounty field desk · Est. 2024</div><h1>Find the flaw.<br><span>Prove impact.</span></h1><p>Practical bug bounty research, evidence-led vulnerability analysis, and responsible security investigations.</p><div class="hero-actions"><a class="cta" href="#research">ENTER THE ARCHIVE <b>↘</b></a><span class="micro">RECON / VALIDATE / REPORT</span></div><a class="scroll" href="#research"><span class="sig">H/</span><span class="rule"></span><span>SCROLL TO INVESTIGATE</span><b>↓</b></a></div><div class="hero-art" aria-label="Animated bug hunting workspace showing authorized scope, endpoint reconnaissance, request validation and a potential access-control finding">
   <div class="hunt-console">
     <div class="hunt-top"><span class="hunt-live"><i></i> LIVE WORKSPACE</span><span>BUG HUNT / 001</span><b>AUTHORIZED SCOPE</b></div>
     <div class="hunt-target"><small>ACTIVE TARGET</small><strong>target.example</strong><span>HTTPS <i>·</i> IN SCOPE</span></div>
@@ -1693,7 +1693,7 @@ function makeUniqueCover(title,slug,category){
    const bounty=(Array.isArray(archive)?archive:[]).filter(x=>x.content_type!=='intelligence').sort((x,y)=>Date.parse(y.date||0)-Date.parse(x.date||0))[0];
    if(cve)setRow('latest-cve',cve,'cve');
    if(bounty)setRow('latest-bounty',bounty,'bounty');
- }catch(_){document.querySelectorAll('.signal-detail').forEach(el=>{el.innerHTML='<strong>Explore the latest research.</strong><small>Open the complete HackLogs archive</small>';});}
+ }catch(_){document.querySelectorAll('.signal-detail').forEach(el=>{const heading=el.querySelector('strong');const sub=el.querySelector('small');if(!heading||!sub||/^Loading latest/i.test(heading.textContent.trim())){el.innerHTML='<strong>Explore the latest research.</strong><small>Open the complete HackLogs archive</small>';}});}
 })();
 </script>
 

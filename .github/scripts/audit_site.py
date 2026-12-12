@@ -1,0 +1,343 @@
+#!/usr/bin/env python3
+"""Build-time integrity checks for the public HackLogs static site."""
+from __future__ import annotations
+
+from collections import Counter
+from html.parser import HTMLParser
+from pathlib import Path
+from urllib.parse import unquote, urljoin, urlsplit
+import html
+import json
+import re
+import xml.etree.ElementTree as ET
+
+ROOT = Path.cwd()
+BASE = "https://hacklogs.com/"
+
+
+def normalize_style_ids(page: Path) -> bool:
+    """Remove duplicate style blocks and give non-identical style IDs unique names."""
+    source = page.read_text(encoding="utf-8")
+    style_re = re.compile(r"(<style\b[^>]*>)([\s\S]*?)(</style\s*>)", re.IGNORECASE)
+    seen: dict[str, set[str]] = {}
+    changed = False
+
+    def replace(match: re.Match[str]) -> str:
+        nonlocal changed
+        opening, css, closing = match.groups()
+        id_match = re.search(r"\bid\s*=\s*([""'])(.*?)\1", opening, re.IGNORECASE)
+        if not id_match:
+            return match.group(0)
+        original_id = id_match.group(2)
+        normalized_css = re.sub(r"\s+", " ", css).strip()
+        known = seen.setdefault(original_id, set())
+        if normalized_css in known:
+            changed = True
+            return ""
+        duplicate_number = len(known) + 1
+        known.add(normalized_css)
+        if duplicate_number > 1:
+            replacement = f'id={id_match.group(1)}{original_id}-{duplicate_number}{id_match.group(1)}'
+            opening = opening[:id_match.start()] + replacement + opening[id_match.end():]
+            changed = True
+        return opening + css + closing
+
+    result = style_re.sub(replace, source)
+    if changed:
+        page.write_text(result, encoding="utf-8")
+    return changed
+
+
+class PageAudit(HTMLParser):
+    VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.ids: Counter[str] = Counter()
+        self.links: list[str] = []
+        self.assets: list[tuple[str, str]] = []
+        self.empty_hrefs: list[str] = []
+        self.images_without_alt: list[str] = []
+        self.inputs_without_label: list[str] = []
+        self.buttons_without_name: list[str] = []
+        self.labels_for: set[str] = set()
+        self.stack: list[str] = []
+        self.button_stack: list[dict[str, str]] = []
+        self.reports_container_depth: int | None = None
+        self.report_cards = 0
+
+    def handle_starttag(self, tag: str, attrs_list: list[tuple[str, str | None]]) -> None:
+        attrs = dict(attrs_list)
+        node_id = attrs.get("id")
+        if node_id:
+            self.ids[node_id] += 1
+        if tag == "div" and attrs.get("id") == "reports":
+            self.reports_container_depth = len(self.stack)
+        if tag == "a":
+            classes = (attrs.get("class") or "").split()
+            if self.reports_container_depth is not None and "card" in classes:
+                self.report_cards += 1
+            href = (attrs.get("href") or "").strip()
+            if not href:
+                self.empty_hrefs.append(str(attrs))
+            else:
+                self.links.append(href)
+        if tag == "label" and attrs.get("for"):
+            self.labels_for.add(str(attrs["for"]))
+        if tag in {"script", "img", "iframe", "source"} and attrs.get("src"):
+            self.assets.append((tag, str(attrs["src"])))
+        if tag == "link" and attrs.get("href"):
+            rel = {part.lower() for part in (attrs.get("rel") or "").split()}
+            if rel.intersection({"stylesheet", "icon", "preload", "modulepreload"}):
+                self.assets.append((tag, str(attrs["href"])))
+        if tag == "img" and "alt" not in attrs:
+            self.images_without_alt.append(str(attrs.get("src") or "image"))
+        if tag in {"input", "textarea", "select"}:
+            node_name = str(attrs.get("id") or attrs.get("name") or tag)
+            accessible = bool(
+                attrs.get("aria-label")
+                or attrs.get("aria-labelledby")
+                or attrs.get("title")
+                or (attrs.get("id") and attrs.get("id") in self.labels_for)
+                or "label" in self.stack
+            )
+            if not accessible:
+                self.inputs_without_label.append(node_name)
+        if tag == "button":
+            self.button_stack.append({
+                "text": "",
+                "named": "true" if (attrs.get("aria-label") or attrs.get("title")) else "false",
+            })
+        if tag not in self.VOID:
+            self.stack.append(tag)
+
+    def handle_startendtag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        self.handle_starttag(tag, attrs)
+        self.handle_endtag(tag)
+
+    def handle_data(self, data: str) -> None:
+        if self.button_stack:
+            self.button_stack[-1]["text"] += data
+
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "div" and self.reports_container_depth is not None and len(self.stack) == self.reports_container_depth + 1:
+            self.reports_container_depth = None
+        if tag == "button" and self.button_stack:
+            button = self.button_stack.pop()
+            if button["named"] != "true" and not button["text"].strip():
+                self.buttons_without_name.append("unnamed button")
+        for index in range(len(self.stack) - 1, -1, -1):
+            if self.stack[index] == tag:
+                del self.stack[index:]
+                break
+
+
+def resolve_site_file(page: Path, raw_url: str) -> tuple[Path | None, str | None]:
+    absolute = urljoin(BASE + page.relative_to(ROOT).as_posix(), raw_url)
+    parsed = urlsplit(absolute)
+    if parsed.scheme not in {"http", "https"}:
+        return None, None
+    if parsed.netloc.lower() not in {"hacklogs.com", "www.hacklogs.com"}:
+        return None, None
+    path = unquote(parsed.path).lstrip("/")
+    if not path:
+        candidate = ROOT / "index.html"
+    else:
+        candidate = ROOT / path
+        if candidate.is_dir():
+            candidate = candidate / "index.html"
+        elif not candidate.exists() and not Path(path).suffix:
+            choices = (ROOT / (path + ".html"), ROOT / path / "index.html")
+            candidate = next((choice for choice in choices if choice.exists()), candidate)
+    return candidate, parsed.fragment or None
+
+
+def render_homepage_highlights() -> None:
+    archive = json.loads((ROOT / "archive.json").read_text(encoding="utf-8"))
+    intelligence = json.loads((ROOT / "intelligence.json").read_text(encoding="utf-8"))
+    if not isinstance(archive, list) or not isinstance(intelligence, list):
+        raise SystemExit("ERROR: Homepage archive/Intelligence JSON is not an array")
+
+    latest_bounty = max(
+        (item for item in archive if item.get("content_type") != "intelligence"),
+        key=lambda item: str(item.get("date") or ""),
+        default=None,
+    )
+    cves = [item for item in intelligence if re.match(r"^CVE-", str(item.get("id") or ""), re.IGNORECASE)]
+    latest_cve = max(cves or intelligence, key=lambda item: str(item.get("date") or ""), default=None)
+    if not latest_bounty or not latest_cve:
+        raise SystemExit("ERROR: Latest homepage highlight source item is missing")
+
+    def pretty_date(value: str) -> str:
+        try:
+            return __import__("datetime").datetime.fromisoformat(str(value).replace("Z", "+00:00")).strftime("%d %b %Y").upper()
+        except Exception:
+            return "LATEST REPORT"
+
+    def apply_row(source: str, row_id: str, item: dict, kind: str) -> str:
+        anchor_re = re.compile(
+            r'(<a\b(?=[^>]*\bid=["'']' + re.escape(row_id) + r'["''])[^>]*>)([\s\S]*?)(</a>)',
+            re.IGNORECASE,
+        )
+        match = anchor_re.search(source)
+        if not match:
+            raise SystemExit(f"ERROR: Homepage highlight #{row_id} is missing")
+        opening, body, closing = match.groups()
+        destination = str(item.get("url") or "")
+        if not destination.startswith("/") or destination.startswith("//"):
+            raise SystemExit(f"ERROR: Homepage highlight #{row_id} has no local article URL")
+        opening, count = re.subn(
+            r'(\bhref\s*=\s*)(["''])[^"'']*\2',
+            lambda m: m.group(1) + m.group(2) + html.escape(destination, quote=True) + m.group(2),
+            opening,
+            count=1,
+            flags=re.IGNORECASE,
+        )
+        if not count:
+            raise SystemExit(f"ERROR: Homepage highlight #{row_id} has no href attribute")
+        status = str(item.get("id") or "SECURITY ANALYSIS") if kind == "cve" else str(item.get("research_status") or "RESEARCH NOTE")
+        title = html.escape(str(item.get("title") or "Latest research"))
+        detail = html.escape(status.upper() + " / " + pretty_date(item.get("date")))
+        detail_re = re.compile(
+            r'(<span\s+class=["'']signal-detail["'']\s*>\s*<strong>)[\s\S]*?(</strong>\s*<small>)[\s\S]*?(</small>\s*</span>)',
+            re.IGNORECASE,
+        )
+        body, details = detail_re.subn(lambda m: m.group(1) + title + m.group(2) + detail + m.group(3), body, count=1)
+        if not details:
+            raise SystemExit(f"ERROR: Homepage highlight #{row_id} markup changed unexpectedly")
+        return source[:match.start()] + opening + body + closing + source[match.end():]
+
+    homepage = ROOT / "index.html"
+    source = homepage.read_text(encoding="utf-8")
+    source = apply_row(source, "latest-bounty", latest_bounty, "bounty")
+    source = apply_row(source, "latest-cve", latest_cve, "cve")
+    homepage.write_text(source, encoding="utf-8")
+    print("OK: Latest writeup and CVE are rendered in homepage HTML before JavaScript runs.")
+
+
+def main() -> None:
+    render_homepage_highlights()
+
+    normalized = 0
+    for page in ROOT.rglob("*.html"):
+        if "admin" in page.parts or "partials" in page.parts:
+            continue
+        if normalize_style_ids(page):
+            normalized += 1
+    print(f"OK: Repeated style IDs cleaned on {normalized} HTML pages.")
+
+    pages = [p for p in ROOT.rglob("*.html") if "admin" not in p.parts and "partials" not in p.parts]
+    parsed: dict[Path, PageAudit] = {}
+    for page in pages:
+        audit = PageAudit()
+        audit.feed(page.read_text(encoding="utf-8", errors="replace"))
+        parsed[page] = audit
+        duplicates = [node_id for node_id, count in audit.ids.items() if count > 1]
+        if duplicates:
+            raise SystemExit(f"ERROR: Duplicate HTML IDs in {page.relative_to(ROOT)}: {duplicates[:8]}")
+        if audit.empty_hrefs:
+            raise SystemExit(f"ERROR: Empty href in {page.relative_to(ROOT)}")
+        if audit.images_without_alt:
+            raise SystemExit(f"ERROR: Images missing alt in {page.relative_to(ROOT)}: {audit.images_without_alt[:5]}")
+        if audit.inputs_without_label:
+            raise SystemExit(f"ERROR: Inputs without accessible labels in {page.relative_to(ROOT)}: {audit.inputs_without_label[:5]}")
+        if audit.buttons_without_name:
+            raise SystemExit(f"ERROR: Unnamed buttons in {page.relative_to(ROOT)}")
+
+    broken_links: list[tuple[str, str]] = []
+    broken_assets: list[tuple[str, str]] = []
+    for page, audit in parsed.items():
+        for raw_url in audit.links:
+            if raw_url.startswith(("mailto:", "tel:", "javascript:", "data:")) or raw_url == "#":
+                continue
+            target, fragment = resolve_site_file(page, raw_url)
+            if target is None:
+                continue
+            if not target.exists():
+                broken_links.append((page.relative_to(ROOT).as_posix(), raw_url))
+                continue
+            if fragment:
+                target_audit = parsed.get(target)
+                if target_audit and fragment not in target_audit.ids:
+                    broken_links.append((page.relative_to(ROOT).as_posix(), raw_url))
+        for tag, raw_url in audit.assets:
+            target, _ = resolve_site_file(page, raw_url)
+            if target is not None and not target.exists():
+                broken_assets.append((page.relative_to(ROOT).as_posix(), f"{tag}:{raw_url}"))
+
+    if broken_links:
+        raise SystemExit(f"ERROR: Broken internal links ({len(broken_links)}): {broken_links[:12]}")
+    if broken_assets:
+        raise SystemExit(f"ERROR: Missing local assets ({len(broken_assets)}): {broken_assets[:12]}")
+
+    archive = json.loads((ROOT / "archive.json").read_text(encoding="utf-8"))
+    intelligence = json.loads((ROOT / "intelligence.json").read_text(encoding="utf-8"))
+    short_pages = list((ROOT / "s").glob("*/index.html"))
+    if len(short_pages) != len(archive):
+        raise SystemExit(f"ERROR: {len(archive)} archive records but {len(short_pages)} short article routes")
+    for item in archive:
+        destination = str(item.get("url") or "")
+        if not destination.startswith("/s/"):
+            raise SystemExit(f"ERROR: Archive entry has a non-short URL: {item.get('title')}")
+        target, _ = resolve_site_file(ROOT / "index.html", destination)
+        if target is None or not target.is_file():
+            raise SystemExit(f"ERROR: Missing article route: {destination}")
+
+    intel_html = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
+    intel_audit = PageAudit()
+    intel_audit.feed(intel_html)
+    if intel_audit.report_cards != len(intelligence):
+        raise SystemExit(f"ERROR: {intel_audit.report_cards} server-rendered Intelligence cards for {len(intelligence)} reports")
+    data = re.search(r'<script\s+id=["'']hacklogs-intelligence-data["'']\s+type=["'']application/json["'']>([\s\S]*?)</script>', intel_html, re.IGNORECASE)
+    if not data or len(json.loads(data.group(1))) != len(intelligence):
+        raise SystemExit("ERROR: Server-rendered Intelligence data is missing or out of sync")
+
+    tools = [
+        "tools/index.html",
+        "tools/jwt-decoder/index.html",
+        "tools/security-headers-checker/index.html",
+        "tools/idor-bola-mapper/index.html",
+    ]
+    for name in tools:
+        source = (ROOT / name).read_text(encoding="utf-8")
+        if source.count('id="site-bottom-ad"') != 1 or source.count('id="site-bottom-ad-slot"') != 1:
+            raise SystemExit(f"ERROR: Expected one responsive bottom ad slot on {name}")
+        if source.count("assets/hacklogs-ads.js") != 1:
+            raise SystemExit(f"ERROR: Expected one ad loader on {name}")
+
+    for page in short_pages:
+        source = page.read_text(encoding="utf-8")
+        for required in ('id="desktop-banner"', 'id="mobile-banner"', 'class="native-ad-box"'):
+            if required not in source:
+                raise SystemExit(f"ERROR: Article ad placement missing {required} in {page.relative_to(ROOT)}")
+        if source.count("bauval.org/21/c3b599486a806364dfa16421d2339fcf") != 1:
+            raise SystemExit(f"ERROR: Expected one native ad in {page.relative_to(ROOT)}")
+
+    for page in ROOT.rglob("*"):
+        if page.is_file() and page.suffix.lower() in {".html", ".js", ".css"}:
+            body = page.read_text(encoding="utf-8", errors="ignore").lower()
+            for banned in ("auctionr.org", "abscloud.org"):
+                if banned in body:
+                    raise SystemExit(f"ERROR: Disallowed popunder/smartlink code {banned} in {page.relative_to(ROOT)}")
+
+    sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
+    sitemap_urls = [n.text.strip() for n in sitemap.iter() if n.tag.endswith("loc") and n.text]
+    if not sitemap_urls or any("pages.dev" in u or "/post.html?file=" in u for u in sitemap_urls):
+        raise SystemExit("ERROR: Sitemap contains empty or legacy URLs")
+    feed = ET.parse(ROOT / "feed.xml").getroot()
+    feed_items = [n for n in feed.iter() if n.tag.endswith("item")]
+    if len(feed_items) != len(archive):
+        raise SystemExit(f"ERROR: RSS has {len(feed_items)} items for {len(archive)} archive entries")
+
+    print(
+        "SITE AUDIT PASSED: "
+        f"{len(pages)} public HTML pages, {len(archive)} short article routes, "
+        f"{len(intelligence)} Intelligence reports, {len(tools)} tool ad slots, "
+        f"{len(sitemap_urls)} sitemap URLs, and {len(feed_items)} RSS items. "
+        "No broken internal links/assets, duplicate IDs, unlabelled inputs, unnamed buttons, "
+        "or forbidden popunder/smartlink code."
+    )
+
+
+if __name__ == "__main__":
+    main()
