@@ -651,7 +651,7 @@ jobs:
           footer_template_path = Path("partials/site-footer.html")
           if not footer_template_path.is_file():
               raise SystemExit("ERROR: Shared footer partial is missing")
-          shared_footer = footer_template_path.read_text(encoding="utf-8").replace("__YEAR__", str(today.year))
+          shared_footer = footer_template_path.read_text(encoding="utf-8").replace("__YEAR__", str(today)[:4])
           footer_pattern = re.compile(
               r"""<footer\b[^>]*class=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>[\s\S]*?</footer>""",
               re.IGNORECASE,
