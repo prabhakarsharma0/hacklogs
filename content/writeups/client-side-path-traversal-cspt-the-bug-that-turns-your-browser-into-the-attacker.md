@@ -445,17 +445,10 @@ If the meaning changes between those points, investigate the trust boundary.
 
 Want to explore more authentication and parameter-handling attack surfaces? Continue with these related HackLogs field reports:
 
-1. **[JWT Security Testing — Authentication and Token Handling](https://hacklogs.com/post.html?file=JWT)**  
-   Explore token structure, claims, expiry and authentication trust boundaries.
-
-2. **Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters**  
-   Explore how duplicate parameters and backend parser differences can create unexpected application behavior. Find it in the [HackLogs Bug Hunting Archive](https://hacklogs.com/).
-
-3. **Team Invitations: Authorization and Invitation Workflow Testing**  
-   Investigate invitation flows, membership changes and role boundaries in the [HackLogs Bug Hunting Archive](https://hacklogs.com/).
-
-4. **Account Merging: Identity Linking and Account Ownership**  
-   Explore identity linking and ownership verification in the [HackLogs Bug Hunting Archive](https://hacklogs.com/).
+- SSPP → https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/
+- Team Invitations → https://hacklogs.com/how-hackers-abuse-team-invitations/
+- Account Merging → https://hacklogs.com/why-account-merging-breaks-security/
+- JWT → https://hacklogs.com/post.html?file=JWT
 
 *More independent security research from HackLogs. Recon. Validate. Disclose.*
 
