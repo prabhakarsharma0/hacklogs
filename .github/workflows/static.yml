@@ -849,7 +849,7 @@ jobs:
                       raise SystemExit(f"ERROR: Cannot normalize shared chrome stylesheet in {html_page}")
                   updated_html = re.sub(
                       r"</head>",
-                      '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261213-global-theme-fix-1">\n  <script src="/assets/hacklogs-navigation.js?v=20261212-global-nav-11" defer></script>\n</head>',
+                      '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261213-global-theme-fix-1">\n  <link rel="stylesheet" href="/assets/hacklogs-premium.css?v=20261213-premium-01">\n  <script src="/assets/hacklogs-navigation.js?v=20261212-global-nav-11" defer></script>\n</head>',
                       updated_html,
                       count=1,
                       flags=re.IGNORECASE,
