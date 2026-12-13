@@ -99,6 +99,8 @@
     if (savedStyles) return;
     savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
     const body = document.body, html = document.documentElement;
+    // Read layout before mutating styles to avoid a synchronous forced reflow.
+    const headerHeight = header.offsetHeight;
     savedStyles = {
       htmlOverflow: html.style.overflow,
       bodyPosition: body.style.position,
@@ -117,7 +119,7 @@
     body.style.right = "0";
     body.style.width = "100%";
     // Preserve the header's original flow space while the header itself is fixed.
-    body.style.paddingTop = header.offsetHeight + "px";
+    body.style.paddingTop = headerHeight + "px";
     body.style.overflow = "hidden";
     body.style.overscrollBehavior = "none";
     // The stylesheet intentionally uses !important for the sticky header.
