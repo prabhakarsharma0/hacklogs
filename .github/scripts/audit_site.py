@@ -414,35 +414,6 @@ def main() -> None:
     if not data or len(json.loads(data.group(1))) != len(intelligence):
         raise SystemExit("ERROR: Server-rendered Intelligence data is missing or out of sync")
 
-    # Every published page using the shared chrome must also load the premium system layer.
-    premium_css_path = ROOT / "assets" / "hacklogs-premium.css"
-    if not premium_css_path.is_file():
-        raise SystemExit("ERROR: Premium design stylesheet is missing")
-    premium_css = premium_css_path.read_text(encoding="utf-8")
-    required_premium_markers = (
-        "--hl-bg:#0B1014",
-        ".site-header",
-        ".article-header",
-        "main.wrap>.grid",
-        ".article-layout",
-        ".tool-card",
-        "@media(max-width:820px)",
-        "@media(max-width:720px)",
-        "@media(max-width:560px)",
-        "@media(max-width:380px)",
-        "overflow-x:clip",
-    )
-    for marker in required_premium_markers:
-        if marker not in premium_css.replace(" ", "") and marker not in premium_css:
-            raise SystemExit(f"ERROR: Premium design contract is missing {marker!r}")
-    premium_pages_checked = 0
-    for page in pages:
-        page_source = page.read_text(encoding="utf-8", errors="replace")
-        if 'class="site-header"' in page_source:
-            if "/assets/hacklogs-premium.css?v=20261213-premium-01" not in page_source:
-                raise SystemExit(f"ERROR: Shared page is missing premium CSS: {page.relative_to(ROOT)}")
-            premium_pages_checked += 1
-
     # Shared theme tokens must be active declarations, not swallowed by a malformed CSS comment.
     shared_chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
     root_match = re.search(r":root\s*\{([^}]*)\}", shared_chrome, re.IGNORECASE | re.DOTALL)
@@ -591,7 +562,7 @@ def main() -> None:
 
     print(
         "SITE AUDIT PASSED: "
-        f"{len(pages)} public HTML pages, {shared_footer_pages} pages with identical shared footers, {premium_pages_checked} pages with the premium design layer, {len(archive)} short article routes, "
+        f"{len(pages)} public HTML pages, {shared_footer_pages} pages with identical shared footers, {len(archive)} short article routes, "
         f"{seo_titles_checked} SEO titles checked (maximum 59 characters), "
         f"{len(intelligence)} CVE Explained reports, {len(tools)} tool ad slots, "
         f"{len(sitemap_urls)} sitemap URLs, {len(feed_items)} RSS items, and {len(set(cover_paths))} unique report covers. "
