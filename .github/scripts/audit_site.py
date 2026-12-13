@@ -480,32 +480,41 @@ def main() -> None:
         "tools/jwt-decoder/index.html": (
             'class="jwt-motion"',
             'class="jwt-motion-scan"',
+            'data-enable-motion',
             "@keyframes jwtTokenTravel",
             "@keyframes jwtScanPass",
+            "html.motion-opt-in .jwt-motion-scan",
             "prefers-reduced-motion:reduce",
         ),
         "tools/security-headers-checker/index.html": (
             'class="shc-motion"',
             'class="shc-motion-scan"',
+            'data-enable-motion',
+            'position:relative;isolation:isolate;overflow:hidden',
             "@keyframes shcHeaderPulse",
             "@keyframes shcScanPass",
+            "html.motion-opt-in .shc-motion-scan",
             "prefers-reduced-motion:reduce",
         ),
         "tools/idor-bola-mapper/index.html": (
             'class="bola-motion"',
             'class="bola-motion-links"',
+            'data-enable-motion',
+            'position:relative;display:grid;',
             "@keyframes bolaObjectTravel",
             "@keyframes bolaScanPass",
+            "html.motion-opt-in .bola-motion-scan",
             "prefers-reduced-motion:reduce",
         ),
         "tools/account-lineage/index.html": (
             'class="al-hero-art"',
             'class="al-motion-sweep"',
+            'data-enable-motion',
             "@keyframes alSweepPass",
             "@keyframes alFlowDash",
+            "html.motion-opt-in .al-motion-sweep",
             "prefers-reduced-motion:reduce",
         ),
-    }
     for relative, markers in motion_contracts.items():
         motion_source = (ROOT / relative).read_text(encoding="utf-8")
         for marker in markers:
