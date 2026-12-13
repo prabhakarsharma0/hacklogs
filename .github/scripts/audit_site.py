@@ -467,6 +467,51 @@ def main() -> None:
     if "--al-bg" in lineage_source or "radial-gradient(ellipse at 78% 8%" in lineage_source:
         raise SystemExit("ERROR: AccountLineage still contains its retired standalone theme overrides")
 
+    # Each tool page must ship a topic-specific motion illustration with an accessible
+    # reduced-motion fallback. This catches missing markup, renamed keyframes and regressions.
+    motion_contracts = {
+        "tools/index.html": (
+            'class="tools-console"',
+            'class="tools-orbit-spin"',
+            "@keyframes toolsOrbitSpin",
+            "@keyframes toolsSweep",
+            "prefers-reduced-motion",
+        ),
+        "tools/jwt-decoder/index.html": (
+            'class="jwt-motion"',
+            'class="jwt-motion-scan"',
+            "@keyframes jwtTokenTravel",
+            "@keyframes jwtScanPass",
+            "prefers-reduced-motion:reduce",
+        ),
+        "tools/security-headers-checker/index.html": (
+            'class="shc-motion"',
+            'class="shc-motion-scan"',
+            "@keyframes shcHeaderPulse",
+            "@keyframes shcScanPass",
+            "prefers-reduced-motion:reduce",
+        ),
+        "tools/idor-bola-mapper/index.html": (
+            'class="bola-motion"',
+            'class="bola-motion-links"',
+            "@keyframes bolaObjectTravel",
+            "@keyframes bolaScanPass",
+            "prefers-reduced-motion:reduce",
+        ),
+        "tools/account-lineage/index.html": (
+            'class="al-hero-art"',
+            'class="al-motion-sweep"',
+            "@keyframes alSweepPass",
+            "@keyframes alFlowDash",
+            "prefers-reduced-motion:reduce",
+        ),
+    }
+    for relative, markers in motion_contracts.items():
+        motion_source = (ROOT / relative).read_text(encoding="utf-8")
+        for marker in markers:
+            if marker not in motion_source:
+                raise SystemExit(f"ERROR: Tool motion contract missing {marker!r} in {relative}")
+
     seo_titles_checked = 0
     for page in short_pages:
         source = page.read_text(encoding="utf-8")
