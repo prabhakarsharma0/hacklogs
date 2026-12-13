@@ -515,6 +515,7 @@ def main() -> None:
             "html.motion-opt-in .al-motion-sweep",
             "prefers-reduced-motion:reduce",
         ),
+    }
     for relative, markers in motion_contracts.items():
         motion_source = (ROOT / relative).read_text(encoding="utf-8")
         for marker in markers:
