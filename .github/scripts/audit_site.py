@@ -500,7 +500,7 @@ def main() -> None:
             'class="bola-motion"',
             'class="bola-motion-links"',
             'data-enable-motion',
-            'position:relative;display:grid;',
+            'position:relative;z-index:1;display:grid;',
             "@keyframes bolaObjectTravel",
             "@keyframes bolaScanPass",
             "html.motion-opt-in .bola-motion-scan",
