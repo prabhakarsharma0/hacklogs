@@ -414,14 +414,13 @@ def main() -> None:
     if not data or len(json.loads(data.group(1))) != len(intelligence):
         raise SystemExit("ERROR: Server-rendered Intelligence data is missing or out of sync")
 
-    # The shared theme token block must be active CSS, not swallowed by a malformed comment.
+    # Shared theme tokens must be active declarations, not swallowed by a malformed CSS comment.
     shared_chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
-    if not re.search(
-        r":root\s*\{[^}]*--acid\s*:\s*#C8FF62[^}]*--line\s*:\s*#293A43[^}]*--mono\s*:",
-        shared_chrome,
-        re.IGNORECASE | re.DOTALL,
-    ):
-        raise SystemExit("ERROR: Shared theme tokens are missing or not active in hacklogs-chrome.css")
+    root_match = re.search(r":root\s*\{([^}]*)\}", shared_chrome, re.IGNORECASE | re.DOTALL)
+    root_tokens = root_match.group(1) if root_match else ""
+    for declaration in ("--acid:#C8FF62", "--line:#293A43", "--mono:"):
+        if declaration not in root_tokens.replace(" ", ""):
+            raise SystemExit(f"ERROR: Shared theme token {declaration} is missing from the active :root block")
     comment_free_css = re.sub(r"/\*[\s\S]*?\*/", "", shared_chrome)
     if "/*" in comment_free_css or "*/" in comment_free_css:
         raise SystemExit("ERROR: Unbalanced CSS comment found in hacklogs-chrome.css")
