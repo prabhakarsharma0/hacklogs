@@ -75,19 +75,7 @@ header.shell .nav a{font-size:13px!important}
 
 body{font-family:Inter,Arial,sans-serif!important;-webkit-font-smoothing:antialiased!important}
 main h1, main h2, main h3, main h4{font-family:Inter,Arial,sans-serif!important}
-.wrap{width:min(1240px,calc(100% - 64px))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
-@media(max-width:800px){
- 
- 
- 
- 
- 
- 
- 
- .wrap{width:calc(100% - 38px)!important}
-}
-
-@media(max-width:430px){.wrap{width:calc(100% - 30px)!important}}
+/* Page-width rules stay with each page's own stylesheet; shared chrome must not box page content. */
 /* Security Intelligence shares HackLogs typography while retaining its CVE/report layout. */
 main.wrap h1{font-size:clamp(40px,6vw,68px)!important;font-weight:780!important;line-height:1.02!important;letter-spacing:-.075em!important;color:#EDF5F5!important}
 main.wrap h1 em{font-style:normal!important;color:#C8FF62!important}
