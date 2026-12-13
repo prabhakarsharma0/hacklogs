@@ -864,6 +864,18 @@ jobs:
                   updated_html = navigation_script_pattern.sub("", updated_html)
                   if not re.search(r"</head>", updated_html, re.IGNORECASE):
                       raise SystemExit(f"ERROR: Cannot normalize shared chrome stylesheet in {html_page}")
+                  # Preload the shared chrome stylesheet early in <head> while retaining
+                  # its later stylesheet link so page-specific CSS keeps its cascade order.
+                  chrome_css_href = "/assets/hacklogs-chrome.css?v=20261213-layout-width-restore-1"
+                  chrome_preload = f'<link rel="preload" as="style" href="{chrome_css_href}">'
+                  if chrome_preload not in updated_html:
+                      updated_html = re.sub(
+                          r"(<head\\b[^>]*>)",
+                          r"\\1\\n  " + chrome_preload,
+                          updated_html,
+                          count=1,
+                          flags=re.IGNORECASE,
+                      )
                   updated_html = re.sub(
                       r"</head>",
                       '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261213-layout-width-restore-1">\n  <script src="/assets/hacklogs-navigation.js?v=20261213-nav-reflow-1" defer></script>\n</head>',
