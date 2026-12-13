@@ -160,18 +160,10 @@ html, body{width:100%;max-width:100%;margin:0}
 @keyframes shcScanPass{0%{top:0}100%{top:calc(100% - 3px)}}
 .shc-motion-reduced{display:none}
 @media(max-width:560px){.shc-motion{padding:14px 12px}.shc-motion-board{grid-template-columns:1fr;gap:10px;margin:13px auto}.shc-motion-response{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.shc-motion-response small{grid-column:1/-1}.shc-motion-response strong{margin:6px 0}.shc-motion-header{font-size:8px;padding:8px}.shc-motion-foot{font-size:7px}}
-@media(prefers-reduced-motion:reduce){.shc-motion-header,.shc-motion-header i,.shc-motion-scan{animation:none!important}.shc-motion-reduced{display:block;color:#A2B3BA;font:8px/1.5 var(--mono);letter-spacing:.08em;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.shc-motion-header{animation-duration:14s!important}.shc-motion-header i{animation-duration:12s!important}.shc-motion-scan{display:none!important;animation:none!important}.shc-motion-reduced{display:block;color:#A2B3BA;font:8px/1.5 var(--mono);letter-spacing:.08em;margin-top:8px}}
 
 
-.motion-enable{display:none;align-items:center;justify-content:center;gap:8px;min-height:34px;margin:8px 0;padding:0 11px;border:1px solid #6a824c;border-radius:2px;background:#111b19;color:#C8FF62;font:700 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.motion-enable{display:inline-flex!important}}
-html.motion-opt-in .shc-motion-header{animation:shcHeaderPulse 3.3s ease-in-out infinite!important}
-html.motion-opt-in .shc-motion-header:nth-child(2){animation-delay:.7s!important}
-html.motion-opt-in .shc-motion-header:nth-child(3){animation-delay:1.4s!important}
-html.motion-opt-in .shc-motion-header:nth-child(4){animation-delay:2.1s!important}
-html.motion-opt-in .shc-motion-header i{animation:shcHeaderEdge 3s ease-in-out infinite!important}
-html.motion-opt-in .shc-motion-scan{animation:shcScanPass 4.8s linear infinite!important}
-html.motion-opt-in .shc-motion-reduced{display:none!important}
+
 
 </style>
 </head>
@@ -199,9 +191,8 @@ html.motion-opt-in .shc-motion-reduced{display:none!important}
  </div>
  <span class="shc-motion-scan" aria-hidden="true"></span>
  <div class="shc-motion-foot"><span>POLICY PRESENCE</span><span>VALUE REVIEW</span><span>CONTEXT MATTERS</span></div>
- <div class="shc-motion-reduced">MOTION REDUCED BY YOUR SYSTEM ACCESSIBILITY SETTING</div>
+ <div class="shc-motion-reduced">MOTION SOFTENED FOR ACCESSIBILITY</div>
 </div>
-  <button class="motion-enable" type="button" data-enable-motion>ENABLE ANIMATIONS ↗</button>
   <div class="shc-note"><i></i><div><strong>Privacy &amp; scope:</strong> The URL is sent to the HackLogs scanner Worker, which makes a public HEAD request (GET fallback only when required). No cookies, authorization headers or request body are forwarded to the target. Use only systems you own or are authorized to assess.</div></div>
  </section>
  <section class="shc-panel" aria-labelledby="scanner-title">
@@ -420,6 +411,5 @@ $("downloadReport").addEventListener("click",()=>{
 checkApi();
 })();
 </script>
-<script>(()=>{document.querySelectorAll("[data-enable-motion]").forEach(b=>b.addEventListener("click",()=>{document.documentElement.classList.add("motion-opt-in");b.textContent="MOTION ENABLED";b.disabled=true;}));})();</script>
 </body>
 </html>

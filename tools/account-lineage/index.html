@@ -188,7 +188,8 @@ button{cursor:pointer}
  .button-row .btn{width:100%}
 }
 @media(prefers-reduced-motion:reduce){
- *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ html{scroll-behavior:auto!important}
+ *{transition-duration:.18s!important}
 }
 
 
@@ -212,23 +213,17 @@ button{cursor:pointer}
 @keyframes alFlowDash{to{stroke-dashoffset:-52}}
 @keyframes alNodePulse{0%,100%{opacity:.4;transform:scale(.72)}50%{opacity:1;transform:scale(1.55)}}
 @media(prefers-reduced-motion:reduce){
- .al-motion-sweep,.al-flow-line,.al-core-ring,.al-pulse{animation:none!important}
  .al-motion-sweep{display:none!important}
+ .al-flow-line{animation-duration:22s!important}
+ .al-flow-line.main{animation-duration:18s!important}
+ .al-core-ring{animation-duration:36s!important}
+ .al-pulse{animation-duration:8s!important}
  .al-motion-reduced{display:block!important}
 }
 
 
 
-.motion-enable{display:none;align-items:center;justify-content:center;gap:8px;min-height:34px;margin:8px 0 0;padding:0 11px;border:1px solid #6a824c;border-radius:2px;background:#111b19;color:#C8FF62;font:700 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.motion-enable{display:inline-flex!important;position:absolute;right:14px;top:42px;z-index:5;margin:0}}
 
-html.motion-opt-in .al-motion-sweep{display:block!important;animation:alSweepPass 4.2s linear infinite!important}
-html.motion-opt-in .al-flow-line{animation:alFlowDash 5.6s linear infinite!important}
-html.motion-opt-in .al-flow-line.main{animation-duration:3.2s!important}
-html.motion-opt-in .al-core-ring{animation:alCoreOrbit 18s linear infinite!important}
-html.motion-opt-in .al-pulse{animation:alNodePulse 1.9s ease-in-out infinite!important}
-html.motion-opt-in .al-pulse.delay{animation-delay:.65s!important}
-html.motion-opt-in .al-motion-reduced{display:none!important}
 
 </style>
 </head>
@@ -249,8 +244,7 @@ html.motion-opt-in .al-motion-reduced{display:none!important}
   <div class="al-hero-art" role="group" aria-label="Animated identity-flow map connecting registration, verification, recovery, login, invitation and SSO to one account identity">
     <span class="al-hero-index">AUTH FLOW MAP / 004</span>
     <span class="al-motion-sweep" aria-hidden="true"></span>
-    <span class="al-motion-reduced">STATIC VISUAL / REDUCED-MOTION SYSTEM SETTING</span>
-    <button class="motion-enable" type="button" data-enable-motion>ENABLE ANIMATIONS ↗</button>
+    <span class="al-motion-reduced">MOTION SOFTENED FOR ACCESSIBILITY</span>
     <div class="lineage-map">
       <svg viewBox="0 0 480 230" role="img" aria-labelledby="lineage-title lineage-desc">
         <title id="lineage-title">Account identity flow map</title>
@@ -632,15 +626,7 @@ html.motion-opt-in .al-motion-reduced{display:none!important}
 })();
 </script>
 <script src="/assets/hacklogs-ads.js?v=20261212-1" defer></script>
-<script>
-(()=> {
-  const buttons=document.querySelectorAll("[data-enable-motion]");
-  buttons.forEach(button=>button.addEventListener("click",()=>{
-    document.documentElement.classList.add("motion-opt-in");
-    button.textContent="MOTION ENABLED";
-    button.disabled=true;
-  }));
-})();
+
 </script>
 </body>
 </html>
