@@ -178,3 +178,10 @@ test("endpoint sanitiser drops query strings and masks common identifier path se
     "/api/users/:id"
   );
 });
+
+
+test("redacted notes mask email addresses as well as credentials and tokens", () => {
+  const note = Engine.safeNote("Reset sent to tester.user@example.test after a check.");
+  assert.equal(note.includes("tester.user@example.test"), false);
+  assert.ok(note.includes("t***@e***.test"));
+});

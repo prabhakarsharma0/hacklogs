@@ -321,13 +321,14 @@ header.shell{height:82px;border-bottom:1px solid var(--al-line);display:flex;ali
       $("har-status").textContent=added+" capture(s) ready for review. Maximum 200 pending captures.";
       $("pending-panel").scrollIntoView({behavior:"smooth",block:"start"});
     }catch(error){$("har-status").textContent=error.message||"Could not parse the selected HAR file.";}
-    finally{$("import-har").disabled=false;}
+    finally{$("import-har").disabled=false;$("har-files").value="";}
   }
   function parseRaw(){
     try{
       const capture=Engine.parseHttpPair($("raw-request").value,$("raw-response").value,$("raw-flow").value);
       const ok=addCapture(capture);
       $("raw-status").textContent=ok?"Parsed locally and added to the lineage. Review its fields in the observation ledger.":"No candidate fields found; record the result manually.";
+      if(ok){$("raw-request").value="";$("raw-response").value="";}
     }catch(error){$("raw-status").textContent=error.message;}
   }
   function renderObservations(){
@@ -422,6 +423,7 @@ header.shell{height:82px;border-bottom:1px solid var(--al-line);display:flex;ali
     download("accountlineage-redacted-report.md","text/markdown;charset=utf-8",lines.join("\n"));
   }
   function loadSample(){
+    if(observations.length&&!window.confirm("Replace the current observations with synthetic demo data?"))return;
     observations=[
       {id:nextId++,flow:"registration",identity:"lab.user@example.test",resolvedAccount:"LAB-ACCOUNT-A",destination:"lab.user@example.test",proofState:"verified",outcome:"accepted",method:"POST",endpoint:"/api/register",source:"Synthetic sample A",notes:"Controlled sample only."},
       {id:nextId++,flow:"login",identity:"lab.user@example.test",resolvedAccount:"LAB-ACCOUNT-A",destination:"",proofState:"verified",outcome:"accepted",method:"POST",endpoint:"/api/login",source:"Synthetic sample B",notes:"Controlled sample only."},
@@ -431,12 +433,12 @@ header.shell{height:82px;border-bottom:1px solid var(--al-line);display:flex;ali
   }
   function clearSession(){
     if(observations.length||pending.length){if(!window.confirm("Clear all in-memory captures and observations from this tab?"))return;}
-    observations=[];pending=[];nextId=1;renderPending();renderObservations();renderAnalysis();
-    $("har-status").textContent="Session data cleared.";$("raw-status").textContent="Session data cleared.";$("manual-status").textContent="Session data cleared.";
+    observations=[];pending=[];nextId=1;$("har-files").value="";$("raw-request").value="";$("raw-response").value="";$("manual-form").reset();flowSelect($("manual-flow"),"registration");$("variant-input").value="";$("variant-output").replaceChildren(el("div","empty","Enter a controlled test identifier to see Unicode and case variants."));renderPending();renderObservations();renderAnalysis();
+    $("har-status").textContent="Session data and selected files cleared.";$("raw-status").textContent="Session data cleared.";$("manual-status").textContent="Session data cleared.";
   }
   $("import-har").addEventListener("click",importHar);
   $("add-all-pending").addEventListener("click",addPendingAll);
-  $("clear-pending").addEventListener("click",()=>{pending=[];renderPending();});
+  $("clear-pending").addEventListener("click",()=>{pending=[];$("har-files").value="";renderPending();$("har-status").textContent="Pending captures cleared.";});
   $("parse-raw").addEventListener("click",parseRaw);
   $("manual-form").addEventListener("submit",addManual);
   $("make-variants").addEventListener("click",showVariants);
