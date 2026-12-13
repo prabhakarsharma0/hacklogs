@@ -1073,6 +1073,29 @@ img, svg, video, iframe{max-width:100%}
 }
 </style>
 
+<style id="hacklogs-compositor-animation-tune">
+/* Keep the existing visual motion while animating compositor-friendly properties. */
+@keyframes artShimmer{
+  from{transform:translate3d(0,0,0) scale(1.06)}
+  to{transform:translate3d(-8px,-8px,0) scale(1.06)}
+}
+@keyframes livePulse{
+  0%,100%{opacity:1;transform:scale(1)}
+  50%{opacity:.38;transform:scale(.9)}
+}
+@keyframes liveBlink{
+  0%,100%{opacity:1}
+  50%{opacity:.35}
+}
+@keyframes flagPulse{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.008)}
+}
+@keyframes evidenceScan{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(570%,0,0)}
+}
+</style>
 <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
 </head>
 <body id="top">
