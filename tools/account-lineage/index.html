@@ -220,7 +220,7 @@ button{cursor:pointer}
 
 
 .motion-enable{display:none;align-items:center;justify-content:center;gap:8px;min-height:34px;margin:8px 0 0;padding:0 11px;border:1px solid #6a824c;border-radius:2px;background:#111b19;color:#C8FF62;font:700 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.motion-enable{display:inline-flex!important}}
+@media(prefers-reduced-motion:reduce){.motion-enable{display:inline-flex!important;position:absolute;right:14px;top:42px;z-index:5;margin:0}}
 
 html.motion-opt-in .al-motion-sweep{display:block!important;animation:alSweepPass 4.2s linear infinite!important}
 html.motion-opt-in .al-flow-line{animation:alFlowDash 5.6s linear infinite!important}
@@ -246,7 +246,7 @@ html.motion-opt-in .al-motion-reduced{display:none!important}
     <h1>Follow identity across the <span>entire account lifecycle.</span></h1>
     <p>Compare how registration, verification, login, recovery and SSO flows resolve the same tester-controlled identity. Turn HAR captures and manual observations into a redacted evidence map—without replaying a request.</p>
   </div>
-  <div class="al-hero-art" role="img" aria-label="Animated identity-flow map connecting registration, verification, recovery, login, invitation and SSO to one account identity">
+  <div class="al-hero-art" role="group" aria-label="Animated identity-flow map connecting registration, verification, recovery, login, invitation and SSO to one account identity">
     <span class="al-hero-index">AUTH FLOW MAP / 004</span>
     <span class="al-motion-sweep" aria-hidden="true"></span>
     <span class="al-motion-reduced">STATIC VISUAL / REDUCED-MOTION SYSTEM SETTING</span>
