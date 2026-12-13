@@ -1522,9 +1522,13 @@ function makeUniqueCover(title,slug,category){
     const encoded = encodeURIComponent(file);
     const params = new URLSearchParams(window.location.search);
     const folder = window.HACKLOGS_CONTENT_FOLDER || params.get('folder') || 'content/writeups';
+    // Generated clean pages pin Markdown to the exact commit used for the deployment.
+    // Legacy query-string pages use a cache-busting request against the live branch.
+    const contentRef = window.HACKLOGS_CONTENT_REF || BRANCH;
+    const cacheBust = window.HACKLOGS_CONTENT_REF ? '' : `?v=${Date.now()}`;
     const urls = [
-      `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${BRANCH}/${folder}/${encoded}`,
-      `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/${folder}/${encoded}`
+      `https://raw.githubusercontent.com/${OWNER}/${REPO}/${contentRef}/${folder}/${encoded}${cacheBust}`,
+      `https://cdn.jsdelivr.net/gh/${OWNER}/${REPO}@${contentRef}/${folder}/${encoded}${cacheBust}`
     ];
 
     let lastError;
