@@ -153,6 +153,16 @@ html, body{width:100%;max-width:100%;margin:0}
 @keyframes bolaObjectTravelY{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 7px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bola-motion-links:before,.bola-motion-links:after,.bola-motion-gate i,.bola-motion-scan{animation:none!important}.bola-motion-reduced{display:block;color:#A2B3BA;font:8px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;margin-top:8px}}
 
+
+.motion-enable{display:none;align-items:center;justify-content:center;gap:8px;min-height:34px;margin:8px 0;padding:0 11px;border:1px solid #6a824c;border-radius:2px;background:#111b19;color:#C8FF62;font:700 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.motion-enable{display:inline-flex!important}}
+html.motion-opt-in .bola-motion-links:before,html.motion-opt-in .bola-motion-links:after{animation:bolaObjectTravel 2.6s linear infinite!important}
+html.motion-opt-in .bola-motion-links:after{animation-delay:1.3s!important}
+html.motion-opt-in .bola-motion-gate i{animation:bolaGatePulse 1.8s ease-in-out infinite!important}
+html.motion-opt-in .bola-motion-scan{animation:bolaScanPass 5.2s linear infinite!important}
+html.motion-opt-in .bola-motion-reduced{display:none!important}
+@media(max-width:560px){html.motion-opt-in .bola-motion-links:before,html.motion-opt-in .bola-motion-links:after{animation-name:bolaObjectTravelY!important}}
+
 </style>
 </head>
 <body id="top">
@@ -180,6 +190,7 @@ html, body{width:100%;max-width:100%;margin:0}
   <div class="bola-motion-foot"><span>OWNER CONTEXT</span><span>OBJECT REFERENCE</span><span>ACCESS DECISION</span></div>
   <div class="bola-motion-reduced">MOTION REDUCED BY YOUR SYSTEM ACCESSIBILITY SETTING</div>
  </div>
+  <button class="motion-enable" type="button" data-enable-motion>ENABLE ANIMATIONS ↗</button>
   <div class="bola-privacy"><i></i><div><strong>Local-only analysis:</strong> HAR files are parsed in this browser. This tool inspects request methods, URL paths and parameter names only. It does not inspect, display or export cookie values, authorization headers, tokens or request/response body values. No file is uploaded and no target is contacted.</div></div>
  </section>
 
@@ -635,5 +646,6 @@ html, body{width:100%;max-width:100%;margin:0}
  });
 })();
 </script>
+<script>(()=>{document.querySelectorAll("[data-enable-motion]").forEach(b=>b.addEventListener("click",()=>{document.documentElement.classList.add("motion-opt-in");b.textContent="MOTION ENABLED";b.disabled=true;}));})();</script>
 </body>
 </html>
