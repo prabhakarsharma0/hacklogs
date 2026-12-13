@@ -568,6 +568,23 @@ jobs:
           intelligence_json = json.dumps(intelligence_items,ensure_ascii=False,separators=(",",":")).replace("</","<\\/")
           Path("intelligence.json").write_text(json.dumps(intelligence_items,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 
+          # Embed the small intelligence manifest on the homepage to avoid a
+          # second critical-path network request during the initial render.
+          homepage_html = homepage.read_text(encoding="utf-8")
+          intelligence_placeholder = "<!-- HACKLOGS_INTELLIGENCE_DATA -->"
+          if intelligence_placeholder not in homepage_html:
+              raise SystemExit("ERROR: Homepage intelligence data placeholder is missing")
+          embedded_intelligence = (
+              '<script id="hacklogs-intelligence-data" type="application/json">'
+              + intelligence_json
+              + '</script>'
+          )
+          homepage.write_text(
+              homepage_html.replace(intelligence_placeholder, embedded_intelligence, 1),
+              encoding="utf-8"
+          )
+          print(f"SUCCESS: Embedded {len(intelligence_items)} intelligence records into homepage HTML.")
+
           intelligence_page = Path("security-intelligence.html")
           intelligence_html = intelligence_page.read_text(encoding="utf-8")
           card_markup = []
