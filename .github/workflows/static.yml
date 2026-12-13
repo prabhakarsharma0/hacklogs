@@ -44,6 +44,10 @@ jobs:
           BASE = "https://hacklogs.com"
           WRITEUPS = Path("content/writeups")
           TEMPLATE = Path("post.html")
+          # Bind client-side Markdown loading to this exact Pages build commit.
+          CONTENT_REF = subprocess.check_output(
+              ["git", "rev-parse", "HEAD"], text=True
+          ).strip()
 
           STATIC_PAGES = [
               "about.html",
@@ -340,6 +344,7 @@ jobs:
           <meta name="twitter:image" content="{BASE}/assets/hacklogs-og-new.jpg">
           <script>
             window.HACKLOGS_WRITEUP_FILE = {json.dumps(file.name)};
+            window.HACKLOGS_CONTENT_REF = {json.dumps(CONTENT_REF)};
           </script>
           """
 
@@ -410,6 +415,7 @@ jobs:
           <meta property="og:url" content="{url}">
           <script>
             window.HACKLOGS_WRITEUP_FILE = {json.dumps(report_file.name)};
+            window.HACKLOGS_CONTENT_REF = {json.dumps(CONTENT_REF)};
             window.HACKLOGS_CONTENT_FOLDER = "content/intelligence";
             window.HACKLOGS_CONTENT_TYPE = "Security Intelligence";
           </script>
