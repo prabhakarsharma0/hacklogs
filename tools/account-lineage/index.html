@@ -191,6 +191,30 @@ button{cursor:pointer}
  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
 
+
+/* MOTION FIX — keep the identity path visibly moving in the shared tool art. */
+.al-hero-art{isolation:isolate}
+.al-hero-art .lineage-map{z-index:3}
+.al-motion-sweep{
+  position:absolute;z-index:2;left:0;right:0;top:-34%;height:34%;
+  border-bottom:1px solid rgba(200,255,98,.5);
+  background:linear-gradient(180deg,transparent,rgba(200,255,98,.035) 45%,rgba(200,255,98,.12));
+  box-shadow:0 9px 22px rgba(200,255,98,.07);
+  pointer-events:none;will-change:transform;
+  animation:alSweepPass 4.2s linear infinite!important;
+}
+.al-flow-line{stroke-dashoffset:0;animation:alFlowDash 5.6s linear infinite!important;will-change:stroke-dashoffset}
+.al-flow-line.main{animation-duration:3.2s!important}
+.al-pulse{animation:alNodePulse 1.9s ease-in-out infinite!important;will-change:transform,opacity}
+.al-pulse.delay{animation-delay:.65s!important}
+@keyframes alSweepPass{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(0,395%,0)}}
+@keyframes alFlowDash{to{stroke-dashoffset:-52}}
+@keyframes alNodePulse{0%,100%{opacity:.4;transform:scale(.72)}50%{opacity:1;transform:scale(1.55)}}
+@media(prefers-reduced-motion:reduce){
+ .al-motion-sweep,.al-flow-line,.al-core-ring,.al-pulse{animation:none!important}
+ .al-motion-sweep{display:none!important}
+}
+
 </style>
 </head>
 <body id="top">
@@ -209,6 +233,7 @@ button{cursor:pointer}
   </div>
   <div class="al-hero-art" role="img" aria-label="Animated identity-flow map connecting registration, verification, recovery, login, invitation and SSO to one account identity">
     <span class="al-hero-index">AUTH FLOW MAP / 004</span>
+    <span class="al-motion-sweep" aria-hidden="true"></span>
     <div class="lineage-map">
       <svg viewBox="0 0 480 230" role="img" aria-labelledby="lineage-title lineage-desc">
         <title id="lineage-title">Account identity flow map</title>
