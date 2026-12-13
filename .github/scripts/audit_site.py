@@ -422,7 +422,7 @@ def main() -> None:
     required_premium_markers = (
         "--hl-bg:#0B1014",
         ".site-header",
-        ".site-footer",
+        ".article-header",
         "main.wrap>.grid",
         ".article-layout",
         ".tool-card",

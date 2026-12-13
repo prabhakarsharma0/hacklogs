@@ -32,11 +32,9 @@ html{
   border-bottom-color:rgba(64,84,79,.72)!important;
   box-shadow:0 10px 30px rgba(0,0,0,.08);
 }
-.site-footer{
   border-top:1px solid var(--hl-line)!important;
   background:linear-gradient(180deg,rgba(16,26,31,.78),rgba(9,14,17,.98))!important;
 }
-.site-footer .footer-inner{max-width:1160px!important}
 
 body{
   min-width:320px;
@@ -74,7 +72,6 @@ button:disabled{cursor:not-allowed;opacity:.58}
   max-width:var(--hl-content);
   margin-inline:auto;
 }
-main,.shell,.wrap,.article-layout,.article,.tools-main,.tools-console,.tool-card,.site-footer{min-width:0}
 main.wrap{width:min(1180px,calc(100% - 56px));max-width:1180px}
 main.shell{width:min(1240px,calc(100% - 56px));max-width:1240px}
 main:not(.wrap):not(.shell){
@@ -522,7 +519,6 @@ td,th{overflow-wrap:anywhere}
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)!important;gap:24px!important}
   .hero h1{font-size:clamp(52px,6vw,68px)!important}
   .hero-art{min-height:360px}
-  .site-footer .footer-inner{width:calc(100% - 40px)!important}
   .article-layout{grid-template-columns:minmax(0,1fr) 220px!important;gap:22px!important}
 }
 @media(max-width:820px){
@@ -551,7 +547,6 @@ td,th{overflow-wrap:anywhere}
     margin:30px auto 58px!important;
   }
   main:not(.wrap):not(.shell)>article{padding:26px 22px!important}
-  .site-footer .footer-inner{width:calc(100% - 38px)!important}
   .article-header{padding-bottom:22px!important;margin-bottom:22px!important}
   .article-header h1{font-size:clamp(30px,7vw,42px)!important}
   .article-header .description{font-size:16px!important}
@@ -609,7 +604,6 @@ td,th{overflow-wrap:anywhere}
   .tool-card-content{min-height:0!important}
   .tools-section-head h2{font-size:25px!important}
   .tool-card{min-height:0!important}
-  .site-footer .footer-inner{width:calc(100% - 32px)!important}
 }
 @media(max-width:380px){
   .shell,.wrap,main.wrap{width:calc(100% - 28px)!important}
