@@ -136,6 +136,32 @@ html, body{width:100%;max-width:100%;margin:0}
  .shc-meta-card{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
  .shc-meta-item strong, .shc-redirect, .shc-check .shc-value, .shc-observation code{overflow-wrap:anywhere;word-break:break-word}
 }
+
+/* TOOL MOTION / 002 — response-header inspection visual, illustrative only. */
+.shc-motion{position:relative;isolation:isolate;overflow:hidden;margin:21px 0 24px;padding:17px 19px 15px;border:1px solid #354239;background:radial-gradient(ellipse at 50% 50%,rgba(200,255,98,.075),transparent 68%),linear-gradient(140deg,#121d20,#0c1418)}
+.shc-motion:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(200,255,98,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,98,.045) 1px,transparent 1px);background-size:25px 25px;pointer-events:none}
+.shc-motion-head,.shc-motion-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#A2B3BA;font:700 9px/1.5 var(--mono);letter-spacing:.1em}
+.shc-motion-head span:first-child,.shc-motion-foot span:last-child{color:#C8FF62}
+.shc-motion-board{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px;align-items:center;max-width:920px;margin:17px auto 14px}
+.shc-motion-response{padding:13px 15px;border:1px solid #42564d;background:#091114;box-shadow:0 8px 22px rgba(0,0,0,.18)}
+.shc-motion-response small{display:block;color:#8FE3C0;font:700 9px/1.5 var(--mono);letter-spacing:.1em}
+.shc-motion-response strong{display:block;margin:8px 0 5px;color:#EDF5F5;font:750 clamp(19px,2.5vw,27px)/1.1 var(--mono)}
+.shc-motion-response span{color:#A2B3BA;font:10px/1.5 var(--mono)}
+.shc-motion-headers{display:grid;gap:7px}
+.shc-motion-header{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:9px 11px;border:1px solid #293A43;background:rgba(9,17,20,.9);color:#C2D0D3;font:700 9px/1.4 var(--mono);letter-spacing:.02em;animation:shcHeaderPulse 3.3s ease-in-out infinite}
+.shc-motion-header:nth-child(2){animation-delay:.7s}.shc-motion-header:nth-child(3){animation-delay:1.4s}.shc-motion-header:nth-child(4){animation-delay:2.1s}
+.shc-motion-header b{color:#C8FF62;font-size:8px;letter-spacing:.08em}
+.shc-motion-header.review b{color:#FFB18F}
+.shc-motion-header i{position:absolute;left:0;top:0;bottom:0;width:2px;background:#C8FF62;box-shadow:0 0 10px #C8FF62;animation:shcHeaderEdge 3s ease-in-out infinite}
+.shc-motion-scan{position:absolute;z-index:2;left:0;right:0;top:0;height:3px;opacity:.8;background:linear-gradient(90deg,transparent,#8FE3C0,#C8FF62,transparent);box-shadow:0 0 15px rgba(200,255,98,.35);animation:shcScanPass 4.8s linear infinite}
+.shc-motion-foot{padding-top:10px;border-top:1px solid rgba(41,58,67,.8);font-size:8px}
+@keyframes shcHeaderPulse{0%,100%{border-color:#293A43;background:rgba(9,17,20,.9)}50%{border-color:#657D4D;background:rgba(200,255,98,.045)}}
+@keyframes shcHeaderEdge{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes shcScanPass{0%{transform:translateY(0)}100%{transform:translateY(145px)}}
+.shc-motion-reduced{display:none}
+@media(max-width:560px){.shc-motion{padding:14px 12px}.shc-motion-board{grid-template-columns:1fr;gap:10px;margin:13px auto}.shc-motion-response{display:grid;grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.shc-motion-response small{grid-column:1/-1}.shc-motion-response strong{margin:6px 0}.shc-motion-header{font-size:8px;padding:8px}.shc-motion-foot{font-size:7px}}
+@media(prefers-reduced-motion:reduce){.shc-motion-header,.shc-motion-header i,.shc-motion-scan{animation:none!important}.shc-motion-reduced{display:block;color:#A2B3BA;font:8px/1.5 var(--mono);letter-spacing:.08em;margin-top:8px}}
+
 </style>
 </head>
 <body id="top">
@@ -149,6 +175,21 @@ html, body{width:100%;max-width:100%;margin:0}
   <div class="shc-eyebrow">WEB SECURITY / HTTP RESPONSE ANALYSIS / TOOL 002</div>
   <h1>HTTP Security<br><span>Headers Checker.</span></h1>
   <p class="shc-intro">Inspect the security headers returned by a public website. Review browser protections, spot missing controls and get practical notes for your next hardening pass.</p>
+<div class="shc-motion" role="img" aria-label="Illustrative animated HTTP response review showing a status line and Content Security Policy, HSTS, frame and referrer headers being inspected">
+ <div class="shc-motion-head"><span>HTTP RESPONSE / TOOL 002</span><span>VISUAL GUIDE · NOT A LIVE SCAN</span></div>
+ <div class="shc-motion-board">
+  <div class="shc-motion-response"><small>RESPONSE STATUS</small><strong>200 OK</strong><span>HTTP / 2 · HEADERS ONLY</span></div>
+  <div class="shc-motion-headers">
+   <div class="shc-motion-header"><span>content-security-policy</span><b>FOUND</b><i></i></div>
+   <div class="shc-motion-header"><span>strict-transport-security</span><b>FOUND</b><i></i></div>
+   <div class="shc-motion-header review"><span>x-frame-options</span><b>REVIEW</b><i></i></div>
+   <div class="shc-motion-header"><span>referrer-policy</span><b>CHECK</b><i></i></div>
+  </div>
+ </div>
+ <span class="shc-motion-scan" aria-hidden="true"></span>
+ <div class="shc-motion-foot"><span>POLICY PRESENCE</span><span>VALUE REVIEW</span><span>CONTEXT MATTERS</span></div>
+ <div class="shc-motion-reduced">MOTION REDUCED BY YOUR SYSTEM ACCESSIBILITY SETTING</div>
+</div>
   <div class="shc-note"><i></i><div><strong>Privacy &amp; scope:</strong> The URL is sent to the HackLogs scanner Worker, which makes a public HEAD request (GET fallback only when required). No cookies, authorization headers or request body are forwarded to the target. Use only systems you own or are authorized to assess.</div></div>
  </section>
  <section class="shc-panel" aria-labelledby="scanner-title">
