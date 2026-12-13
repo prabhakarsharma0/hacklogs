@@ -94,30 +94,91 @@ header.shell, main, .wrap, .intel-ad, .intel-ad-slot{min-width:0;max-width:100%}
 @media(max-width:800px){main.wrap, .wrap{width:calc(100% - 30px);max-width:100%}.navlinks{min-width:0;max-width:100%;flex-wrap:wrap}}
 </style>
 <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
-</head><body id="top"><header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="security-intelligence.html">CVE Explained ↗</a><a href="/tools/">Tools ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header><main class="wrap"><div class="eyebrow">HackLogs / CVE Explained</div><h1>Understand the vulnerability.<br><em style="color:var(--gold)">Know what to do next.</em></h1><p class="intro">Clear CVE explanations with clear explanations of affected software, severity, real-world impact, exploit status and practical mitigation. Each report is grounded in official vendor advisories and trusted vulnerability references.</p><section class="head"><h2>Latest CVE Explainers</h2><span class="count" id="count">Loading reports...</span></section><div class="filters" id="filters"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Critical" aria-pressed="false">Critical</button><button data-filter="High" aria-pressed="false">High</button><button data-filter="Medium" aria-pressed="false">Medium</button><button data-filter="Low" aria-pressed="false">Low</button><button data-filter="Analysis" aria-pressed="false">Analysis</button></div><div class="grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div><section class="intel-ad" id="intel-ad" aria-label="Advertisement"><span class="intel-ad-label">ADVERTISEMENT</span><div class="intel-ad-slot" id="intel-ad-slot"></div></section></main><script id="hacklogs-intelligence-data" type="application/json">[]</script><script>
+
+<style id="intel-pagination-style">
+.intel-pagination{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;margin:24px 0 8px;padding:18px 0;border-top:1px solid var(--line)}
+.intel-pagination[hidden]{display:none!important}
+.intel-pagination button{min-width:40px;padding:10px 12px;border:1px solid var(--line);background:transparent;color:var(--muted);font:12px var(--mono);cursor:pointer}
+.intel-pagination button:hover:not(:disabled),.intel-pagination button[aria-current="page"]{border-color:var(--gold);color:var(--gold);background:rgba(200,255,98,.08)}
+.intel-pagination button:disabled{opacity:.3;cursor:not-allowed}
+.intel-pagination .page-status{margin:0 8px;color:var(--quiet);font:11px var(--mono);white-space:nowrap}
+@media(max-width:650px){.intel-pagination{gap:6px}.intel-pagination button{min-width:36px;padding:10px 9px}.intel-pagination .page-status{width:100%;order:5;text-align:center;margin:4px 0 0}}
+</style>
+</head><body id="top"><header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="security-intelligence.html">CVE Explained ↗</a><a href="/tools/">Tools ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header><main class="wrap"><div class="eyebrow">HackLogs / CVE Explained</div><h1>Understand the vulnerability.<br><em style="color:var(--gold)">Know what to do next.</em></h1><p class="intro">Clear CVE explanations with clear explanations of affected software, severity, real-world impact, exploit status and practical mitigation. Each report is grounded in official vendor advisories and trusted vulnerability references.</p><section class="head"><h2>Latest CVE Explainers</h2><span class="count" id="count">Loading reports...</span></section><div class="filters" id="filters"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Critical" aria-pressed="false">Critical</button><button data-filter="High" aria-pressed="false">High</button><button data-filter="Medium" aria-pressed="false">Medium</button><button data-filter="Low" aria-pressed="false">Low</button><button data-filter="Analysis" aria-pressed="false">Analysis</button></div><div class="grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div><nav class="intel-pagination" id="intel-pagination" aria-label="CVE report pages" hidden></nav><section class="intel-ad" id="intel-ad" aria-label="Advertisement"><span class="intel-ad-label">ADVERTISEMENT</span><div class="intel-ad-slot" id="intel-ad-slot"></div></section></main><script id="hacklogs-intelligence-data" type="application/json">[]</script><script>
 (async()=>{
   const grid=document.getElementById('reports');
   const count=document.getElementById('count');
+  const pagination=document.getElementById('intel-pagination');
   const buttons=[...document.querySelectorAll('[data-filter]')];
-  const requestedSeverity=new URLSearchParams(location.search).get('severity');
+  const params=new URLSearchParams(location.search);
+  const requestedSeverity=params.get('severity');
+  const requestedPage=Math.max(1,Number.parseInt(params.get('page')||'1',10)||1);
+  const pageSize=4;
   const embedded=document.getElementById('hacklogs-intelligence-data');
   let reports=[];
+  let activeFilter='All';
+  let activePage=1;
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  function draw(filter='All'){
-    const rows=reports.filter(report=>filter==='All'||String(report.severity).toLowerCase()===filter.toLowerCase());
-    count.textContent=rows.length+' report'+(rows.length===1?'':'s');
-    grid.innerHTML=rows.length?rows.map(report=>'<a class="card" href="'+esc(report.url||'#')+'"><div class="intel-card-cover"><img src="'+esc(report.cover_image||'')+'" alt="'+esc(report.title||report.id||'CVE report')+' — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>'+esc(report.id)+'</span><span class="severity">'+esc(report.severity)+'</span>'+(report.cvss?'<span>CVSS '+esc(report.cvss)+'</span>':'')+'</div><h3>'+esc(report.title)+'</h3><p>'+esc(report.description)+'</p><div class="foot"><span>'+esc(report.date||'Date not listed')+'</span><span>Read explanation →</span></div></a>').join(''):'<div class="empty">No reports in this severity yet.</div>';
+  function cardMarkup(report){
+    return '<a class="card" href="'+esc(report.url||'#')+'"><div class="intel-card-cover"><img src="'+esc(report.cover_image||'')+'" alt="'+esc(report.title||report.id||'CVE report')+' — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>'+esc(report.id)+'</span><span class="severity">'+esc(report.severity)+'</span>'+(report.cvss?'<span>CVSS '+esc(report.cvss)+'</span>':'')+'</div><h3>'+esc(report.title)+'</h3><p>'+esc(report.description)+'</p><div class="foot"><span>'+esc(report.date||'Date not listed')+'</span><span>Read explanation →</span></div></a>';
   }
-  buttons.forEach(button=>button.addEventListener('click',()=>{buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));draw(button.dataset.filter);}));
+  function renderPagination(pageCount){
+    if(pageCount<=1){pagination.hidden=true;pagination.replaceChildren();return;}
+    pagination.hidden=false;
+    const previous=document.createElement('button');
+    previous.type='button';previous.textContent='← Previous';previous.disabled=activePage===1;
+    previous.addEventListener('click',()=>changePage(activePage-1));
+    pagination.replaceChildren(previous);
+    for(let page=1;page<=pageCount;page++){
+      const button=document.createElement('button');
+      button.type='button';button.textContent=String(page);
+      if(page===activePage){button.setAttribute('aria-current','page');button.setAttribute('aria-label','Page '+page+', current page');}
+      else button.setAttribute('aria-label','Go to page '+page);
+      button.addEventListener('click',()=>changePage(page));
+      pagination.append(button);
+    }
+    const next=document.createElement('button');
+    next.type='button';next.textContent='Next →';next.disabled=activePage===pageCount;
+    next.addEventListener('click',()=>changePage(activePage+1));
+    pagination.append(next);
+    const status=document.createElement('span');
+    status.className='page-status';status.setAttribute('aria-live','polite');
+    const start=(activePage-1)*pageSize+1;
+    const end=Math.min(activePage*pageSize,filteredRows.length);
+    status.textContent='Showing '+start+'–'+end+' of '+filteredRows.length;
+    pagination.append(status);
+  }
+  let filteredRows=[];
+  function draw(filter=activeFilter,page=1){
+    activeFilter=filter;
+    filteredRows=reports.filter(report=>filter==='All'||String(report.severity).toLowerCase()===filter.toLowerCase());
+    const pageCount=Math.max(1,Math.ceil(filteredRows.length/pageSize));
+    activePage=Math.min(Math.max(1,page),pageCount);
+    const start=(activePage-1)*pageSize;
+    const visibleRows=filteredRows.slice(start,start+pageSize);
+    count.textContent=filteredRows.length+' report'+(filteredRows.length===1?'':'s')+' · Showing '+(filteredRows.length?start+1:0)+'–'+Math.min(start+pageSize,filteredRows.length);
+    grid.innerHTML=visibleRows.length?visibleRows.map(cardMarkup).join(''):'<div class="empty">No reports in this severity yet.</div>';
+    renderPagination(pageCount);
+  }
+  function changePage(page){
+    draw(activeFilter,page);
+    const top=document.querySelector('.head');
+    if(top)window.scrollTo({top:top.getBoundingClientRect().top+window.scrollY-90,behavior:'smooth'});
+  }
+  buttons.forEach(button=>button.addEventListener('click',()=>{
+    buttons.forEach(item=>item.setAttribute('aria-pressed',String(item===button)));
+    draw(button.dataset.filter,1);
+  }));
   try{
     if(embedded&&embedded.textContent.trim())reports=JSON.parse(embedded.textContent);
     else {const response=await fetch('/intelligence.json',{cache:'no-store'});if(!response.ok)throw new Error('Intelligence archive unavailable');reports=await response.json();}
     if(!Array.isArray(reports)||!reports.length)throw new Error('Empty intelligence archive');
     const requested=buttons.find(button=>requestedSeverity&&button.dataset.filter.toLowerCase()===requestedSeverity.toLowerCase());
-    if(requested){buttons.forEach(button=>button.setAttribute('aria-pressed',String(button===requested)));draw(requested.dataset.filter);}else draw();
+    if(requested){buttons.forEach(button=>button.setAttribute('aria-pressed',String(button===requested)));draw(requested.dataset.filter,requestedPage);}
+    else draw('All',requestedPage);
   }catch(error){const visibleCards=grid.querySelectorAll('.card').length;count.textContent=visibleCards+' report'+(visibleCards===1?'':'s');console.error('CVE Explained list could not hydrate:',error);}
 })();
-</script>
+</script>>
 
 <script id="footer-year-sync">document.querySelectorAll("#year").forEach(function(n){n.textContent=new Date().getFullYear()});</script>
 
