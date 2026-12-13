@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1014">
+<title>AccountLineage: Identity Flow Analyzer | HackLogs</title>
+<meta name="description" content="Map registration, login, recovery and SSO identity flows. Compare account resolution across HAR captures and manual evidence locally in your browser.">
+<link rel="canonical" href="https://hacklogs.com/tools/account-lineage/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AccountLineage — Identity Flow Analyzer | HackLogs">
+<meta property="og:description" content="A local-first identity lifecycle testing workbench for authorised bug bounty research. Compare account mapping, verification and recovery evidence.">
+<meta property="og:url" content="https://hacklogs.com/tools/account-lineage/">
+<meta property="og:image" content="https://hacklogs.com/assets/hacklogs-og-new.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AccountLineage — Identity Flow Analyzer">
+<meta name="twitter:description" content="Compare registration, login, verification, recovery and SSO identity evidence locally.">
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"SoftwareApplication",
+  "name":"HackLogs AccountLineage",
+  "alternateName":"Identity Flow Analyzer",
+  "applicationCategory":"SecurityApplication",
+  "operatingSystem":"Any modern browser",
+  "offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},
+  "description":"A browser-local workbench for authorised security testers to compare account identity resolution, email verification and account recovery evidence across authentication flows.",
+  "featureList":[
+    "Local HAR 1.2 metadata analysis",
+    "Raw HTTP request and response pair parsing",
+    "Manual identity lifecycle observations",
+    "Cross-flow account resolution comparison",
+    "Unicode identifier normalization variants",
+    "Redacted JSON and Markdown report export"
+  ]
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"FAQPage",
+  "mainEntity":[
+    {"@type":"Question","name":"Does AccountLineage upload HAR files or send requests to a target?","acceptedAnswer":{"@type":"Answer","text":"No. HAR and raw HTTP files are read by JavaScript in the browser. AccountLineage does not replay requests, contact targets or send captured request data to a HackLogs server."}},
+    {"@type":"Question","name":"Can AccountLineage prove an account takeover vulnerability?","acceptedAnswer":{"@type":"Answer","text":"No. It highlights evidence mismatches for manual review. A tester must validate impact using accounts, mailboxes and systems they are authorised to test."}},
+    {"@type":"Question","name":"Which authentication flows can I compare?","acceptedAnswer":{"@type":"Answer","text":"Registration, email verification, login, password reset, email change, invitation acceptance, SSO or account linking, account recovery and custom flows."}}
+  ]
+}
+</script>
+<style>
+:root{color-scheme:dark;--al-bg:#0B1014;--al-panel:#121B21;--al-panel2:#18252B;--al-line:#293A43;--al-text:#EDF5F5;--al-muted:#AABBC0;--al-dim:#81949B;--al-green:#C8FF62;--al-orange:#FF9B54;--al-mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 8%,rgba(200,255,98,.065),transparent 38rem),var(--al-bg);color:var(--al-text);font:16px/1.7 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--al-green);text-decoration:none}button,input,select,textarea{font:inherit}button{cursor:pointer}.shell{width:min(1240px,calc(100% - 64px));margin:auto}
+header.shell{height:82px;border-bottom:1px solid var(--al-line);display:flex;align-items:center;justify-content:space-between;gap:18px;position:relative;z-index:10}
+.brand{display:flex;align-items:center;gap:11px;color:var(--al-text)}.brandmark{width:39px;height:39px;border:1px solid #8eb34d;border-radius:10px;display:grid;place-items:center;color:var(--al-green);font:800 14px var(--al-mono)}.brandname{display:block;font-size:20px;font-weight:850;letter-spacing:-1.3px}.brandname i{font-style:normal;color:var(--al-green)}.brandtag{display:block;color:var(--al-muted);font:8px var(--al-mono);letter-spacing:.14em;margin-top:4px}.nav{display:flex;align-items:center;gap:22px}.nav a{font:11px var(--al-mono);letter-spacing:.07em;text-transform:uppercase;color:var(--al-muted)}.nav a:hover{color:var(--al-green)}.headstatus{font:9px var(--al-mono);color:var(--al-green);letter-spacing:.1em;white-space:nowrap}.menu{display:none;background:transparent;color:var(--al-text);border:1px solid var(--al-line);padding:10px 12px}
+.al-main{padding:62px 0 92px}.eyebrow{font:10px var(--al-mono);letter-spacing:.16em;color:var(--al-green);text-transform:uppercase}.eyebrow:before{content:"";display:inline-block;width:24px;height:1px;background:var(--al-green);vertical-align:middle;margin-right:10px}
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,.75fr);gap:34px;align-items:center;margin:17px 0 28px}.hero h1{max-width:760px;margin:12px 0 15px;font-size:clamp(43px,6.2vw,76px);line-height:.98;letter-spacing:-.085em}.hero h1 span{color:var(--al-green)}.hero p{max-width:720px;color:var(--al-muted);font-size:16px;line-height:1.8;margin:0}.hero-art{position:relative;min-height:230px;border:1px solid var(--al-line);background:linear-gradient(145deg,#14221e,#0e171b);display:grid;place-items:center;overflow:hidden}.hero-art:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#c8ff620c 1px,transparent 1px),linear-gradient(90deg,#c8ff620c 1px,transparent 1px);background-size:26px 26px}.lineage-map{width:90%;max-width:390px;position:relative;z-index:1}.lineage-map svg{width:100%;height:auto;display:block}.art-label{position:absolute;left:13px;bottom:11px;color:#93A6A1;font:9px var(--al-mono);letter-spacing:.12em}
+.trustbar{display:flex;align-items:center;gap:11px;flex-wrap:wrap;border:1px solid #536b3e;background:rgba(200,255,98,.045);padding:13px 16px;margin:26px 0 37px}.trustbar strong{color:var(--al-green);font:11px var(--al-mono);letter-spacing:.08em}.trustbar span{font-size:13px;color:var(--al-muted)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:45px 0 15px;padding-bottom:12px;border-bottom:1px solid var(--al-line)}.section-head h2{font-size:27px;line-height:1.2;letter-spacing:-.055em;margin:0}.section-head p{font-size:12px;color:var(--al-dim);margin:0;max-width:390px;text-align:right}
+.panel{border:1px solid var(--al-line);background:linear-gradient(145deg,rgba(20,31,37,.96),rgba(13,20,24,.96));padding:22px;margin-bottom:15px;min-width:0}.panel h3{margin:0 0 7px;font-size:19px;letter-spacing:-.035em}.panel-intro{margin:0 0 17px;color:var(--al-muted);font-size:13px;line-height:1.7}.panel-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.micro{font:9px var(--al-mono);letter-spacing:.12em;color:var(--al-green)}
+.capture-grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.dropzone{border:1px dashed #536b3e;background:#0e1718;padding:20px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}.dropzone strong{font-size:14px}.dropzone p{font-size:12px;color:var(--al-muted);margin:0}.dropzone input{width:100%;font-size:12px}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}.field label,.field-label{font:10px var(--al-mono);letter-spacing:.08em;color:var(--al-muted);text-transform:uppercase}.field input,.field select,.field textarea,input,select,textarea{background:#0a1216;border:1px solid #30434c;border-radius:2px;color:var(--al-text);padding:11px 12px;outline:none;min-width:0;width:100%}.field input:focus,.field select:focus,.field textarea:focus,input:focus,select:focus,textarea:focus{border-color:#91b74c}.field textarea{min-height:148px;resize:vertical;font:12px/1.6 var(--al-mono)}.field small{font-size:11px;color:var(--al-dim)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:1px solid #789749;background:var(--al-green);color:#10170b;padding:12px 15px;font:800 10px var(--al-mono);letter-spacing:.07em;text-transform:uppercase}.btn:hover{filter:brightness(1.08)}.btn.secondary{background:transparent;color:var(--al-green);border-color:#536b3e}.btn.ghost{background:transparent;color:var(--al-muted);border-color:var(--al-line)}.btn.danger{background:transparent;color:var(--al-orange);border-color:#704a38}.btn:disabled{opacity:.35;cursor:not-allowed}.button-row{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:14px}
+.form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.form-grid .wide{grid-column:1/-1}.form-grid textarea{min-height:92px}
+.pending-list,.observation-list,.finding-list{display:grid;gap:11px}.capture-row,.observation-row,.finding{border:1px solid var(--al-line);background:#0d151a;padding:15px;min-width:0}.capture-row-top,.observation-row-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.capture-route{font:11px var(--al-mono);color:var(--al-green);overflow-wrap:anywhere}.tag{display:inline-flex;align-items:center;border:1px solid #40534a;padding:3px 7px;color:var(--al-muted);font:9px var(--al-mono);letter-spacing:.05em}.capture-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}.capture-fields .field input,.capture-fields .field select{padding:9px;font-size:12px}.hint{font-size:11px;color:var(--al-dim);margin:9px 0 0}.empty{padding:22px;border:1px dashed var(--al-line);color:var(--al-muted);font-size:13px}
+.status-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap;margin:12px 0 18px}.stat{flex:1 1 130px;border:1px solid var(--al-line);background:#0d1519;padding:13px}.stat b{display:block;color:var(--al-green);font:700 25px var(--al-mono)}.stat span{display:block;color:var(--al-muted);font:9px var(--al-mono);letter-spacing:.08em;margin-top:4px}
+.finding{border-left:3px solid var(--al-orange)}.finding h4{font-size:15px;margin:7px 0 4px}.finding p{font-size:12px;line-height:1.65;color:var(--al-muted);margin:0}.finding .tag{color:var(--al-orange);border-color:#704a38}
+.variants-table{width:100%;border-collapse:collapse;font-size:12px}.variants-table th,.variants-table td{text-align:left;border-bottom:1px solid var(--al-line);padding:10px 9px;vertical-align:top;overflow-wrap:anywhere}.variants-table th{color:var(--al-green);font:9px var(--al-mono);letter-spacing:.08em}.variants-table td:last-child{font-family:var(--al-mono);color:#c7d4d6}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.step{border:1px solid var(--al-line);padding:17px;background:#0e171b}.step b{color:var(--al-green);font:10px var(--al-mono)}.step h3{font-size:16px;margin:13px 0 5px}.step p{font-size:12px;line-height:1.65;color:var(--al-muted);margin:0}
+.faq{border-top:1px solid var(--al-line);padding:17px 0}.faq h3{font-size:17px;margin:0 0 6px}.faq p{font-size:13px;line-height:1.7;color:var(--al-muted);margin:0}
+.notice{border-left:2px solid var(--al-orange);padding:12px 15px;background:rgba(255,155,84,.055);color:var(--al-muted);font-size:12px;line-height:1.7;margin-top:18px}.notice strong{color:var(--al-text)}
+footer{margin-top:40px}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-art{min-height:190px}.nav{gap:12px}.capture-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){.shell{width:calc(100% - 38px)}header.shell{height:70px}.menu{display:block}.nav{display:none;position:absolute;top:69px;left:0;right:0;background:#10191e;border:1px solid var(--al-line);padding:10px 16px;flex-direction:column;align-items:stretch;gap:0}.nav.open{display:flex}.nav a{padding:13px 0;border-bottom:1px solid var(--al-line)}.nav a:last-child{border:0}.headstatus{display:none}.al-main{padding:42px 0 65px}.hero h1{font-size:clamp(42px,10vw,60px)}.section-head{display:block}.section-head p{text-align:left;margin-top:8px}.capture-grid{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.panel{padding:17px}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
+@media(max-width:480px){.shell{width:calc(100% - 30px)}.hero h1{font-size:clamp(39px,11vw,51px)}.capture-fields{grid-template-columns:1fr}.trustbar{align-items:flex-start;flex-direction:column}.button-row .btn{flex:1 1 auto}.stat{flex-basis:42%}.variants-table th,.variants-table td{padding:8px 5px;font-size:11px}}
+</style>
+</head>
+<body id="top">
+<header class="shell">
+  <a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a>
+  <nav class="nav" id="nav" aria-label="Primary navigation"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">CVE Explained</a><a href="/tools/">Tools</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a></nav>
+  <span class="headstatus">FIELD DESK / TOOL 004</span><button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
+</header>
+<main class="shell al-main">
+  <div class="eyebrow">HackLogs / Identity testing / Tool 004</div>
+  <section class="hero">
+    <div>
+      <h1>Follow identity across the <span>entire account lifecycle.</span></h1>
+      <p>Compare how registration, verification, login, recovery and SSO flows resolve the same tester-controlled identity. Turn HAR captures and manual observations into a redacted evidence map—without replaying a request.</p>
+    </div>
+    <div class="hero-art" aria-label="Illustration of identity flows converging on account references">
+      <div class="lineage-map">
+        <svg viewBox="0 0 420 210" role="img" aria-label="Multiple authentication flows compared against one identity">
+          <g fill="none" stroke="#718C4A" stroke-width="1.5">
+            <path d="M60 34L184 105M60 105H184M60 176L184 105M236 105L360 34M236 105H360M236 105L360 176" opacity=".9"/>
+            <path d="M184 105H236" stroke="#C8FF62" stroke-width="2"/>
+          </g>
+          <g fill="#101B1E" stroke="#C8FF62" stroke-width="1.5">
+            <rect x="8" y="18" width="104" height="32" rx="4"/><rect x="8" y="89" width="104" height="32" rx="4"/><rect x="8" y="160" width="104" height="32" rx="4"/>
+            <rect x="184" y="82" width="52" height="46" rx="8"/><rect x="308" y="18" width="104" height="32" rx="4"/><rect x="308" y="89" width="104" height="32" rx="4"/><rect x="308" y="160" width="104" height="32" rx="4"/>
+          </g>
+          <g fill="#DCE8E5" font-family="monospace" font-size="10" text-anchor="middle">
+            <text x="60" y="38">REGISTER</text><text x="60" y="109">VERIFY</text><text x="60" y="180">RECOVER</text>
+            <text x="210" y="109" fill="#C8FF62" font-size="8">ID</text>
+            <text x="360" y="38">LOGIN</text><text x="360" y="109">INVITE</text><text x="360" y="180">SSO LINK</text>
+          </g>
+          <circle cx="210" cy="105" r="39" fill="none" stroke="#C8FF62" stroke-opacity=".25" stroke-dasharray="4 6"/>
+        </svg>
+      </div>
+      <span class="art-label">IDENTITY RESOLUTION / CROSS-FLOW REVIEW</span>
+    </div>
+  </section>
+
+  <div class="trustbar"><strong>LOCAL-FIRST · NO REQUEST REPLAY</strong><span>HAR and raw HTTP parsing run in this browser. Captured values are kept in page memory only; exports are redacted by default.</span></div>
+
+  <section class="section-head"><h2>01 / Capture evidence</h2><p>Import existing traffic from an authorised test, or record the result manually.</p></section>
+  <div class="capture-grid">
+    <section class="panel">
+      <div class="panel-top"><span class="micro">HAR 1.2 / LOCAL PARSER</span><span class="tag">UP TO 5 FILES · 10 MB EACH</span></div>
+      <h3>Import HAR captures</h3>
+      <p class="panel-intro">Read request paths, identity-like fields and account references from HAR metadata and JSON bodies. Cookies, authorisation headers and secret-like body fields are skipped.</p>
+      <div class="dropzone">
+        <strong>Choose HAR files from your test session</strong>
+        <p>Use exports from Burp Suite, browser DevTools or another authorised proxy. Files are read locally and are not uploaded.</p>
+        <input id="har-files" type="file" accept=".har,application/json" multiple aria-label="Choose HAR files">
+      </div>
+      <div class="button-row"><button class="btn" id="import-har" type="button">PARSE HAR FILES ↗</button><span class="hint" id="har-status" aria-live="polite">No files selected.</span></div>
+    </section>
+    <section class="panel">
+      <div class="panel-top"><span class="micro">RAW HTTP / REQUEST + RESPONSE</span><span class="tag">NO REPLAY</span></div>
+      <h3>Import a request / response pair</h3>
+      <p class="panel-intro">Paste a single captured transaction. Only the request path, candidate identity fields, account references and response status are retained.</p>
+      <div class="field"><label for="raw-flow">Authentication flow</label><select id="raw-flow"></select></div>
+      <div class="field" style="margin-top:10px"><label for="raw-request">HTTP request</label><textarea id="raw-request" spellcheck="false" placeholder="POST /api/login HTTP/1.1&#10;Host: app.test&#10;Content-Type: application/json&#10;&#10;{&quot;email&quot;:&quot;tester@example.test&quot;}"></textarea></div>
+      <div class="field" style="margin-top:10px"><label for="raw-response">HTTP response (optional)</label><textarea id="raw-response" spellcheck="false" placeholder="HTTP/1.1 200 OK&#10;Content-Type: application/json&#10;&#10;{&quot;user&quot;:{&quot;id&quot;:&quot;account-A&quot;}}"></textarea></div>
+      <div class="button-row"><button class="btn secondary" id="parse-raw" type="button">PARSE PAIR ↗</button></div>
+      <p class="hint" id="raw-status" aria-live="polite">Use only tester-controlled accounts and synthetic or authorised captures.</p>
+    </section>
+  </div>
+
+  <section class="panel" id="pending-panel">
+    <div class="panel-top"><span class="micro">IMPORT REVIEW / PENDING CAPTURES</span><span class="tag" id="pending-count">0 PENDING</span></div>
+    <h3>Review extracted observations</h3>
+    <p class="panel-intro">Endpoint-based flow guesses are only suggestions. Confirm each flow and edit the selected identity or account reference before adding it to the lineage.</p>
+    <div class="pending-list" id="pending-list"><div class="empty">No imported captures yet. Choose a HAR file or paste a raw HTTP pair above.</div></div>
+    <div class="button-row"><button class="btn" id="add-all-pending" type="button" disabled>ADD ALL TO LINEAGE</button><button class="btn ghost" id="clear-pending" type="button" disabled>CLEAR PENDING</button></div>
+  </section>
+
+  <section class="section-head"><h2>02 / Manual observation</h2><p>Record what the application actually did. A HTTP status alone is not proof of successful account access.</p></section>
+  <section class="panel">
+    <form id="manual-form">
+      <div class="form-grid">
+        <div class="field"><label for="manual-flow">Authentication flow</label><select id="manual-flow" required></select></div>
+        <div class="field"><label for="manual-outcome">Observed outcome</label><select id="manual-outcome"><option value="unknown">Not confirmed</option><option value="accepted">Action accepted / access granted</option><option value="rejected">Action rejected</option></select></div>
+        <div class="field"><label for="manual-identity">Tester-controlled identity</label><input id="manual-identity" autocomplete="off" placeholder="e.g. lab.user@example.test" required><small>Use only a mailbox or identifier you control.</small></div>
+        <div class="field"><label for="manual-account">Resolved account alias / ID</label><input id="manual-account" autocomplete="off" placeholder="e.g. Account A or test-user-01"><small>Prefer a tester-created alias; do not use a real user's ID.</small></div>
+        <div class="field"><label for="manual-destination">Observed verification / recovery destination</label><input id="manual-destination" autocomplete="off" placeholder="e.g. Mailbox A or lab.user@example.test"></div>
+        <div class="field"><label for="manual-proof">Identity proof state</label><select id="manual-proof"><option value="unknown">Unknown / not checked</option><option value="unverified">Unverified at time of action</option><option value="verified">Verified by tester</option></select></div>
+        <div class="field"><label for="manual-method">HTTP method (optional)</label><input id="manual-method" placeholder="POST"></div>
+        <div class="field"><label for="manual-endpoint">Endpoint path (optional)</label><input id="manual-endpoint" placeholder="/api/account/recovery"></div>
+        <div class="field wide"><label for="manual-notes">What did you observe? (no secrets)</label><textarea id="manual-notes" placeholder="Example: registration resolved to Account A; after email change, the reset flow still targeted Mailbox B. Note the exact controlled test steps and expected vs observed behaviour."></textarea></div>
+      </div>
+      <div class="button-row"><button class="btn" type="submit">ADD OBSERVATION ↗</button><span class="hint" id="manual-status" aria-live="polite">Evidence stays in this tab until you clear or close it.</span></div>
+    </form>
+  </section>
+
+  <section class="section-head"><h2>03 / Identity lineage</h2><p>Compare account resolution, delivery destinations and verification state across the flows you captured.</p></section>
+  <section class="panel">
+    <div class="panel-top"><span class="micro">ANALYSIS / HEURISTIC REVIEW ONLY</span><div class="button-row" style="margin:0"><button class="btn ghost" id="load-sample" type="button">LOAD SAFE SAMPLE</button><button class="btn danger" id="clear-session" type="button">CLEAR SESSION</button></div></div>
+    <div class="status-row" id="stats">
+      <div class="stat"><b id="stat-observations">0</b><span>OBSERVATIONS</span></div>
+      <div class="stat"><b id="stat-flows">0</b><span>FLOWS COVERED</span></div>
+      <div class="stat"><b id="stat-identities">0</b><span>IDENTITIES</span></div>
+      <div class="stat"><b id="stat-findings">0</b><span>REVIEW CANDIDATES</span></div>
+    </div>
+    <div class="finding-list" id="findings"><div class="empty">Add at least two observations to compare identity resolution across flows.</div></div>
+    <div class="section-head" style="margin-top:26px"><h2 style="font-size:20px">Observation ledger</h2><p>Displayed identifiers are masked.</p></div>
+    <div class="observation-list" id="observation-list"><div class="empty">No observations have been added yet.</div></div>
+    <div class="button-row"><button class="btn secondary" id="export-json" type="button" disabled>DOWNLOAD REDACTED JSON</button><button class="btn secondary" id="export-md" type="button" disabled>DOWNLOAD MARKDOWN REPORT</button></div>
+    <p class="hint">Exports mask identity, account and destination values. Secret-like headers and fields are never included in parsed observations.</p>
+  </section>
+
+  <section class="section-head"><h2>04 / Identifier variant lab</h2><p>Generate controlled comparison variants. A variant is a test input, not evidence of an application vulnerability.</p></section>
+  <section class="panel">
+    <h3>Compare Unicode and case handling</h3>
+    <p class="panel-intro">Use a synthetic or tester-controlled identifier. AccountLineage shows common Unicode normalization and whitespace variants without assuming that email providers share the same alias rules.</p>
+    <div class="form-grid">
+      <div class="field wide"><label for="variant-input">Test identifier</label><input id="variant-input" placeholder="lab.user@example.test" autocomplete="off"></div>
+    </div>
+    <div class="button-row"><button class="btn secondary" id="make-variants" type="button">GENERATE VARIANTS ↗</button></div>
+    <div id="variant-output" style="margin-top:15px"><div class="empty">Enter a controlled test identifier to see NFC, NFD, NFKC, NFKD, case and zero-width variants.</div></div>
+    <p class="hint">Plus-addressing and dot-handling are provider-specific. The tool deliberately does not rewrite those forms as universally equivalent.</p>
+  </section>
+
+  <section class="section-head"><h2>How to use AccountLineage</h2><p>A practical workflow for an authorised bug bounty or application security review.</p></section>
+  <div class="steps">
+    <article class="step"><b>01 / MAP</b><h3>Capture each lifecycle path</h3><p>Use two test accounts and controlled mailboxes. Capture registration, verification, login, reset, email change, invitation and SSO linking separately.</p></article>
+    <article class="step"><b>02 / COMPARE</b><h3>Record what each flow resolves</h3><p>Compare the identity submitted, account alias resolved, proof state and actual delivery destination. Confirm every observation manually.</p></article>
+    <article class="step"><b>03 / VALIDATE</b><h3>Reproduce and document impact</h3><p>Investigate mismatches using only your authorised accounts. Preserve redacted evidence and explain the expected and observed account binding.</p></article>
+  </div>
+
+  <section class="section-head"><h2>Testing guidance</h2><p>Use the methodology as a checklist, not as an automated verdict.</p></section>
+  <div class="panel">
+    <div class="faq"><h3>What should I compare between flows?</h3><p>For the same controlled identity, record which account is resolved, which mailbox receives verification or recovery messages, whether the address was verified at that point, and whether a token or invitation is bound to the current account and address.</p></div>
+    <div class="faq"><h3>Does an HTTP 200 response mean account takeover?</h3><p>No. Applications often return HTTP 200 with an error or a generic response. Mark an action as accepted only after confirming the resulting account state or access using your own test accounts.</p></div>
+    <div class="faq"><h3>Does the tool understand every email provider's alias rules?</h3><p>No. Local-part case, dots, plus tags and Unicode handling differ between providers and applications. Treat generated variants as controlled test inputs and observe how the target application behaves.</p></div>
+    <div class="faq"><h3>Does AccountLineage send or replay my requests?</h3><p>No. The tool parses files and text you select in the current browser tab. It does not make requests to the application, run a scanner, save captures in local storage or upload captured data.</p></div>
+  </div>
+  <div class="notice"><strong>Interpretation and safety:</strong> A mismatch is a review candidate, not a confirmed vulnerability. Do not test real users, third-party mailboxes or out-of-scope systems. Use written authorisation and tester-controlled accounts only.</div>
+
+  <section class="section-head"><h2>Methodology references</h2><p>Use the original guidance to design your test cases and validate impact.</p></section>
+  <div class="panel">
+    <p class="panel-intro"><a href="https://owasp.org/www-project-web-security-testing-guide/latest/07-Identity_Management/05-Email_Address_Verification/" target="_blank" rel="noopener noreferrer">OWASP WSTG — Email Address Verification ↗</a><br>Verification before use, recovery destinations, email changes, invitations, domain trust and account pre-hijacking.</p>
+    <p class="panel-intro"><a href="https://owasp.org/www-project-web-security-testing-guide/latest/07-Identity_Management/04-Account_Enumeration_and_Guessable_User_Account/" target="_blank" rel="noopener noreferrer">OWASP WSTG — Account Enumeration and Guessable User Account ↗</a><br>Identity handling, response discrepancies and consistent canonicalization.</p>
+    <p class="panel-intro" style="margin-bottom:0"><a href="https://owasp.org/www-project-web-security-testing-guide/latest/08-Authentication/13-OpenID_Connect_Relying_Party/" target="_blank" rel="noopener noreferrer">OWASP WSTG — OpenID Connect Relying Party ↗</a><br>Issuer/subject binding, verified email claims and safe account linking.</p>
+  </div>
+</main>
+<script src="/tools/account-lineage/engine.js"></script>
+<script>
+(()=> {
+  "use strict";
+  const Engine=window.AccountLineageEngine;
+  if(!Engine){document.getElementById("findings").textContent="The local analysis engine could not be loaded. Refresh the page and check the browser console.";return;}
+  const $=id=>document.getElementById(id);
+  const FLOW_OPTIONS=Object.entries(Engine.FLOW_LABELS);
+  let pending=[],observations=[],nextId=1;
+  const flowSelect=(select,value)=>{
+    select.replaceChildren();
+    for(const [key,label] of FLOW_OPTIONS){const option=document.createElement("option");option.value=key;option.textContent=label;select.append(option);}
+    select.value=Engine.FLOW_LABELS[value]?value:"custom";
+  };
+  flowSelect($("raw-flow"),"custom");flowSelect($("manual-flow"),"registration");
+  function el(tag,className,text){const node=document.createElement(tag);if(className)node.className=className;if(text!==undefined)node.textContent=text;return node;}
+  function field(labelText,value,type="text"){
+    const wrap=el("div","field");const label=el("label","",labelText);const input=document.createElement("input");input.type=type;input.value=value||"";input.autocomplete="off";wrap.append(label,input);return {wrap,input};
+  }
+  function selectField(labelText,value,options){
+    const wrap=el("div","field");const label=el("label","",labelText);const select=document.createElement("select");
+    for(const [key,text] of options){const option=document.createElement("option");option.value=key;option.textContent=text;select.append(option);}
+    select.value=value;wrap.append(label,select);return {wrap,select};
+  }
+  function toObservation(capture,overrides={}){
+    return {
+      id:nextId++,
+      flow:overrides.flow||capture.flow||"custom",
+      identity:overrides.identity!==undefined?overrides.identity:(capture.identityCandidates[0]?.value||""),
+      resolvedAccount:overrides.resolvedAccount!==undefined?overrides.resolvedAccount:(capture.accountCandidates[0]?.value||""),
+      destination:overrides.destination!==undefined?overrides.destination:(capture.destinationCandidates[0]?.value||""),
+      proofState:overrides.proofState||"unknown",
+      outcome:overrides.outcome||"unknown",
+      method:capture.method||"",
+      endpoint:capture.endpoint||"",
+      responseStatus:capture.status||null,
+      source:capture.source||"Manual observation",
+      notes:overrides.notes||""
+    };
+  }
+  function addCapture(capture,overrides){
+    const observation=toObservation(capture,overrides);
+    if(!observation.identity&&!observation.resolvedAccount&&!observation.destination){
+      $("har-status").textContent="No identity, account or destination field was detected. Add the observation manually instead.";
+      $("raw-status").textContent="No candidate identity fields found. Add the observation manually if appropriate.";
+      return false;
+    }
+    observations.push(observation);renderObservations();renderAnalysis();return true;
+  }
+  function renderPending(){
+    const list=$("pending-list");list.replaceChildren();
+    $("pending-count").textContent=pending.length+" PENDING";
+    $("add-all-pending").disabled=!pending.length;$("clear-pending").disabled=!pending.length;
+    if(!pending.length){list.append(el("div","empty","No imported captures yet. Choose a HAR file or paste a raw HTTP pair above."));return;}
+    pending.forEach((capture,index)=>{
+      const card=el("article","capture-row");const top=el("div","capture-row-top");
+      top.append(el("span","capture-route",capture.method+" "+capture.endpoint+" · "+(capture.status||"status n/a")));
+      top.append(el("span","tag",capture.source));card.append(top);
+      const fields=el("div","capture-fields");
+      const flow=selectField("Flow guess",capture.flow,FLOW_OPTIONS);
+      const identity=field("Identity",capture.identityCandidates[0]?.value||"");
+      const account=field("Account reference",capture.accountCandidates[0]?.value||"");
+      const destination=field("Delivery destination",capture.destinationCandidates[0]?.value||"");
+      fields.append(flow.wrap,identity.wrap,account.wrap,destination.wrap);card.append(fields);
+      const note=el("p","hint","Detected fields: "+capture.identityCandidates.length+" identity · "+capture.accountCandidates.length+" account · "+capture.destinationCandidates.length+" destination · "+capture.secretsStripped+" secret-like fields skipped.");
+      card.append(note);
+      const actions=el("div","button-row");
+      const add=el("button","btn secondary","ADD TO LINEAGE");add.type="button";add.addEventListener("click",()=>{if(addCapture(capture,{flow:flow.select.value,identity:identity.input.value,resolvedAccount:account.input.value,destination:destination.input.value})){pending.splice(index,1);renderPending();}});
+      const remove=el("button","btn ghost","REMOVE");remove.type="button";remove.addEventListener("click",()=>{pending.splice(index,1);renderPending();});
+      actions.append(add,remove);card.append(actions);list.append(card);
+    });
+  }
+  function addPendingAll(){
+    const rows=[...$("pending-list").querySelectorAll(".capture-row")];
+    const queue=[];
+    rows.forEach((row,index)=>{
+      const controls=row.querySelectorAll("input,select");
+      queue.push({index,flow:controls[0].value,identity:controls[1].value,resolvedAccount:controls[2].value,destination:controls[3].value});
+    });
+    const remove=new Set();
+    queue.forEach(item=>{if(addCapture(pending[item.index],item))remove.add(item.index);});
+    pending=pending.filter((_,index)=>!remove.has(index));renderPending();
+  }
+  async function importHar(){
+    const files=[...$("har-files").files||[]];
+    if(!files.length){$("har-status").textContent="Choose at least one .har file.";return;}
+    if(files.length>5){$("har-status").textContent="Choose no more than five HAR files at once.";return;}
+    $("import-har").disabled=true;$("har-status").textContent="Reading files locally…";
+    try{
+      let added=0;
+      for(const file of files){
+        if(file.size>Engine.MAX_HAR_BYTES)throw new Error(file.name+" exceeds the 10 MB limit.");
+        const text=await file.text();
+        const captures=Engine.parseHarText(text,file.name);
+        const remaining=Math.max(0,200-pending.length);
+        pending.push(...captures.slice(0,remaining));
+        added+=Math.min(captures.length,remaining);
+      }
+      renderPending();
+      $("har-status").textContent=added+" capture(s) ready for review. Maximum 200 pending captures.";
+      $("pending-panel").scrollIntoView({behavior:"smooth",block:"start"});
+    }catch(error){$("har-status").textContent=error.message||"Could not parse the selected HAR file.";}
+    finally{$("import-har").disabled=false;}
+  }
+  function parseRaw(){
+    try{
+      const capture=Engine.parseHttpPair($("raw-request").value,$("raw-response").value,$("raw-flow").value);
+      const ok=addCapture(capture);
+      $("raw-status").textContent=ok?"Parsed locally and added to the lineage. Review its fields in the observation ledger.":"No candidate fields found; record the result manually.";
+    }catch(error){$("raw-status").textContent=error.message;}
+  }
+  function renderObservations(){
+    const list=$("observation-list");list.replaceChildren();
+    $("export-json").disabled=!observations.length;$("export-md").disabled=!observations.length;
+    if(!observations.length){list.append(el("div","empty","No observations have been added yet."));return;}
+    observations.forEach((row,index)=>{
+      const card=el("article","observation-row");const top=el("div","observation-row-top");
+      top.append(el("span","capture-route",String(index+1).padStart(2,"0")+" / "+(Engine.FLOW_LABELS[row.flow]||row.flow)));
+      top.append(el("span","tag",(row.outcome||"unknown").toUpperCase()+" · "+(row.proofState||"unknown").toUpperCase()));
+      card.append(top);
+      const grid=el("div","capture-fields");
+      const pairs=[
+        ["IDENTITY",Engine.maskValue(row.identity)||"Not recorded"],
+        ["ACCOUNT",Engine.maskValue(row.resolvedAccount)||"Not recorded"],
+        ["DESTINATION",Engine.maskValue(row.destination)||"Not recorded"],
+        ["ENDPOINT",(row.method||"")+" "+(row.endpoint||"Not recorded")]
+      ];
+      pairs.forEach(([label,value])=>{const cell=el("div","field");cell.append(el("span","field-label",label),el("span","capture-route",value));grid.append(cell);});
+      card.append(grid);
+      if(row.responseStatus)card.append(el("p","hint","HTTP "+row.responseStatus+" · "+row.source));
+      else card.append(el("p","hint",row.source));
+      if(row.notes)card.append(el("p","hint",Engine.safeNote(row.notes)));
+      const actions=el("div","button-row");const remove=el("button","btn ghost","REMOVE OBSERVATION");remove.type="button";remove.addEventListener("click",()=>{observations.splice(index,1);renderObservations();renderAnalysis();});actions.append(remove);card.append(actions);
+      list.append(card);
+    });
+  }
+  function identityCount(){return new Set(observations.map(row=>Engine.normalizeIdentity(row.identity)).filter(Boolean)).size;}
+  function renderAnalysis(){
+    const result=Engine.buildAnalysis(observations);
+    $("stat-observations").textContent=String(result.observations);
+    $("stat-flows").textContent=String(result.coveredFlows);
+    $("stat-identities").textContent=String(identityCount());
+    $("stat-findings").textContent=String(result.findings.length);
+    const list=$("findings");list.replaceChildren();
+    if(!observations.length){list.append(el("div","empty","Add observations from at least two flows to compare account resolution and delivery destinations."));return;}
+    if(!result.findings.length){
+      list.append(el("div","empty","No mismatch candidate was found in the observations recorded so far. This does not prove the application is secure; it only reflects the evidence you entered."));
+      return;
+    }
+    result.findings.forEach(item=>{
+      const card=el("article","finding");card.append(el("span","tag",item.type+" · "+item.severity.toUpperCase()));
+      card.append(el("h4","",item.title));card.append(el("p","",item.detail));
+      card.append(el("p","hint","Identity: "+item.identity+" · Flows: "+item.flows.map(flow=>Engine.FLOW_LABELS[flow]||flow).join(", ")+" · Evidence records: "+item.evidenceCount));
+      list.append(card);
+    });
+  }
+  function addManual(event){
+    event.preventDefault();
+    const identity=$("manual-identity").value.trim();
+    if(!identity){$("manual-status").textContent="Add a tester-controlled identity first.";return;}
+    observations.push({
+      id:nextId++,flow:$("manual-flow").value,identity,
+      resolvedAccount:$("manual-account").value.trim(),
+      destination:$("manual-destination").value.trim(),
+      proofState:$("manual-proof").value,outcome:$("manual-outcome").value,
+      method:$("manual-method").value.trim().toUpperCase(),
+      endpoint:Engine.sanitizeEndpoint($("manual-endpoint").value.trim()),
+      responseStatus:null,source:"Manual observation",
+      notes:Engine.safeNote($("manual-notes").value)
+    });
+    $("manual-form").reset();flowSelect($("manual-flow"),"registration");
+    $("manual-status").textContent="Observation added. Compare another flow for the same test identity.";
+    renderObservations();renderAnalysis();
+  }
+  function showVariants(){
+    const value=$("variant-input").value;
+    const variants=Engine.generateVariants(value),target=$("variant-output");target.replaceChildren();
+    if(!variants.length){target.append(el("div","empty","Enter a test identifier first."));return;}
+    const table=el("table","variants-table");const head=el("thead");const tr=el("tr");tr.append(el("th","","VARIANT"),el("th","","VALUE"));head.append(tr);table.append(head);
+    const body=el("tbody");
+    variants.forEach(item=>{const row=el("tr");row.append(el("td","",item.label),el("td","",item.value));body.append(row);});
+    table.append(body);target.append(table);
+  }
+  function download(name,mime,text){
+    const blob=new Blob([text],{type:mime});const url=URL.createObjectURL(blob);
+    const link=document.createElement("a");link.href=url;link.download=name;document.body.append(link);link.click();link.remove();URL.revokeObjectURL(url);
+  }
+  function exportJson(){
+    const analysis=Engine.buildAnalysis(observations);
+    const report={tool:"HackLogs AccountLineage",generatedAt:new Date().toISOString(),notice:"Heuristic review candidates only; not proof of vulnerability.",analysis,observations:Engine.toRedactedExport(observations)};
+    download("accountlineage-redacted-report.json","application/json;charset=utf-8",JSON.stringify(report,null,2));
+  }
+  function exportMarkdown(){
+    const analysis=Engine.buildAnalysis(observations);
+    const lines=["# AccountLineage — Redacted identity-flow report","","> Review candidates are heuristic. Validate impact manually using authorised test accounts.","","## Summary","","- Observations: "+analysis.observations,"- Flows covered: "+analysis.coveredFlows,"- Unique test identities: "+identityCount(),"- Review candidates: "+analysis.findings.length,"","## Review candidates",""];
+    if(!analysis.findings.length)lines.push("No mismatch candidate recorded. This is not proof that the application is secure.");
+    analysis.findings.forEach(item=>lines.push("- **"+item.type+"** — "+item.title+". Identity: "+item.identity+". Flows: "+item.flows.join(", ")+". "+item.detail));
+    lines.push("","## Observations","","| Flow | Identity (masked) | Account (masked) | Destination (masked) | Proof | Outcome | Endpoint |","|---|---|---|---|---|---|---|");
+    Engine.toRedactedExport(observations).forEach(row=>lines.push("| "+[Engine.FLOW_LABELS[row.flow]||row.flow,row.identity||"—",row.resolvedAccount||"—",row.destination||"—",row.proofState,row.outcome,(row.method+" "+row.endpoint).trim()||"—"].join(" | ")+" |"));
+    lines.push("","## Privacy and scope","","Captured secrets are not exported. Identity, account and destination values are masked. Only tester-controlled accounts and authorised targets should be used.","");
+    download("accountlineage-redacted-report.md","text/markdown;charset=utf-8",lines.join("\n"));
+  }
+  function loadSample(){
+    observations=[
+      {id:nextId++,flow:"registration",identity:"lab.user@example.test",resolvedAccount:"LAB-ACCOUNT-A",destination:"lab.user@example.test",proofState:"verified",outcome:"accepted",method:"POST",endpoint:"/api/register",source:"Synthetic sample A",notes:"Controlled sample only."},
+      {id:nextId++,flow:"login",identity:"lab.user@example.test",resolvedAccount:"LAB-ACCOUNT-A",destination:"",proofState:"verified",outcome:"accepted",method:"POST",endpoint:"/api/login",source:"Synthetic sample B",notes:"Controlled sample only."},
+      {id:nextId++,flow:"password-reset",identity:"lab.user@example.test",resolvedAccount:"LAB-ACCOUNT-B",destination:"recovery@example.test",proofState:"verified",outcome:"accepted",method:"POST",endpoint:"/api/password/reset",source:"Synthetic sample C",notes:"Illustrative mismatch; not a real target."}
+    ];
+    renderObservations();renderAnalysis();
+  }
+  function clearSession(){
+    if(observations.length||pending.length){if(!window.confirm("Clear all in-memory captures and observations from this tab?"))return;}
+    observations=[];pending=[];nextId=1;renderPending();renderObservations();renderAnalysis();
+    $("har-status").textContent="Session data cleared.";$("raw-status").textContent="Session data cleared.";$("manual-status").textContent="Session data cleared.";
+  }
+  $("import-har").addEventListener("click",importHar);
+  $("add-all-pending").addEventListener("click",addPendingAll);
+  $("clear-pending").addEventListener("click",()=>{pending=[];renderPending();});
+  $("parse-raw").addEventListener("click",parseRaw);
+  $("manual-form").addEventListener("submit",addManual);
+  $("make-variants").addEventListener("click",showVariants);
+  $("load-sample").addEventListener("click",loadSample);
+  $("clear-session").addEventListener("click",clearSession);
+  $("export-json").addEventListener("click",exportJson);
+  $("export-md").addEventListener("click",exportMarkdown);
+  renderPending();renderObservations();renderAnalysis();
+})();
+</script>
+</body>
+</html>

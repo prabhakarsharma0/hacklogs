@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0B1014">
-<meta name="description" content="Free browser-based cybersecurity tools from HackLogs: decode JWTs, inspect HTTP security headers and map IDOR/BOLA test cases from HAR files locally.">
+<meta name="description" content="Free browser-based bug bounty tools from HackLogs: decode JWTs, inspect HTTP security headers, map IDOR/BOLA tests and compare authentication identity flows locally.">
 <link rel="canonical" href="https://hacklogs.com/tools/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
@@ -1482,7 +1482,7 @@ img, svg, video, iframe{max-width:100%}
  .headers-art-caption{font-size:7px}
 }
 /* Three-tool collection layout and the API authorization preview. */
-.tools-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:15px!important}
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:17px!important}
 .tool-card-content{padding:20px 19px 22px!important}
 .tool-card-content h3{font-size:22px!important}
 .tool-card-content p{font-size:14px!important}
@@ -1555,7 +1555,7 @@ img, svg, video, iframe{max-width:100%}
    <div class="tools-console-bottom"><span>01 / RECON</span><span>02 / VALIDATE</span><span>03 / UNDERSTAND</span></div>
   </div>
  </section>
- <div class="tools-section-head"><h2>Security utilities</h2><span>COLLECTION / 001–002</span></div>
+ <div class="tools-section-head"><h2>Security utilities</h2><span>FOUR FOCUSED UTILITIES</span></div>
  <section class="tools-grid" aria-label="Available cybersecurity tools">
   <a class="tool-card" href="/tools/security-headers-checker/">
    <div class="tool-card-art headers-art" aria-hidden="true">
@@ -1592,8 +1592,19 @@ img, svg, video, iframe{max-width:100%}
    </div>
    <div class="tool-card-content"><small>API SECURITY · AUTHORIZATION</small><h3>IDOR / BOLA Test-Case Mapper</h3><p>Analyze HAR exports locally, map API object identifiers and build a manual cross-account authorization checklist.</p><b>OPEN TOOL <span>↗</span></b></div>
   </a>
+  <a class="tool-card" href="/tools/account-lineage/">
+   <div class="tool-card-art lineage-art" aria-hidden="true">
+    <div class="tool-art-top"><span>IDENTITY FLOW / 04</span><b>LOCAL ONLY</b></div>
+    <div class="lineage-mini">
+     <div><i></i><span>REGISTER</span></div><b>→</b><div><i></i><span>VERIFY</span></div><b>→</b><div><i></i><span>LOGIN</span></div>
+     <strong>ACCOUNT MAP</strong>
+    </div>
+    <div class="tool-art-foot"><span>AUTH LIFECYCLE</span><span>IDENTITY CONSISTENCY</span></div>
+   </div>
+   <div class="tool-card-content"><small>AUTHENTICATION · IDENTITY LIFECYCLE</small><h3>AccountLineage</h3><p>Compare account resolution, verification state and recovery destinations across HAR captures and manual authentication-flow evidence.</p><b>OPEN TOOL <span>↗</span></b></div>
+  </a>
  </section>
- <div class="tools-note">JWT DECODING STAYS LOCAL / HAR ANALYSIS STAYS LOCAL / PUBLIC HEADERS ONLY / TEST ONLY WITH AUTHORIZATION.</div>
+ <div class="tools-note">JWT DECODING STAYS LOCAL / HAR ANALYSIS STAYS LOCAL / IDENTITY COMPARISON STAYS LOCAL / TEST ONLY WITH AUTHORIZATION.</div>
 </main>
 
 <script>

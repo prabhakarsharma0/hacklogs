@@ -29,6 +29,9 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Test AccountLineage local analysis engine
+        run: node --test .github/tests/account-lineage.test.cjs
+
       - name: Generate clean article pages and sitemap
         shell: bash
         run: |
@@ -66,6 +69,7 @@ jobs:
               "tools/jwt-decoder/",
               "tools/security-headers-checker/",
               "tools/idor-bola-mapper/",
+              "tools/account-lineage/",
           ]
 
           if not WRITEUPS.is_dir():

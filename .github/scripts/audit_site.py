@@ -419,6 +419,7 @@ def main() -> None:
         "tools/jwt-decoder/index.html",
         "tools/security-headers-checker/index.html",
         "tools/idor-bola-mapper/index.html",
+        "tools/account-lineage/index.html",
     ]
     for name in tools:
         source = (ROOT / name).read_text(encoding="utf-8")
@@ -426,6 +427,22 @@ def main() -> None:
             raise SystemExit(f"ERROR: Expected one responsive bottom ad slot on {name}")
         if source.count("assets/hacklogs-ads.js") != 1:
             raise SystemExit(f"ERROR: Expected one ad loader on {name}")
+
+    lineage_page = ROOT / "tools" / "account-lineage" / "index.html"
+    lineage_source = lineage_page.read_text(encoding="utf-8")
+    for required in (
+        'rel="canonical" href="https://hacklogs.com/tools/account-lineage/"',
+        'id="har-files"',
+        'id="raw-request"',
+        'id="manual-form"',
+        'id="export-json"',
+        'AccountLineageEngine',
+    ):
+        if required not in lineage_source:
+            raise SystemExit(f"ERROR: AccountLineage page is missing required feature/SEO marker: {required}")
+    for forbidden in ("localStorage", "XMLHttpRequest", "navigator.sendBeacon", "fetch("):
+        if forbidden in lineage_source:
+            raise SystemExit(f"ERROR: AccountLineage must not persist or transmit captured input ({forbidden})")
 
     seo_titles_checked = 0
     for page in short_pages:
