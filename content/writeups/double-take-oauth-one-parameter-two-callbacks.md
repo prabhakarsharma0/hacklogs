@@ -398,28 +398,33 @@ Examples:
 
 Each needs separate impact validation. Do not assume one parser mismatch means every endpoint is vulnerable.
 
-## 7. A real public research example
+## 7. Build a repeatable evidence matrix
 
-This pattern is not hypothetical as a general class of implementation failure.
+A useful test is one that another researcher can reproduce in the same authorised environment.
 
-On 15 November 2026, Nikita Markevich published a report about Google Cloud Apigee's OAuth implicit-grant callback processing.
+Before drawing a conclusion, run a small control matrix against your own OAuth client and test callbacks.
 
-The report describes a case where:
+| Test ID | Request pattern | What to verify |
+|---|---|---|
+| DT-01 | One approved `redirect_uri` | Establish the normal response and destination. |
+| DT-02 | The same approved value repeated | Check whether duplicates are rejected, preserved or collapsed. |
+| DT-03 | Approved value followed by a second test callback | Check whether the final destination is still the approved one. |
+| DT-04 | Reverse the two values | Check whether changing parameter order changes the result. |
 
-1. The first `redirect_uri` value passed strict callback validation.
-2. A separate raw-query parser retained the last value.
-3. The response builder used that different value.
-4. An access token could be delivered to an unregistered callback in the affected configuration.
+Use only callback URLs that you control in a local lab or that are explicitly authorised by the program. Do not send real authorisation codes or session credentials to a test endpoint.
 
-The published report lists a $5,000 bounty and says the issue was patched.
+For every case, preserve:
 
-**This was the researcher's discovery, not a HackLogs finding.**
+- The exact raw request sent by your test client.
+- The parameter values after decoding.
+- The HTTP status and response `Location` header.
+- The destination shown by the application after validation.
+- Relevant application-side trace or audit evidence, when available.
+- The test ID, timestamp and environment version.
 
-Read the original report:
+Redact cookies, access tokens, authorisation codes and personal data before storing or sharing the evidence.
 
-[The Callback Apigee Checked and Then Ignored — Nikita Markevich](https://bugs.exposed/posts/apigee-implicit-redirect-uri-token-theft)
-
-The reason this case is valuable is that it shows a security check can be active and still fail when the application later consumes a different representation of the same input.
+The key comparison is simple: **does the final destination exactly match the destination the application validated?** A duplicate parameter being accepted is an observation; a demonstrable validation/use mismatch with security impact is what may make it a vulnerability.
 
 ## 8. What makes a finding reportable?
 
@@ -474,12 +479,6 @@ If the meaning changes between those points, investigate the trust boundary.
 **One request. Two interpretations. One question: what did the application actually use?**
 
 ---
-
-### Further reading
-
-- [OAuth 2.0 Security Best Current Practice — RFC 9700](https://www.rfc-editor.org/rfc/rfc9700)
-- [Google Cloud Apigee OAuthV2 policy documentation](https://docs.cloud.google.com/apigee/docs/api-platform/reference/policies/oauthv2-policy)
-- [Nikita Markevich's original Apigee research](https://bugs.exposed/posts/apigee-implicit-redirect-uri-token-theft)
 
 ### Continue Hunting on HackLogs
 
