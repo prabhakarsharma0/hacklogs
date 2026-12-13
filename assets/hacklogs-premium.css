@@ -32,9 +32,6 @@ html{
   border-bottom-color:rgba(64,84,79,.72)!important;
   box-shadow:0 10px 30px rgba(0,0,0,.08);
 }
-  border-top:1px solid var(--hl-line)!important;
-  background:linear-gradient(180deg,rgba(16,26,31,.78),rgba(9,14,17,.98))!important;
-}
 
 body{
   min-width:320px;
