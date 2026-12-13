@@ -417,12 +417,12 @@ def main() -> None:
     # The shared theme token block must be active CSS, not swallowed by a malformed comment.
     shared_chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
     if not re.search(
-        r":root\\s*\\{[^}]*--acid\\s*:\\s*#C8FF62[^}]*--line\\s*:\\s*#293A43[^}]*--mono\\s*:",
+        r":root\s*\{[^}]*--acid\s*:\s*#C8FF62[^}]*--line\s*:\s*#293A43[^}]*--mono\s*:",
         shared_chrome,
         re.IGNORECASE | re.DOTALL,
     ):
         raise SystemExit("ERROR: Shared theme tokens are missing or not active in hacklogs-chrome.css")
-    comment_free_css = re.sub(r"/\\*[\\s\\S]*?\\*/", "", shared_chrome)
+    comment_free_css = re.sub(r"/\*[\s\S]*?\*/", "", shared_chrome)
     if "/*" in comment_free_css or "*/" in comment_free_css:
         raise SystemExit("ERROR: Unbalanced CSS comment found in hacklogs-chrome.css")
 
