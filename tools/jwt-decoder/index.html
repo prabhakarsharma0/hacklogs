@@ -808,6 +808,31 @@ body{font-size:16px;line-height:1.65}
 @media(max-width:520px){.jwt-main{padding:45px 0 60px}.jwt-main .tool-panel{padding:14px}.jwt-main .label{align-items:flex-start;flex-direction:column}.jwt-main .claim-grid{grid-template-columns:1fr}.jwt-main .guide p, .jwt-main .guide li{font-size:14px}}
 
 
+
+/* TOOL MOTION / 001 — JWT segments, claims and local decode scan. */
+.jwt-motion{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 24px;padding:18px 20px 15px;border:1px solid #354239;background:radial-gradient(ellipse at 50% 50%,rgba(200,255,98,.09),transparent 65%),linear-gradient(140deg,#121d20,#0c1418)}
+.jwt-motion:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(200,255,98,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(200,255,98,.05) 1px,transparent 1px);background-size:24px 24px;pointer-events:none}
+.jwt-motion-head,.jwt-motion-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#A2B3BA;font:700 9px/1.5 var(--mono);letter-spacing:.11em}
+.jwt-motion-head span:first-child,.jwt-motion-foot span:last-child{color:#C8FF62}
+.jwt-motion-track{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr) 25px minmax(0,1fr);align-items:center;gap:8px;max-width:900px;margin:20px auto 17px}
+.jwt-motion-segment{min-width:0;min-height:78px;padding:12px;border:1px solid #536b3e;background:rgba(9,17,18,.92);box-shadow:0 8px 22px rgba(0,0,0,.18);animation:jwtSegmentGlow 3.6s ease-in-out infinite}
+.jwt-motion-segment:nth-of-type(3){animation-delay:.7s}
+.jwt-motion-segment:nth-of-type(5){animation-delay:1.4s}
+.jwt-motion-segment small{display:block;margin-bottom:8px;color:#A2B3BA;font:700 9px/1.4 var(--mono);letter-spacing:.1em}
+.jwt-motion-segment b{display:block;color:#EDF5F5;font:700 clamp(11px,1.4vw,14px)/1.4 var(--mono);overflow-wrap:anywhere}
+.jwt-motion-segment.header b{color:#8FE3C0}.jwt-motion-segment.payload b{color:#C8FF62}.jwt-motion-segment.signature b{color:#FFB18F}
+.jwt-motion-connector{height:1px;position:relative;background:#536b3e}
+.jwt-motion-connector i{position:absolute;top:-3px;left:0;width:7px;height:7px;border-radius:50%;background:#C8FF62;box-shadow:0 0 12px #C8FF62;animation:jwtTokenTravel 2.1s linear infinite}
+.jwt-motion-connector:last-of-type i{animation-delay:1.05s}
+.jwt-motion-scan{position:absolute;z-index:2;top:32px;bottom:25px;left:-18%;width:14%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(200,255,98,.06),rgba(200,255,98,.19),transparent);transform:skewX(-14deg);animation:jwtScanPass 5s linear infinite}
+.jwt-motion-foot{padding-top:10px;border-top:1px solid rgba(41,58,67,.8);font-size:8px}
+@keyframes jwtSegmentGlow{0%,100%{border-color:#3b5044;box-shadow:0 8px 22px rgba(0,0,0,.18)}50%{border-color:#91b74c;box-shadow:0 0 22px rgba(200,255,98,.09)}}
+@keyframes jwtTokenTravel{to{left:calc(100% - 7px)}}
+@keyframes jwtScanPass{0%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(900%) skewX(-14deg)}}
+.jwt-motion-reduced{display:none}
+@media(max-width:560px){.jwt-motion{padding:14px 12px}.jwt-motion-track{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr);gap:4px;margin:16px auto 13px}.jwt-motion-segment{min-height:69px;padding:8px 6px}.jwt-motion-segment small{font-size:7px;letter-spacing:.04em}.jwt-motion-segment b{font-size:10px}.jwt-motion-foot{font-size:7px;letter-spacing:.07em}}
+@media(prefers-reduced-motion:reduce){.jwt-motion-segment,.jwt-motion-connector i,.jwt-motion-scan{animation:none!important}.jwt-motion-reduced{display:block;color:#A2B3BA;font:8px/1.5 var(--mono);letter-spacing:.08em;margin-top:8px}}
+
 </style>
 
 <style id="hacklogs-shared-header-v2">
@@ -1169,6 +1194,19 @@ img, svg, video, iframe{max-width:100%}
 <div class="jwt-eyebrow">WEB SECURITY / TOKEN ANALYSIS / TOOL 001</div>
 <h1>JWT Decoder</h1>
 <p class="intro">Decode a JSON Web Token to inspect its header and payload. Useful for understanding claims such as issuer, audience and expiration while debugging authentication flows.</p>
+<div class="jwt-motion" role="img" aria-label="Animated JSON Web Token structure showing the header, payload and signature segments being inspected locally">
+ <div class="jwt-motion-head"><span>TOKEN STRUCTURE / TOOL 001</span><span>LOCAL DECODE FLOW</span></div>
+ <div class="jwt-motion-track">
+  <div class="jwt-motion-segment header"><small>01 / HEADER</small><b>alg · typ</b></div>
+  <div class="jwt-motion-connector"><i></i></div>
+  <div class="jwt-motion-segment payload"><small>02 / PAYLOAD</small><b>iss · sub · exp</b></div>
+  <div class="jwt-motion-connector"><i></i></div>
+  <div class="jwt-motion-segment signature"><small>03 / SIGNATURE</small><b>VERIFY SEPARATELY</b></div>
+ </div>
+ <div class="jwt-motion-scan" aria-hidden="true"></div>
+ <div class="jwt-motion-foot"><span>BASE64URL</span><span>CLAIMS / TIMESTAMPS</span><span>NO SIGNATURE VALIDATION</span></div>
+ <div class="jwt-motion-reduced">MOTION REDUCED BY YOUR SYSTEM ACCESSIBILITY SETTING</div>
+</div>
 <div class="privacy"><i></i> RUNS LOCALLY IN YOUR BROWSER · TOKEN IS NOT UPLOADED</div>
 <section class="tool-panel" aria-label="JWT decoder">
 <div class="label">PASTE JSON WEB TOKEN <span>HEADER.PAYLOAD.SIGNATURE</span></div>
