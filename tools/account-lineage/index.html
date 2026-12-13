@@ -217,6 +217,19 @@ button{cursor:pointer}
  .al-motion-reduced{display:block!important}
 }
 
+
+
+.motion-enable{display:none;align-items:center;justify-content:center;gap:8px;min-height:34px;margin:8px 0 0;padding:0 11px;border:1px solid #6a824c;border-radius:2px;background:#111b19;color:#C8FF62;font:700 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.motion-enable{display:inline-flex!important}}
+
+html.motion-opt-in .al-motion-sweep{display:block!important;animation:alSweepPass 4.2s linear infinite!important}
+html.motion-opt-in .al-flow-line{animation:alFlowDash 5.6s linear infinite!important}
+html.motion-opt-in .al-flow-line.main{animation-duration:3.2s!important}
+html.motion-opt-in .al-core-ring{animation:alCoreOrbit 18s linear infinite!important}
+html.motion-opt-in .al-pulse{animation:alNodePulse 1.9s ease-in-out infinite!important}
+html.motion-opt-in .al-pulse.delay{animation-delay:.65s!important}
+html.motion-opt-in .al-motion-reduced{display:none!important}
+
 </style>
 </head>
 <body id="top">
@@ -237,6 +250,7 @@ button{cursor:pointer}
     <span class="al-hero-index">AUTH FLOW MAP / 004</span>
     <span class="al-motion-sweep" aria-hidden="true"></span>
     <span class="al-motion-reduced">STATIC VISUAL / REDUCED-MOTION SYSTEM SETTING</span>
+    <button class="motion-enable" type="button" data-enable-motion>ENABLE ANIMATIONS ↗</button>
     <div class="lineage-map">
       <svg viewBox="0 0 480 230" role="img" aria-labelledby="lineage-title lineage-desc">
         <title id="lineage-title">Account identity flow map</title>
@@ -618,5 +632,15 @@ button{cursor:pointer}
 })();
 </script>
 <script src="/assets/hacklogs-ads.js?v=20261212-1" defer></script>
+<script>
+(()=> {
+  const buttons=document.querySelectorAll("[data-enable-motion]");
+  buttons.forEach(button=>button.addEventListener("click",()=>{
+    document.documentElement.classList.add("motion-opt-in");
+    button.textContent="MOTION ENABLED";
+    button.disabled=true;
+  }));
+})();
+</script>
 </body>
 </html>
