@@ -173,7 +173,7 @@ def main():
         image = html.escape(item["cover_image"], quote=True)
         score = f'<span>CVSS {cvss}</span>' if cvss else ""
         cards.append(f'<a class="card" href="{url}"><div class="intel-card-cover"><img src="{image}" alt="{title} — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>{report_id}</span><span class="severity">{severity}</span>{score}</div><h3>{title}</h3><p>{desc}</p><div class="foot"><span>{date}</span><span>Read explanation →</span></div></a>')
-    intel_html, n = re.subn(r'(<div class="grid" id="reports">)[\s\S]*?(</div><section class="intel-ad")', lambda m:m.group(1)+"".join(cards)+m.group(2), intel_html, count=1, flags=re.I)
+    intel_html, n = re.subn(r'(<div class="grid" id="reports">)[\s\S]*?(</div>\s*(?:<nav class="intel-pagination" id="intel-pagination"[^>]*></nav>\s*)?<section class="intel-ad")', lambda m:m.group(1)+"".join(cards)+m.group(2), intel_html, count=1, flags=re.I)
     if n != 1:
         raise SystemExit("ERROR: CVE Explained card container could not be updated")
     intel_json = json.dumps(intelligence, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
