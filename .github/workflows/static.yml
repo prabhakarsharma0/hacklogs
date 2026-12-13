@@ -870,8 +870,8 @@ jobs:
                   chrome_preload = f'<link rel="preload" as="style" href="{chrome_css_href}">'
                   if chrome_preload not in updated_html:
                       updated_html = re.sub(
-                          r"(<head\\b[^>]*>)",
-                          r"\\1\\n  " + chrome_preload,
+                          r"(<head\b[^>]*>)",
+                          r"\1\n  " + chrome_preload,
                           updated_html,
                           count=1,
                           flags=re.IGNORECASE,
