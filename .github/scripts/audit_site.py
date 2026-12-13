@@ -455,6 +455,18 @@ def main() -> None:
         if forbidden in lineage_source:
             raise SystemExit(f"ERROR: AccountLineage must not persist or transmit captured input ({forbidden})")
 
+    for required in (
+        'class="al-hero"',
+        'class="al-hero-art"',
+        '@keyframes alFlowDash',
+        'prefers-reduced-motion:reduce',
+        'class="al-flow-line main"',
+    ):
+        if required not in lineage_source:
+            raise SystemExit(f"ERROR: AccountLineage shared visual system is missing: {required}")
+    if "--al-bg" in lineage_source or "radial-gradient(ellipse at 78% 8%" in lineage_source:
+        raise SystemExit("ERROR: AccountLineage still contains its retired standalone theme overrides")
+
     seo_titles_checked = 0
     for page in short_pages:
         source = page.read_text(encoding="utf-8")
