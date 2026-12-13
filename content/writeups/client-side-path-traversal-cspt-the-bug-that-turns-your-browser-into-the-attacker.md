@@ -8,206 +8,457 @@ category: Web Security
 difficulty: Medium
 date: 2026-12-07T09:35:00.000+05:30
 ---
+**The security check passed. The redirect went somewhere else.**
 
----
+Most OAuth testing starts with familiar questions:
 
-## Introduction
+- Is `redirect_uri` validated?
+- Is `state` checked?
+- Is PKCE enforced?
+- Does the registered callback match?
 
-Most bug hunters know about server-side path traversal. You send `../` in a request, and you can read files like `/etc/passwd`. That bug class is old. Most developers have fixed it.
+But here is a more interesting question:
 
-But there is a new bug class that almost nobody talks about: **Client-Side Path Traversal (CSPT)**.
+**What happens when the same security-sensitive parameter appears twice, and two different components interpret it differently?**
 
-This bug does not attack the server. It attacks the browser. When your JavaScript app makes a `fetch()` call with a dynamic URL, an attacker can inject `../` into that URL. The browser normalizes the URL, and the request goes to a completely different endpoint.
+One component may validate the first value. Another may use the last value.
 
-And because the request comes from the victim's browser, the server sees a legitimate session. Authorization is bypassed.
+The security check can be enabled and still protect the wrong destination.
 
-## The Root Cause: Dynamic API Paths
+This research pattern is called **Double-Take OAuth** in this HackLogs article: a descriptive label for investigating duplicate-parameter parser inconsistencies across OAuth and SSO workflows.
 
-Modern JavaScript apps make API calls like this:
+It is not an official vulnerability classification.
 
-```javascript
-fetch(`/api/storage/file/${userControlledPath}`)
-```
+## 1. The idea behind the bug
 
-If `userControlledPath` contains `../`, the browser normalizes the URL:
+Consider a hypothetical OAuth application.
 
-```text
-/api/storage/file/../../admin/delete-user
-```
-
-This becomes:
+Its registered callback is:
 
 ```text
-/admin/delete-user
+https://client.lab/callback
 ```
 
-The attacker can now send a DELETE request to the admin endpoint. The server sees a request from a legitimate user, and it processes it.
+The application receives:
 
-## The Lab: Build It Yourself
+```text
+redirect_uri=https://client.lab/callback
+```
 
-Let us build a simple Node.js app that demonstrates this vulnerability.
+The callback is valid.
 
-### Step 1: Setup
+Now imagine a request containing the same parameter twice:
+
+```text
+redirect_uri=https://client.lab/callback
+redirect_uri=https://decoy.lab/callback
+```
+
+Two application components interpret the request differently:
+
+| Component | Value selected |
+|---|---|
+| Callback validator | First value |
+| Redirect builder | Last value |
+
+The validation component sees the registered callback.
+
+The response component sees a different callback.
+
+The problem is not simply that duplicate parameters exist. The problem is that **the value being consumed is not necessarily the value that passed validation.**
+
+This is a parser differential at a security boundary.
+
+## 2. Why bug hunters should care
+
+Modern applications have multiple processing layers:
+
+- Browser and frontend router.
+- CDN and reverse proxy.
+- API gateway.
+- OAuth authorization server.
+- Application framework.
+- Backend services.
+- Response and redirect builders.
+
+One component may use the first parameter, another may preserve all values, and another may collapse them into a map.
+
+This becomes interesting when those components handle security-sensitive parameters.
+
+| Parameter | Security question |
+|---|---|
+| `redirect_uri` | Does the destination used match the validated destination? |
+| `tenant_id` | Do validation and resource lookup use the same tenant? |
+| `role` | Does authorization use the same role as the final update? |
+| `email` | Does verification bind to the same address that receives the change? |
+| `return_to` | Does the redirect builder use the exact validated destination? |
+| `scope` | Are granted permissions the same permissions that were approved? |
+
+A mismatch is only a vulnerability when it produces demonstrable security impact.
+
+## 3. Build a local Double-Take lab
+
+This demonstration simulates two components reading the same URL differently.
+
+Requirements:
+
+- Node.js 18 or newer.
+- A local terminal.
+- curl.
+
+Create a folder:
 
 ```bash
-mkdir cspt_lab && cd cspt_lab
-npm init -y
-npm install express
+mkdir double-take-oauth
+cd double-take-oauth
 ```
 
-### Step 2: Vulnerable App
-
-Create a file called `server.js`:
+Create `server.js`:
 
 ```javascript
-const express = require('express');
-const app = express();
-app.use(express.json());
+const http = require("node:http");
+const { URL } = require("node:url");
 
-// Fake file storage
-const files = { "user1/avatar.png": "file_data" };
+const PORT = 8788;
+const PATCHED = process.env.PATCHED === "1";
 
-// VULNERABLE: Deletes file based on user-controlled path
-app.delete('/storage/file/:path', (req, res) => {
-    const filePath = req.params.path;
-    delete files[filePath];
-    res.send(`Deleted: ${filePath}`);
+const REGISTERED =
+  "http://127.0.0.1:8788/callback/approved";
+
+const SERVER = http.createServer((req, res) => {
+  const url = new URL(
+    req.url,
+    "http://127.0.0.1:8788"
+  );
+
+  const send = (status, body) => {
+    res.writeHead(status, {
+      "Content-Type": "application/json",
+      "Cache-Control": "no-store"
+    });
+
+    res.end(JSON.stringify(body, null, 2));
+  };
+
+  if (url.pathname === "/health") {
+    return send(200, {
+      status: "running",
+      patched: PATCHED
+    });
+  }
+
+  if (url.pathname === "/authorize") {
+    const values =
+      url.searchParams.getAll("redirect_uri");
+
+    if (values.length === 0 || values.length > 3) {
+      return send(400, {
+        error: "invalid redirect_uri count"
+      });
+    }
+
+    if (PATCHED && values.length !== 1) {
+      return send(400, {
+        error: "duplicate redirect_uri rejected"
+      });
+    }
+
+    // Component A: validation reads the first value.
+    const checked = values[0];
+
+    if (checked !== REGISTERED) {
+      return send(400, {
+        error: "unregistered callback"
+      });
+    }
+
+    // Deliberately vulnerable lab behavior:
+    // Component B reads the last value.
+    const used = PATCHED
+      ? checked
+      : values[values.length - 1];
+
+    const fakeCode = "LAB-CODE-NOT-VALID";
+
+    const destination = new URL(used);
+    destination.searchParams.set("code", fakeCode);
+
+    res.writeHead(302, {
+      "Location": destination.toString(),
+      "Cache-Control": "no-store"
+    });
+
+    return res.end();
+  }
+
+  return send(404, {
+    error: "not found"
+  });
 });
 
-// Admin endpoint (should be protected)
-app.delete('/admin/user', (req, res) => {
-    res.send('USER DELETED');
-});
+SERVER.listen(PORT, "127.0.0.1", () => {
+  console.log(
+    `Double-Take lab running at http://127.0.0.1:${PORT}`
+  );
 
-app.listen(3000, () => {
-    console.log('Lab running on http://127.0.0.1:3000');
+  console.log(`Patched mode: ${PATCHED}`);
 });
 ```
 
-### Step 3: Run It
+Run the vulnerable version:
 
 ```bash
 node server.js
 ```
 
-Your app is running on `[http://127.0.0.1:3000](http://127.0.0.1:3000)`.
+## 4. Reproduce the parser mismatch
 
-## The Exploit: How It Works
+First send a normal authorization request:
 
-Now let us see how an attacker would exploit this.
-
-### Step 1: The Malicious Page
-
-The attacker creates a page that contains this JavaScript:
-
-```javascript
-fetch('/storage/file/../../admin/user', { method: 'DELETE' });
+```bash
+curl -i \
+  "http://127.0.0.1:8788/authorize?redirect_uri=http%3A%2F%2F127.0.0.1%3A8788%2Fcallback%2Fapproved"
 ```
 
-When a victim visits this page, the browser normalizes the URL to `/admin/user`.
+Now send two callback values. Both destinations remain on the local test server:
 
-### Step 2: The Request
+```bash
+curl -i \
+  "http://127.0.0.1:8788/authorize?redirect_uri=http%3A%2F%2F127.0.0.1%3A8788%2Fcallback%2Fapproved&redirect_uri=http%3A%2F%2F127.0.0.1%3A8788%2Fcallback%2Fdecoy"
+```
 
-The browser sends the request:
+Inspect the response without following redirects.
+
+The vulnerable implementation returns a `302` whose `Location` points to:
 
 ```text
-DELETE /admin/user
+/callback/decoy?code=LAB-CODE-NOT-VALID
 ```
 
-The server receives it. It sees a request from a legitimate user's session. It processes the request.
-
-The user is deleted.
-
-## Why Authorization Fails
-
-This is the most important part of the writeup.
-
-When an attacker tries to call `/admin/user` directly, the server returns 403 Forbidden. The attacker does not have admin privileges.
-
-But when the request comes from the victim's browser, the server sees the victim's session. The victim has a valid session. The victim might have admin privileges.
-
-The server's authorization check passes. It sees a legitimate user making a legitimate request.
-
-The attacker does not bypass authorization. They borrow it.
-
-## Real-World Impact
-
-Here is how this bug appears in real programs:
-
-1. **Account Deletion:** A DELETE request goes to `/storage/file/{user_path}`. An attacker injects `../` to redirect it to `/admin/delete-user`. The victim's account is deleted.
-2. **Data Modification:** A POST request goes to `/profile/update/{field}`. An attacker injects `../` to redirect it to `/admin/change-role`. The victim's role is changed.
-3. **File Access:** A GET request goes to `/storage/file/{file_path}`. An attacker injects `../` to redirect it to `/api/secrets`. The attacker reads sensitive data.
-
-## How to Find It (Bug Bounty Methodology)
-
-If you are testing a JavaScript application, follow these steps:
-
-* **Step 1: Map All Fetch Calls:** Open Chrome DevTools. Go to the Network tab. Look for requests that contain user-controlled values in the URL path.
-* **Step 2: Check for Dynamic Paths:** Look for code like this:
-
-```javascript
-fetch(`/api/${userId}/data`)
-```
-
-If `userId` is user-controlled, it is a potential target.
-
-* **Step 3: Try `../` Injection:** Send a request with `../` in the path. For example:
+Yet the validator accepted:
 
 ```text
-/api/../../admin/user
+/callback/approved
 ```
 
-Check if the request reaches the admin endpoint.
+That is the demonstration.
 
-* **Step 4: Check HTTP Method:** If the request method is DELETE or POST, the impact is higher. If it is GET, the impact is data leakage.
-* **Step 5: Check Authorization:** Does the endpoint reached by `../` have authorization checks? If yes, does the request bypass them? If it does, you have found a critical bug.
+The fake code is intentionally invalid. No real OAuth token is created or transferred.
 
-## The Fix
+## 5. Verify the fix
 
-Here is how developers should fix this bug:
+Stop the server.
 
-### 1. Never Use Raw User Input in URL Paths
+Run the patched version.
 
-Use IDs, slugs, or encoded values.
+Linux / Kali:
+
+```bash
+PATCHED=1 node server.js
+```
+
+Windows PowerShell:
+
+```powershell
+$env:PATCHED="1"
+node server.js
+```
+
+Repeat the duplicate-parameter request.
+
+Expected:
+
+```http
+HTTP/1.1 400 Bad Request
+```
+
+The server rejects duplicate callback parameters.
+
+The corrected design should ensure that the exact validated callback is the one used throughout the authorization process.
+
+**One parsed value. One validation decision. One final destination.**
+
+## 6. The real bug bounty hunting workflow
+
+The local lab demonstrates the idea. The actual research starts by discovering how an in-scope application processes security-sensitive parameters.
+
+### Phase A — Find authentication entry points
+
+Look for:
+
+```text
+/oauth/
+/authorize
+/login
+/callback
+/sso/
+/connect/
+/identity/
+```
+
+Also inspect frontend code for:
 
 ```javascript
-// BAD
-fetch(`/api/storage/file/${userPath}`)
-
-// GOOD
-fetch(`/api/storage/file/${encodeURIComponent(userPath)}`)
+window.location
+location.search
+URLSearchParams
+URLSearchParams.get
+URLSearchParams.getAll
 ```
 
-### 2. Sanitize Paths
+Map application-owned OAuth clients and registered callback URLs when the program allows this testing.
 
-If the path is user-controlled, remove `../` or use `path.normalize()`.
+### Phase B — Identify duplicate-parameter behavior
 
-```javascript
-const safePath = path.normalize(userPath).replace(/^(\.\.[\/\\])+/, '');
+Use your own test accounts and an authorized OAuth client.
+
+Record the behavior of a single parameter.
+
+Then inspect whether the same parameter is interpreted consistently when repeated.
+
+Compare:
+
+- The value shown during validation.
+- The value passed into the final redirect.
+- The response headers.
+- Any backend-generated audit event.
+
+Do not assume that different behavior between parsers is automatically exploitable.
+
+### Phase C — Compare request and response
+
+For a callback flow, capture:
+
+```text
+Request URL
+Client ID
+Registered callback
+State
+Redirect URI occurrence count
+HTTP status
+Location response header
 ```
 
-### 3. Use Parameterized Routes
+Use a test-owned callback destination and synthetic accounts.
 
-Use `/api/file/:id` instead of `/api/file/:path`. Look up the ID in the database. Do not use the path directly.
+Do not collect tokens from another user's session or send credentials to an external endpoint.
 
-```javascript
-// BAD
-app.delete('/storage/file/:path', ...)
+### Phase D — Reverse the order as a control
 
-// GOOD
-app.delete('/storage/file/:id', ...)
-```
+Compare:
 
-## Why This Bug Is Dangerous
+- One valid value.
+- One invalid value.
+- Two values in one order.
+- The same values in reverse order.
 
-CSPT is dangerous because it exploits the trust relationship between the browser and the server.
+Document whether the validator and final consumer select the same value.
 
-The server trusts requests that come from a legitimate session. The attacker does not need to steal the session. They just need to make the victim's browser send a request to the wrong endpoint.
+A successful negative control helps eliminate accidental behavior and reveals which parser path is being used.
 
-This is a new bug class. Most bug hunters do not test for it. Most developers do not know about it.
+### Phase E — Test other security boundaries
 
-## Takeaway
+Once a parser inconsistency is found, look for other independently authorized workflows that use the same parsing architecture.
 
-CSPT is a reminder that client-side code is also an attack surface. When your app makes a `fetch()` call, the URL should not be user-controlled.
+Examples:
 
-Next time you test a JavaScript application, open the Network tab. Look for requests with user input in the path. Try `../`. You might find a critical bug.
+- Account email changes.
+- Invitation acceptance.
+- Tenant selection.
+- Role updates.
+- Password reset destinations.
+- Webhook configuration.
+- Export destinations.
+
+Each needs separate impact validation. Do not assume one parser mismatch means every endpoint is vulnerable.
+
+## 7. A real public research example
+
+A public Apigee research report by Nikita Markevich describes a related OAuth callback processing issue.
+
+The research describes a case where:
+
+1. The first `redirect_uri` value passed strict callback validation.
+2. A separate raw-query parser retained the last value.
+3. The response builder used that different value.
+4. In the affected configuration, an access token could be delivered to an unregistered callback.
+
+This is the researcher's discovery, not a HackLogs finding.
+
+The example demonstrates why it is important to follow a validated value all the way to its final consumer.
+
+## 8. What makes a finding reportable?
+
+A duplicate parameter is not enough.
+
+You need to demonstrate:
+
+- A concrete security-sensitive input.
+- Two different interpretations.
+- A validation/use mismatch.
+- A reachable vulnerable operation.
+- A security boundary that is actually crossed.
+- Reproducible evidence using your own test resources.
+
+For an OAuth callback issue, a strong result would show that a test authorization response uses a callback that the application did not register or approve.
+
+A `200` response, a `302` redirect or an unexpected parser result alone is not proof of account takeover.
+
+## 9. Developer remediation
+
+A secure application should:
+
+1. Reject duplicate security-sensitive parameters where the protocol expects a single value.
+2. Parse the request once into a canonical representation.
+3. Validate that representation.
+4. Pass the validated value forward rather than reparsing raw input.
+5. Ensure callback matching follows the applicable OAuth security requirements.
+6. Use Authorization Code Flow with PKCE for modern public clients.
+7. Bind `state` and authorization context to the initiating session.
+8. Log validation failures without recording secrets or live tokens.
+
+A useful rule for code reviewers:
+
+**Never validate one representation of an input and execute another representation of the same input.**
+
+## 10. Conclusion — The Parameter Passed. The Destination Changed.
+
+The most interesting bugs are not always caused by a missing security check.
+
+Sometimes the check exists.
+
+Sometimes it works.
+
+But another component later reads the same request differently.
+
+For bug hunters, this creates a valuable investigation path:
+
+Look at the values a security check approves, then follow those exact values to the final operation.
+
+If the meaning changes between those points, investigate the trust boundary.
+
+**One request. Two interpretations. One question: what did the application actually use?**
+
+---
+
+## Continue Hunting on HackLogs
+
+Want to explore more authentication and parameter-handling attack surfaces? Continue with these related HackLogs field reports:
+
+1. **[JWT Security Testing — Authentication and Token Handling](https://hacklogs.com/post.html?file=JWT)**  
+   Explore token structure, claims, expiry and authentication trust boundaries.
+
+2. **Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters**  
+   Explore how duplicate parameters and backend parser differences can create unexpected application behavior. Find it in the [HackLogs Bug Hunting Archive](https://hacklogs.com/).
+
+3. **Team Invitations: Authorization and Invitation Workflow Testing**  
+   Investigate invitation flows, membership changes and role boundaries in the [HackLogs Bug Hunting Archive](https://hacklogs.com/).
+
+4. **Account Merging: Identity Linking and Account Ownership**  
+   Explore identity linking and ownership verification in the [HackLogs Bug Hunting Archive](https://hacklogs.com/).
+
+*More independent security research from HackLogs. Recon. Validate. Disclose.*
+
+---
+
+*HackLogs · Independent Bug Bounty Research · Controlled Lab Demonstration · Responsible Disclosure Only.*
