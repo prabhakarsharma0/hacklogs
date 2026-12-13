@@ -833,6 +833,19 @@ body{font-size:16px;line-height:1.65}
 @media(max-width:560px){.jwt-motion{padding:14px 12px}.jwt-motion-track{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr);gap:4px;margin:16px auto 13px}.jwt-motion-segment{min-height:69px;padding:8px 6px}.jwt-motion-segment small{font-size:7px;letter-spacing:.04em}.jwt-motion-segment b{font-size:10px}.jwt-motion-foot{font-size:7px;letter-spacing:.07em}}
 @media(prefers-reduced-motion:reduce){.jwt-motion-segment,.jwt-motion-connector i,.jwt-motion-scan{animation:none!important}.jwt-motion-reduced{display:block;color:#A2B3BA;font:8px/1.5 var(--mono);letter-spacing:.08em;margin-top:8px}}
 
+
+
+.motion-enable{display:none;align-items:center;justify-content:center;gap:8px;min-height:34px;margin:8px 0 0;padding:0 11px;border:1px solid #6a824c;border-radius:2px;background:#111b19;color:#C8FF62;font:700 9px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.motion-enable{display:inline-flex!important}}
+
+html.motion-opt-in .jwt-motion-segment{animation:jwtSegmentGlow 3.6s ease-in-out infinite!important}
+html.motion-opt-in .jwt-motion-segment:nth-of-type(3){animation-delay:.7s!important}
+html.motion-opt-in .jwt-motion-segment:nth-of-type(5){animation-delay:1.4s!important}
+html.motion-opt-in .jwt-motion-connector i{animation:jwtTokenTravel 2.1s linear infinite!important}
+html.motion-opt-in .jwt-motion-connector:nth-of-type(4) i{animation-delay:1.05s!important}
+html.motion-opt-in .jwt-motion-scan{animation:jwtScanPass 5s linear infinite!important}
+html.motion-opt-in .jwt-motion-reduced{display:none!important}
+
 </style>
 
 <style id="hacklogs-shared-header-v2">
@@ -1208,6 +1221,7 @@ img, svg, video, iframe{max-width:100%}
  <div class="jwt-motion-reduced">MOTION REDUCED BY YOUR SYSTEM ACCESSIBILITY SETTING</div>
 </div>
 <div class="privacy"><i></i> RUNS LOCALLY IN YOUR BROWSER · TOKEN IS NOT UPLOADED</div>
+<button class="motion-enable" type="button" data-enable-motion>ENABLE ANIMATIONS ↗</button>
 <section class="tool-panel" aria-label="JWT decoder">
 <div class="label">PASTE JSON WEB TOKEN <span>HEADER.PAYLOAD.SIGNATURE</span></div>
 <textarea id="token" aria-label="JSON Web Token input" spellcheck="false" autocomplete="off" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiIxMjM0NTY3ODkwIiwibmFtZSI6IkpvaG4gRG9lIiwiaWF0IjoxNTE2MjM5MDIyfQ.signature"></textarea>
@@ -1288,5 +1302,15 @@ document.querySelectorAll("[data-copy]").forEach(btn=>btn.addEventListener("clic
 
 <script>
 (()=>{const menu=document.querySelector('#menu'),nav=document.querySelector('#nav');if(menu&&nav)menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'CLOSE −':'MENU +';});})();
+</script>
+<script>
+(()=> {
+  const buttons=document.querySelectorAll("[data-enable-motion]");
+  buttons.forEach(button=>button.addEventListener("click",()=>{
+    document.documentElement.classList.add("motion-opt-in");
+    button.textContent="MOTION ENABLED";
+    button.disabled=true;
+  }));
+})();
 </script>
 </body></html>
