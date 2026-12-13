@@ -132,13 +132,17 @@ html, body{width:100%;max-width:100%;margin:0}
 .bola-motion-head,.bola-motion-foot{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#A2B3BA;font:700 9px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em}
 .bola-motion-head span:first-child,.bola-motion-foot span:last-child{color:#C8FF62}
 .bola-motion-map{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.8fr) minmax(0,1fr);align-items:center;gap:14px;max-width:920px;margin:20px auto 17px}
+/* Keep the moving object path aligned to the three account/object nodes, not the gate row. */
+.bola-motion-map{grid-template-columns:minmax(0,1fr);isolation:isolate}
+.bola-motion-path{position:relative;isolation:isolate;display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,.8fr) minmax(0,1fr);align-items:center;gap:14px}
 .bola-motion-account,.bola-motion-object,.bola-motion-gate{min-width:0;padding:13px;border:1px solid #42564d;background:rgba(9,17,20,.93);text-align:center}
+.bola-motion-account,.bola-motion-object,.bola-motion-gate{position:relative;z-index:1}
 .bola-motion-account small,.bola-motion-object small,.bola-motion-gate small{display:block;color:#A2B3BA;font:700 8px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em}
 .bola-motion-account strong,.bola-motion-object strong,.bola-motion-gate strong{display:block;margin-top:7px;color:#EDF5F5;font:750 13px/1.3 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}
 .bola-motion-account.owner{border-color:#718F4E}.bola-motion-account.owner strong{color:#C8FF62}
 .bola-motion-object{border-color:#718F4E;background:rgba(200,255,98,.055)}
 .bola-motion-object strong{color:#C8FF62}
-.bola-motion-links{position:absolute;left:21%;right:21%;top:50%;height:1px;z-index:-1;background:linear-gradient(90deg,#8FE3C0,#C8FF62,#FF9B54);opacity:.6}
+.bola-motion-links{position:absolute;left:21%;right:21%;top:50%;height:1px;z-index:0;background:linear-gradient(90deg,#8FE3C0,#C8FF62,#FF9B54);opacity:.75;pointer-events:none}
 .bola-motion-links:before,.bola-motion-links:after{content:"";position:absolute;top:-3px;width:7px;height:7px;border-radius:50%;background:#C8FF62;box-shadow:0 0 12px #C8FF62;animation:bolaObjectTravel 2.6s linear infinite}
 .bola-motion-links:after{animation-delay:1.3s}
 .bola-motion-gate{grid-column:1/-1;display:flex;justify-content:center;align-items:center;gap:10px;margin:0 auto;padding:8px 14px;border:1px solid #596a49;background:#0c1516;color:#C2D0D3;font:700 9px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em}
@@ -149,7 +153,7 @@ html, body{width:100%;max-width:100%;margin:0}
 @keyframes bolaGatePulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
 @keyframes bolaScanPass{0%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(1000%) skewX(-12deg)}}
 .bola-motion-reduced{display:none}
-@media(max-width:560px){.bola-motion{padding:14px 12px}.bola-motion-map{grid-template-columns:1fr;gap:9px;margin:14px auto}.bola-motion-links{left:50%;right:auto;top:12%;bottom:12%;width:1px;height:auto;background:linear-gradient(180deg,#8FE3C0,#C8FF62,#FF9B54)}.bola-motion-links:before,.bola-motion-links:after{left:-3px;top:0;animation-name:bolaObjectTravelY}.bola-motion-links:after{animation-delay:1.3s}.bola-motion-account,.bola-motion-object{padding:10px}.bola-motion-gate{grid-column:auto}.bola-motion-foot{font-size:7px}}
+@media(max-width:560px){.bola-motion{padding:14px 12px}.bola-motion-map{grid-template-columns:1fr;gap:9px;margin:14px auto}.bola-motion-path{grid-template-columns:1fr;gap:9px}.bola-motion-links{left:50%;right:auto;top:12%;bottom:12%;width:1px;height:auto;background:linear-gradient(180deg,#8FE3C0,#C8FF62,#FF9B54)}.bola-motion-links:before,.bola-motion-links:after{left:-3px;top:0;animation-name:bolaObjectTravelY}.bola-motion-links:after{animation-delay:1.3s}.bola-motion-account,.bola-motion-object{padding:10px}.bola-motion-gate{grid-column:auto}.bola-motion-foot{font-size:7px}}
 @keyframes bolaObjectTravelY{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 7px);opacity:0}}
 @media(prefers-reduced-motion:reduce){.bola-motion-links:before,.bola-motion-links:after,.bola-motion-gate i,.bola-motion-scan{animation:none!important}.bola-motion-reduced{display:block;color:#A2B3BA;font:8px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;margin-top:8px}}
 
@@ -180,12 +184,14 @@ html.motion-opt-in .bola-motion-reduced{display:none!important}
  <div class="bola-motion" role="img" aria-label="Illustrative animation comparing two controlled test accounts against a shared API object and authorisation decision">
   <div class="bola-motion-head"><span>OBJECT ACCESS MAP / TOOL 003</span><span>MANUAL AUTHORIZATION REVIEW</span></div>
   <div class="bola-motion-map">
+  <div class="bola-motion-path">
    <div class="bola-motion-account owner"><small>CONTROLLED ACCOUNT A</small><strong>OWNER</strong></div>
    <div class="bola-motion-object"><small>API OBJECT</small><strong>object_id</strong></div>
    <div class="bola-motion-account"><small>CONTROLLED ACCOUNT B</small><strong>OTHER TEST USER</strong></div>
    <div class="bola-motion-links" aria-hidden="true"></div>
-   <div class="bola-motion-gate"><i></i><span>SERVER-SIDE AUTHORIZATION CHECK · VERIFY BOTH CONTEXTS</span></div>
   </div>
+  <div class="bola-motion-gate"><i></i><span>SERVER-SIDE AUTHORIZATION CHECK · VERIFY BOTH CONTEXTS</span></div>
+ </div>
   <span class="bola-motion-scan" aria-hidden="true"></span>
   <div class="bola-motion-foot"><span>OWNER CONTEXT</span><span>OBJECT REFERENCE</span><span>ACCESS DECISION</span></div>
   <div class="bola-motion-reduced">MOTION REDUCED BY YOUR SYSTEM ACCESSIBILITY SETTING</div>
