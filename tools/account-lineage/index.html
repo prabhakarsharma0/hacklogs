@@ -196,7 +196,7 @@ button{cursor:pointer}
 /* MOTION FIX — keep the identity path visibly moving in the shared tool art. */
 .al-hero-art{isolation:isolate}
 .al-hero-art .lineage-map{z-index:3}
-.al-motion-reduced{display:none;position:absolute;z-index:4;right:14px;top:13px;color:#A2B3BA;font:700 8px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em}
+
 .al-motion-sweep{
   position:absolute;z-index:2;left:0;right:0;top:-34%;height:34%;
   border-bottom:1px solid rgba(200,255,98,.5);
@@ -213,12 +213,11 @@ button{cursor:pointer}
 @keyframes alFlowDash{to{stroke-dashoffset:-52}}
 @keyframes alNodePulse{0%,100%{opacity:.4;transform:scale(.72)}50%{opacity:1;transform:scale(1.55)}}
 @media(prefers-reduced-motion:reduce){
- .al-motion-sweep{display:none!important}
- .al-flow-line{animation-duration:22s!important}
- .al-flow-line.main{animation-duration:18s!important}
- .al-core-ring{animation-duration:36s!important}
- .al-pulse{animation-duration:8s!important}
- .al-motion-reduced{display:block!important}
+ .al-motion-sweep{display:block!important;animation-duration:10s!important}
+ .al-flow-line{animation-duration:8s!important}
+ .al-flow-line.main{animation-duration:7s!important}
+ .al-core-ring{animation-duration:22s!important}
+ .al-pulse{animation-duration:4s!important}
 }
 
 
@@ -244,7 +243,6 @@ button{cursor:pointer}
   <div class="al-hero-art" role="group" aria-label="Animated identity-flow map connecting registration, verification, recovery, login, invitation and SSO to one account identity">
     <span class="al-hero-index">AUTH FLOW MAP / 004</span>
     <span class="al-motion-sweep" aria-hidden="true"></span>
-    <span class="al-motion-reduced">MOTION SOFTENED FOR ACCESSIBILITY</span>
     <div class="lineage-map">
       <svg viewBox="0 0 480 230" role="img" aria-labelledby="lineage-title lineage-desc">
         <title id="lineage-title">Account identity flow map</title>

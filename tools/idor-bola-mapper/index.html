@@ -152,10 +152,9 @@ html, body{width:100%;max-width:100%;margin:0}
 @keyframes bolaObjectTravel{0%{left:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{left:calc(100% - 7px);opacity:0}}
 @keyframes bolaGatePulse{0%,100%{opacity:.45;transform:scale(.8)}50%{opacity:1;transform:scale(1.3)}}
 @keyframes bolaScanPass{0%{transform:translateX(0) skewX(-12deg)}100%{transform:translateX(1000%) skewX(-12deg)}}
-.bola-motion-reduced{display:none}
 @media(max-width:560px){.bola-motion{padding:14px 12px}.bola-motion-map{grid-template-columns:1fr;gap:9px;margin:14px auto}.bola-motion-path{grid-template-columns:1fr;gap:9px}.bola-motion-links{left:50%;right:auto;top:12%;bottom:12%;width:1px;height:auto;background:linear-gradient(180deg,#8FE3C0,#C8FF62,#FF9B54)}.bola-motion-links:before,.bola-motion-links:after{left:-3px;top:0;animation-name:bolaObjectTravelY}.bola-motion-links:after{animation-delay:1.3s}.bola-motion-account,.bola-motion-object{padding:10px}.bola-motion-gate{grid-column:auto}.bola-motion-foot{font-size:7px}}
 @keyframes bolaObjectTravelY{0%{top:0;opacity:0}12%{opacity:1}88%{opacity:1}100%{top:calc(100% - 7px);opacity:0}}
-@media(prefers-reduced-motion:reduce){.bola-motion-links:before,.bola-motion-links:after{animation-duration:16s!important}.bola-motion-gate i{animation-duration:10s!important}.bola-motion-scan{display:none!important;animation:none!important}.bola-motion-reduced{display:block;color:#A2B3BA;font:8px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.bola-motion-links:before,.bola-motion-links:after{animation-duration:5s!important}.bola-motion-gate i{animation-duration:4s!important}.bola-motion-scan{display:block!important;animation-duration:9s!important}}
 
 
 
@@ -187,7 +186,6 @@ html, body{width:100%;max-width:100%;margin:0}
  </div>
   <span class="bola-motion-scan" aria-hidden="true"></span>
   <div class="bola-motion-foot"><span>OWNER CONTEXT</span><span>OBJECT REFERENCE</span><span>ACCESS DECISION</span></div>
-  <div class="bola-motion-reduced">MOTION SOFTENED FOR ACCESSIBILITY</div>
  </div>
   <div class="bola-privacy"><i></i><div><strong>Local-only analysis:</strong> HAR files are parsed in this browser. This tool inspects request methods, URL paths and parameter names only. It does not inspect, display or export cookie values, authorization headers, tokens or request/response body values. No file is uploaded and no target is contacted.</div></div>
  </section>

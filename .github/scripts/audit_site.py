@@ -482,7 +482,8 @@ def main() -> None:
             'class="jwt-motion-scan"',
             "@keyframes jwtTokenTravel",
             "@keyframes jwtScanPass",
-            "animation-duration:14s!important",
+            "animation-duration:6s!important",
+            "animation-duration:8s!important",
             "prefers-reduced-motion:reduce",
         ),
         "tools/security-headers-checker/index.html": (
@@ -491,7 +492,8 @@ def main() -> None:
             'position:relative;isolation:isolate;overflow:hidden',
             "@keyframes shcHeaderPulse",
             "@keyframes shcScanPass{0%{top:0}100%{top:calc(100% - 3px)}}",
-            "animation-duration:14s!important",
+            "animation-duration:6s!important",
+            "animation-duration:8s!important",
             "prefers-reduced-motion:reduce",
         ),
         "tools/idor-bola-mapper/index.html": (
@@ -502,7 +504,8 @@ def main() -> None:
             'position:relative;z-index:1;display:grid;',
             "@keyframes bolaObjectTravel",
             "@keyframes bolaScanPass",
-            "animation-duration:16s!important",
+            "animation-duration:5s!important",
+            "animation-duration:9s!important",
             "prefers-reduced-motion:reduce",
         ),
         "tools/account-lineage/index.html": (
@@ -510,12 +513,15 @@ def main() -> None:
             'class="al-motion-sweep"',
             "@keyframes alSweepPass",
             "@keyframes alFlowDash",
-            "animation-duration:22s!important",
+            "animation-duration:10s!important",
+            "animation-duration:8s!important",
             "prefers-reduced-motion:reduce",
         ),
     }
     for relative, markers in motion_contracts.items():
         motion_source = (ROOT / relative).read_text(encoding="utf-8")
+        if "data-enable-motion" in motion_source or "MOTION SOFTENED FOR ACCESSIBILITY" in motion_source:
+            raise SystemExit(f"ERROR: Detached motion opt-in UI remains in {relative}")
         for marker in markers:
             if marker not in motion_source:
                 raise SystemExit(f"ERROR: Tool motion contract missing {marker!r} in {relative}")

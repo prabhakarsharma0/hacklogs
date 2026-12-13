@@ -829,9 +829,8 @@ body{font-size:16px;line-height:1.65}
 @keyframes jwtSegmentGlow{0%,100%{border-color:#3b5044;box-shadow:0 8px 22px rgba(0,0,0,.18)}50%{border-color:#91b74c;box-shadow:0 0 22px rgba(200,255,98,.09)}}
 @keyframes jwtTokenTravel{to{left:calc(100% - 7px)}}
 @keyframes jwtScanPass{0%{transform:translateX(0) skewX(-14deg)}100%{transform:translateX(900%) skewX(-14deg)}}
-.jwt-motion-reduced{display:none}
 @media(max-width:560px){.jwt-motion{padding:14px 12px}.jwt-motion-track{grid-template-columns:minmax(0,1fr) 10px minmax(0,1fr) 10px minmax(0,1fr);gap:4px;margin:16px auto 13px}.jwt-motion-segment{min-height:69px;padding:8px 6px}.jwt-motion-segment small{font-size:7px;letter-spacing:.04em}.jwt-motion-segment b{font-size:10px}.jwt-motion-foot{font-size:7px;letter-spacing:.07em}}
-@media(prefers-reduced-motion:reduce){.jwt-motion-segment{animation-duration:14s!important}.jwt-motion-connector i{animation-duration:18s!important}.jwt-motion-scan{display:none!important;animation:none!important}.jwt-motion-reduced{display:block;color:#A2B3BA;font:8px/1.5 var(--mono);letter-spacing:.08em;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.jwt-motion-segment{animation-duration:6s!important}.jwt-motion-connector i{animation-duration:5s!important}.jwt-motion-scan{display:block!important;animation-duration:8s!important}}
 
 
 
@@ -1209,8 +1208,7 @@ img, svg, video, iframe{max-width:100%}
  </div>
  <div class="jwt-motion-scan" aria-hidden="true"></div>
  <div class="jwt-motion-foot"><span>BASE64URL</span><span>CLAIMS / TIMESTAMPS</span><span>NO SIGNATURE VALIDATION</span></div>
- <div class="jwt-motion-reduced">MOTION SOFTENED FOR ACCESSIBILITY</div>
-</div>
+ </div>
 <div class="privacy"><i></i> RUNS LOCALLY IN YOUR BROWSER · TOKEN IS NOT UPLOADED</div>
 <section class="tool-panel" aria-label="JWT decoder">
 <div class="label">PASTE JSON WEB TOKEN <span>HEADER.PAYLOAD.SIGNATURE</span></div>
