@@ -127,8 +127,8 @@ def main():
 
         def set_meta_content(source_html, selector, value):
             pattern = re.compile(
-                r'(<meta\\b(?=[^>]*\\b' + selector[0] + r'=["\\']' +
-                re.escape(selector[1]) + r'["\\'])[^>]*\\bcontent=["\\'])[^"\\']*(["\\'][^>]*>)',
+                r'(<meta\b(?=[^>]*\b' + selector[0] + r'=["\']' +
+                re.escape(selector[1]) + r'["\'])[^>]*\bcontent=["\'])[^"\']*(["\'][^>]*>)',
                 re.I,
             )
             source_html, count = pattern.subn(lambda match: match.group(1) + html.escape(value, quote=True) + match.group(2), source_html, count=1)
