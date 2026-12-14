@@ -9,6 +9,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path.cwd()
 BASE = "https://hacklogs.com"
+COVER_ASSET_VERSION = "20261214-full-title-fit-1"
 
 def topic(item):
     value = " ".join(str(item.get(k) or "") for k in ("title", "description", "category", "id", "cve_id")).lower()
@@ -162,7 +163,7 @@ def main():
         kind = topic(item)
         title_raw = re.sub(r"\s+", " ", str(item.get("title") or "Security research")).strip()
         visual_identity = "|".join((slug, title_raw, str(item.get("description") or ""), kind))
-        fingerprint = hashlib.sha256(visual_identity.encode("utf-8")).hexdigest()[:10]
+        fingerprint = hashlib.sha256((COVER_ASSET_VERSION + "|" + visual_identity).encode("utf-8")).hexdigest()[:10]
         image_path = f"/assets/covers/{slug}-{fingerprint}.svg"
         svg_content = create_svg(item, slug)
         (cover_dir/f"{slug}-{fingerprint}.svg").write_text(svg_content, encoding="utf-8")
