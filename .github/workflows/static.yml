@@ -1039,9 +1039,9 @@ jobs:
       - name: Generate unique, topic-specific report cover art
         run: python .github/scripts/generate_report_covers.py
 
-      - name: Exclude CMS source files and build-only partials from the public artifact
+      - name: Exclude CMS, Worker source files and build-only partials from the public artifact
         shell: bash
-        run: rm -rf partials content writeups.json
+        run: rm -rf partials content writeups.json .cloudflare
 
       - name: Render homepage highlights and audit the generated website
         run: python .github/scripts/audit_site.py

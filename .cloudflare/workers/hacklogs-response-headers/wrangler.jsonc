@@ -1,0 +1,17 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "hacklogs-response-headers",
+  "main": "src/index.js",
+  "compatibility_date": "2026-12-14",
+  "workers_dev": true,
+  "routes": [
+    {
+      "pattern": "hacklogs.com/*",
+      "zone_name": "hacklogs.com"
+    },
+    {
+      "pattern": "www.hacklogs.com/*",
+      "zone_name": "hacklogs.com"
+    }
+  ]
+}

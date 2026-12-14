@@ -331,8 +331,8 @@ def main() -> None:
     # Markdown source files and the recovery filename manifest belong in the
     # Git repository/CMS, not in the public Pages artifact. Clean article HTML,
     # archive JSON and RSS have already been generated before this audit runs.
-    if (ROOT / "content").exists() or (ROOT / "writeups.json").exists():
-        raise SystemExit("ERROR: CMS source files leaked into the public Pages artifact")
+    if (ROOT / "content").exists() or (ROOT / "writeups.json").exists() or (ROOT / ".cloudflare").exists():
+        raise SystemExit("ERROR: CMS or Cloudflare Worker source files leaked into the public Pages artifact")
     render_homepage_highlights()
 
     normalized = 0
