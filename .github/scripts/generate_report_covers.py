@@ -121,7 +121,32 @@ def main():
             else:
                 raise SystemExit(f"ERROR: Article page is missing for cover {slug}")
         source = page.read_text(encoding="utf-8")
-        source = source.replace(BASE+"/assets/hacklogs-og-new.jpg", BASE+image_path)
+        # Keep the topic-specific SVG as the on-page article cover, but do not use SVG for social previews.
+        # LinkedIn's crawler may not render SVG Open Graph images consistently. Use the verified 1200x630 JPEG.
+        social_image = BASE + "/assets/hacklogs-og-new.jpg"
+
+        def set_meta_content(source_html, selector, value):
+            pattern = re.compile(
+                r'(<meta\\b(?=[^>]*\\b' + selector[0] + r'=["\\']' +
+                re.escape(selector[1]) + r'["\\'])[^>]*\\bcontent=["\\'])[^"\\']*(["\\'][^>]*>)',
+                re.I,
+            )
+            source_html, count = pattern.subn(lambda match: match.group(1) + html.escape(value, quote=True) + match.group(2), source_html, count=1)
+            if count != 1:
+                raise SystemExit(f"ERROR: Missing social metadata tag {selector[1]} for {slug}")
+            return source_html
+
+        for selector, value in (
+            (("property", "og:image"), social_image),
+            (("property", "og:image:secure_url"), social_image),
+            (("property", "og:image:type"), "image/jpeg"),
+            (("property", "og:image:width"), "1200"),
+            (("property", "og:image:height"), "630"),
+            (("property", "og:image:alt"), str(item.get("title") or "HackLogs security research") + " — HackLogs share image"),
+            (("name", "twitter:card"), "summary_large_image"),
+            (("name", "twitter:image"), social_image),
+        ):
+            source = set_meta_content(source, selector, value)
         source = re.sub(r'<script>window\.HACKLOGS_COVER_IMAGE\s*=.*?</script>\s*', "", source, flags=re.I|re.S)
         variable = "<script>window.HACKLOGS_COVER_IMAGE = " + json.dumps(image_path) + ";</script>"
         source, n = re.subn(r"</head\s*>", variable+"\n</head>", source, count=1, flags=re.I)
