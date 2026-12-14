@@ -415,11 +415,11 @@ def main() -> None:
         topic_marker = re.search(r'data-topic="([a-z0-9-]+)"', svg)
         if not topic_marker or topic_marker.group(1) != topic:
             raise SystemExit(f"ERROR: Cover artwork topic does not match archive metadata for {item.get('title')}")
-        title_markup = re.search(r'<text x="0" y="76"[^>]*>([\\s\\S]*?)</text>', svg)
+        title_markup = re.search(r'<text x="0" y="76"[^>]*>([\s\S]*?)</text>', svg)
         if not title_markup:
             raise SystemExit(f"ERROR: Cover title text is missing for {item.get('title')}")
         rendered_title = html.unescape(re.sub(r'<[^>]+>', ' ', title_markup.group(1)))
-        rendered_title = re.sub(r'\\s+', ' ', rendered_title).strip()
+        rendered_title = re.sub(r'\s+', ' ', rendered_title).strip()
         expected_title = re.sub(r'\\s+', ' ', str(item.get('title') or '')).strip()
         if rendered_title != expected_title:
             raise SystemExit(
