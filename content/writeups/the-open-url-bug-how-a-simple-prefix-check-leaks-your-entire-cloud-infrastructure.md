@@ -1,186 +1,119 @@
 ---
-title: 'The "Open-URL" Bug: How a Simple Prefix Check Leaks Your Entire Cloud
-  Infrastructure'
-seo_title: Open-URL Auth Bypass in Cloud Platforms
-description: A single prefix check in Kestra's webhook endpoint let
-  unauthenticated attackers enumerate every internal workflow and namespace.
-  Here is the bug and how to find it.
-focus_keyword: Open-URL Authentication Bypass
+title: 'Kestra Webhook Enumeration: How Error Messages Exposed Internal Workflows'
+seo_title: Kestra Webhook Enumeration Explained
+description: Kestra's public webhook endpoint exposed flow and namespace names through different 404 errors. Learn the root cause, impact, fix, and safe testing approach.
+focus_keyword: Kestra webhook enumeration
 category: Cloud Security
 difficulty: Medium
 research_status: Publicly Disclosed
 date: 2026-12-14T11:03:00.000+05:30
 ---
+
 ## Introduction
 
-If you build or test cloud platforms, this bug is for you.
+Webhook endpoints are often intentionally reachable without an interactive login. An external service needs to call them, and the webhook secret is meant to prove that the caller is allowed to trigger the workflow.
 
-Most authentication systems have a list of "public" paths. These are endpoints that don't need a login. For example, a webhook receiver, a health check, or a password reset form.
+That design still needs to protect information about the workflows behind the endpoint.
 
-But what if the check for "is this path public?" is too simple? What if it only checks the prefix of the URL?
+A vulnerability disclosed by Kestra shows why. Its webhook endpoint returned different error messages depending on whether a requested flow existed. Because the endpoint was public by design, an unauthenticated caller could use those responses to discover namespace and flow identifiers.
 
-I found a bug like this in **Kestra**, an open-source workflow orchestration platform. The bug let an unauthenticated attacker enumerate every internal workflow, namespace, and data pipeline in the system. And in some cases, it could lead to unauthenticated workflow execution.
+This issue is tracked as **CVE-2026-123349** and **GHSA-6wcq-4vx6-rx53**. It is an information-disclosure issue: discovering a flow does **not**, by itself, provide the webhook key or authorize execution.
 
-The bug is called an **Open-URL Authentication Bypass**. And it is a pattern that appears in many applications, not just Kestra.
+## What Was Exposed
 
-Here is how it works.
+Kestra's webhook-trigger endpoint follows this general route shape:
 
----
-
-## The Bug: Prefix Matching is Not Security
-
-Kestra has a basic-auth filter. It protects most of the application. But it has a list of "open URLs" that are allowed without authentication. One of them is the webhook endpoint:
-
-```text
+~~~text
 /api/v1/{tenant}/executions/webhook/{namespace}/{id}/{key}
-```
+~~~
 
-This endpoint is intentionally public. External systems need to fire webhooks without a Kestra login.
+The endpoint is intentionally available without Basic Authentication so external systems can trigger configured webhooks.
 
-The check looks like this (simplified):
+The vulnerable logic looked up the flow before validating the supplied webhook key. The two failure cases then produced distinguishable responses:
 
-```java
-if (request.getPath().startsWith("/api/v1/") && request.getPath().contains("/executions/webhook/")) {
-    return chain.proceed(request); // No auth check
-}
-```
+| Condition | Response |
+| --- | --- |
+| The requested flow does not exist | 404 — Flow not found |
+| The flow exists, but the webhook key is wrong or missing | 404 — Webhook not found |
 
-The problem? The filter uses `startsWith`. It checks if the path starts with a known open prefix. It does not check if the entire path matches a public route.
+Both responses used HTTP 404, but the message revealed whether the namespace/flow pair existed. Repeating this check against guessed identifiers could expose workflow inventory without credentials or a valid webhook key.
 
-Now look at the webhook handler. Before it validates the secret webhook key, it looks up the flow:
+The important detail is the order of operations: **flow existence was disclosed before the caller proved knowledge of the webhook secret.**
 
-```java
-Flow flow = flowRepository.findById(namespace, id);
-if (flow == null) {
-    throw new HttpStatusException(NOT_FOUND, "Flow not found");
-}
-```
+## Why the Open Webhook Route Matters
 
-If the flow exists, it checks the key. If the key is wrong, it throws a different error:
+The public route is intentional; it is not the same as making the entire Kestra API public.
 
-```java
-throw new HttpStatusException(NOT_FOUND, "Webhook not found");
-```
+The authentication configuration allows the webhook route so external integrations can reach it. The enumeration weakness was in the webhook handler's response behavior: it disclosed a different result before validating the secret key.
 
-So an unauthenticated attacker can send a request to the webhook endpoint with a fake key. If the response is `"Flow not found"`, the flow does not exist. If the response is `"Webhook not found"`, the flow exists.
+This distinction matters. The issue described here does not establish that an arbitrary protected API route could be reached, and it does not mean an attacker could execute any flow with no key.
 
-That is an enumeration oracle. No login needed. No key needed. Just a URL and a response.
+A caller who does not know a valid webhook key can use the response discrepancy to identify existing flows. A valid key is still required to trigger the corresponding webhook.
 
----
+## How to Validate the Pattern Safely
 
-## Why This Is Dangerous
+Only test an instance you own or are explicitly authorized to assess. Do not enumerate identifiers on public production systems.
 
-This bug is dangerous for three reasons.
+In a local Kestra lab, create one test flow with a webhook trigger and choose a deliberately invalid key for the requests below.
 
-### 1. It Leaks Your Entire Infrastructure
+1. Send a request to the webhook route using the namespace and ID of the test flow, with an incorrect key.
+2. Send a second request using a flow ID that you know does not exist, again with an incorrect key.
+3. Compare the complete response bodies, not only the HTTP status.
 
-Workflow names are not random. They reveal internal projects, environments, and cloud accounts. For example:
+On a vulnerable build, the two 404 responses disclose different messages. On a fixed build, failures that occur before the caller proves the key should be indistinguishable to the caller.
 
-- `prod.payments/order-sync`
-- `infra.aws/rotate-keys`
-- `staging.ml/train-model`
+This is a response-discrepancy test, not a key-guessing exercise. Do not attempt to discover or brute-force real webhook secrets.
 
-An attacker who can enumerate these names learns how your organization is structured. They learn what data pipelines exist. They learn where the sensitive workflows are.
+## Root Cause
 
-### 2. It Enables Targeted Attacks
+The handler performed the flow lookup before validating the webhook key:
 
-Once the attacker knows which flows exist, they can focus their effort. They can try to guess the webhook key for a specific flow. If they succeed, they can execute that workflow without authentication.
+~~~java
+Optional<Flow> maybeFlow = flowRepository.findById(tenant, namespace, id);
+// The response could reveal whether the flow exists here.
+~~~
 
-### 3. It Bypasses the Basic-Auth Wall
+It then returned one error for a missing flow and another for an existing flow with an invalid webhook key.
 
-The whole point of basic auth is to keep outsiders out. This bug lets an unauthenticated attacker see inside the wall.
+The key comparison itself was not the reported weakness. The information leak came from revealing the result of the flow lookup before the caller had demonstrated knowledge of the key.
 
----
+## Impact
 
-## How to Find It (Bug Bounty Methodology)
+An unauthenticated caller could:
 
-You do not need a complex lab. You need a target that has public paths and internal tools.
+- Discover namespace names and flow identifiers.
+- Learn information about internal projects, environments, and data pipelines from those names.
+- Use the discovered inventory to focus subsequent, separately authorized security analysis.
 
-### Step 1: Map Public Paths
-
-Find every endpoint that does not require authentication. Look for:
-
-- Webhook receivers
-- Health checks
-- Password reset forms
-- Static file paths
-- API documentation
-
-### Step 2: Test Prefix Matching
-
-Try to access a protected path by adding a public prefix. For example:
-
-If `/api/v1/health` is public, try:
-
-- `/api/v1/health/../../admin`
-- `/api/v1/health%2f..%2f..%2fadmin`
-
-The goal is to see if the auth filter is fooled by the prefix.
-
-### Step 3: Look for Error Differences
-
-If you find a public endpoint that queries a database or a repository, send requests with different values. Look for different error messages.
-
-For example, if `/api/webhook/flow/{id}` returns:
-
-- `"Flow not found"` for a missing flow
-- `"Webhook not found"` for an existing flow
-
-You have an oracle.
-
-### Step 4: Enumerate
-
-Once you have an oracle, write a script to enumerate names. Start with common patterns:
-
-- `prod`, `staging`, `dev`
-- `payments`, `users`, `orders`
-- `aws`, `gcp`, `azure`
-
-The response will tell you what exists.
-
----
+The enumeration flaw alone does **not** bypass the webhook secret. It does not independently prove unauthenticated workflow execution, secret disclosure, or remote code execution. Those claims would require separate evidence and must not be attributed to this CVE.
 
 ## The Fix
 
-The fix is simple: do not use prefix matching for authentication.
+Kestra addressed the issue in **1.3.39** and **2.0.1**.
 
-Instead of checking if the path starts with a public prefix, check if the exact path is in a whitelist.
+The fix makes failures that occur before successful webhook-key validation return the same externally visible 404 response, **Webhook not found**. The application can still record the underlying reason in server-side debug logs. Checks that reveal additional flow state are performed only after the key has been validated.
 
-```java
-// BAD
-if (path.startsWith("/api/v1/") && path.contains("/webhook/")) {
-    return chain.proceed(request);
-}
+Affected versions listed in the advisory:
 
-// GOOD
-if (PUBLIC_PATHS.contains(path)) {
-    return chain.proceed(request);
-}
-```
+- Kestra versions up to and including **1.3.38**.
+- Kestra **2.0.0**.
 
-Also, the webhook handler should not reveal whether a flow exists. It should return the same error for both cases:
-
-```java
-// BAD
-if (flow == null) throw new Exception("Flow not found");
-if (!key.equals(flow.key)) throw new Exception("Webhook not found");
-
-// GOOD
-if (flow == null || !key.equals(flow.key)) {
-    throw new Exception("Invalid webhook request");
-}
-```
-
----
+Upgrade to **1.3.39 or later** on the 1.x line, or **2.0.1 or later** on the 2.x line.
 
 ## Takeaway
 
-Open-URL Authentication Bypass is a pattern, not a single bug. It appears in any application that uses prefix matching to decide what is public.
+A public webhook endpoint does not have to expose the resources behind it. Even when two requests return the same HTTP status, different error messages, response lengths, or timing can become an enumeration oracle.
 
-Next time you test a cloud platform, look for public paths. Then try to use them to access protected paths. And if you find an endpoint that queries a database, look for error differences. A single "not found" message can leak an entire infrastructure.
-
----
+Validate the caller's secret before returning information about the requested resource. Keep detailed diagnostics in server-side logs, and make unauthenticated failure responses consistent.
 
 ## Responsible Testing
 
-Follow the program's scope and rules. Do not test systems without authorization. Remove sensitive information before publishing.
+Test only systems within an explicit authorization scope. Use a local lab to compare response behavior, never enumerate real customer workflows, and do not attempt to guess or brute-force webhook keys.
+
+## Further Reading
+
+- [Kestra security advisory — GHSA-6wcq-4vx6-rx53](https://github.com/kestra-io/kestra/security/advisories/GHSA-6wcq-4vx6-rx53)
+- [CVE-2026-123349 record](https://app.opencve.io/cve/CVE-2026-123349)
+- [Kestra fix commit — v1.3.x](https://github.com/kestra-io/kestra/commit/df4c09656cf067f662947863865e868990f32ce7)
+- [Kestra fix commit — v2.0.x](https://github.com/kestra-io/kestra/commit/76fe90a2bb3cd6e5292357025094e0534dc4030d)
+- [Separate issue: prefix-matched open-URLs authentication bypass — GHSA-j5cv-8rw9-vv2p](https://github.com/kestra-io/kestra/security/advisories/GHSA-j5cv-8rw9-vv2p)
