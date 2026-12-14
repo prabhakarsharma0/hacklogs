@@ -1105,6 +1105,24 @@ jobs:
 
           verify_article "cve-2026-142748" "A critical code injection vulnerability in ASP.NET"
           verify_article "ssrf-attacks" "Capital One"
+          verify_article "thought-rsa" "No AI lab publicly announced that it had broken RSA-2048."
+          verify_article "cve-2026-118148" "correlate computer-account creation or modification events"
+
+          verify_not_published() {
+            local path="$1"
+            local url="${PAGES_URL%/}/${path}?deploy=${GITHUB_SHA}"
+            local status
+            status="$(curl --silent --output /dev/null --write-out "%{http_code}" --location "$url")"
+            if [ "$status" != "404" ]; then
+              echo "ERROR: Source-only path should not be published: $url (HTTP $status)"
+              exit 1
+            fi
+            echo "Verified source-only path is not published: $path"
+          }
+
+          verify_not_published "content/intelligence/the-day-the-internet-thought-rsa-2048-was-broken-and-what-actually-happened.md"
+          verify_not_published "content/intelligence/cve-2026-118148-the-ad-bug-that-gives-system-access.md"
+          verify_not_published "writeups.json"
 
       - name: Submit published URLs to IndexNow
         continue-on-error: true
