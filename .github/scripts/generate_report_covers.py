@@ -54,7 +54,8 @@ def create_svg(item, slug):
         for index, line in enumerate(title_lines)
     )
     category = html.escape(str(item.get("category") or "Bug Hunting").upper()[:26])
-    digest = hashlib.sha256((slug + "|" + title_raw).encode("utf-8")).digest()
+    visual_identity = "|".join((slug, title_raw, str(item.get("description") or ""), kind))
+    digest = hashlib.sha256(visual_identity.encode("utf-8")).digest()
     seed = int.from_bytes(digest[:4], "big")
     rng = random.Random(seed)
     colors = ["#C8FF62","#8FE3C0","#FF9B54","#5BCFE6"]
@@ -93,7 +94,7 @@ def create_svg(item, slug):
     for _ in range(22):
         x, y = rng.randint(460,1160), rng.randint(35,590)
         particles.append(f'<circle cx="{x}" cy="{y}" r="{rng.randint(2,6)}" fill="{colors[rng.randrange(4)]}" opacity=".28"/>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="{html.escape(title_raw, quote=True)} cover artwork">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" data-topic="{kind}" role="img" aria-label="{html.escape(title_raw, quote=True)} cover artwork">
 <defs><linearGradient id="bg{seed}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172A30"/><stop offset=".55" stop-color="#0B1419"/><stop offset="1" stop-color="#111E23"/></linearGradient><pattern id="grid{seed}" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#8FE3C0" stroke-opacity=".08"/></pattern><radialGradient id="glow{seed}"><stop stop-color="{accent}" stop-opacity=".23"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient></defs>
 <rect width="1200" height="630" fill="url(#bg{seed})"/><rect width="1200" height="630" fill="url(#grid{seed})"/><ellipse cx="{875+rng.randint(-30,30)}" cy="{315+rng.randint(-30,30)}" rx="405" ry="315" fill="url(#glow{seed})"/>
 <path d="M38 38h55M38 38v55M1162 38h-55m55 0v55M38 592h55m-55 0v-55m1124 55h-55m55 0v-55" stroke="{accent}" stroke-opacity=".65" stroke-width="3" fill="none"/>
@@ -113,7 +114,7 @@ def main():
     intelligence = json.loads(intel_file.read_text(encoding="utf-8"))
     if not archive:
         raise SystemExit("ERROR: No archive records found for cover generation")
-    cover_map, seen = {}, set()
+    cover_map, cover_topic_map, seen = {}, {}, set()
     cover_dir = ROOT/"assets"/"covers"
     cover_dir.mkdir(parents=True, exist_ok=True)
 
@@ -122,16 +123,22 @@ def main():
         if not slug or slug in seen:
             raise SystemExit(f"ERROR: Missing or duplicate clean article slug: {slug}")
         seen.add(slug)
-        image_path = f"/assets/covers/{slug}.svg"
-        svg_content = create_svg(item,slug)
-        (cover_dir/f"{slug}.svg").write_text(svg_content, encoding="utf-8")
+        kind = topic(item)
+        title_raw = re.sub(r"\s+", " ", str(item.get("title") or "Security research")).strip()
+        visual_identity = "|".join((slug, title_raw, str(item.get("description") or ""), kind))
+        fingerprint = hashlib.sha256(visual_identity.encode("utf-8")).hexdigest()[:10]
+        image_path = f"/assets/covers/{slug}-{fingerprint}.svg"
+        svg_content = create_svg(item, slug)
+        (cover_dir/f"{slug}-{fingerprint}.svg").write_text(svg_content, encoding="utf-8")
         social_dir = ROOT/"assets"/"social-covers"
         social_dir.mkdir(parents=True, exist_ok=True)
-        social_path = social_dir/f"{slug}.png"
+        social_path = social_dir/f"{slug}-{fingerprint}.png"
         png_bytes = cairosvg.svg2png(bytestring=svg_content.encode("utf-8"), output_width=1200, output_height=630)
         social_path.write_bytes(png_bytes)
         item["cover_image"] = image_path
+        item["cover_topic"] = kind
         cover_map[str(item.get("url") or "")] = image_path
+        cover_topic_map[str(item.get("url") or "")] = kind
 
         page = ROOT/slug/"index.html"
         if not page.is_file():
@@ -143,7 +150,7 @@ def main():
         source = page.read_text(encoding="utf-8")
         # Keep the topic-specific SVG as the on-page article cover, but do not use SVG for social previews.
         # LinkedIn's crawler may not render SVG Open Graph images consistently. Use the verified 1200x630 JPEG.
-        social_image = BASE + f"/assets/social-covers/{slug}.png"
+        social_image = BASE + f"/assets/social-covers/{slug}-{fingerprint}.png"
 
         def set_meta_content(source_html, selector, value):
             attribute, key = selector
@@ -193,6 +200,9 @@ def main():
         if not image_path:
             raise SystemExit(f"ERROR: CVE report has no matching archive cover: {item.get('title')}")
         item["cover_image"] = image_path
+        item["cover_topic"] = cover_topic_map.get(str(item.get("url") or ""))
+        if not item["cover_topic"]:
+            raise SystemExit(f"ERROR: CVE Explained report has no dedicated cover topic: {item.get('title')}")
 
     archive_json = json.dumps(archive, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
     archive_file.write_text(json.dumps(archive, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
@@ -243,7 +253,8 @@ def main():
 
     if len({item["cover_image"] for item in archive}) != len(archive):
         raise SystemExit("ERROR: Report cover assets are not unique")
-    print(f"SUCCESS: Generated {len(archive)} unique SVG article covers and matching PNG social previews; synced homepage, article covers, CVE cards, archive JSON and social preview metadata.")
+    topics = sorted({item["cover_topic"] for item in archive})
+    print(f"SUCCESS: Generated {len(archive)} cache-busted, topic-specific SVG covers and PNG social previews across {len(topics)} concepts: {\", \".join(topics)}.")
 
 if __name__ == "__main__":
     main()
