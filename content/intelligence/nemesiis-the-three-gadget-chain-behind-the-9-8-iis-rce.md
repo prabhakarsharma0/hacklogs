@@ -12,7 +12,7 @@ affected_versions: .NET Framework 3.5 and 4.6.2 to 4.8.1 on IIS servers running
 date: 2026-12-10T09:36:00.000+05:30
 exploit_status: Actively exploited in the wild. Public PoC available. CISA KEV.
 references:
-  - "- Microsoft Security Update Guide: CVE-2026-20961"
+  - "Microsoft Security Response Center (MSRC) — CVE-2026-142748: https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748"
 ---
 ## Introduction
 
