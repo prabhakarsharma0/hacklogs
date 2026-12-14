@@ -638,6 +638,24 @@ def main() -> None:
     if len(feed_items) != len(archive):
         raise SystemExit(f"ERROR: RSS has {len(feed_items)} items for {len(archive)} archive entries")
 
+    feed_page = ROOT / "feed" / "index.html"
+    if not feed_page.is_file():
+        raise SystemExit("ERROR: Human-readable RSS page is missing at /feed/")
+    feed_html = feed_page.read_text(encoding="utf-8")
+    feed_entry_count = feed_html.count('<article class="feed-entry">')
+    if feed_entry_count != len(feed_items):
+        raise SystemExit(f"ERROR: Readable feed page has {feed_entry_count} entries for {len(feed_items)} RSS items")
+    if 'href="https://hacklogs.com/feed/"' not in feed_html or 'href="/feed.xml"' not in feed_html:
+        raise SystemExit("ERROR: Readable feed page is missing its canonical URL or raw RSS subscription link")
+    if "Follow HackLogs in your RSS reader" not in feed_html:
+        raise SystemExit("ERROR: Readable feed page is missing RSS subscription instructions")
+
+    footer_template = ROOT / "partials" / "site-footer.html"
+    if footer_template.exists():
+        footer_source = footer_template.read_text(encoding="utf-8")
+        if 'href="/feed/"' not in footer_source or 'href="/feed.xml"' in footer_source:
+            raise SystemExit("ERROR: Shared footer RSS link must point to the readable /feed/ page")
+
     print(
         "SITE AUDIT PASSED: "
         f"{len(pages)} public HTML pages, {shared_footer_pages} pages with identical shared footers, {len(archive)} short article routes, "
