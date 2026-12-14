@@ -10,34 +10,43 @@ ROOT = Path.cwd()
 BASE = "https://hacklogs.com"
 
 def topic(item):
-    value = " ".join(str(item.get(k) or "") for k in ("title","description","category","id","cve_id")).lower()
+    value = " ".join(str(item.get(k) or "") for k in ("title", "description", "category", "id", "cve_id")).lower()
     rules = [
-        (r"kestra|webhook|workflow orchestrat","webhook"),
-        (r"cspt|path traversal|directory traversal","path"),
-        (r"dirty stream|android file|android app","android"),
-        (r"team invitation|invite|membership","invite"),
-        (r"ssrf|cloud metadata|cloud credential","cloud"),
-        (r"password reset|forgot password|recovery","recovery"),
-        (r"jwt|token|cookie|session","token"),
-        (r"http|request smuggling|header","http"),
-        (r"sql injection|hacked an application","database"),
-        (r"mastg|mobile application security","mobile-test"),
-        (r"parameter pollution|sspp|duplicate parameter","parameters"),
-        (r"unicode|dotless|normalization|account takeover","identity"),
-        (r"polymorphic api key|api key confusion|key confusion","api-key"),
-        (r"cross.site scripting|\bxss\b|admin panel","xss"),
-        (r"account merging|account merge","merge"),
-        (r"active directory|\bad bug\b|system access","directory"),
-        (r"file upload|arbitrary upload","upload"),
-        (r"nemesiis|microsoft iis|\biis\b","iis"),
-        (r"syncjacking|entra","entra"),
-        (r"django|geodjango","django"),
-        (r"rsa|cryptograph|\b2048\b","crypto"),
+        (r"meta outage|instagram|whatsapp|facebook|platform outage|service disruption|availability incident", "outage"),
+        (r"kestra|webhook|workflow orchestrat", "webhook"),
+        (r"\boauth\b|redirect[_ -]?uri|callback.*mismatch|authorization flow", "oauth"),
+        (r"fortinet|fortimanager|fortianalyzer|authentication bypass|auth bypass|admin interface", "auth-bypass"),
+        (r"three.gadget|gadget chain|gadget-chain|deserialization chain", "iis-chain"),
+        (r"android app security testing|without a decompiler|apk inspection|exported component|hardcoded secrets", "android-audit"),
+        (r"cspt|path traversal|directory traversal", "path"),
+        (r"dirty stream|android file|android app", "android"),
+        (r"team invitation|invite|membership", "invite"),
+        (r"ssrf|cloud metadata|cloud credential", "cloud"),
+        (r"password reset|forgot password|recovery", "recovery"),
+        (r"jwt|token|cookie|session", "token"),
+        (r"http|request smuggling|header", "http"),
+        (r"sql injection|hacked an application", "database"),
+        (r"mastg|mobile application security", "mobile-test"),
+        (r"parameter pollution|sspp|duplicate parameter", "parameters"),
+        (r"unicode|dotless|normalization|account takeover", "identity"),
+        (r"polymorphic api key|api key confusion|key confusion", "api-key"),
+        (r"cross.site scripting|\bxss\b|admin panel", "xss"),
+        (r"account merging|account merge", "merge"),
+        (r"active directory|\bad bug\b|system access", "directory"),
+        (r"file upload|arbitrary upload", "upload"),
+        (r"nemesiis|microsoft iis|\biis\b", "iis"),
+        (r"syncjacking|entra", "entra"),
+        (r"django|geodjango", "django"),
+        (r"rsa|cryptograph|\b2048\b", "crypto"),
     ]
     for pattern, kind in rules:
         if re.search(pattern, value):
             return kind
-    return "research"
+    title = str(item.get("title") or "Untitled report")
+    raise SystemExit(
+        f"ERROR: No dedicated cover concept matches '{title}'. "
+        "Add a topic rule and a matching visual motif; generic recoloured artwork is disabled."
+    )
 
 def create_svg(item, slug):
     title_raw = re.sub(r"\s+", " ", str(item.get("title") or "Security research")).strip()
@@ -47,14 +56,20 @@ def create_svg(item, slug):
         for index, line in enumerate(title_lines)
     )
     category = html.escape(str(item.get("category") or "Bug Hunting").upper()[:26])
-    digest = hashlib.sha256((slug + "|" + title_raw).encode("utf-8")).digest()
+    kind = topic(item)
+    visual_identity = "|".join((slug, title_raw, str(item.get("description") or ""), kind))
+    digest = hashlib.sha256(visual_identity.encode("utf-8")).digest()
     seed = int.from_bytes(digest[:4], "big")
     rng = random.Random(seed)
     colors = ["#C8FF62","#8FE3C0","#FF9B54","#5BCFE6"]
     accent, secondary = colors[seed % 4], colors[(seed // 7 + 1) % 4]
-    kind = topic(item)
     motifs = {
-      "webhook": '<g><rect x="690" y="155" width="170" height="95" rx="18" fill="#14272D" stroke="#8FE3C0" stroke-width="7"/><path d="M725 195h100m-100 25h65" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M860 205h125a75 75 0 0 1 0 150H820" fill="none" stroke="#C8FF62" stroke-width="18" stroke-linecap="round"/><path d="M820 355l-55-55m55 55-55 55" fill="none" stroke="#8FE3C0" stroke-width="12" stroke-linecap="round"/><circle cx="1020" cy="285" r="75" fill="#14272D" stroke="#C8FF62" stroke-width="7"/><path d="M985 285l25 25 48-55" stroke="#C8FF62" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>',
+      "webhook": f'<g><rect x="645" y="170" width="250" height="270" rx="22" fill="#14272D" stroke="{accent}" stroke-width="6"/><text x="770" y="215" text-anchor="middle" fill="#A5BBC0" font-size="18" font-family="monospace">PUBLIC WEBHOOK</text><path d="M690 255h160m-160 48h125m-125 48h142" stroke="#8FA8AC" stroke-width="9" stroke-linecap="round"/><path d="M895 305h65m-18-18 18 18-18 18" stroke="{accent}" stroke-width="10" fill="none"/><rect x="965" y="145" width="210" height="115" rx="14" fill="#182C32" stroke="{secondary}" stroke-width="5"/><rect x="965" y="350" width="210" height="115" rx="14" fill="#182C32" stroke="#FF9B54" stroke-width="5"/><text x="1070" y="185" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">404 RESPONSE</text><text x="1070" y="220" text-anchor="middle" fill="{secondary}" font-size="15" font-family="monospace">FLOW NOT FOUND</text><text x="1070" y="390" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">404 RESPONSE</text><text x="1070" y="425" text-anchor="middle" fill="#FF9B54" font-size="15" font-family="monospace">WEBHOOK NOT FOUND</text></g>',
+      "outage": f'<g><rect x="650" y="105" width="165" height="105" rx="18" fill="#14272D" stroke="{accent}" stroke-width="6"/><rect x="925" y="105" width="165" height="105" rx="18" fill="#14272D" stroke="{secondary}" stroke-width="6"/><rect x="650" y="420" width="165" height="105" rx="18" fill="#14272D" stroke="{secondary}" stroke-width="6"/><text x="732" y="172" text-anchor="middle" fill="#EDF5F5" font-size="44" font-weight="700" font-family="Arial">IG</text><text x="1007" y="172" text-anchor="middle" fill="#EDF5F5" font-size="44" font-weight="700" font-family="Arial">FB</text><text x="732" y="487" text-anchor="middle" fill="#EDF5F5" font-size="44" font-weight="700" font-family="Arial">WA</text><path d="M815 157L900 275L925 157M815 472L900 350L925 157" stroke="#718C91" stroke-width="8" stroke-dasharray="12 14" fill="none"/><circle cx="900" cy="312" r="112" fill="#14272D" stroke="#FF9B54" stroke-width="8"/><path d="M900 235v105m0 48v5" stroke="#FF9B54" stroke-width="19" stroke-linecap="round"/><path d="M830 312h-28m224 0h-28" stroke="{accent}" stroke-width="8" stroke-linecap="round"/><text x="900" y="555" text-anchor="middle" fill="#A5BBC0" font-size="16" letter-spacing="3" font-family="monospace">MULTI-SERVICE OUTAGE</text></g>',
+      "oauth": f'<g><rect x="640" y="150" width="195" height="330" rx="20" fill="#14272D" stroke="{accent}" stroke-width="6"/><text x="737" y="195" text-anchor="middle" fill="#EDF5F5" font-size="20" font-family="monospace">CLIENT</text><rect x="665" y="225" width="145" height="52" rx="8" fill="#20343A"/><text x="737" y="258" text-anchor="middle" fill="#A5BBC0" font-size="16" font-family="monospace">AUTH CODE</text><path d="M835 315h85m-22-22 22 22-22 22" stroke="{accent}" stroke-width="9" fill="none"/><rect x="930" y="120" width="245" height="130" rx="15" fill="#14272D" stroke="{secondary}" stroke-width="5"/><rect x="930" y="350" width="245" height="130" rx="15" fill="#14272D" stroke="#FF9B54" stroke-width="5"/><text x="1052" y="165" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">CALLBACK A</text><text x="1052" y="205" text-anchor="middle" fill="{secondary}" font-size="15" font-family="monospace">VALIDATED URI</text><text x="1052" y="395" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">CALLBACK B</text><text x="1052" y="435" text-anchor="middle" fill="#FF9B54" font-size="15" font-family="monospace">USED URI</text><path d="M835 315C900 315 875 185 930 185M835 315C900 315 875 415 930 415" stroke="#8FA8AC" stroke-width="7" fill="none" stroke-dasharray="10 10"/><path d="M900 285l30 30-30 30" stroke="#FF9B54" stroke-width="9" fill="none"/></g>',
+      "iis-chain": f'<g><rect x="635" y="155" width="150" height="120" rx="15" fill="#14272D" stroke="{accent}" stroke-width="6"/><rect x="855" y="155" width="150" height="120" rx="15" fill="#14272D" stroke="{secondary}" stroke-width="6"/><rect x="1070" y="155" width="100" height="120" rx="15" fill="#14272D" stroke="#FF9B54" stroke-width="6"/><text x="710" y="205" text-anchor="middle" fill="#EDF5F5" font-size="20" font-family="monospace">GADGET 1</text><text x="930" y="205" text-anchor="middle" fill="#EDF5F5" font-size="20" font-family="monospace">GADGET 2</text><text x="1120" y="205" text-anchor="middle" fill="#EDF5F5" font-size="18" font-family="monospace">RCE</text><path d="M785 215h70m-18-18 18 18-18 18M1005 215h65m-18-18 18 18-18 18" stroke="{accent}" stroke-width="9" fill="none"/><path d="M690 355h420" stroke="#81999D" stroke-width="7" stroke-dasharray="12 12"/><rect x="750" y="325" width="300" height="100" rx="15" fill="#182C32" stroke="{secondary}" stroke-width="5"/><text x="900" y="365" text-anchor="middle" fill="#EDF5F5" font-size="19" font-family="monospace">DESERIALIZATION</text><text x="900" y="397" text-anchor="middle" fill="#A5BBC0" font-size="16" font-family="monospace">CHAINED EXECUTION</text></g>',
+      "android-audit": f'<g><rect x="650" y="145" width="210" height="290" rx="15" fill="#14272D" stroke="{accent}" stroke-width="6"/><text x="755" y="190" text-anchor="middle" fill="#EDF5F5" font-size="21" font-family="monospace">APK</text><path d="M690 225h130m-130 42h95m-95 42h115m-115 42h80" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M860 285h75m-18-18 18 18-18 18" stroke="{secondary}" stroke-width="9" fill="none"/><rect x="945" y="130" width="230" height="115" rx="14" fill="#14272D" stroke="{secondary}" stroke-width="5"/><rect x="945" y="330" width="230" height="115" rx="14" fill="#14272D" stroke="#FF9B54" stroke-width="5"/><text x="1060" y="175" text-anchor="middle" fill="#EDF5F5" font-size="18" font-family="monospace">MANIFEST</text><text x="1060" y="210" text-anchor="middle" fill="{secondary}" font-size="15" font-family="monospace">EXPORTED ACTIVITY</text><text x="1060" y="375" text-anchor="middle" fill="#EDF5F5" font-size="18" font-family="monospace">CODE SCAN</text><text x="1060" y="410" text-anchor="middle" fill="#FF9B54" font-size="15" font-family="monospace">HARDCODED SECRETS</text></g>',
+      "auth-bypass": f'<g><rect x="640" y="195" width="210" height="230" rx="18" fill="#14272D" stroke="{secondary}" stroke-width="6"/><text x="745" y="240" text-anchor="middle" fill="#EDF5F5" font-size="18" font-family="monospace">ADMIN API</text><path d="M680 280h125m-125 45h90m-90 45h110" stroke="#8FA8AC" stroke-width="9" stroke-linecap="round"/><path d="M850 310h100m-22-22 22 22-22 22" stroke="{accent}" stroke-width="10" fill="none"/><path d="M1020 120l130 55v105c0 105-130 170-130 170S890 385 890 280V175Z" fill="#14272D" stroke="#FF9B54" stroke-width="8"/><rect x="970" y="245" width="100" height="85" rx="15" fill="#20343A" stroke="{accent}" stroke-width="6"/><path d="M990 245v-28a30 30 0 0 1 60 0v28" stroke="#A5BBC0" stroke-width="10" fill="none"/><path d="M990 280l60 60m0-60-60 60" stroke="#FF9B54" stroke-width="12" stroke-linecap="round"/></g>',
       "path": f'<g><path d="M650 210h160l30 34h170v190H650Z" fill="#14272D" stroke="{accent}" stroke-width="6"/><path d="M700 285h250M700 330h180M700 375h210" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M995 125l70 70-70 70m70-70H920" fill="none" stroke="{secondary}" stroke-width="11"/></g>',
       "android": f'<g transform="rotate({rng.randint(-8,8)} 900 315)"><rect x="780" y="95" width="210" height="400" rx="36" fill="#101A20" stroke="{accent}" stroke-width="7"/><rect x="800" y="137" width="170" height="305" rx="15" fill="#1A2D32"/><path d="M850 190q35-55 70 0M850 225h70M850 270h70M850 315h70" fill="none" stroke="{secondary}" stroke-width="8" stroke-linecap="round"/><circle cx="885" cy="465" r="9" fill="{accent}"/></g>',
       "invite": f'<g><circle cx="750" cy="240" r="55" fill="#20343A" stroke="{accent}" stroke-width="6"/><circle cx="1030" cy="240" r="55" fill="#20343A" stroke="{secondary}" stroke-width="6"/><circle cx="890" cy="425" r="55" fill="#20343A" stroke="{accent}" stroke-width="6"/><path d="M805 240h170M780 290l75 90m150-90-75 90" stroke="#9AB2B7" stroke-width="8"/><path d="M855 425l25 26 55-65" stroke="{accent}" stroke-width="12" fill="none" stroke-linecap="round"/></g>',
@@ -82,7 +97,7 @@ def create_svg(item, slug):
     for _ in range(22):
         x, y = rng.randint(460,1160), rng.randint(35,590)
         particles.append(f'<circle cx="{x}" cy="{y}" r="{rng.randint(2,6)}" fill="{colors[rng.randrange(4)]}" opacity=".28"/>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="{html.escape(title_raw, quote=True)} cover artwork">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" data-topic="{kind}" role="img" aria-label="{html.escape(title_raw, quote=True)} cover artwork">
 <defs><linearGradient id="bg{seed}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#172A30"/><stop offset=".55" stop-color="#0B1419"/><stop offset="1" stop-color="#111E23"/></linearGradient><pattern id="grid{seed}" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#8FE3C0" stroke-opacity=".08"/></pattern><radialGradient id="glow{seed}"><stop stop-color="{accent}" stop-opacity=".23"/><stop offset="1" stop-color="{accent}" stop-opacity="0"/></radialGradient></defs>
 <rect width="1200" height="630" fill="url(#bg{seed})"/><rect width="1200" height="630" fill="url(#grid{seed})"/><ellipse cx="{875+rng.randint(-30,30)}" cy="{315+rng.randint(-30,30)}" rx="405" ry="315" fill="url(#glow{seed})"/>
 <path d="M38 38h55M38 38v55M1162 38h-55m55 0v55M38 592h55m-55 0v-55m1124 55h-55m55 0v-55" stroke="{accent}" stroke-opacity=".65" stroke-width="3" fill="none"/>
@@ -102,7 +117,7 @@ def main():
     intelligence = json.loads(intel_file.read_text(encoding="utf-8"))
     if not archive:
         raise SystemExit("ERROR: No archive records found for cover generation")
-    cover_map, seen = {}, set()
+    cover_map, cover_topic_map, seen = {}, {}, set()
     cover_dir = ROOT/"assets"/"covers"
     cover_dir.mkdir(parents=True, exist_ok=True)
 
@@ -111,16 +126,22 @@ def main():
         if not slug or slug in seen:
             raise SystemExit(f"ERROR: Missing or duplicate clean article slug: {slug}")
         seen.add(slug)
-        image_path = f"/assets/covers/{slug}.svg"
-        svg_content = create_svg(item,slug)
-        (cover_dir/f"{slug}.svg").write_text(svg_content, encoding="utf-8")
+        kind = topic(item)
+        title_raw = re.sub(r"\s+", " ", str(item.get("title") or "Security research")).strip()
+        visual_identity = "|".join((slug, title_raw, str(item.get("description") or ""), kind))
+        fingerprint = hashlib.sha256(visual_identity.encode("utf-8")).hexdigest()[:10]
+        image_path = f"/assets/covers/{slug}-{fingerprint}.svg"
+        svg_content = create_svg(item, slug)
+        (cover_dir/f"{slug}-{fingerprint}.svg").write_text(svg_content, encoding="utf-8")
         social_dir = ROOT/"assets"/"social-covers"
         social_dir.mkdir(parents=True, exist_ok=True)
-        social_path = social_dir/f"{slug}.png"
+        social_path = social_dir/f"{slug}-{fingerprint}.png"
         png_bytes = cairosvg.svg2png(bytestring=svg_content.encode("utf-8"), output_width=1200, output_height=630)
         social_path.write_bytes(png_bytes)
         item["cover_image"] = image_path
+        item["cover_topic"] = kind
         cover_map[str(item.get("url") or "")] = image_path
+        cover_topic_map[str(item.get("url") or "")] = kind
 
         page = ROOT/slug/"index.html"
         if not page.is_file():
@@ -131,8 +152,8 @@ def main():
                 raise SystemExit(f"ERROR: Article page is missing for cover {slug}")
         source = page.read_text(encoding="utf-8")
         # Keep the topic-specific SVG as the on-page article cover, but do not use SVG for social previews.
-        # LinkedIn's crawler may not render SVG Open Graph images consistently. Use the verified 1200x630 JPEG.
-        social_image = BASE + f"/assets/social-covers/{slug}.png"
+        # LinkedIn's crawler may not render SVG Open Graph images consistently. Use the 1200x630 PNG social preview.
+        social_image = BASE + f"/assets/social-covers/{slug}-{fingerprint}.png"
 
         def set_meta_content(source_html, selector, value):
             attribute, key = selector
@@ -182,6 +203,9 @@ def main():
         if not image_path:
             raise SystemExit(f"ERROR: CVE report has no matching archive cover: {item.get('title')}")
         item["cover_image"] = image_path
+        item["cover_topic"] = cover_topic_map.get(str(item.get("url") or ""))
+        if not item["cover_topic"]:
+            raise SystemExit(f"ERROR: CVE Explained report has no dedicated cover topic: {item.get('title')}")
 
     archive_json = json.dumps(archive, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
     archive_file.write_text(json.dumps(archive, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")
@@ -232,7 +256,9 @@ def main():
 
     if len({item["cover_image"] for item in archive}) != len(archive):
         raise SystemExit("ERROR: Report cover assets are not unique")
-    print(f"SUCCESS: Generated {len(archive)} unique SVG article covers and matching PNG social previews; synced homepage, article covers, CVE cards, archive JSON and social preview metadata.")
+    topics = sorted({item["cover_topic"] for item in archive})
+    topic_list = ", ".join(topics)
+    print(f"SUCCESS: Generated {len(archive)} cache-busted, topic-specific SVG covers and PNG social previews across {len(topics)} concepts: {topic_list}.")
 
 if __name__ == "__main__":
     main()
