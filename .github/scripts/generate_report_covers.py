@@ -126,14 +126,28 @@ def main():
         social_image = BASE + "/assets/hacklogs-og-new.jpg"
 
         def set_meta_content(source_html, selector, value):
+            attribute, key = selector
             pattern = re.compile(
-                r'(<meta\b(?=[^>]*\b' + selector[0] + r'=["\']' +
-                re.escape(selector[1]) + r'["\'])[^>]*\bcontent=["\'])[^"\']*(["\'][^>]*>)',
+                r'(<meta\b(?=[^>]*\b' + attribute + r'=["\']' +
+                re.escape(key) + r'["\'])[^>]*\bcontent=["\'])[^"\']*(["\'][^>]*>)',
                 re.I,
             )
-            source_html, count = pattern.subn(lambda match: match.group(1) + html.escape(value, quote=True) + match.group(2), source_html, count=1)
-            if count != 1:
-                raise SystemExit(f"ERROR: Missing social metadata tag {selector[1]} for {slug}")
+            source_html, count = pattern.subn(
+                lambda match: match.group(1) + html.escape(value, quote=True) + match.group(2),
+                source_html,
+                count=1,
+            )
+            if count == 0:
+                tag = f'<meta {attribute}="{html.escape(key, quote=True)}" content="{html.escape(value, quote=True)}">'
+                source_html, inserted = re.subn(
+                    r'</head\s*>',
+                    tag + "\n</head>",
+                    source_html,
+                    count=1,
+                    flags=re.I,
+                )
+                if inserted != 1:
+                    raise SystemExit(f"ERROR: Could not add social metadata tag {key} for {slug}")
             return source_html
 
         for selector, value in (
