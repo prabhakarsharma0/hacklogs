@@ -1117,6 +1117,63 @@ img, svg, video, iframe{max-width:100%}
 }
 </style>
 <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
+<style id="hacklogs-readable-archive-type">
+/* Larger, clearer archive typography without changing the field-desk layout. */
+.ticker{font-size:13px!important;line-height:1.55!important;letter-spacing:.09em!important}
+.ticker-set span{font-size:13px!important;line-height:1.55!important;letter-spacing:.09em!important}
+.archive-head>p{font-size:17px!important;line-height:1.75!important;color:#D0DCDD!important}
+.filters button{font-size:13px!important;line-height:1.35!important;padding:11px 15px!important;letter-spacing:.065em!important}
+.search{font-size:17px!important;line-height:1.45!important;min-height:48px!important}
+.report-body{padding:26px!important}
+.report-top,.report-top b{font-size:12px!important;line-height:1.55!important;letter-spacing:.075em!important}
+.research-status{font-size:12px!important;line-height:1.45!important;padding:7px 10px!important;letter-spacing:.075em!important}
+.report h3,.report.featured h3{font-size:26px!important;line-height:1.28!important;letter-spacing:-.025em!important;margin:18px 0 12px!important}
+.report p{font-size:17px!important;line-height:1.75!important;color:#C2D0D3!important}
+.report-foot{font-size:11.5px!important;line-height:1.6!important;padding-top:21px!important;letter-spacing:.055em!important;gap:12px!important}
+.report-foot b{font-size:11.5px!important}
+@media(max-width:1000px){
+  .report-body{padding:21px!important}
+  .report h3,.report.featured h3{font-size:23px!important}
+  .report p{font-size:16px!important}
+}
+@media(max-width:800px){
+  .ticker-set span{font-size:12px!important;padding-inline:18px!important}
+  .archive-head>p{font-size:16px!important}
+  .filters button{font-size:12.5px!important;padding:11px 12px!important}
+  .search{font-size:16px!important}
+  .report-top,.report-top b{font-size:11.5px!important}
+  .research-status{font-size:11.5px!important}
+  .report h3,.report.featured h3{font-size:22px!important}
+  .report p{font-size:15.5px!important;line-height:1.7!important}
+  .report-foot,.report-foot b{font-size:10.5px!important}
+}
+@media(max-width:600px){
+  .cards{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+  .report,.report.featured{
+    display:flex!important;flex-direction:column!important;grid-template-columns:none!important;
+    grid-column:auto!important;min-height:0!important;
+  }
+  .report .report-art,.report.featured .report-art{
+    display:block!important;width:100%!important;height:auto!important;min-height:0!important;
+    aspect-ratio:1200 / 630!important;align-self:auto!important;
+  }
+  .report .report-art>img.report-cover-image{
+    display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+  }
+  .report-body,.report.featured .report-body{padding:21px!important;min-height:0!important}
+  .report-top,.report-top b{font-size:12px!important;line-height:1.6!important}
+  .research-status{font-size:12px!important;padding:7px 10px!important}
+  .report h3,.report.featured h3{font-size:24px!important;line-height:1.3!important;margin:16px 0 10px!important}
+  .report p{font-size:16px!important;line-height:1.75!important}
+  .report-foot,.report-foot b{font-size:11px!important}
+  .filters button{font-size:12px!important;min-height:44px!important;padding:11px 8px!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important}
+}
+@media(max-width:380px){
+  .report-body,.report.featured .report-body{padding:18px!important}
+  .report h3,.report.featured h3{font-size:22px!important}
+  .report p{font-size:16px!important}
+}
+</style>
 </head>
 <body id="top">
 <header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="/">Home</a><a href="#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/tools/">Tools ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
