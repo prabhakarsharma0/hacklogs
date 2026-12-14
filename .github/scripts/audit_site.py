@@ -403,7 +403,7 @@ def main() -> None:
             raise SystemExit(f"ERROR: Missing clean article route: {destination}")
         short_pages.append(target)
         cover = str(item.get("cover_image") or "")
-        if not re.fullmatch(r"/assets/covers/[a-z0-9-]+-[a-f0-9]{10}\\.svg", cover):
+        if not re.fullmatch(r"/assets/covers/[a-z0-9-]+-[a-f0-9]{10}\.svg", cover):
             raise SystemExit(f"ERROR: Cover path is not content-versioned for {item.get('title')}: {cover}")
         cover_file = ROOT / cover.lstrip("/")
         if not cover_file.is_file():
