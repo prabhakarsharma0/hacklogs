@@ -574,7 +574,7 @@ def main() -> None:
 
         page_source = target.read_text(encoding="utf-8", errors="replace")
         canonical_match = re.search(
-            r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']([^"\\']+)["\\'])[^>]*>',
+            r'<link\b(?=[^>]*\brel=["\']canonical["\'])(?=[^>]*\bhref=["\']([^"\']+)["\'])[^>]*>',
             page_source,
             re.IGNORECASE,
         )
@@ -588,11 +588,11 @@ def main() -> None:
             )
 
         robots_tags = re.findall(
-            r'<meta\\b(?=[^>]*\\bname=["\\'](?:robots|googlebot)["\\'])(?=[^>]*\\bcontent=["\\']([^"\\']*)["\\'])[^>]*>',
+            r'<meta\b(?=[^>]*\bname=["\'](?:robots|googlebot)["\'])(?=[^>]*\bcontent=["\']([^"\']*)["\'])[^>]*>',
             page_source,
             re.IGNORECASE,
         )
-        if any(re.search(r"\\bnoindex\\b", value, re.IGNORECASE) for value in robots_tags):
+        if any(re.search(r"\bnoindex\b", value, re.IGNORECASE) for value in robots_tags):
             raise SystemExit(f"ERROR: Sitemap page contains a noindex directive: {sitemap_url}")
     feed = ET.parse(ROOT / "feed.xml").getroot()
     feed_items = [n for n in feed.iter() if n.tag.endswith("item")]
