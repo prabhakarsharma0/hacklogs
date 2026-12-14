@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Generate a distinct, topic-specific cover asset for each HackLogs article and CVE."""
 from __future__ import annotations
-import hashlib, html, io, json, random, re, textwrap
+import hashlib, html, json, random, re, textwrap
 import cairosvg
-from PIL import Image
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -117,10 +116,9 @@ def main():
         (cover_dir/f"{slug}.svg").write_text(svg_content, encoding="utf-8")
         social_dir = ROOT/"assets"/"social-covers"
         social_dir.mkdir(parents=True, exist_ok=True)
-        social_path = social_dir/f"{slug}.jpg"
+        social_path = social_dir/f"{slug}.png"
         png_bytes = cairosvg.svg2png(bytestring=svg_content.encode("utf-8"), output_width=1200, output_height=630)
-        with Image.open(io.BytesIO(png_bytes)) as raster:
-            raster.convert("RGB").save(social_path, format="JPEG", quality=90, optimize=True, progressive=True)
+        social_path.write_bytes(png_bytes)
         item["cover_image"] = image_path
         cover_map[str(item.get("url") or "")] = image_path
 
@@ -134,7 +132,7 @@ def main():
         source = page.read_text(encoding="utf-8")
         # Keep the topic-specific SVG as the on-page article cover, but do not use SVG for social previews.
         # LinkedIn's crawler may not render SVG Open Graph images consistently. Use the verified 1200x630 JPEG.
-        social_image = BASE + f"/assets/social-covers/{slug}.jpg"
+        social_image = BASE + f"/assets/social-covers/{slug}.png"
 
         def set_meta_content(source_html, selector, value):
             attribute, key = selector
@@ -164,7 +162,7 @@ def main():
         for selector, value in (
             (("property", "og:image"), social_image),
             (("property", "og:image:secure_url"), social_image),
-            (("property", "og:image:type"), "image/jpeg"),
+            (("property", "og:image:type"), "image/png"),
             (("property", "og:image:width"), "1200"),
             (("property", "og:image:height"), "630"),
             (("property", "og:image:alt"), str(item.get("title") or "HackLogs security research") + " — HackLogs share image"),
@@ -234,7 +232,7 @@ def main():
 
     if len({item["cover_image"] for item in archive}) != len(archive):
         raise SystemExit("ERROR: Report cover assets are not unique")
-    print(f"SUCCESS: Generated {len(archive)} unique SVG article covers and matching JPEG social previews; synced homepage, article covers, CVE cards, archive JSON and social preview metadata.")
+    print(f"SUCCESS: Generated {len(archive)} unique SVG article covers and matching PNG social previews; synced homepage, article covers, CVE cards, archive JSON and social preview metadata.")
 
 if __name__ == "__main__":
     main()
