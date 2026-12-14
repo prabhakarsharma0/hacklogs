@@ -1,6 +1,6 @@
 ---
 title: 'Kestra Webhook Enumeration: How Error Messages Exposed Internal Workflows'
-seo_title: Kestra Webhook Enumeration Explained
+seo_title: Kestra Webhook Enumeration
 description: Kestra's public webhook endpoint exposed flow and namespace names through different 404 errors. Learn the root cause, impact, fix, and safe testing approach.
 focus_keyword: Kestra webhook enumeration
 category: Cloud Security
