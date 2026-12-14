@@ -1069,6 +1069,43 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+      - name: Verify live article HTML contains prerendered content
+        shell: bash
+        env:
+          PAGES_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          set -euo pipefail
+          tmpdir="$(mktemp -d)"
+          trap 'rm -rf "$tmpdir"' EXIT
+
+          verify_article() {
+            local slug="$1"
+            local expected="$2"
+            local output="$tmpdir/${slug}.html"
+            local url="${PAGES_URL%/}/${slug}/?deploy=${GITHUB_SHA}"
+
+            curl --fail --silent --show-error --location \
+              --retry 5 --retry-all-errors --retry-delay 2 \
+              "$url" --output "$output"
+
+            grep -Fq 'window.HACKLOGS_STATIC_ARTICLE =' "$output" || {
+              echo "ERROR: Static article metadata missing from $url"
+              exit 1
+            }
+            grep -Fq "$expected" "$output" || {
+              echo "ERROR: Expected article text missing from $url"
+              exit 1
+            }
+            if grep -Fq '<strong>Loading writeup...' "$output"; then
+              echo "ERROR: Live route still serves the legacy loading-only article shell: $url"
+              exit 1
+            fi
+            echo "Verified prerendered live article: $url"
+          }
+
+          verify_article "cve-2026-142748" "A critical code injection vulnerability in ASP.NET"
+          verify_article "ssrf-attacks" "Capital One"
+
       - name: Submit published URLs to IndexNow
         continue-on-error: true
         shell: bash
