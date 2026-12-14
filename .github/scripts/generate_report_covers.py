@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Generate a distinct, topic-specific cover asset for each HackLogs article and CVE."""
 from __future__ import annotations
-import hashlib, html, json, random, re, textwrap
+import hashlib, html, io, json, random, re, textwrap
+import cairosvg
+from PIL import Image
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -11,6 +13,7 @@ BASE = "https://hacklogs.com"
 def topic(item):
     value = " ".join(str(item.get(k) or "") for k in ("title","description","category","id","cve_id")).lower()
     rules = [
+        (r"kestra|webhook|workflow orchestrat","webhook"),
         (r"cspt|path traversal|directory traversal","path"),
         (r"dirty stream|android file|android app","android"),
         (r"team invitation|invite|membership","invite"),
@@ -52,6 +55,7 @@ def create_svg(item, slug):
     accent, secondary = colors[seed % 4], colors[(seed // 7 + 1) % 4]
     kind = topic(item)
     motifs = {
+      "webhook": '<g><rect x="690" y="155" width="170" height="95" rx="18" fill="#14272D" stroke="#8FE3C0" stroke-width="7"/><path d="M725 195h100m-100 25h65" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M860 205h125a75 75 0 0 1 0 150H820" fill="none" stroke="#C8FF62" stroke-width="18" stroke-linecap="round"/><path d="M820 355l-55-55m55 55-55 55" fill="none" stroke="#8FE3C0" stroke-width="12" stroke-linecap="round"/><circle cx="1020" cy="285" r="75" fill="#14272D" stroke="#C8FF62" stroke-width="7"/><path d="M985 285l25 25 48-55" stroke="#C8FF62" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>',
       "path": f'<g><path d="M650 210h160l30 34h170v190H650Z" fill="#14272D" stroke="{accent}" stroke-width="6"/><path d="M700 285h250M700 330h180M700 375h210" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M995 125l70 70-70 70m70-70H920" fill="none" stroke="{secondary}" stroke-width="11"/></g>',
       "android": f'<g transform="rotate({rng.randint(-8,8)} 900 315)"><rect x="780" y="95" width="210" height="400" rx="36" fill="#101A20" stroke="{accent}" stroke-width="7"/><rect x="800" y="137" width="170" height="305" rx="15" fill="#1A2D32"/><path d="M850 190q35-55 70 0M850 225h70M850 270h70M850 315h70" fill="none" stroke="{secondary}" stroke-width="8" stroke-linecap="round"/><circle cx="885" cy="465" r="9" fill="{accent}"/></g>',
       "invite": f'<g><circle cx="750" cy="240" r="55" fill="#20343A" stroke="{accent}" stroke-width="6"/><circle cx="1030" cy="240" r="55" fill="#20343A" stroke="{secondary}" stroke-width="6"/><circle cx="890" cy="425" r="55" fill="#20343A" stroke="{accent}" stroke-width="6"/><path d="M805 240h170M780 290l75 90m150-90-75 90" stroke="#9AB2B7" stroke-width="8"/><path d="M855 425l25 26 55-65" stroke="{accent}" stroke-width="12" fill="none" stroke-linecap="round"/></g>',
@@ -109,7 +113,14 @@ def main():
             raise SystemExit(f"ERROR: Missing or duplicate clean article slug: {slug}")
         seen.add(slug)
         image_path = f"/assets/covers/{slug}.svg"
-        (cover_dir/f"{slug}.svg").write_text(create_svg(item,slug), encoding="utf-8")
+        svg_content = create_svg(item,slug)
+        (cover_dir/f"{slug}.svg").write_text(svg_content, encoding="utf-8")
+        social_dir = ROOT/"assets"/"social-covers"
+        social_dir.mkdir(parents=True, exist_ok=True)
+        social_path = social_dir/f"{slug}.jpg"
+        png_bytes = cairosvg.svg2png(bytestring=svg_content.encode("utf-8"), output_width=1200, output_height=630)
+        with Image.open(io.BytesIO(png_bytes)) as raster:
+            raster.convert("RGB").save(social_path, format="JPEG", quality=90, optimize=True, progressive=True)
         item["cover_image"] = image_path
         cover_map[str(item.get("url") or "")] = image_path
 
@@ -123,7 +134,7 @@ def main():
         source = page.read_text(encoding="utf-8")
         # Keep the topic-specific SVG as the on-page article cover, but do not use SVG for social previews.
         # LinkedIn's crawler may not render SVG Open Graph images consistently. Use the verified 1200x630 JPEG.
-        social_image = BASE + "/assets/hacklogs-og-new.jpg"
+        social_image = BASE + f"/assets/social-covers/{slug}.jpg"
 
         def set_meta_content(source_html, selector, value):
             attribute, key = selector
@@ -223,7 +234,7 @@ def main():
 
     if len({item["cover_image"] for item in archive}) != len(archive):
         raise SystemExit("ERROR: Report cover assets are not unique")
-    print(f"SUCCESS: Generated {len(archive)} unique topic-specific cover images; synced homepage, article covers, CVE cards, archive JSON and social preview images.")
+    print(f"SUCCESS: Generated {len(archive)} unique SVG article covers and matching JPEG social previews; synced homepage, article covers, CVE cards, archive JSON and social preview metadata.")
 
 if __name__ == "__main__":
     main()
