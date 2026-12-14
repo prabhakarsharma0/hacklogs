@@ -577,6 +577,13 @@ def main() -> None:
             raise SystemExit(f"ERROR: Article body is not prerendered and visible in {page.relative_to(ROOT)}")
         if '<div id="loading" class="status"><strong>Loading writeup...' in source:
             raise SystemExit(f"ERROR: Legacy loading-only article shell remains in {page.relative_to(ROOT)}")
+        h1_tags = re.findall(r"<h1\\b", source, re.IGNORECASE)
+        title_h1 = re.search(r'<h1\\b(?=[^>]*\\bid=["\\']title["\\'])', source, re.IGNORECASE)
+        if len(h1_tags) != 1 or not title_h1:
+            raise SystemExit(
+                f"ERROR: Article must contain exactly one H1 (the page title); "
+                f"found {len(h1_tags)} in {page.relative_to(ROOT)}"
+            )
         for required in ('id="desktop-banner"', 'id="mobile-banner"', 'class="native-ad-box"'):
             if required not in source:
                 raise SystemExit(f"ERROR: Article ad placement missing {required} in {page.relative_to(ROOT)}")
