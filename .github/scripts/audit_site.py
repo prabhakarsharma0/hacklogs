@@ -555,6 +555,45 @@ def main() -> None:
     sitemap_urls = [n.text.strip() for n in sitemap.iter() if n.tag.endswith("loc") and n.text]
     if not sitemap_urls or any("pages.dev" in u or "/post.html?file=" in u for u in sitemap_urls):
         raise SystemExit("ERROR: Sitemap contains empty or legacy URLs")
+
+    # Every sitemap entry must be a crawlable, self-canonical, indexable URL.
+    # Redirect aliases, generic loaders and 404 pages must never enter the sitemap.
+    for sitemap_url in sitemap_urls:
+        parsed_url = urlsplit(sitemap_url)
+        if (
+            parsed_url.scheme != "https"
+            or parsed_url.netloc.lower() != "hacklogs.com"
+            or parsed_url.query
+            or parsed_url.fragment
+        ):
+            raise SystemExit(f"ERROR: Non-canonical URL in sitemap: {sitemap_url}")
+
+        target, _ = resolve_site_file(ROOT / "index.html", sitemap_url)
+        if target is None or not target.is_file():
+            raise SystemExit(f"ERROR: Sitemap URL has no local HTML page: {sitemap_url}")
+
+        page_source = target.read_text(encoding="utf-8", errors="replace")
+        canonical_match = re.search(
+            r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']([^"\\']+)["\\'])[^>]*>',
+            page_source,
+            re.IGNORECASE,
+        )
+        if not canonical_match:
+            raise SystemExit(f"ERROR: Sitemap page is missing a canonical link: {sitemap_url}")
+
+        canonical_url = urljoin(sitemap_url, html.unescape(canonical_match.group(1)))
+        if canonical_url != sitemap_url:
+            raise SystemExit(
+                f"ERROR: Sitemap URL is not self-canonical: {sitemap_url} -> {canonical_url}"
+            )
+
+        robots_tags = re.findall(
+            r'<meta\\b(?=[^>]*\\bname=["\\'](?:robots|googlebot)["\\'])(?=[^>]*\\bcontent=["\\']([^"\\']*)["\\'])[^>]*>',
+            page_source,
+            re.IGNORECASE,
+        )
+        if any(re.search(r"\\bnoindex\\b", value, re.IGNORECASE) for value in robots_tags):
+            raise SystemExit(f"ERROR: Sitemap page contains a noindex directive: {sitemap_url}")
     feed = ET.parse(ROOT / "feed.xml").getroot()
     feed_items = [n for n in feed.iter() if n.tag.endswith("item")]
     if len(feed_items) != len(archive):
