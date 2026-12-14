@@ -920,7 +920,7 @@ jobs:
           feed_page_path.parent.mkdir(parents=True, exist_ok=True)
           feed_page_path.write_text(feed_page_html, encoding="utf-8")
           sitemap_urls.append(f"""
-            <url><loc>{escape(BASE + "/feed/")}</loc><lastmod>{today.isoformat()}</lastmod><priority>0.5</priority></url>
+            <url><loc>{escape(BASE + "/feed/")}</loc><lastmod>{today}</lastmod><priority>0.5</priority></url>
           """)
           print(f"SUCCESS: Generated readable feed page at /feed/ with {len(feed_entries)} items; XML remains at /feed.xml.")
 
