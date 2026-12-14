@@ -1,12 +1,12 @@
 ---
-report_type: CVE Report
+report_type: Security Analysis
 cve_id: ""
 title: Instagram, WhatsApp & Facebook Went Down — What Happened?
 seo_title: "Meta Outage: What Happened on Dec 14"
 description: Meta’s December 14 outage disrupted Instagram, Facebook and
   WhatsApp. See what users reported, which services recovered and what remains
   unknown.
-severity: High
+severity: Analysis
 affected_versions: Instagram, Facebook, WhatsApp, Messenger and affected Meta
   business services. No specific software versions identified.
 date: 2026-12-14T14:34:00.000+05:30
