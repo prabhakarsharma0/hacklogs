@@ -1565,10 +1565,13 @@ function makeUniqueCover(title,slug,category){
   // --------------------------------
 
   async function loadWriteup() {
-    loading.hidden = false;
-    content.hidden = true;
+    const staticArticle = window.HACKLOGS_STATIC_ARTICLE || null;
+    loading.hidden = Boolean(staticArticle);
+    content.hidden = Boolean(!staticArticle);
 
-    loading.textContent = 'Loading writeup from GitHub...';
+    if (!staticArticle) {
+      loading.textContent = 'Loading writeup from GitHub...';
+    }
 
     const params = new URLSearchParams(window.location.search);
 
@@ -1598,8 +1601,9 @@ function makeUniqueCover(title,slug,category){
     }
 
     try {
-      const raw = await fetchMarkdown(file);
-      const { meta, markdown } = parseMarkdownFile(raw);
+      const { meta, markdown } = staticArticle
+        ? { meta: staticArticle.meta || {}, markdown: '' }
+        : parseMarkdownFile(await fetchMarkdown(file));
 
       const fallbackTitle = file
         .replace(/\.md$/i, '')
@@ -1701,9 +1705,11 @@ function makeUniqueCover(title,slug,category){
       difficultyEl.textContent = meta.difficulty ? 'DIFFICULTY · ' + String(meta.difficulty).toUpperCase() : '';
       if (researchStatusEl) researchStatusEl.textContent = meta.cve_id ? (meta.analysis_status || 'CVE Analysis') : (meta.research_status || meta.report_type || (window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' ? 'Security Analysis' : 'Research Note'));
 
-      bodyEl.innerHTML = renderMarkdown(markdown);
+      if (!staticArticle) {
+        bodyEl.innerHTML = renderMarkdown(markdown);
+      }
 
-      calculateReadingTime(markdown);
+      calculateReadingTime(staticArticle ? bodyEl.textContent : markdown);
       buildTableOfContents();
 
       loading.hidden = true;
