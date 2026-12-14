@@ -874,7 +874,9 @@ jobs:
             <link rel="alternate" type="application/rss+xml" title="HackLogs RSS Feed" href="https://hacklogs.com/feed.xml">
             <link rel="icon" type="image/svg+xml" href="/favicon.svg">
             <style>
-              .feed-page{max-width:980px!important;padding-top:62px!important;padding-bottom:84px!important}
+              html,body{width:100%;margin:0!important;padding:0!important;min-height:100%}
+              body{min-height:100vh}
+              .feed-page{width:min(980px,calc(100% - 40px));max-width:980px!important;margin:0 auto!important;box-sizing:border-box;padding-top:62px!important;padding-bottom:84px!important}
               .feed-kicker{margin:0 0 12px;color:#C8FF62;font:700 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase}
               .feed-page h1{max-width:820px;margin:0 0 16px;color:#EDF5F5;font:800 clamp(38px,6vw,66px)/1.04 Inter,Arial,sans-serif;letter-spacing:-.055em}
               .feed-intro{max-width:720px;margin:0;color:#C2D0D3;font-size:17px;line-height:1.8}
