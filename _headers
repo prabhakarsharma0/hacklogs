@@ -38,6 +38,9 @@
 /feed.xml
   Cache-Control: no-cache, no-store, max-age=0, must-revalidate
 
+/feed/*
+  Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+
 # Versioned first-party assets can be cached for a year; change the query
 # version whenever one of these files is updated.
 /assets/hacklogs-chrome.css
