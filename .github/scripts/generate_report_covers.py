@@ -9,7 +9,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path.cwd()
 BASE = "https://hacklogs.com"
-COVER_ASSET_VERSION = "20261214-full-title-fit-1"
+COVER_ASSET_VERSION = "20261214-readable-cover-type-1"
 
 def topic(item):
     value = " ".join(str(item.get(k) or "") for k in ("title", "description", "category", "id", "cve_id")).lower()
@@ -60,7 +60,7 @@ def fit_title(title, max_width=500):
     if not words:
         words = ["Security research"]
 
-    for font_size in (50, 48, 46, 44, 42, 40, 38, 36, 34, 32, 30):
+    for font_size in (64, 62, 60, 58, 56, 54, 52, 50, 48, 46, 44, 42, 40, 38):
         context.set_font_size(font_size)
         lines = []
         current = ""
@@ -73,11 +73,11 @@ def fit_title(title, max_width=500):
                 current = word
         if current:
             lines.append(current)
-        if len(lines) <= 5:
-            return lines, font_size, max(34, round(font_size * 1.13))
+        if len(lines) <= 5 and all(context.text_extents(line)[4] <= max_width for line in lines):
+            return lines, font_size, max(38, round(font_size * 1.12))
 
     # Keep the complete title even in an unusually long future headline.
-    return lines, font_size, max(32, round(font_size * 1.1))
+    return lines, font_size, max(36, round(font_size * 1.1))
 
 
 def create_svg(item, slug):
@@ -136,8 +136,8 @@ def create_svg(item, slug):
 <rect width="1200" height="630" fill="url(#bg{seed})"/><rect width="1200" height="630" fill="url(#grid{seed})"/><ellipse cx="{875+rng.randint(-30,30)}" cy="{315+rng.randint(-30,30)}" rx="405" ry="315" fill="url(#glow{seed})"/>
 <path d="M38 38h55M38 38v55M1162 38h-55m55 0v55M38 592h55m-55 0v-55m1124 55h-55m55 0v-55" stroke="{accent}" stroke-opacity=".65" stroke-width="3" fill="none"/>
 {''.join(particles)}<g>{motif}</g>
-<g transform="translate(72 112)"><text x="0" y="0" fill="{secondary}" font-family="monospace" font-size="17" font-weight="700" letter-spacing="4">HACKLOGS / {kind.upper()}</text><path d="M0 24h500" stroke="{secondary}" stroke-opacity=".5" stroke-width="2"/><text x="0" y="76" fill="#EDF5F5" font-family="Arial,Helvetica,sans-serif" font-size="{title_font_size}" font-weight="800" letter-spacing="-1.2">{title_svg}</text><text x="0" y="{category_y}" fill="#A5BBC0" font-family="monospace" font-size="17" letter-spacing="2">{category}</text><rect x="0" y="{category_y + 36}" width="12" height="12" rx="3" fill="{accent}"/><text x="26" y="{category_y + 50}" fill="#8FA8AC" font-family="monospace" font-size="15" letter-spacing="2">RECON · VALIDATE · DISCLOSE</text></g>
-<text x="1148" y="590" text-anchor="end" fill="#8FA8AC" font-family="monospace" font-size="13" letter-spacing="3">HL / {seed:08X}</text></svg>'''
+<g transform="translate(72 112)"><text x="0" y="0" fill="{secondary}" font-family="monospace" font-size="21" font-weight="700" letter-spacing="3.5">HACKLOGS / {kind.upper()}</text><path d="M0 24h500" stroke="{secondary}" stroke-opacity=".5" stroke-width="2"/><text x="0" y="76" fill="#EDF5F5" font-family="Arial,Helvetica,sans-serif" font-size="{title_font_size}" font-weight="800" letter-spacing="-1.2">{title_svg}</text><text x="0" y="{category_y}" fill="#A5BBC0" font-family="monospace" font-size="21" letter-spacing="1.6">{category}</text><rect x="0" y="{category_y + 36}" width="12" height="12" rx="3" fill="{accent}"/><text x="26" y="{category_y + 50}" fill="#8FA8AC" font-family="monospace" font-size="18" letter-spacing="1.5">RECON · VALIDATE · DISCLOSE</text></g>
+<text x="1148" y="590" text-anchor="end" fill="#8FA8AC" font-family="monospace" font-size="15" letter-spacing="2.5">HL / {seed:08X}</text></svg>'''
 
 def route_slug(url):
     parts = [p for p in urlsplit(str(url or "")).path.split("/") if p]
