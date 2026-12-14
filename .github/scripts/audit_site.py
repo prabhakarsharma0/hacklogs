@@ -538,6 +538,12 @@ def main() -> None:
         if not page_title.endswith("| HackLogs"):
             raise SystemExit(f"ERROR: SEO title is missing the HackLogs brand suffix: {page.relative_to(ROOT)}")
         seo_titles_checked += 1
+        if "window.HACKLOGS_STATIC_ARTICLE =" not in source:
+            raise SystemExit(f"ERROR: Static article metadata missing from {page.relative_to(ROOT)}")
+        if '<div class="article" id="body"></div>' in source or '<article id="content" hidden>' in source:
+            raise SystemExit(f"ERROR: Article body is not prerendered and visible in {page.relative_to(ROOT)}")
+        if '<div id="loading" class="status"><strong>Loading writeup...' in source:
+            raise SystemExit(f"ERROR: Legacy loading-only article shell remains in {page.relative_to(ROOT)}")
         for required in ('id="desktop-banner"', 'id="mobile-banner"', 'class="native-ad-box"'):
             if required not in source:
                 raise SystemExit(f"ERROR: Article ad placement missing {required} in {page.relative_to(ROOT)}")
@@ -605,6 +611,7 @@ def main() -> None:
         f"{seo_titles_checked} SEO titles checked (maximum 59 characters), "
         f"{len(intelligence)} CVE Explained reports, {len(tools)} tool ad slots, "
         f"{len(sitemap_urls)} sitemap URLs, {len(feed_items)} RSS items, and {len(set(cover_paths))} unique report covers. "
+        "All generated article routes contain build-time rendered, visible article content. "
         "No legacy page-specific footer CSS, broken internal links/assets, duplicate IDs, unlabelled inputs, unnamed buttons, "
         "or forbidden popunder/smartlink code."
     )

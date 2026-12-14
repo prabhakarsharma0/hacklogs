@@ -29,6 +29,9 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Install static article renderer
+        run: python -m pip install --disable-pip-version-check --no-input Markdown==3.7 bleach==6.2.0
+
       - name: Test AccountLineage local analysis engine
         run: node --test .github/tests/account-lineage.test.cjs
 
@@ -43,6 +46,8 @@ jobs:
           import re
           import html
           import json
+          import markdown as markdown_lib
+          import bleach
 
           BASE = "https://hacklogs.com"
           WRITEUPS = Path("content/writeups")
@@ -144,6 +149,107 @@ jobs:
               if len(value) < 25:
                   value = "Cybersecurity research, vulnerability analysis and practical bug bounty guidance from HackLogs."
               return value
+
+          MARKDOWN_TAGS = {
+              "a", "abbr", "blockquote", "br", "caption", "code", "del", "details",
+              "div", "dl", "dt", "dd", "em", "figcaption", "figure", "h1", "h2",
+              "h3", "h4", "h5", "h6", "hr", "img", "kbd", "li", "mark", "ol",
+              "p", "pre", "s", "samp", "section", "small", "span", "strong",
+              "sub", "summary", "sup", "table", "tbody", "td", "th", "thead",
+              "tr", "ul"
+          }
+          MARKDOWN_ATTRIBUTES = {
+              "*": ["class", "id"],
+              "a": ["href", "title", "target", "rel"],
+              "img": ["src", "alt", "title", "width", "height", "loading", "decoding"],
+              "ol": ["start", "type"],
+              "td": ["align", "colspan", "rowspan"],
+              "th": ["align", "colspan", "rowspan"],
+              "details": ["open"],
+          }
+
+          def render_article_markdown(markdown_source):
+              rendered = markdown_lib.markdown(
+                  str(markdown_source or ""),
+                  extensions=["fenced_code", "tables", "sane_lists", "nl2br", "toc"],
+                  output_format="html",
+              )
+              return bleach.clean(
+                  rendered,
+                  tags=MARKDOWN_TAGS,
+                  attributes=MARKDOWN_ATTRIBUTES,
+                  protocols={"http", "https", "mailto"},
+                  strip=True,
+                  strip_comments=True,
+              )
+
+          def replace_article_element(page, tag, element_id, value):
+              pattern = re.compile(
+                  r'(<' + re.escape(tag) + r'\b(?=[^>]*\bid=["\']' +
+                  re.escape(element_id) + r'["\'])[^>]*>)[\s\S]*?(</' +
+                  re.escape(tag) + r'\s*>)',
+                  re.IGNORECASE,
+              )
+              replacement = lambda match: match.group(1) + html.escape(str(value or "")) + match.group(2)
+              page, changed = pattern.subn(replacement, page, count=1)
+              if changed != 1:
+                  raise SystemExit(f"ERROR: Article template element #{element_id} was not found exactly once")
+              return page
+
+          def prerender_article(page, raw_markdown, metadata, article_title, is_intelligence=False):
+              body_marker = '<div class="article" id="body"></div>'
+              rendered_body = render_article_markdown(
+                  re.sub(r"^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)", "", raw_markdown, count=1)
+              )
+              if body_marker not in page:
+                  raise SystemExit("ERROR: Article body placeholder is missing from post.html")
+              page = page.replace(
+                  body_marker,
+                  '<div class="article" id="body">' + rendered_body + '</div>',
+                  1,
+              )
+              page = page.replace('<article id="content" hidden>', '<article id="content">', 1)
+              page, loading_count = re.subn(
+                  r'<div id="loading" class="status">[\s\S]*?</div>',
+                  '<div id="loading" class="status" hidden></div>',
+                  page,
+                  count=1,
+              )
+              if loading_count != 1:
+                  raise SystemExit("ERROR: Article loading placeholder was not found")
+              
+              page = replace_article_element(page, "h1", "title", article_title)
+              description = metadata.get("description") or "Practical security research and bug bounty writeups from HackLogs."
+              page = replace_article_element(page, "p", "description", description)
+              eyebrow = (
+                  "HackLogs / CVE Intelligence" if metadata.get("cve_id")
+                  else "HackLogs / Security Intelligence" if is_intelligence
+                  else "HackLogs / Research Archive"
+              )
+              page = replace_article_element(page, "div", "article-eyebrow", eyebrow)
+              category = metadata.get("category") or ("Security Intelligence" if is_intelligence else "General")
+              page = replace_article_element(page, "span", "category", category)
+              date_value = str(metadata.get("date") or "").strip()
+              try:
+                  from datetime import datetime
+                  parsed_date = datetime.fromisoformat(date_value.replace("Z", "+00:00"))
+                  date_label = "PUBLISHED · " + parsed_date.strftime("%d %b %Y").upper()
+              except (ValueError, TypeError):
+                  date_label = "PUBLISHED · RESEARCH NOTES"
+              page = replace_article_element(page, "span", "date", date_label)
+              difficulty = ("DIFFICULTY · " + str(metadata.get("difficulty", "")).upper()) if metadata.get("difficulty") else ""
+              page = replace_article_element(page, "span", "difficulty", difficulty)
+              status = (
+                  metadata.get("analysis_status") or "CVE Analysis"
+                  if metadata.get("cve_id")
+                  else metadata.get("research_status") or metadata.get("report_type") or ("Security Analysis" if is_intelligence else "Research Note")
+              )
+              page = replace_article_element(page, "span", "research-status", status)
+
+              # Clean article routes no longer need client-side Markdown fetch/render libraries.
+              page = page.replace('<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>', "", 1)
+              page = page.replace('<script src="https://cdn.jsdelivr.net/npm/dompurify@3.3.0/dist/purify.min.js"></script>', "", 1)
+              return page
           SEO_TITLE_OVERRIDES = {
               "how-to-hack-jwt-tokens-and-cookies-how-login-really-works-and-where-it-breaks.md": "JWT Authentication Security Testing",
               "how-ssrf-attacks-steal-cloud-credentials.md": "SSRF: Cloud Credential Exposure",
@@ -309,7 +415,6 @@ jobs:
               description = metadata.get("description") or (
                   "Practical security research and bug bounty writeup on HackLogs."
               )
-
               # The concise route serves the article directly and is its canonical URL.
               canonical = short_url
 
@@ -328,6 +433,7 @@ jobs:
                   f'<meta name="description" content="{html.escape(description, quote=True)}">',
                   1
               )
+              page = prerender_article(page, content, metadata, title, is_intelligence=False)
 
               injection = f"""
           <link rel="canonical" href="{canonical}">
@@ -349,6 +455,7 @@ jobs:
           <script>
             window.HACKLOGS_WRITEUP_FILE = {json.dumps(file.name)};
             window.HACKLOGS_CONTENT_REF = {json.dumps(CONTENT_REF)};
+            window.HACKLOGS_STATIC_ARTICLE = {json.dumps({"meta": metadata}, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92)+"u003c")};
           </script>
           """
 
@@ -410,6 +517,7 @@ jobs:
               page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(page_title)}</title>", 1)
               page = page.replace('  <meta name="robots" content="noindex,follow">', "", 1)
               page = page.replace('<meta name="description" content="Practical security research and bug bounty writeups.">', f'<meta name="description" content="{html.escape(description, quote=True)}">', 1)
+              page = prerender_article(page, raw, meta, title, is_intelligence=True)
               inject = f"""
           <link rel="canonical" href="{url}">
           <meta name="hacklogs:short-url" content="{short_url}">
@@ -421,6 +529,7 @@ jobs:
             window.HACKLOGS_WRITEUP_FILE = {json.dumps(report_file.name)};
             window.HACKLOGS_CONTENT_REF = {json.dumps(CONTENT_REF)};
             window.HACKLOGS_CONTENT_FOLDER = "content/intelligence";
+            window.HACKLOGS_STATIC_ARTICLE = {json.dumps({"meta": meta}, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92)+"u003c")};
             window.HACKLOGS_CONTENT_TYPE = "Security Intelligence";
           </script>
           """
