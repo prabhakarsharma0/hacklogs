@@ -415,8 +415,6 @@ jobs:
               description = metadata.get("description") or (
                   "Practical security research and bug bounty writeup on HackLogs."
               )
-              page = prerender_article(page, content, metadata, title, is_intelligence=False)
-
               # The concise route serves the article directly and is its canonical URL.
               canonical = short_url
 
@@ -435,6 +433,7 @@ jobs:
                   f'<meta name="description" content="{html.escape(description, quote=True)}">',
                   1
               )
+              page = prerender_article(page, content, metadata, title, is_intelligence=False)
 
               injection = f"""
           <link rel="canonical" href="{canonical}">
@@ -514,11 +513,11 @@ jobs:
               if len(page_title) > 59:
                   raise SystemExit(f"ERROR: Final SEO title (including HackLogs brand) exceeds 59 characters: {report_file.name}")
               description = make_meta_description(meta.get("description") or "Security intelligence and technical analysis from HackLogs.")
-              page = prerender_article(page, raw, meta, title, is_intelligence=True)
               url = short_url
               page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(page_title)}</title>", 1)
               page = page.replace('  <meta name="robots" content="noindex,follow">', "", 1)
               page = page.replace('<meta name="description" content="Practical security research and bug bounty writeups.">', f'<meta name="description" content="{html.escape(description, quote=True)}">', 1)
+              page = prerender_article(page, raw, meta, title, is_intelligence=True)
               inject = f"""
           <link rel="canonical" href="{url}">
           <meta name="hacklogs:short-url" content="{short_url}">
