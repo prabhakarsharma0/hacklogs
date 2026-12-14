@@ -771,6 +771,26 @@ body{font-size:16px;line-height:1.65}
 .report-art[data-art="invite"], .report-art[data-art="merge"]{background:radial-gradient(ellipse at 50% 50%,#20352c,#10191e 72%)}
 .report-art[data-art="request"]{background:linear-gradient(120deg,#10191e,#1b302b)}
 @media(max-width:600px){.report-art{min-height:132px}.report-art svg{height:132px}}
+
+/* Keep the entire generated 1200×630 cover visible in every archive card. */
+.report .report-art{
+  height:auto!important;
+  min-height:0!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  aspect-ratio:1200 / 630!important;
+  overflow:hidden!important;
+}
+.report .report-art > img.report-cover-image{
+  position:relative!important;
+  z-index:1!important;
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:none!important;
+  object-fit:contain!important;
+  object-position:center!important;
+}
 </style>
 <style id="hacklogs-shared-header-v2">
 :root{color-scheme:dark;--bg:#0B1014;--panel:#121B21;--panel2:#19262E;--fg:#EDF5F5;--muted:#A2B3BA;--line:#293A43;--acid:#C8FF62;--red:#FF9B54;--mint:#8FE3C0}
