@@ -1201,9 +1201,17 @@ jobs:
               echo "ERROR: Live route still serves the legacy loading-only article shell: $url"
               exit 1
             fi
-            echo "Verified prerendered live article: $url"
+            local h1_count
+            h1_count="$(grep -oiE '<h1([[:space:]>])' "$output" | wc -l | tr -d '[:space:]')"
+            if [[ "$h1_count" -ne 1 ]]; then
+              echo "ERROR: Live article must contain exactly one H1; found $h1_count: $url"
+              exit 1
+            fi
+            echo "Verified prerendered live article with exactly one H1: $url"
           }
 
+          verify_article "instagram-whatsapp" "Your Instagram feed stopped refreshing."
+          verify_article "double-take" "OAuth callback parser mismatches"
           verify_article "cve-2026-142748" "A critical code injection vulnerability in ASP.NET"
           verify_article "ssrf-attacks" "Capital One"
           verify_article "thought-rsa" "No AI lab publicly announced that it had broken RSA-2048."
