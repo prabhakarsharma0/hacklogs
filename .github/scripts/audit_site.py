@@ -393,6 +393,7 @@ def main() -> None:
     intelligence = json.loads((ROOT / "intelligence.json").read_text(encoding="utf-8"))
     short_pages = []
     cover_paths = []
+    cover_topics = []
     for item in archive:
         destination = str(item.get("url") or "")
         if not re.fullmatch(r"/[a-z0-9-]+/", destination):
@@ -402,8 +403,19 @@ def main() -> None:
             raise SystemExit(f"ERROR: Missing clean article route: {destination}")
         short_pages.append(target)
         cover = str(item.get("cover_image") or "")
-        if not cover.startswith("/assets/covers/") or not (ROOT / cover.lstrip("/")).is_file():
+        if not re.fullmatch(r"/assets/covers/[a-z0-9-]+-[a-f0-9]{10}\\.svg", cover):
+            raise SystemExit(f"ERROR: Cover path is not content-versioned for {item.get('title')}: {cover}")
+        cover_file = ROOT / cover.lstrip("/")
+        if not cover_file.is_file():
             raise SystemExit(f"ERROR: Missing topic-specific cover image for {item.get('title')}")
+        topic = str(item.get("cover_topic") or "")
+        if not topic or topic == "research":
+            raise SystemExit(f"ERROR: Generic or missing cover topic for {item.get('title')}")
+        svg = cover_file.read_text(encoding="utf-8")
+        topic_marker = re.search(r'data-topic="([a-z0-9-]+)"', svg)
+        if not topic_marker or topic_marker.group(1) != topic:
+            raise SystemExit(f"ERROR: Cover artwork topic does not match archive metadata for {item.get('title')}")
+        cover_topics.append(topic)
         cover_paths.append(cover)
     if len(set(cover_paths)) != len(archive):
         raise SystemExit("ERROR: Every report must have its own unique cover image")
@@ -413,8 +425,8 @@ def main() -> None:
     intel_audit.feed(intel_html)
     if intel_audit.report_cards != len(intelligence):
         raise SystemExit(f"ERROR: {intel_audit.report_cards} server-rendered CVE Explained cards for {len(intelligence)} reports")
-    if any(not item.get("cover_image") for item in intelligence):
-        raise SystemExit("ERROR: One or more CVE Explained records are missing topic-specific covers")
+    if any(not item.get("cover_image") or not item.get("cover_topic") for item in intelligence):
+        raise SystemExit("ERROR: One or more CVE Explained records are missing their topic-specific cover metadata")
     data = re.search(r'<script\s+id="hacklogs-intelligence-data"\s+type="application/json">([\s\S]*?)</script>', intel_html, re.IGNORECASE)
     if not data or len(json.loads(data.group(1))) != len(intelligence):
         raise SystemExit("ERROR: Server-rendered Intelligence data is missing or out of sync")
@@ -615,7 +627,7 @@ def main() -> None:
         f"{len(pages)} public HTML pages, {shared_footer_pages} pages with identical shared footers, {len(archive)} short article routes, "
         f"{seo_titles_checked} SEO titles checked (maximum 59 characters), "
         f"{len(intelligence)} CVE Explained reports, {len(tools)} tool ad slots, "
-        f"{len(sitemap_urls)} sitemap URLs, {len(feed_items)} RSS items, and {len(set(cover_paths))} unique report covers. "
+        f"{len(sitemap_urls)} sitemap URLs, {len(feed_items)} RSS items, and {len(set(cover_paths))} unique report covers across {len(set(cover_topics))} dedicated visual topics. "
         "All generated article routes contain build-time rendered, visible article content. "
         "No legacy page-specific footer CSS, broken internal links/assets, duplicate IDs, unlabelled inputs, unnamed buttons, "
         "or forbidden popunder/smartlink code."
