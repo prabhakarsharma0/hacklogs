@@ -112,8 +112,7 @@ Test only systems within an explicit authorization scope. Use a local lab to com
 
 ## Further Reading
 
-- [Kestra security advisory — GHSA-6wcq-4vx6-rx53](https://github.com/kestra-io/kestra/security/advisories/GHSA-6wcq-4vx6-rx53)
-- [CVE-2026-123349 record](https://app.opencve.io/cve/CVE-2026-123349)
-- [Kestra fix commit — v1.3.x](https://github.com/kestra-io/kestra/commit/df4c09656cf067f662947863865e868990f32ce7)
-- [Kestra fix commit — v2.0.x](https://github.com/kestra-io/kestra/commit/76fe90a2bb3cd6e5292357025094e0534dc4030d)
-- [Separate issue: prefix-matched open-URLs authentication bypass — GHSA-j5cv-8rw9-vv2p](https://github.com/kestra-io/kestra/security/advisories/GHSA-j5cv-8rw9-vv2p)
+- [The Two Keys That Broke the Cloud: Polymorphic API Key Confusion](https://hacklogs.com/two-keys/) — cloud API authentication and request-validation behavior.
+- [Double-Take OAuth: One Parameter, Two Callbacks](https://hacklogs.com/double-take/) — parameter parsing differences and authentication-flow edge cases.
+- [SSRF Attacks: How Cloud Metadata Can Expose Credentials](https://hacklogs.com/ssrf-attacks/) — cloud attack surface and sensitive internal service exposure.
+- [The Dotless “i” That Stole Accounts: Unicode Normalization ATO Explained](https://hacklogs.com/dotless-stole/) — identity and authentication logic flaws.
