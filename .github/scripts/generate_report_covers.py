@@ -54,13 +54,13 @@ def create_svg(item, slug):
         for index, line in enumerate(title_lines)
     )
     category = html.escape(str(item.get("category") or "Bug Hunting").upper()[:26])
+    kind = topic(item)
     visual_identity = "|".join((slug, title_raw, str(item.get("description") or ""), kind))
     digest = hashlib.sha256(visual_identity.encode("utf-8")).digest()
     seed = int.from_bytes(digest[:4], "big")
     rng = random.Random(seed)
     colors = ["#C8FF62","#8FE3C0","#FF9B54","#5BCFE6"]
     accent, secondary = colors[seed % 4], colors[(seed // 7 + 1) % 4]
-    kind = topic(item)
     motifs = {
       "webhook": '<g><rect x="690" y="155" width="170" height="95" rx="18" fill="#14272D" stroke="#8FE3C0" stroke-width="7"/><path d="M725 195h100m-100 25h65" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M860 205h125a75 75 0 0 1 0 150H820" fill="none" stroke="#C8FF62" stroke-width="18" stroke-linecap="round"/><path d="M820 355l-55-55m55 55-55 55" fill="none" stroke="#8FE3C0" stroke-width="12" stroke-linecap="round"/><circle cx="1020" cy="285" r="75" fill="#14272D" stroke="#C8FF62" stroke-width="7"/><path d="M985 285l25 25 48-55" stroke="#C8FF62" stroke-width="12" fill="none" stroke-linecap="round" stroke-linejoin="round"/></g>',
       "webhook": f'<g><rect x="645" y="170" width="250" height="270" rx="22" fill="#14272D" stroke="{accent}" stroke-width="6"/><text x="770" y="215" text-anchor="middle" fill="#A5BBC0" font-size="18" font-family="monospace">PUBLIC WEBHOOK</text><path d="M690 255h160m-160 48h125m-125 48h142" stroke="#8FA8AC" stroke-width="9" stroke-linecap="round"/><path d="M895 305h65m-18-18 18 18-18 18" stroke="{accent}" stroke-width="10" fill="none"/><rect x="965" y="145" width="210" height="115" rx="14" fill="#182C32" stroke="{secondary}" stroke-width="5"/><rect x="965" y="350" width="210" height="115" rx="14" fill="#182C32" stroke="#FF9B54" stroke-width="5"/><text x="1070" y="185" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">404 RESPONSE</text><text x="1070" y="220" text-anchor="middle" fill="{secondary}" font-size="15" font-family="monospace">FLOW NOT FOUND</text><text x="1070" y="390" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">404 RESPONSE</text><text x="1070" y="425" text-anchor="middle" fill="#FF9B54" font-size="15" font-family="monospace">WEBHOOK NOT FOUND</text></g>',
