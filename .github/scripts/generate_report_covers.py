@@ -10,34 +10,41 @@ ROOT = Path.cwd()
 BASE = "https://hacklogs.com"
 
 def topic(item):
-    value = " ".join(str(item.get(k) or "") for k in ("title","description","category","id","cve_id")).lower()
+    value = " ".join(str(item.get(k) or "") for k in ("title", "description", "category", "id", "cve_id")).lower()
     rules = [
-        (r"kestra|webhook|workflow orchestrat","webhook"),
-        (r"cspt|path traversal|directory traversal","path"),
-        (r"dirty stream|android file|android app","android"),
-        (r"team invitation|invite|membership","invite"),
-        (r"ssrf|cloud metadata|cloud credential","cloud"),
-        (r"password reset|forgot password|recovery","recovery"),
-        (r"jwt|token|cookie|session","token"),
-        (r"http|request smuggling|header","http"),
-        (r"sql injection|hacked an application","database"),
-        (r"mastg|mobile application security","mobile-test"),
-        (r"parameter pollution|sspp|duplicate parameter","parameters"),
-        (r"unicode|dotless|normalization|account takeover","identity"),
-        (r"polymorphic api key|api key confusion|key confusion","api-key"),
-        (r"cross.site scripting|\bxss\b|admin panel","xss"),
-        (r"account merging|account merge","merge"),
-        (r"active directory|\bad bug\b|system access","directory"),
-        (r"file upload|arbitrary upload","upload"),
-        (r"nemesiis|microsoft iis|\biis\b","iis"),
-        (r"syncjacking|entra","entra"),
-        (r"django|geodjango","django"),
-        (r"rsa|cryptograph|\b2048\b","crypto"),
+        (r"meta outage|instagram|whatsapp|facebook|platform outage|service disruption|availability incident", "outage"),
+        (r"kestra|webhook|workflow orchestrat", "webhook"),
+        (r"\boauth\b|redirect[_ -]?uri|callback.*mismatch|authorization flow", "oauth"),
+        (r"fortinet|fortimanager|fortianalyzer|authentication bypass|auth bypass|admin interface", "auth-bypass"),
+        (r"cspt|path traversal|directory traversal", "path"),
+        (r"dirty stream|android file|android app", "android"),
+        (r"team invitation|invite|membership", "invite"),
+        (r"ssrf|cloud metadata|cloud credential", "cloud"),
+        (r"password reset|forgot password|recovery", "recovery"),
+        (r"jwt|token|cookie|session", "token"),
+        (r"http|request smuggling|header", "http"),
+        (r"sql injection|hacked an application", "database"),
+        (r"mastg|mobile application security", "mobile-test"),
+        (r"parameter pollution|sspp|duplicate parameter", "parameters"),
+        (r"unicode|dotless|normalization|account takeover", "identity"),
+        (r"polymorphic api key|api key confusion|key confusion", "api-key"),
+        (r"cross.site scripting|\bxss\b|admin panel", "xss"),
+        (r"account merging|account merge", "merge"),
+        (r"active directory|\bad bug\b|system access", "directory"),
+        (r"file upload|arbitrary upload", "upload"),
+        (r"nemesiis|microsoft iis|\biis\b", "iis"),
+        (r"syncjacking|entra", "entra"),
+        (r"django|geodjango", "django"),
+        (r"rsa|cryptograph|\b2048\b", "crypto"),
     ]
     for pattern, kind in rules:
         if re.search(pattern, value):
             return kind
-    return "research"
+    title = str(item.get("title") or "Untitled report")
+    raise SystemExit(
+        f"ERROR: No dedicated cover concept matches '{title}'. "
+        "Add a topic rule and a matching visual motif; generic recoloured artwork is disabled."
+    )
 
 def create_svg(item, slug):
     title_raw = re.sub(r"\s+", " ", str(item.get("title") or "Security research")).strip()
