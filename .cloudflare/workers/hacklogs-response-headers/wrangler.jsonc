@@ -13,5 +13,12 @@
       "pattern": "www.hacklogs.com/*",
       "zone_name": "hacklogs.com"
     }
-  ]
+  ],
+  "observability": {
+    "logs": {
+      "enabled": true,
+      "invocation_logs": false
+    },
+    "head_sampling_rate": 1
+  }
 }
