@@ -1041,7 +1041,7 @@ jobs:
 
       - name: Exclude CMS source files and build-only partials from the public artifact
         shell: bash
-        run: rm -rf partials content writeups.json
+        run: rm -rf partials content writeups.json .cloudflare
 
       - name: Render homepage highlights and audit the generated website
         run: python .github/scripts/audit_site.py
