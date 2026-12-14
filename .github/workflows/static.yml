@@ -183,6 +183,22 @@ jobs:
                   strip_comments=True,
               )
 
+          def normalize_heading_text(value):
+              text = re.sub(r"<[^>]+>", " ", str(value or ""))
+              return re.sub(r"\s+", " ", html.unescape(text)).strip().casefold()
+
+          def enforce_single_article_h1(rendered_html, article_title):
+              # The article template already renders the canonical page title as its only H1.
+              # Remove the redundant leading Markdown H1 when it repeats that title.
+              heading_pattern = re.compile(r"<h1\b[^>]*>([\s\S]*?)</h1\s*>", re.IGNORECASE)
+              first_heading = heading_pattern.search(rendered_html)
+              if first_heading and normalize_heading_text(first_heading.group(1)) == normalize_heading_text(article_title):
+                  rendered_html = rendered_html[:first_heading.start()] + rendered_html[first_heading.end():]
+
+              # Any remaining author-supplied H1 belongs inside the article outline, so demote it.
+              rendered_html = re.sub(r"<(/?)h1(\b)", r"<\1h2\2", rendered_html, flags=re.IGNORECASE)
+              return rendered_html
+
           def replace_article_element(page, tag, element_id, value):
               pattern = re.compile(
                   r'(<' + re.escape(tag) + r'\b(?=[^>]*\bid=["\']' +
@@ -201,6 +217,7 @@ jobs:
               rendered_body = render_article_markdown(
                   re.sub(r"^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)", "", raw_markdown, count=1)
               )
+              rendered_body = enforce_single_article_h1(rendered_body, article_title)
               if body_marker not in page:
                   raise SystemExit("ERROR: Article body placeholder is missing from post.html")
               page = page.replace(
