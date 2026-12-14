@@ -415,12 +415,28 @@ def main() -> None:
         topic_marker = re.search(r'data-topic="([a-z0-9-]+)"', svg)
         if not topic_marker or topic_marker.group(1) != topic:
             raise SystemExit(f"ERROR: Cover artwork topic does not match archive metadata for {item.get('title')}")
+        title_markup = re.search(r'<text x="0" y="76"[^>]*>([\\s\\S]*?)</text>', svg)
+        if not title_markup:
+            raise SystemExit(f"ERROR: Cover title text is missing for {item.get('title')}")
+        rendered_title = html.unescape(re.sub(r'<[^>]+>', ' ', title_markup.group(1)))
+        rendered_title = re.sub(r'\\s+', ' ', rendered_title).strip()
+        expected_title = re.sub(r'\\s+', ' ', str(item.get('title') or '')).strip()
+        if rendered_title != expected_title:
+            raise SystemExit(
+                f"ERROR: Cover title is clipped or does not match the full article title: "
+                f"{item.get('title')} (rendered: {rendered_title})"
+            )
         cover_topics.append(topic)
         cover_paths.append(cover)
     if len(set(cover_paths)) != len(archive):
         raise SystemExit("ERROR: Every report must have its own unique cover image")
 
+    homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    if '.report .report-art > img.report-cover-image' not in homepage_html or 'object-fit:contain' not in homepage_html:
+        raise SystemExit("ERROR: Homepage archive cards do not preserve the full cover image")
     intel_html = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
+    if 'id="intel-cover-fit"' not in intel_html or '#reports .intel-card-cover img' not in intel_html or 'object-fit:contain' not in intel_html:
+        raise SystemExit("ERROR: CVE Explained cards do not preserve the full cover image")
     intel_audit = PageAudit()
     intel_audit.feed(intel_html)
     if intel_audit.report_cards != len(intelligence):
