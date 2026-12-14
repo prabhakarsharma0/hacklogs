@@ -420,7 +420,7 @@ def main() -> None:
             raise SystemExit(f"ERROR: Cover title text is missing for {item.get('title')}")
         rendered_title = html.unescape(re.sub(r'<[^>]+>', ' ', title_markup.group(1)))
         rendered_title = re.sub(r'\s+', ' ', rendered_title).strip()
-        expected_title = re.sub(r'\\s+', ' ', str(item.get('title') or '')).strip()
+        expected_title = re.sub(r'\s+', ' ', str(item.get('title') or '')).strip()
         if rendered_title != expected_title:
             raise SystemExit(
                 f"ERROR: Cover title is clipped or does not match the full article title: "
