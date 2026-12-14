@@ -171,7 +171,7 @@ jobs:
           def render_article_markdown(markdown_source):
               rendered = markdown_lib.markdown(
                   str(markdown_source or ""),
-                  extensions=["fenced_code", "tables", "sane_lists", "nl2br"],
+                  extensions=["fenced_code", "tables", "sane_lists", "nl2br", "toc"],
                   output_format="html",
               )
               return bleach.clean(
@@ -185,9 +185,9 @@ jobs:
 
           def replace_article_element(page, tag, element_id, value):
               pattern = re.compile(
-                  r'(<' + re.escape(tag) + r'\\b(?=[^>]*\\bid=["\\\']' +
-                  re.escape(element_id) + r'["\\\'])[^>]*>)[\\s\\S]*?(</' +
-                  re.escape(tag) + r'\\s*>)',
+                  r'(<' + re.escape(tag) + r'\b(?=[^>]*\bid=["\']' +
+                  re.escape(element_id) + r'["\'])[^>]*>)[\s\S]*?(</' +
+                  re.escape(tag) + r'\s*>)',
                   re.IGNORECASE,
               )
               replacement = lambda match: match.group(1) + html.escape(str(value or "")) + match.group(2)
@@ -199,7 +199,7 @@ jobs:
           def prerender_article(page, raw_markdown, metadata, article_title, is_intelligence=False):
               body_marker = '<div class="article" id="body"></div>'
               rendered_body = render_article_markdown(
-                  re.sub(r"^---\\s*\\r?\\n[\\s\\S]*?\\r?\\n---\\s*(?:\\r?\\n|$)", "", raw_markdown, count=1)
+                  re.sub(r"^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)", "", raw_markdown, count=1)
               )
               if body_marker not in page:
                   raise SystemExit("ERROR: Article body placeholder is missing from post.html")
@@ -210,7 +210,7 @@ jobs:
               )
               page = page.replace('<article id="content" hidden>', '<article id="content">', 1)
               page, loading_count = re.subn(
-                  r'<div id="loading" class="status">[\\s\\S]*?</div>',
+                  r'<div id="loading" class="status">[\s\S]*?</div>',
                   '<div id="loading" class="status" hidden></div>',
                   page,
                   count=1,
@@ -456,7 +456,7 @@ jobs:
           <script>
             window.HACKLOGS_WRITEUP_FILE = {json.dumps(file.name)};
             window.HACKLOGS_CONTENT_REF = {json.dumps(CONTENT_REF)};
-            window.HACKLOGS_STATIC_ARTICLE = {json.dumps({"meta": metadata}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};
+            window.HACKLOGS_STATIC_ARTICLE = {json.dumps({"meta": metadata}, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92)+"u003c")};
           </script>
           """
 
@@ -530,7 +530,7 @@ jobs:
             window.HACKLOGS_WRITEUP_FILE = {json.dumps(report_file.name)};
             window.HACKLOGS_CONTENT_REF = {json.dumps(CONTENT_REF)};
             window.HACKLOGS_CONTENT_FOLDER = "content/intelligence";
-            window.HACKLOGS_STATIC_ARTICLE = {json.dumps({"meta": meta}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")};
+            window.HACKLOGS_STATIC_ARTICLE = {json.dumps({"meta": meta}, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92)+"u003c")};
             window.HACKLOGS_CONTENT_TYPE = "Security Intelligence";
           </script>
           """
