@@ -1031,3 +1031,11 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
     max-width: 1440px !important;
   }
 }
+
+/* Keep the actual shared site header aligned with the wider desktop content shell. */
+@media (min-width: 1101px) {
+  .site-header-inner {
+    width: min(1440px, calc(100% - 64px)) !important;
+    max-width: 1440px !important;
+  }
+}
