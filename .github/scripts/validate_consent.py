@@ -33,6 +33,7 @@ if re.search(r'id=["\']archive-ad["\']', home, re.I):
 
 consent = (ROOT / "assets/hacklogs-consent.js").read_text(encoding="utf-8")
 consent_css = (ROOT / "assets/hacklogs-consent.css").read_text(encoding="utf-8")
+chrome_css = (ROOT / "assets/hacklogs-chrome.css").read_text(encoding="utf-8")
 ads = (ROOT / "assets/hacklogs-ads.js").read_text(encoding="utf-8")
 motion = (ROOT / "assets/hacklogs-motion.js").read_text(encoding="utf-8")
 motion_css = (ROOT / "assets/hacklogs-squareup-layout.css").read_text(encoding="utf-8")
@@ -45,9 +46,11 @@ for needle in (
         errors.append(f"hacklogs-consent.js: missing expected feature {needle!r}")
 if "https://bauval.org/22/" not in ads or "setConsent" not in ads:
     errors.append("hacklogs-ads.js: consent-gated provider loader missing")
-for selector in (".hl-consent-banner", ".hl-consent-dialog", ".hl-consent-switch", ".footer-cookie-settings"):
+for selector in (".hl-consent-banner", ".hl-consent-dialog", ".hl-consent-switch"):
     if selector not in consent_css:
         errors.append(f"hacklogs-consent.css: missing required UI selector {selector}")
+if ".site-footer .footer-cookie-settings" not in chrome_css:
+    errors.append("hacklogs-chrome.css: footer cookie settings must use the canonical shared footer stylesheet")
 if "window.HackLogsAds?.setConsent?.(!!(consent && consent.ads))" not in consent:
     errors.append("hacklogs-consent.js: delayed advertising loader must re-check the latest consent")
 if "function configureAnalyticsIfAllowed" not in consent or "gaScriptLoaded" not in consent:

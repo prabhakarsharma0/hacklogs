@@ -200,22 +200,6 @@
   padding-top:4px;
 }
 .hl-consent-policy-link{justify-self:start}
-.footer-cookie-settings{
-  display:flex;
-  justify-content:flex-start;
-  margin:0 0 14px;
-}
-.footer-cookie-settings button{
-  padding:5px 0;
-  border:0;
-  color:#aebdc0;
-  background:transparent;
-  font:12px/1.5 Arial,sans-serif;
-  text-decoration:underline;
-  text-underline-offset:3px;
-  cursor:pointer;
-}
-.footer-cookie-settings button:hover{color:var(--hl-consent-accent)}
 @media(max-width:760px){
   .hl-consent-banner{
     inset:auto 10px 10px!important;
