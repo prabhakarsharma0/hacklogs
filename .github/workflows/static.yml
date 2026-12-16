@@ -1080,7 +1080,9 @@ jobs:
                       updated_html = re.sub(r"</head>", "  " + rss_discovery + "\n</head>", updated_html, count=1, flags=re.IGNORECASE)
                   # Preload the shared chrome stylesheet early in <head> while retaining
                   # its later stylesheet link so page-specific CSS keeps its cascade order.
-                  chrome_css_href = "/assets/hacklogs-chrome.css?v=20261213-layout-width-restore-1"
+                  build_asset_version = CONTENT_REF[:12]
+          chrome_css_href = f"/assets/hacklogs-chrome.css?v={build_asset_version}"
+          navigation_js_href = f"/assets/hacklogs-navigation.js?v={build_asset_version}"
                   chrome_preload = f'<link rel="preload" as="style" href="{chrome_css_href}">'
                   if chrome_preload not in updated_html:
                       updated_html = re.sub(
@@ -1092,7 +1094,7 @@ jobs:
                       )
                   updated_html = re.sub(
                       r"</head>",
-                      '  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261213-layout-width-restore-1">\n  <script src="/assets/hacklogs-navigation.js?v=20261213-nav-reflow-1" defer></script>\n</head>',
+                      f'  <link rel="stylesheet" href="{chrome_css_href}">\\n  <script src="{navigation_js_href}" defer></script>\\n</head>',
                       updated_html,
                       count=1,
                       flags=re.IGNORECASE,
@@ -1146,7 +1148,7 @@ jobs:
 
       - name: Exclude CMS, Worker source files and build-only partials from the public artifact
         shell: bash
-        run: rm -rf partials content writeups.json .cloudflare
+        run: rm -rf partials content writeups.json .cloudflare functions workers
 
       - name: Render homepage highlights and audit the generated website
         run: python .github/scripts/audit_site.py
