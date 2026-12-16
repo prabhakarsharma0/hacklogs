@@ -1238,7 +1238,7 @@ jobs:
                   return source[:first.start()] + replacement + remainder
               source, count = re.subn(
                   closing_tag,
-                  "  " + replacement + "\\n" + closing_tag,
+                  "  " + replacement + "\n" + closing_tag,
                   source,
                   count=1,
                   flags=re.IGNORECASE,
