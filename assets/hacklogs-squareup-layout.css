@@ -1049,3 +1049,21 @@ body#article-top #content .article-cover img{
   position:relative!important;z-index:1!important;width:100%!important;height:100%!important;
   display:block!important;object-fit:cover!important;
 }
+
+
+/* Article-template header uses the shared site-header component rather than .shell. */
+.site-header .site-nav-link,
+.site-header .site-nav-trigger,
+.site-header .site-nav a{
+  color:#d2d2d2!important;
+  font:550 14px/1.25 Inter,Arial,sans-serif!important;
+  padding:12px 11px!important;
+}
+.site-header .site-nav{gap:4px!important}
+.site-header .site-brand-copy b{font-size:16px!important}
+.site-header .site-brand-copy small{font-size:9px!important}
+@media(max-width:920px){
+  .site-header .site-nav-link,
+  .site-header .site-nav-trigger,
+  .site-header .site-nav a{font-size:14px!important;padding:13px 12px!important}
+}
