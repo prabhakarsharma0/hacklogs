@@ -1100,3 +1100,19 @@ body#article-top #content .article-cover img{
   .hacklogs-home .ticker-track{animation:none!important;transform:none!important}
   .hacklogs-home .ticker-set:not(:first-child){display:none!important}
 }
+
+/* Ensure the homepage marquee wins over legacy inline ticker rules. */
+html.hacklogs-home body.hacklogs-home .ticker-track{
+  display:flex!important;width:max-content!important;
+  animation:hl-ticker-marquee 38s linear infinite!important;
+  transform:translate3d(0,0,0);will-change:transform!important;
+}
+html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
+@keyframes hl-ticker-marquee{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-25%,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  html.hacklogs-home body.hacklogs-home .ticker-track{animation:none!important;transform:none!important}
+  html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child){display:none!important}
+}
