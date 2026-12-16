@@ -5,7 +5,7 @@ body{font-size:17px!important;line-height:1.8!important}
 p{font-size:17px;line-height:1.85}
 
 .kicker, .eyebrow{font-size:13px!important}
-.micro, .scroll, .art-index, .art-bottom, .orbit-label{font-size:12px!important}
+.micro, .art-index, .art-bottom{font-size:12px!important}
 .ticker{font-size:13px!important}
 .step small, .report-top, .report-foot{font-size:12.5px!important}
 .step p, .report p{font-size:17px!important;line-height:1.8!important;color:#C2D0D3!important}
@@ -25,7 +25,7 @@ p{font-size:17px;line-height:1.85}
  .step p, .report p{font-size:16.5px!important;line-height:1.8!important}
  .report-top, .report-foot, .step small{font-size:12.5px!important}
  
- .micro, .scroll, .art-index, .art-bottom, .orbit-label{font-size:11.5px!important}
+ .micro, .art-index, .art-bottom{font-size:11.5px!important}
  
 }
 
