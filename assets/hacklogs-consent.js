@@ -14,6 +14,8 @@
 
   let consent = readSavedConsent();
   let gaStarted = false;
+  let gaScriptLoaded = false;
+  let gaScriptLoading = false;
   let adsScriptLoading = false;
   let banner;
   let dialog;
@@ -25,7 +27,11 @@
       const value = JSON.parse(raw);
       if (!value || value.version !== CONSENT_VERSION) return null;
       const updatedAt = Date.parse(value.updatedAt || "");
-      if (!Number.isFinite(updatedAt) || Date.now() - updatedAt > CONSENT_MAX_AGE) {
+      if (
+        !Number.isFinite(updatedAt) ||
+        updatedAt > Date.now() + 5 * 60 * 1000 ||
+        Date.now() - updatedAt > CONSENT_MAX_AGE
+      ) {
         localStorage.removeItem(STORAGE_KEY);
         return null;
       }
@@ -65,41 +71,69 @@
     };
   }
 
-  function enableAnalytics() {
-    const state = googleConsentState();
+  function ensureGtagQueue() {
     window.dataLayer = window.dataLayer || [];
     window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+  }
 
-    if (!gaStarted) {
-      /* Basic Consent Mode: load the Google tag only after analytics opt-in. */
-      window.gtag("consent", "default", {
-        analytics_storage: "denied",
-        ad_storage: "denied",
-        ad_user_data: "denied",
-        ad_personalization: "denied"
-      });
-      window.gtag("consent", "update", state);
-      window.gtag("js", new Date());
-      window.gtag("config", GA_ID, { anonymize_ip: true });
+  function configureAnalyticsIfAllowed() {
+    if (!consent || !consent.analytics || gaStarted || !gaScriptLoaded) return;
+    window.gtag("consent", "update", googleConsentState());
+    window.gtag("js", new Date());
+    window.gtag("config", GA_ID, { anonymize_ip: true });
+    gaStarted = true;
+  }
 
-      const script = document.createElement("script");
-      script.async = true;
-      script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
-      script.setAttribute("data-hl-consent-script", "analytics");
-      script.addEventListener("error", () => {
-        console.warn("[HackLogs consent] Google Analytics could not be loaded.");
-      }, { once: true });
-      document.head.appendChild(script);
-      gaStarted = true;
-    } else if (typeof window.gtag === "function") {
-      window.gtag("consent", "update", state);
+  function enableAnalytics() {
+    ensureGtagQueue();
+
+    if (gaStarted) {
+      window.gtag("consent", "update", googleConsentState());
+      return;
     }
+    if (gaScriptLoaded) {
+      configureAnalyticsIfAllowed();
+      return;
+    }
+    if (gaScriptLoading) return;
+
+    /* Basic Consent Mode: queue denial before requesting the Google tag. */
+    window.gtag("consent", "default", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied"
+    });
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA_ID);
+    script.setAttribute("data-hl-consent-script", "analytics");
+    gaScriptLoading = true;
+    script.addEventListener("load", () => {
+      gaScriptLoading = false;
+      gaScriptLoaded = true;
+
+      /* Re-check the latest choice: consent may have been revoked while loading. */
+      if (consent && consent.analytics) {
+        configureAnalyticsIfAllowed();
+      } else {
+        window.gtag("consent", "update", googleConsentState());
+      }
+    }, { once: true });
+    script.addEventListener("error", () => {
+      gaScriptLoading = false;
+      script.remove();
+      console.warn("[HackLogs consent] Google Analytics could not be loaded.");
+    }, { once: true });
+    document.head.appendChild(script);
   }
 
   function disableAnalytics() {
-    if (gaStarted && typeof window.gtag === "function") {
+    if (typeof window.gtag === "function" && (gaStarted || gaScriptLoaded)) {
       window.gtag("consent", "update", googleConsentState());
     }
+    /* A pending download is harmless: its load callback checks current consent. */
   }
 
   function enableAds() {
@@ -117,10 +151,12 @@
     script.setAttribute("data-hl-consent-script", "ads");
     script.addEventListener("load", () => {
       adsScriptLoading = false;
-      window.HackLogsAds?.setConsent?.(true);
+      /* Re-read the visitor's latest choice; never revive ads after a quick revoke. */
+      window.HackLogsAds?.setConsent?.(!!(consent && consent.ads));
     }, { once: true });
     script.addEventListener("error", () => {
       adsScriptLoading = false;
+      script.remove();
       console.warn("[HackLogs consent] Advertising provider loader could not be loaded.");
     }, { once: true });
     document.head.appendChild(script);
