@@ -1149,31 +1149,31 @@ jobs:
           # Remove the old direct Google tag snippets. A fresh Google tag is
           # now inserted by hacklogs-consent.js only after analytics opt-in.
           ga_loader_pattern = re.compile(
-              r"""<script\\b(?=[^>]*\\bsrc=["']https://www\\.googletagmanager\\.com/gtag/js[^"']*["'])[^>]*>\\s*</script>""",
+              r"""<script\b(?=[^>]*\bsrc=["']https://www\.googletagmanager\.com/gtag/js[^"']*["'])[^>]*>\s*</script>""",
               re.IGNORECASE,
           )
           ga_inline_pattern = re.compile(
-              r"""<script\\b(?![^>]*\\bsrc=)[^>]*>[\\s\\S]*?gtag\\s*\\(\\s*["']config["']\\s*,\\s*["']G-S5T1M15MJ4["'][\\s\\S]*?</script>""",
+              r"""<script\b(?![^>]*\bsrc=)[^>]*>[\s\S]*?gtag\s*\(\s*["']config["']\s*,\s*["']G-S5T1M15MJ4["'][\s\S]*?</script>""",
               re.IGNORECASE,
           )
           legacy_ads_script_pattern = re.compile(
-              r"""<script\\b[^>]*>(?:(?!</script>)[\\s\\S])*bauval\\.org(?:(?!</script>)[\\s\\S])*</script>""",
+              r"""<script\b[^>]*>(?:(?!</script>)[\s\S])*bauval\.org(?:(?!</script>)[\s\S])*</script>""",
               re.IGNORECASE,
           )
           legacy_ad_sections = (
-              re.compile(r"""<section\\b[^>]*\\bid=["'](?:archive-ad|intel-ad)["'][^>]*>[\\s\\S]*?</section>""", re.IGNORECASE),
-              re.compile(r"""<section\\b(?=[^>]*\\bclass=["'][^"']*\\bad-section\\b[^"']*["'])[^>]*>[\\s\\S]*?</section>""", re.IGNORECASE),
+              re.compile(r"""<section\b[^>]*\bid=["'](?:archive-ad|intel-ad)["'][^>]*>[\s\S]*?</section>""", re.IGNORECASE),
+              re.compile(r"""<section\b(?=[^>]*\bclass=["'][^"']*\bad-section\b[^"']*["'])[^>]*>[\s\S]*?</section>""", re.IGNORECASE),
           )
           old_ad_loader_blocks = (
-              re.compile(r"""<script\\b(?=[^>]*\\bid=["']hacklogs-homepage-archive-ad-loader["'])[^>]*>[\\s\\S]*?</script>""", re.IGNORECASE),
-              re.compile(r"""<script\\b(?=[^>]*\\bid=["']hacklogs-intelligence-ad-loader["'])[^>]*>[\\s\\S]*?</script>""", re.IGNORECASE),
+              re.compile(r"""<script\b(?=[^>]*\bid=["']hacklogs-homepage-archive-ad-loader["'])[^>]*>[\s\S]*?</script>""", re.IGNORECASE),
+              re.compile(r"""<script\b(?=[^>]*\bid=["']hacklogs-intelligence-ad-loader["'])[^>]*>[\s\S]*?</script>""", re.IGNORECASE),
           )
           old_ads_asset_pattern = re.compile(
-              r"""<script\\b(?=[^>]*\\bsrc=["']/assets/hacklogs-ads\\.js(?:\\?[^"']*)?["'])[^>]*>\\s*</script>""",
+              r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-ads\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""",
               re.IGNORECASE,
           )
           legacy_ad_code_pattern = re.compile(
-              r"""\\n[ \\t]*// -{8,}[ \\t]*\\n[ \\t]*// AD BANNERS[\\s\\S]*?\\n[ \\t]*// -{8,}[ \\t]*\\n[ \\t]*// SHARE BUTTON""",
+              r"""\n[ \t]*// -{8,}[ \t]*\n[ \t]*// AD BANNERS[\s\S]*?\n[ \t]*// -{8,}[ \t]*\n[ \t]*// SHARE BUTTON""",
               re.IGNORECASE,
           )
 
@@ -1190,7 +1190,7 @@ jobs:
           }
           bottom_ad_markup = Path("partials/site-bottom-ad.html").read_text(encoding="utf-8").strip()
           footer_anchor_pattern = re.compile(
-              r"""<footer\\b[^>]*class=["'][^"']*\\bsite-footer\\b[^"']*["'][^>]*>""",
+              r"""<footer\b[^>]*class=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>""",
               re.IGNORECASE,
           )
           consent_pages = 0
@@ -1205,8 +1205,8 @@ jobs:
                   continue
               original_html = html_page.read_text(encoding="utf-8")
               updated_html = original_html
-              redirect_only = bool(re.search(r'<meta\\b[^>]*\\bhttp-equiv=["\\']refresh["\\']', updated_html, re.IGNORECASE))
-              redirect_only = redirect_only or bool(re.fullmatch(r"google[0-9a-f]+\\.html", html_page.name, re.IGNORECASE))
+              redirect_only = bool(re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', updated_html, re.IGNORECASE))
+              redirect_only = redirect_only or bool(re.fullmatch(r"google[0-9a-f]+\.html", html_page.name, re.IGNORECASE))
 
               if not redirect_only:
                   before = updated_html
@@ -1221,7 +1221,7 @@ jobs:
                   updated_html = old_ads_asset_pattern.sub("", updated_html)
                   updated_html = legacy_ads_script_pattern.sub("", updated_html)
                   updated_html = legacy_ad_code_pattern.sub(
-                      "\\n  // Advertising is injected only after an explicit opt-in through HackLogs consent settings.\\n  // --------------------------------\\n  // SHARE BUTTON",
+                      "\n  // Advertising is injected only after an explicit opt-in through HackLogs consent settings.\n  // --------------------------------\n  // SHARE BUTTON",
                       updated_html,
                   )
                   for pattern in legacy_ad_sections:
@@ -1233,7 +1233,7 @@ jobs:
                   if consent_css_tag not in updated_html:
                       updated_html = re.sub(
                           r"</head>",
-                          "  " + consent_css_tag + "\\n</head>",
+                          "  " + consent_css_tag + "\n</head>",
                           updated_html,
                           count=1,
                           flags=re.IGNORECASE,
@@ -1243,7 +1243,7 @@ jobs:
                           raise SystemExit(f"ERROR: Cannot inject consent manager; body close missing in {html_page}")
                       updated_html = re.sub(
                           r"</body>",
-                          "  " + consent_js_tag + "\\n</body>",
+                          "  " + consent_js_tag + "\n</body>",
                           updated_html,
                           count=1,
                           flags=re.IGNORECASE,
@@ -1256,21 +1256,21 @@ jobs:
                   generated_article = (
                       html_page.name == "index.html"
                       and len(html_page.parts) == 2
-                      and bool(re.search(r'<article\\b[^>]*\\bid=["']content["']', updated_html, re.IGNORECASE))
+                      and bool(re.search(r'<article\b[^>]*\bid=["']content["']', updated_html, re.IGNORECASE))
                   )
                   wants_ad = page_name in content_ad_pages or generated_article
                   if wants_ad and 'data-hl-ad-slot' not in updated_html:
                       footer_match = footer_anchor_pattern.search(updated_html)
                       if not footer_match:
                           raise SystemExit(f"ERROR: Footer anchor missing for consent-gated ad placement: {html_page}")
-                      updated_html = updated_html[:footer_match.start()] + bottom_ad_markup + "\\n" + updated_html[footer_match.start():]
+                      updated_html = updated_html[:footer_match.start()] + bottom_ad_markup + "\n" + updated_html[footer_match.start():]
                       ad_pages += 1
                   elif wants_ad:
                       ad_pages += 1
 
                   # Fail the build if a legacy tracker or direct third-party
                   # advertising loader survives the cleanup pass.
-                  script_blocks = re.findall(r"<script\\b[^>]*>[\\s\\S]*?</script>", updated_html, flags=re.IGNORECASE)
+                  script_blocks = re.findall(r"<script\b[^>]*>[\s\S]*?</script>", updated_html, flags=re.IGNORECASE)
                   if any("googletagmanager.com/gtag/js" in block for block in script_blocks):
                       raise SystemExit(f"ERROR: Direct Google Analytics loader survived in {html_page}")
                   if any("bauval.org" in block for block in script_blocks):
