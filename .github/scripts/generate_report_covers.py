@@ -206,9 +206,17 @@ def validate_topic_assignments():
             raise SystemExit("ERROR: Cover topic regression: expected " + expected + ", received " + actual)
 
 def image_difference_hash(image):
-    """64-bit dHash that catches same-layout recolours and near-identical covers."""
+    """64-bit dHash focused on the artwork, so text and colour changes do not mask reuse."""
+    width, height = image.size
+    artwork = image.crop((
+        int(width * 0.30),
+        int(height * 0.05),
+        width,
+        int(height * 0.95),
+    ))
+    artwork = ImageOps.autocontrast(artwork.convert("L"))
     sample = ImageOps.fit(
-        image.convert("L"),
+        artwork,
         (9, 8),
         method=Image.Resampling.LANCZOS,
         centering=(0.5, 0.5),
@@ -267,6 +275,7 @@ def main():
     topic_owners, uploaded_path_owners, uploaded_hash_owners = {}, {}, {}
     resolved_uploads = {}
     existing_visual_signatures = []
+    pending_uploaded_signatures = []
     for candidate in archive:
         source_file = str(candidate.get("source_file") or "").strip()
         if not source_file:
@@ -294,13 +303,7 @@ def main():
                     signature = image_difference_hash(uploaded_image)
             except Exception as exc:
                 raise SystemExit(f"ERROR: Cover image for '{candidate_title}' is not a readable image: {exc}")
-            for previous_signature, previous_title in existing_visual_signatures:
-                if (signature ^ previous_signature).bit_count() <= 6:
-                    raise SystemExit(
-                        f"ERROR: Cover artwork for '{candidate_title}' is visually too similar to "
-                        f"'{previous_title}'. Recolouring or lightly editing an older composition is not enough."
-                    )
-            existing_visual_signatures.append((signature, candidate_title))
+            pending_uploaded_signatures.append((signature, candidate_title))
             uploaded_path_owners[uploaded_url] = candidate_title
             uploaded_hash_owners[digest] = candidate_title
             resolved_uploads[source_file] = (uploaded_path, uploaded_url, digest)
@@ -318,6 +321,17 @@ def main():
             legacy_png = cairosvg.svg2png(bytestring=legacy_svg.encode("utf-8"), output_width=256, output_height=134)
             with Image.open(io.BytesIO(legacy_png)) as legacy_image:
                 existing_visual_signatures.append((image_difference_hash(legacy_image), candidate_title))
+
+    # Compare new uploads against every existing cover (regardless of archive order)
+    # and against earlier uploads. This rejects same-composition colour swaps.
+    for signature, candidate_title in pending_uploaded_signatures:
+        for previous_signature, previous_title in existing_visual_signatures:
+            if (signature ^ previous_signature).bit_count() <= 4:
+                raise SystemExit(
+                    f"ERROR: Cover artwork for '{candidate_title}' is visually too similar to "
+                    f"'{previous_title}'. Recolouring or lightly editing an older composition is not enough."
+                )
+        existing_visual_signatures.append((signature, candidate_title))
 
     cover_dir = ROOT/"assets"/"covers"
     cover_dir.mkdir(parents=True, exist_ok=True)
