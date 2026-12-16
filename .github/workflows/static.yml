@@ -1081,8 +1081,8 @@ jobs:
                   # Preload the shared chrome stylesheet early in <head> while retaining
                   # its later stylesheet link so page-specific CSS keeps its cascade order.
                   build_asset_version = CONTENT_REF[:12]
-          chrome_css_href = f"/assets/hacklogs-chrome.css?v={build_asset_version}"
-          navigation_js_href = f"/assets/hacklogs-navigation.js?v={build_asset_version}"
+                  chrome_css_href = f"/assets/hacklogs-chrome.css?v={build_asset_version}"
+                  navigation_js_href = f"/assets/hacklogs-navigation.js?v={build_asset_version}"
                   chrome_preload = f'<link rel="preload" as="style" href="{chrome_css_href}">'
                   if chrome_preload not in updated_html:
                       updated_html = re.sub(
@@ -1094,7 +1094,7 @@ jobs:
                       )
                   updated_html = re.sub(
                       r"</head>",
-                      f'  <link rel="stylesheet" href="{chrome_css_href}">\\n  <script src="{navigation_js_href}" defer></script>\\n</head>',
+                      f'  <link rel="stylesheet" href="{chrome_css_href}">\n  <script src="{navigation_js_href}" defer></script>\n</head>',
                       updated_html,
                       count=1,
                       flags=re.IGNORECASE,
