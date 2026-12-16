@@ -779,3 +779,201 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
  .site-footer .footer-column:nth-of-type(3){grid-column:1/-1!important}
  .site-footer .footer-legal,.site-footer .footer-bottom{grid-column:1/-1!important}
 }
+
+
+/* ===== Final readability, navigation and interaction polish ===== */
+/* Larger, even navigation labels on every page, including the dedicated tools area. */
+body>header.shell .nav a,body>header.wrap .nav a{
+  padding:12px 11px!important;
+  font-size:14px!important;
+  line-height:1.25!important;
+  font-weight:550!important;
+}
+body>header.shell .nav,body>header.wrap .nav{gap:4px!important}
+body>header.shell .hl-contact-cta,body>header.wrap .hl-contact-cta{font-size:13px!important}
+body>header.shell .mobile-nav-contact,body>header.wrap .mobile-nav-contact{display:none!important}
+@media(max-width:1120px){
+  body>header.shell .nav a,body>header.wrap .nav a{padding:10px 7px!important;font-size:13px!important}
+}
+@media(max-width:920px){
+  body>header.shell .nav a,body>header.wrap .nav a{font-size:14px!important;padding:13px 12px!important}
+  body>header.shell .mobile-nav-contact,body>header.wrap .mobile-nav-contact{display:flex!important}
+}
+
+/* Shared text rhythm: avoid tiny body copy and inconsistent card typography. */
+main p,main li,article p,article li{
+  font-size:15.5px!important;
+  line-height:1.78!important;
+}
+.hl-section-head p,.hl-group>p,.hl-page-banner p{
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+.hl-service-tile h4{font-size:17px!important;line-height:1.35!important}
+.hl-service-tile p{font-size:14px!important;line-height:1.7!important}
+.hacklogs-home .report h3{font-size:20px!important;line-height:1.35!important}
+.hacklogs-home .report p{font-size:14px!important;line-height:1.72!important}
+.hl-work-copy h3{font-size:21px!important;line-height:1.35!important}
+.hl-work-copy p{font-size:14px!important;line-height:1.75!important}
+.tools-hero p{font-size:18px!important;line-height:1.8!important}
+
+/* Centre the complete homepage hero, rather than only centring its headline. */
+html.hacklogs-home main>.hero{
+  width:100%!important;max-width:none!important;min-height:590px!important;
+  margin:0!important;padding:76px 24px 62px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;text-align:center!important;
+}
+html.hacklogs-home main>.hero .hero-copy{
+  width:min(900px,100%)!important;max-width:900px!important;
+  margin:0 auto!important;text-align:center!important;
+}
+html.hacklogs-home main>.hero .hero-copy>p{
+  width:min(760px,100%)!important;max-width:760px!important;margin:0 auto!important;
+  font-size:17px!important;line-height:1.75!important;
+}
+html.hacklogs-home main>.hero .hero-actions,
+html.hacklogs-home main>.hero .chips{
+  justify-content:center!important;align-items:center!important;
+}
+html.hacklogs-home main>.hero .hero-art{display:none!important}
+html.hacklogs-home main>.hero .hero h1{margin-left:auto!important;margin-right:auto!important}
+@media(max-width:920px){
+  html.hacklogs-home main>.hero{min-height:510px!important;padding:60px 18px 46px!important}
+  html.hacklogs-home main>.hero .hero-copy>p{font-size:16px!important}
+}
+
+/* The field-notes ticker is a real continuous marquee; duplicate row makes the loop seamless. */
+html.hacklogs-home .ticker{
+  display:block!important;overflow:hidden!important;white-space:nowrap!important;
+}
+html.hacklogs-home .ticker-track{
+  display:flex!important;width:max-content!important;min-width:max-content!important;
+  animation:fieldNotesMarquee 30s linear infinite!important;
+  transform:translate3d(0,0,0)!important;will-change:transform!important;
+}
+html.hacklogs-home .ticker-set,
+html.hacklogs-home .ticker-set:not(:first-child){
+  display:flex!important;flex:none!important;align-items:center!important;
+  gap:0!important;flex-wrap:nowrap!important;
+}
+html.hacklogs-home .ticker-set span{
+  display:inline-flex!important;flex:none!important;white-space:nowrap!important;
+  padding:0 28px!important;font-size:12px!important;letter-spacing:.12em!important;
+}
+html.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
+@keyframes fieldNotesMarquee{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  html.hacklogs-home .ticker-track{animation-duration:90s!important}
+}
+
+/* Richer service/research tiles: layered light, atmospheric texture and tactile hover. */
+.hl-service-grid .hl-service-tile{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:205px!important;padding:24px 22px!important;
+  border-right:1px solid #414141!important;border-bottom:1px solid #414141!important;
+  background:linear-gradient(145deg,#222722 0%,#1c201d 54%,#191c1a 100%)!important;
+  transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease!important;
+}
+.hl-service-grid .hl-service-tile:before{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
+  background:
+    radial-gradient(circle at 90% 8%,rgba(202,255,0,.15),transparent 35%),
+    linear-gradient(135deg,rgba(255,255,255,.045),transparent 44%)!important;
+  opacity:.42!important;transition:opacity .24s ease!important;pointer-events:none!important;
+}
+.hl-service-grid .hl-service-tile:after{
+  content:""!important;position:absolute!important;left:22px!important;right:22px!important;
+  bottom:0!important;height:2px!important;
+  background:linear-gradient(90deg,#caff00,rgba(202,255,0,0))!important;
+  opacity:.22!important;transform:scaleX(.35)!important;transform-origin:left!important;
+  transition:opacity .24s ease,transform .24s ease!important;pointer-events:none!important;
+}
+.hl-service-grid .hl-service-tile>*{position:relative!important;z-index:1!important}
+.hl-service-grid .hl-service-tile:hover{
+  transform:translateY(-6px)!important;border-color:#758b3b!important;
+  background:linear-gradient(145deg,#292f24 0%,#20251e 55%,#1c211c 100%)!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.24),0 0 28px rgba(202,255,0,.055)!important;
+}
+.hl-service-grid .hl-service-tile:hover:before{opacity:1!important}
+.hl-service-grid .hl-service-tile:hover:after{opacity:1!important;transform:scaleX(1)!important}
+.hl-service-grid .hl-service-icon{
+  width:38px!important;height:38px!important;border-color:#617a2d!important;
+  background:linear-gradient(145deg,#2b381e,#20291a)!important;
+  box-shadow:0 5px 18px rgba(202,255,0,.07)!important;
+  transition:transform .24s ease,box-shadow .24s ease!important;
+}
+.hl-service-grid .hl-service-tile:hover .hl-service-icon{
+  transform:translateY(-2px) rotate(-4deg)!important;
+  box-shadow:0 0 22px rgba(202,255,0,.16)!important;
+}
+.hl-service-grid .hl-service-tile h4{font-size:18px!important;margin-top:20px!important}
+.hl-service-grid .hl-service-tile p{font-size:14px!important;line-height:1.72!important}
+
+/* Portfolio and CVE cards get the same restrained depth and image interaction. */
+.hacklogs-home .report{
+  border-radius:5px!important;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease!important;
+}
+.hacklogs-home .report:hover{
+  transform:translateY(-6px)!important;border-color:#718a36!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.24),0 0 26px rgba(202,255,0,.05)!important;
+}
+.hacklogs-home .report-art img,.hacklogs-home .report-cover-image{transition:transform .45s cubic-bezier(.2,.7,.2,1)!important}
+.hacklogs-home .report:hover .report-art img{transform:scale(1.045)!important}
+.hl-work-card{
+  position:relative!important;overflow:hidden!important;border-radius:5px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.12)!important;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important;
+}
+.hl-work-card:hover{
+  transform:translateY(-6px)!important;border-color:#718a36!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.28),0 0 24px rgba(202,255,0,.055)!important;
+}
+.hl-work-art{position:relative!important;background:radial-gradient(ellipse at 70% 45%,#35432a,#171d18 55%,#101310)!important}
+.hl-work-art:after{
+  content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.2))!important;
+}
+.hl-work-card:hover .hl-work-art img{transform:scale(1.045)!important}
+.home-cve-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.home-cve-card:hover{transform:translateY(-5px)!important;box-shadow:0 18px 34px rgba(0,0,0,.24)!important;border-color:#718a36!important}
+
+/* Editorial footer: layered lime glow, fine grid and clearer brand columns. */
+.site-footer{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(202,255,0,.13),transparent 38%),
+    radial-gradient(ellipse at 95% 80%,rgba(202,255,0,.055),transparent 34%),
+    linear-gradient(135deg,#171b17 0%,#101310 48%,#0d100e 100%)!important;
+  border-top:1px solid #53652d!important;
+}
+.site-footer:before{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
+  background-image:linear-gradient(rgba(202,255,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(202,255,0,.045) 1px,transparent 1px)!important;
+  background-size:42px 42px!important;mask-image:linear-gradient(135deg,#000,transparent 78%)!important;
+  pointer-events:none!important;
+}
+.site-footer:after{
+  content:"HACKLOGS"!important;position:absolute!important;z-index:-1!important;
+  right:-18px!important;bottom:-55px!important;color:rgba(202,255,0,.035)!important;
+  font:900 clamp(90px,18vw,230px)/.85 Inter,Arial,sans-serif!important;
+  letter-spacing:-.09em!important;white-space:nowrap!important;pointer-events:none!important;
+}
+.site-footer .footer-inner{position:relative!important;z-index:1!important;padding-top:56px!important;padding-bottom:28px!important}
+.site-footer .footer-main{max-width:330px!important}
+.site-footer .footer-logo{font-size:25px!important;letter-spacing:-.06em!important}
+.site-footer .footer-tag{display:inline-block!important;margin-top:12px!important;padding:7px 9px!important;border:1px solid #53652d!important;background:#1a2115!important;border-radius:3px!important;font-size:10px!important;letter-spacing:.12em!important}
+.site-footer .footer-column>b{display:block!important;margin-bottom:13px!important;font-size:11px!important;letter-spacing:.13em!important}
+.site-footer .footer-column a{display:block!important;padding:4px 0!important;font-size:14px!important;line-height:1.55!important}
+.site-footer .footer-column a:hover{transform:translateX(3px)!important}
+.site-footer .footer-legal{padding-top:18px!important}
+.site-footer .footer-bottom{padding-top:18px!important}
+@media(max-width:760px){
+  .site-footer .footer-inner{width:calc(100% - 36px)!important;padding-top:38px!important}
+  .site-footer .footer-column a{font-size:14px!important}
+  .hl-service-grid .hl-service-tile{min-height:185px!important;padding:20px 18px!important}
+}
