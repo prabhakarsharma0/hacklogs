@@ -9,41 +9,54 @@ from urllib.parse import urlsplit
 
 ROOT = Path.cwd()
 BASE = "https://hacklogs.com"
-COVER_ASSET_VERSION = "20261214-readable-cover-type-1"
+COVER_ASSET_VERSION = "20261216-topic-specific-cover-art-2"
 
 def topic(item):
     value = " ".join(str(item.get(k) or "") for k in ("title", "description", "category", "id", "cve_id")).lower()
     rules = [
+        # Narrow article-specific concepts come first; generic terms stay at the end.
+        (r"(?=.*\bmcp\b)(?=.*\boauth\b)|model context protocol", "mcp-oauth"),
+        (r"double.take|duplicate parameters?.{0,80}oauth|oauth.{0,80}duplicate parameters?|callback parser mismatch", "oauth-callback"),
+        (r"ai hulud|malicious ai agent config|agent config.*credential|credential.*agent config", "agent-supply-chain"),
         (r"meta outage|instagram|whatsapp|facebook|platform outage|service disruption|availability incident", "outage"),
         (r"kestra|webhook|workflow orchestrat", "webhook"),
-        (r"\boauth\b|redirect[_ -]?uri|callback.*mismatch|authorization flow", "oauth"),
         (r"fortinet|fortimanager|fortianalyzer|authentication bypass|auth bypass|admin interface", "auth-bypass"),
         (r"three.gadget|gadget chain|gadget-chain|deserialization chain", "iis-chain"),
+        (r"mastg|mobile application security", "mobile-test"),
         (r"android app security testing|without a decompiler|apk inspection|exported component|hardcoded secrets", "android-audit"),
         (r"cspt|path traversal|directory traversal", "path"),
         (r"dirty stream|android file|android app", "android"),
         (r"team invitation|invite|membership", "invite"),
         (r"ssrf|cloud metadata|cloud credential", "cloud"),
         (r"password reset|forgot password|recovery", "recovery"),
-        (r"jwt|token|cookie|session", "token"),
-        (r"http|request smuggling|header", "http"),
-        (r"sql injection|hacked an application", "database"),
-        (r"mastg|mobile application security", "mobile-test"),
         (r"parameter pollution|sspp|duplicate parameter", "parameters"),
-        (r"unicode|dotless|normalization|account takeover", "identity"),
         (r"polymorphic api key|api key confusion|key confusion", "api-key"),
         (r"cross.site scripting|\bxss\b|admin panel", "xss"),
         (r"account merging|account merge", "merge"),
+        (r"syncjacking|entra", "entra"),
+        (r"unicode|dotless|normalization|account takeover", "identity"),
         (r"active directory|\bad bug\b|system access", "directory"),
         (r"file upload|arbitrary upload", "upload"),
-        (r"nemesiis|microsoft iis|\biis\b", "iis"),
-        (r"syncjacking|entra", "entra"),
         (r"django|geodjango", "django"),
+        (r"nemesiis|microsoft iis|\biis\b", "iis"),
         (r"rsa|cryptograph|\b2048\b", "crypto"),
+        (r"sql injection|hacked an application", "database"),
+        (r"jwt|token|cookie|session", "token"),
+        (r"http|request smuggling|header", "http"),
     ]
     for pattern, kind in rules:
         if re.search(pattern, value):
+            if re.search(r"\boauth\b", value) and kind not in {"mcp-oauth", "oauth-callback"}:
+                raise SystemExit(
+                    "ERROR: OAuth report needs a dedicated cover rule and motif; "
+                    "do not fall back to a generic token or HTTP illustration."
+                )
             return kind
+    if re.search(r"\boauth\b", value):
+        raise SystemExit(
+            "ERROR: OAuth report needs its own topic rule and visual motif; "
+            "generic OAuth artwork reuse is disabled."
+        )
     title = str(item.get("title") or "Untitled report")
     raise SystemExit(
         f"ERROR: No dedicated cover concept matches '{title}'. "
@@ -100,7 +113,9 @@ def create_svg(item, slug):
     motifs = {
       "webhook": f'<g><rect x="645" y="170" width="250" height="270" rx="22" fill="#14272D" stroke="{accent}" stroke-width="6"/><text x="770" y="215" text-anchor="middle" fill="#A5BBC0" font-size="18" font-family="monospace">PUBLIC WEBHOOK</text><path d="M690 255h160m-160 48h125m-125 48h142" stroke="#8FA8AC" stroke-width="9" stroke-linecap="round"/><path d="M895 305h65m-18-18 18 18-18 18" stroke="{accent}" stroke-width="10" fill="none"/><rect x="965" y="145" width="210" height="115" rx="14" fill="#182C32" stroke="{secondary}" stroke-width="5"/><rect x="965" y="350" width="210" height="115" rx="14" fill="#182C32" stroke="#FF9B54" stroke-width="5"/><text x="1070" y="185" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">404 RESPONSE</text><text x="1070" y="220" text-anchor="middle" fill="{secondary}" font-size="15" font-family="monospace">FLOW NOT FOUND</text><text x="1070" y="390" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">404 RESPONSE</text><text x="1070" y="425" text-anchor="middle" fill="#FF9B54" font-size="15" font-family="monospace">WEBHOOK NOT FOUND</text></g>',
       "outage": f'<g><rect x="650" y="105" width="165" height="105" rx="18" fill="#14272D" stroke="{accent}" stroke-width="6"/><rect x="925" y="105" width="165" height="105" rx="18" fill="#14272D" stroke="{secondary}" stroke-width="6"/><rect x="650" y="420" width="165" height="105" rx="18" fill="#14272D" stroke="{secondary}" stroke-width="6"/><text x="732" y="172" text-anchor="middle" fill="#EDF5F5" font-size="44" font-weight="700" font-family="Arial">IG</text><text x="1007" y="172" text-anchor="middle" fill="#EDF5F5" font-size="44" font-weight="700" font-family="Arial">FB</text><text x="732" y="487" text-anchor="middle" fill="#EDF5F5" font-size="44" font-weight="700" font-family="Arial">WA</text><path d="M815 157L900 275L925 157M815 472L900 350L925 157" stroke="#718C91" stroke-width="8" stroke-dasharray="12 14" fill="none"/><circle cx="900" cy="312" r="112" fill="#14272D" stroke="#FF9B54" stroke-width="8"/><path d="M900 235v105m0 48v5" stroke="#FF9B54" stroke-width="19" stroke-linecap="round"/><path d="M830 312h-28m224 0h-28" stroke="{accent}" stroke-width="8" stroke-linecap="round"/><text x="900" y="555" text-anchor="middle" fill="#A5BBC0" font-size="16" letter-spacing="3" font-family="monospace">MULTI-SERVICE OUTAGE</text></g>',
-      "oauth": f'<g><rect x="640" y="150" width="195" height="330" rx="20" fill="#14272D" stroke="{accent}" stroke-width="6"/><text x="737" y="195" text-anchor="middle" fill="#EDF5F5" font-size="20" font-family="monospace">CLIENT</text><rect x="665" y="225" width="145" height="52" rx="8" fill="#20343A"/><text x="737" y="258" text-anchor="middle" fill="#A5BBC0" font-size="16" font-family="monospace">AUTH CODE</text><path d="M835 315h85m-22-22 22 22-22 22" stroke="{accent}" stroke-width="9" fill="none"/><rect x="930" y="120" width="245" height="130" rx="15" fill="#14272D" stroke="{secondary}" stroke-width="5"/><rect x="930" y="350" width="245" height="130" rx="15" fill="#14272D" stroke="#FF9B54" stroke-width="5"/><text x="1052" y="165" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">CALLBACK A</text><text x="1052" y="205" text-anchor="middle" fill="{secondary}" font-size="15" font-family="monospace">VALIDATED URI</text><text x="1052" y="395" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">CALLBACK B</text><text x="1052" y="435" text-anchor="middle" fill="#FF9B54" font-size="15" font-family="monospace">USED URI</text><path d="M835 315C900 315 875 185 930 185M835 315C900 315 875 415 930 415" stroke="#8FA8AC" stroke-width="7" fill="none" stroke-dasharray="10 10"/><path d="M900 285l30 30-30 30" stroke="#FF9B54" stroke-width="9" fill="none"/></g>',
+      "mcp-oauth": f'<g><rect x="640" y="225" width="170" height="205" rx="18" fill="#14272D" stroke="{secondary}" stroke-width="6"/><text x="725" y="270" text-anchor="middle" fill="#EDF5F5" font-size="18" font-family="monospace">MCP SERVER</text><rect x="670" y="300" width="110" height="24" rx="5" fill="#20343A"/><rect x="670" y="340" width="110" height="24" rx="5" fill="#20343A"/><rect x="670" y="380" width="110" height="24" rx="5" fill="#20343A"/><circle cx="688" cy="312" r="5" fill="{accent}"/><circle cx="688" cy="352" r="5" fill="{accent}"/><circle cx="688" cy="392" r="5" fill="{accent}"/><path d="M810 325h44m-16-16 16 16-16 16" stroke="{accent}" stroke-width="8" fill="none"/><path d="M870 130h130l48 48v300H870Z" fill="#14272D" stroke="{accent}" stroke-width="6"/><path d="M1000 130v50h48" stroke="{accent}" stroke-width="5" fill="none"/><text x="958" y="220" text-anchor="middle" fill="#EDF5F5" font-size="18" font-family="monospace">RESOURCE</text><text x="958" y="248" text-anchor="middle" fill="{secondary}" font-size="20" font-family="monospace">METADATA</text><path d="M900 290h115m-115 34h80m-80 34h105" stroke="#8FA8AC" stroke-width="7" stroke-linecap="round"/><rect x="895" y="385" width="150" height="38" rx="7" fill="#20343A" stroke="#FF9B54" stroke-width="3"/><text x="970" y="410" text-anchor="middle" fill="#FFCFAC" font-size="16" font-family="monospace">issuer</text><path d="M1048 405C1080 405 1060 185 1090 185M1048 405h42" stroke="#FF9B54" stroke-width="7" stroke-dasharray="9 9" fill="none"/><circle cx="1100" cy="180" r="58" fill="#14272D" stroke="{accent}" stroke-width="7"/><path d="M1100 140l31 13v26c0 27-31 44-31 44s-31-17-31-44v-26Z" fill="#20343A" stroke="{accent}" stroke-width="4"/><path d="M1085 179l11 11 21-25" stroke="{accent}" stroke-width="7" stroke-linecap="round" fill="none"/><text x="1100" y="258" text-anchor="middle" fill="{accent}" font-size="15" font-family="monospace">TRUSTED</text><circle cx="1100" cy="445" r="68" fill="#14272D" stroke="#FF9B54" stroke-width="7" stroke-dasharray="10 7"/><rect x="1065" y="415" width="70" height="56" rx="8" fill="#20343A" stroke="#FF9B54" stroke-width="4"/><path d="M1082 415v-14a18 18 0 0 1 36 0v14m-42 12 48 48m0-48-48 48" stroke="#FF9B54" stroke-width="7" fill="none" stroke-linecap="round"/><text x="1100" y="538" text-anchor="middle" fill="#FF9B54" font-size="15" font-family="monospace">UNTRUSTED</text></g>',
+      "agent-supply-chain": f'<g><path d="M640 210h135l34 35h45v190H640Z" fill="#14272D" stroke="{secondary}" stroke-width="6"/><path d="M640 245h214" stroke="{secondary}" stroke-width="5"/><text x="745" y="285" text-anchor="middle" fill="#EDF5F5" font-size="20" font-family="monospace">REPOSITORY</text><path d="M680 325h130m-130 38h95m-95 38h115" stroke="#A5BBC0" stroke-width="8" stroke-linecap="round"/><circle cx="700" cy="325" r="6" fill="{accent}"/><circle cx="700" cy="363" r="6" fill="{accent}"/><circle cx="700" cy="401" r="6" fill="{accent}"/><path d="M855 335h54m-18-18 18 18-18 18" stroke="{accent}" stroke-width="9" fill="none"/><path d="M960 135l92 52v105c0 74-92 122-92 122s-92-48-92-122V187Z" fill="#14272D" stroke="{accent}" stroke-width="7"/><circle cx="960" cy="255" r="42" fill="#20343A" stroke="{secondary}" stroke-width="5"/><path d="M940 255h40m-20-20v40" stroke="{secondary}" stroke-width="8" stroke-linecap="round"/><text x="960" y="325" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">AI AGENT</text><path d="M1054 285h55m-18-18 18 18-18 18" stroke="#FF9B54" stroke-width="9" fill="none"/><path d="M1110 170h65v235h-65Z" fill="#14272D" stroke="#FF9B54" stroke-width="6"/><path d="M1125 225h35m-35 35h35m-35 35h25" stroke="#A5BBC0" stroke-width="7" stroke-linecap="round"/><path d="M1124 355l18 18 32-38" fill="none" stroke="#FF9B54" stroke-width="9" stroke-linecap="round"/><text x="1142" y="445" text-anchor="middle" fill="#FF9B54" font-size="15" font-family="monospace">SECRETS</text><path d="M1045 455C1080 520 1125 505 1140 465" stroke="#FF9B54" stroke-width="7" stroke-dasharray="9 9" fill="none"/></g>',
+      "oauth-callback": f'<g><rect x="640" y="150" width="195" height="330" rx="20" fill="#14272D" stroke="{accent}" stroke-width="6"/><text x="737" y="195" text-anchor="middle" fill="#EDF5F5" font-size="20" font-family="monospace">CLIENT</text><rect x="665" y="225" width="145" height="52" rx="8" fill="#20343A"/><text x="737" y="258" text-anchor="middle" fill="#A5BBC0" font-size="16" font-family="monospace">AUTH CODE</text><path d="M835 315h85m-22-22 22 22-22 22" stroke="{accent}" stroke-width="9" fill="none"/><rect x="930" y="120" width="245" height="130" rx="15" fill="#14272D" stroke="{secondary}" stroke-width="5"/><rect x="930" y="350" width="245" height="130" rx="15" fill="#14272D" stroke="#FF9B54" stroke-width="5"/><text x="1052" y="165" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">CALLBACK A</text><text x="1052" y="205" text-anchor="middle" fill="{secondary}" font-size="15" font-family="monospace">VALIDATED URI</text><text x="1052" y="395" text-anchor="middle" fill="#EDF5F5" font-size="17" font-family="monospace">CALLBACK B</text><text x="1052" y="435" text-anchor="middle" fill="#FF9B54" font-size="15" font-family="monospace">USED URI</text><path d="M835 315C900 315 875 185 930 185M835 315C900 315 875 415 930 415" stroke="#8FA8AC" stroke-width="7" fill="none" stroke-dasharray="10 10"/><path d="M900 285l30 30-30 30" stroke="#FF9B54" stroke-width="9" fill="none"/></g>',
       "iis-chain": f'<g><rect x="635" y="155" width="150" height="120" rx="15" fill="#14272D" stroke="{accent}" stroke-width="6"/><rect x="855" y="155" width="150" height="120" rx="15" fill="#14272D" stroke="{secondary}" stroke-width="6"/><rect x="1070" y="155" width="100" height="120" rx="15" fill="#14272D" stroke="#FF9B54" stroke-width="6"/><text x="710" y="205" text-anchor="middle" fill="#EDF5F5" font-size="20" font-family="monospace">GADGET 1</text><text x="930" y="205" text-anchor="middle" fill="#EDF5F5" font-size="20" font-family="monospace">GADGET 2</text><text x="1120" y="205" text-anchor="middle" fill="#EDF5F5" font-size="18" font-family="monospace">RCE</text><path d="M785 215h70m-18-18 18 18-18 18M1005 215h65m-18-18 18 18-18 18" stroke="{accent}" stroke-width="9" fill="none"/><path d="M690 355h420" stroke="#81999D" stroke-width="7" stroke-dasharray="12 12"/><rect x="750" y="325" width="300" height="100" rx="15" fill="#182C32" stroke="{secondary}" stroke-width="5"/><text x="900" y="365" text-anchor="middle" fill="#EDF5F5" font-size="19" font-family="monospace">DESERIALIZATION</text><text x="900" y="397" text-anchor="middle" fill="#A5BBC0" font-size="16" font-family="monospace">CHAINED EXECUTION</text></g>',
       "android-audit": f'<g><rect x="650" y="145" width="210" height="290" rx="15" fill="#14272D" stroke="{accent}" stroke-width="6"/><text x="755" y="190" text-anchor="middle" fill="#EDF5F5" font-size="21" font-family="monospace">APK</text><path d="M690 225h130m-130 42h95m-95 42h115m-115 42h80" stroke="#A5BBC0" stroke-width="9" stroke-linecap="round"/><path d="M860 285h75m-18-18 18 18-18 18" stroke="{secondary}" stroke-width="9" fill="none"/><rect x="945" y="130" width="230" height="115" rx="14" fill="#14272D" stroke="{secondary}" stroke-width="5"/><rect x="945" y="330" width="230" height="115" rx="14" fill="#14272D" stroke="#FF9B54" stroke-width="5"/><text x="1060" y="175" text-anchor="middle" fill="#EDF5F5" font-size="18" font-family="monospace">MANIFEST</text><text x="1060" y="210" text-anchor="middle" fill="{secondary}" font-size="15" font-family="monospace">EXPORTED ACTIVITY</text><text x="1060" y="375" text-anchor="middle" fill="#EDF5F5" font-size="18" font-family="monospace">CODE SCAN</text><text x="1060" y="410" text-anchor="middle" fill="#FF9B54" font-size="15" font-family="monospace">HARDCODED SECRETS</text></g>',
       "auth-bypass": f'<g><rect x="640" y="195" width="210" height="230" rx="18" fill="#14272D" stroke="{secondary}" stroke-width="6"/><text x="745" y="240" text-anchor="middle" fill="#EDF5F5" font-size="18" font-family="monospace">ADMIN API</text><path d="M680 280h125m-125 45h90m-90 45h110" stroke="#8FA8AC" stroke-width="9" stroke-linecap="round"/><path d="M850 310h100m-22-22 22 22-22 22" stroke="{accent}" stroke-width="10" fill="none"/><path d="M1020 120l130 55v105c0 105-130 170-130 170S890 385 890 280V175Z" fill="#14272D" stroke="#FF9B54" stroke-width="8"/><rect x="970" y="245" width="100" height="85" rx="15" fill="#20343A" stroke="{accent}" stroke-width="6"/><path d="M990 245v-28a30 30 0 0 1 60 0v28" stroke="#A5BBC0" stroke-width="10" fill="none"/><path d="M990 280l60 60m0-60-60 60" stroke="#FF9B54" stroke-width="12" stroke-linecap="round"/></g>',
@@ -145,13 +160,39 @@ def route_slug(url):
         parts = parts[1:]
     return parts[-1] if parts else ""
 
+def validate_topic_assignments():
+    """Protect current report illustrations from broad topic collisions."""
+    examples = [
+        ({"title": "MCP OAuth Token Theft: The Hidden Trust Gap", "description": "MCP OAuth issuer validation", "category": "Web Security"}, "mcp-oauth"),
+        ({"title": "Double-Take OAuth: One Parameter, Two Callbacks", "description": "OAuth callback parser mismatches with duplicate parameters", "category": "Web Security"}, "oauth-callback"),
+        ({"title": "AI Hulud: The Hidden Risk in AI Agent Configs", "description": "Stolen GitHub tokens and malicious agent configs", "category": "Cloud Security"}, "agent-supply-chain"),
+    ]
+    for sample, expected in examples:
+        actual = topic(sample)
+        if actual != expected:
+            raise SystemExit("ERROR: Cover topic regression: expected " + expected + ", received " + actual)
+
 def main():
+    validate_topic_assignments()
     archive_file, intel_file = ROOT/"archive.json", ROOT/"intelligence.json"
     archive = json.loads(archive_file.read_text(encoding="utf-8"))
     intelligence = json.loads(intel_file.read_text(encoding="utf-8"))
     if not archive:
         raise SystemExit("ERROR: No archive records found for cover generation")
     cover_map, cover_topic_map, seen = {}, {}, set()
+    topic_owners = {}
+    for candidate in archive:
+        candidate_kind = topic(candidate)
+        candidate_title = str(candidate.get("title") or "Untitled report")
+        previous_title = topic_owners.get(candidate_kind)
+        if previous_title:
+            raise SystemExit(
+                f"ERROR: Cover concept '{candidate_kind}' is reused by "
+                f"'{previous_title}' and '{candidate_title}'. Add a dedicated "
+                "topic rule and a different illustration; color changes are not enough."
+            )
+        topic_owners[candidate_kind] = candidate_title
+
     cover_dir = ROOT/"assets"/"covers"
     cover_dir.mkdir(parents=True, exist_ok=True)
 
