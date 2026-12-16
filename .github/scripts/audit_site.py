@@ -732,6 +732,30 @@ def main() -> None:
     homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
     if '.report .report-art > img.report-cover-image' not in homepage_html or 'object-fit:contain' not in homepage_html:
         raise SystemExit("ERROR: Homepage archive cards do not preserve the full cover image")
+
+    # The homepage hero and CVE panel must be grounded in published reports, not mock data.
+    if 'class="hero-research-card"' not in homepage_html or 'LATEST PUBLISHED WRITEUP' not in homepage_html:
+        raise SystemExit("ERROR: Homepage hero is missing its server-rendered latest writeup")
+    if any(marker in homepage_html for marker in ("HACKLOGS_HERO_RESEARCH", "HACKLOGS_HOME_CVE_CARDS")):
+        raise SystemExit("ERROR: Homepage still contains an unrendered research/CVE placeholder")
+    for fake_marker in ("LIVE WORKSPACE", "target.example", "/api/v1/users", "SCROLL TO INVESTIGATE", "Est. 2024"):
+        if fake_marker.casefold() in homepage_html.casefold():
+            raise SystemExit(f"ERROR: Homepage still contains a retired/fabricated hero element: {fake_marker}")
+    cve_count = sum(1 for item in archive if re.match(r"^CVE-\d{4}-", str(item.get("cve_id") or ""), re.IGNORECASE))
+    expected_home_cve_cards = min(3, cve_count)
+    homepage_cve_cards = homepage_html.count('class="home-cve-card"')
+    if homepage_cve_cards != expected_home_cve_cards:
+        raise SystemExit(
+            f"ERROR: Homepage has {homepage_cve_cards} CVE preview cards for {expected_home_cve_cards} published CVE-ID reports"
+        )
+    if "Hunt. Verify." not in homepage_html or ".field-principle-copy{max-width:860px;text-align:left}" not in homepage_html:
+        raise SystemExit("ERROR: Homepage research standard must remain left-aligned")
+    if "grid-template-columns:minmax(0,1fr)!important" not in homepage_html or ".step:before{display:none!important}" not in homepage_html:
+        raise SystemExit("ERROR: Homepage field method must use the numbered vertical-list layout")
+    if ".archive-ad{display:none" not in homepage_html or ".archive-ad.visible{display:block}" not in homepage_html:
+        raise SystemExit("ERROR: Homepage ad placeholder must stay hidden until a real creative is present")
+    if "REPORTS · PAGE " not in homepage_html:
+        raise SystemExit("ERROR: Homepage pagination label must remain dynamically count-based")
     intel_html = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
     if 'id="intel-cover-fit"' not in intel_html or '#reports .intel-card-cover img' not in intel_html or 'object-fit:contain' not in intel_html:
         raise SystemExit("ERROR: CVE Explained cards do not preserve the full cover image")
@@ -966,6 +990,41 @@ def main() -> None:
         footer_source = footer_template.read_text(encoding="utf-8")
         if 'href="/feed/"' not in footer_source or 'href="/feed.xml"' in footer_source:
             raise SystemExit("ERROR: Shared footer RSS link must point to the readable /feed/ page")
+        policy_block = re.search(
+            r'<nav class="footer-column footer-policies"[\s\S]*?</nav>',
+            footer_source,
+            re.IGNORECASE,
+        )
+        policy_links = policy_block.group(0).count("<a ") if policy_block else 0
+        if policy_links != 4:
+            raise SystemExit(f"ERROR: Shared footer should expose exactly four primary policy links; found {len(policy_links)}")
+
+    header_template = ROOT / "partials" / "site-header.html"
+    if header_template.exists():
+        header_source = header_template.read_text(encoding="utf-8")
+        primary_nav = re.search(
+            r'<nav class="site-nav"[^>]*>([\s\S]*?)</nav>',
+            header_source,
+            re.IGNORECASE,
+        )
+        primary_links = re.findall(
+            r'<a class="site-nav-link(?:\s[^"]*)?"',
+            primary_nav.group(1),
+            re.IGNORECASE,
+        ) if primary_nav else []
+        if len(primary_links) != 5:
+            raise SystemExit(f"ERROR: Primary navigation should expose five top-level links; found {len(primary_links)}")
+        if 'href="/contact.html"' not in footer_source or 'linkedin.com/in/prabhakar-sharmaps/' not in footer_source:
+            raise SystemExit("ERROR: Contact and LinkedIn must remain accessible in the shared footer")
+
+    for retired_selector in (".hunt-console", ".hunt-target", ".signal-row", ".field-signal", ".intel-panel"):
+        if retired_selector in homepage_html or retired_selector in shared_chrome:
+            raise SystemExit(f"ERROR: Retired homepage template selector remains: {retired_selector}")
+
+    article_template = (ROOT / "post.html").read_text(encoding="utf-8")
+    for required_article_rule in ("minmax(0, 72ch)", "max-width: 72ch", "overflow-x:auto!important"):
+        if required_article_rule not in article_template:
+            raise SystemExit(f"ERROR: Article reading/table layout is missing {required_article_rule}")
 
     print(
         "SITE AUDIT PASSED: "

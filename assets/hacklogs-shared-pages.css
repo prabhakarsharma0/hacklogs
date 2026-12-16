@@ -26,7 +26,7 @@ main h1,main h2,main h3,main h4{
   color:#EDF5F5!important;
   font-family:Inter,Arial,Helvetica,sans-serif!important;
   font-weight:750!important;
-  letter-spacing:-.045em!important;
+  letter-spacing:-.035em!important;
   text-transform:none!important;
 }
 main h1{font-size:clamp(38px,5.5vw,64px)!important;line-height:1.02!important;margin:12px 0 25px!important}
