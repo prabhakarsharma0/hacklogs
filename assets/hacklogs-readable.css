@@ -3,7 +3,7 @@ html{font-size:16px}
 body{font-size:17px!important;line-height:1.75!important}
 p,li{font-size:inherit}
 header .nav a,.header .navlinks a,.navlinks a{font-size:13px!important;line-height:1.5!important}
-.brandtag,.headstatus,.eyebrow,.kicker,.micro,.tag,.category,.severity,.updated,.meta-label,.footer-tag,.footer-column>b,.footer-bottom,.footer-legal,.hl-work-meta,.hl-work-foot,.report-top,.report-foot,.step small,.feature-meta,.request-caption{font-size:11px!important;line-height:1.55!important}
+.brandtag,.headstatus,.eyebrow,.kicker,.micro,.tag,.category,.severity,.updated,.meta-label,.hl-work-meta,.hl-work-foot,.report-top,.report-foot,.step small,.feature-meta,.request-caption{font-size:11px!important;line-height:1.55!important}
 button,input,select,textarea{font-size:15px}
 small,.caption,.quiet,.muted{font-size:13px}
 .hero-copy>p,.section-top>p,.method-head>p,.archive-head>p,.hl-section-head>p{font-size:17px!important;line-height:1.8!important}
@@ -14,7 +14,6 @@ small,.caption,.quiet,.muted{font-size:13px}
 .feature-copy p,.feature-copy .feature-link,.feature-meta{font-size:16px!important;line-height:1.75!important}
 .report-body p,.report-body .description,.hl-work-copy p{font-size:16px!important;line-height:1.75!important}
 .filters button,.archive-pagination button,.archive-all,.search{font-size:14px!important;line-height:1.5!important}
-.site-footer p,.footer-column a,.footer-bottom a{font-size:14px!important;line-height:1.7!important}
 .article,.article p,.article li{font-size:18px!important;line-height:1.85!important}
 @media(max-width:760px){
  body{font-size:16.5px!important;line-height:1.75!important}
@@ -23,5 +22,4 @@ small,.caption,.quiet,.muted{font-size:13px}
  .ticker,.ticker-set span{font-size:12.5px!important}
  .hl-service-tile p,.tool-card p,.home-cve-card p,.step p,.report-body p,.hl-work-copy p{font-size:16px!important}
  .article,.article p,.article li{font-size:17px!important}
- .footer-column a,.site-footer p,.footer-bottom a{font-size:14px!important}
 }
