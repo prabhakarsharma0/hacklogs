@@ -81,7 +81,7 @@
   }
 
   function scan() {
-    document.querySelectorAll(".report-art img,.hl-work-art img,.home-cve-cover img,.intel-card img,.cve-card img,.article-cover img").forEach(armImage);
+    document.querySelectorAll(".report-art img,.hl-work-art img,.home-cve-cover img,.intel-card-cover img,.intel-card img,.cve-card img,.article-cover img").forEach(armImage);
     fillArticleCover();
   }
 
