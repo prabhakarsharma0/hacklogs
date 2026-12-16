@@ -56,10 +56,10 @@ body{font-family:Inter,Arial,sans-serif!important;-webkit-font-smoothing:antiali
 main h1, main h2, main h3, main h4{font-family:Inter,Arial,sans-serif!important}
 /* Page-width rules stay with each page's own stylesheet; shared chrome must not box page content. */
 /* Security Intelligence shares HackLogs typography while retaining its CVE/report layout. */
-main.wrap h1{font-size:clamp(40px,6vw,68px)!important;font-weight:780!important;line-height:1.02!important;letter-spacing:-.075em!important;color:#EDF5F5!important}
+main.wrap h1{font-size:clamp(40px,6vw,68px)!important;font-weight:780!important;line-height:1.05!important;letter-spacing:-.035em!important;color:#EDF5F5!important}
 main.wrap h1 em{font-style:normal!important;color:#C8FF62!important}
-main.wrap h2{font-size:clamp(26px,3vw,34px)!important;font-weight:780!important;line-height:1.15!important;letter-spacing:-.055em!important;color:#EDF5F5!important}
-main.wrap h3{font-size:clamp(19px,2vw,23px)!important;font-weight:750!important;line-height:1.3!important;letter-spacing:-.035em!important;color:#EDF5F5!important}
+main.wrap h2{font-size:clamp(26px,3vw,34px)!important;font-weight:780!important;line-height:1.2!important;letter-spacing:-.03em!important;color:#EDF5F5!important}
+main.wrap h3{font-size:clamp(19px,2vw,23px)!important;font-weight:750!important;line-height:1.3!important;letter-spacing:-.025em!important;color:#EDF5F5!important}
 @media(max-width:800px){main.wrap{padding-top:38px!important;padding-bottom:58px!important}main.wrap h1{font-size:clamp(38px,9vw,54px)!important}}
 
 /* JWT DECODER READABILITY — match the site text scale; avoid tiny control labels. */
