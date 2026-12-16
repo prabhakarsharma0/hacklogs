@@ -746,12 +746,15 @@ def main() -> None:
         raise SystemExit(
             f"ERROR: Homepage has {homepage_cve_cards} CVE preview cards for {expected_home_cve_cards} published CVE-ID reports"
         )
-    if "Hunt. Verify." not in homepage_html or ".field-principle-copy{max-width:860px;text-align:left}" not in homepage_html:
-        raise SystemExit("ERROR: Homepage research standard must remain left-aligned")
+    # The two duplicate homepage standards sections were intentionally removed.
+    # Keep them out of the landing page; methodology and editorial guidance remain
+    # available through the dedicated Process and Editorial Policy pages.
+    if "Hunt. Verify." in homepage_html or 'id="featured"' in homepage_html:
+        raise SystemExit("ERROR: Retired homepage research-standard panel has returned")
     if "grid-template-columns:minmax(0,1fr)!important" not in homepage_html or ".step:before{display:none!important}" not in homepage_html:
         raise SystemExit("ERROR: Homepage field method must use the numbered vertical-list layout")
-    if ".archive-ad{display:none" not in homepage_html or ".archive-ad.visible{display:block}" not in homepage_html:
-        raise SystemExit("ERROR: Homepage ad placeholder must stay hidden until a real creative is present")
+    if "hacklogs-consent.js" not in homepage_html or 'id="archive-ad"' in homepage_html:
+        raise SystemExit("ERROR: Homepage must use the consent-gated shared ad placement, not the retired archive slot")
     if "REPORTS · PAGE " not in homepage_html:
         raise SystemExit("ERROR: Homepage pagination label must remain dynamically count-based")
     intel_html = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
