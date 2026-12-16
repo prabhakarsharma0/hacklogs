@@ -1221,6 +1221,31 @@ jobs:
               r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-ads\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""",
               re.IGNORECASE,
           )
+          consent_css_pattern = re.compile(
+              r"""<link\b(?=[^>]*\bhref=["']/assets/hacklogs-consent\.css(?:\?[^"']*)?["'])[^>]*>""",
+              re.IGNORECASE,
+          )
+          consent_js_pattern = re.compile(
+              r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-consent\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""",
+              re.IGNORECASE,
+          )
+
+          def normalize_single_consent_asset(source, pattern, replacement, closing_tag, page_name):
+              matches = list(pattern.finditer(source))
+              if matches:
+                  first = matches[0]
+                  remainder = pattern.sub("", source[first.end():])
+                  return source[:first.start()] + replacement + remainder
+              source, count = re.subn(
+                  closing_tag,
+                  "  " + replacement + "\\n" + closing_tag,
+                  source,
+                  count=1,
+                  flags=re.IGNORECASE,
+              )
+              if count != 1:
+                  raise SystemExit(f"ERROR: Could not inject consent asset into {page_name}")
+              return source
           legacy_ad_code_pattern = re.compile(
               r"""\n[ \t]*// -{8,}[ \t]*\n[ \t]*// AD BANNERS[\s\S]*?\n[ \t]*// -{8,}[ \t]*\n[ \t]*// SHARE BUTTON""",
               re.IGNORECASE,
@@ -1278,25 +1303,14 @@ jobs:
                   if updated_html != before:
                       stripped_ad_loaders += 1
 
-                  # Add the consent stylesheet and script to every public page.
-                  if not re.search(r"""<link\b(?=[^>]*\bhref=["']/assets/hacklogs-consent\.css(?:\?[^"']*)?["'])[^>]*>""", updated_html, re.IGNORECASE):
-                      updated_html = re.sub(
-                          r"</head>",
-                          "  " + consent_css_tag + "\n</head>",
-                          updated_html,
-                          count=1,
-                          flags=re.IGNORECASE,
-                      )
-                  if not re.search(r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-consent\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""", updated_html, re.IGNORECASE):
-                      if not re.search(r"</body>", updated_html, re.IGNORECASE):
-                          raise SystemExit(f"ERROR: Cannot inject consent manager; body close missing in {html_page}")
-                      updated_html = re.sub(
-                          r"</body>",
-                          "  " + consent_js_tag + "\n</body>",
-                          updated_html,
-                          count=1,
-                          flags=re.IGNORECASE,
-                      )
+                  # Normalize rather than merely detect existing tags. The current
+                  # commit hash changes the URL so browsers cannot keep stale consent CSS/JS.
+                  updated_html = normalize_single_consent_asset(
+                      updated_html, consent_css_pattern, consent_css_tag, r"</head>", html_page
+                  )
+                  updated_html = normalize_single_consent_asset(
+                      updated_html, consent_js_pattern, consent_js_tag, r"</body>", html_page
+                  )
                   consent_pages += 1
 
                   # Add one bottom banner to research, article and tool pages only.
