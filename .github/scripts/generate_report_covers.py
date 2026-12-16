@@ -456,6 +456,10 @@ def main():
     home, n = re.subn(r'(<script\s+id="hacklogs-archive-data"\s+type="application/json">)[\s\S]*?(</script>)', lambda m:m.group(1)+archive_json+m.group(2), home, count=1, flags=re.I)
     if n != 1:
         raise SystemExit("ERROR: Homepage archive JSON placeholder not found")
+    intel_json = json.dumps(intelligence, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
+    home, n = re.subn(r'(<script\s+id="hacklogs-intelligence-data"\s+type="application/json">)[\s\S]*?(</script>)', lambda m:m.group(1)+intel_json+m.group(2), home, count=1, flags=re.I)
+    if n != 1:
+        raise SystemExit("ERROR: Homepage CVE Explained embedded data placeholder not found")
     art_re = re.compile(r'(<div class="report-art"[^>]*>)[\s\S]*?(</div>)', re.I)
     def replace_home_cover(match):
         item = next(home_cover_items, None)
