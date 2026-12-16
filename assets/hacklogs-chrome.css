@@ -1655,9 +1655,11 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
     column-gap:26px!important;
   }
 }
-@media(max-width:700px){
+@media(max-width:800px){
   .article-layout{display:block!important}
-  .article-layout>.article{max-width:none!important}
+  .article-layout>.article{width:100%!important;max-width:none!important}
+  .toc-sidebar{display:none!important}
+  .mobile-toc{display:block!important}
   body:not(:has(>main.wrap)):has(>main>article) main:not(.shell){
     margin:32px auto 54px!important;
   }

@@ -897,6 +897,93 @@ main, .wrap, .shell, .article-header, #content, .article-body, .comments-section
   }
 }
 </style>
+<style id="hacklogs-mobile-article-reading-fix">
+/* Wide comparison tables stay readable and swipe horizontally on phones. */
+#body table{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-width:0!important;
+  overflow-x:auto!important;
+  overflow-y:hidden!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-x:contain!important;
+  scrollbar-width:thin!important;
+  scrollbar-color:#60747b #182329!important;
+  border-collapse:separate!important;
+  border-spacing:0!important;
+}
+#body table thead,#body table tbody{width:auto}
+#body th,#body td{
+  min-width:125px!important;
+  padding:13px 15px!important;
+  font-size:16px!important;
+  line-height:1.65!important;
+  vertical-align:top!important;
+  white-space:normal!important;
+  overflow-wrap:normal!important;
+  word-break:normal!important;
+  color:#D5E0E1!important;
+}
+#body th{
+  color:#C8FF62!important;
+  font-weight:750!important;
+  background:#172329!important;
+}
+#body td{background:#10191e!important}
+#body tr:nth-child(even) td{background:#142027!important}
+
+/* Keep the article's regular reading text comfortable on narrow screens. */
+#body,#body p,#body li,#body dd,#body dt{
+  font-size:18px!important;
+  line-height:1.85!important;
+}
+#body p{margin:0 0 1.15em!important}
+#body li{margin:.45em 0!important}
+
+/* Giscus is a cross-origin iframe: style its frame/container, not its internals. */
+#comments-section{width:100%;min-width:0;max-width:100%;overflow:visible!important}
+#comments-section .giscus{
+  width:100%!important;
+  min-width:0!important;
+  min-height:220px!important;
+  padding:16px!important;
+  overflow:visible!important;
+  box-sizing:border-box!important;
+}
+#comments-section iframe.giscus-frame{
+  display:block!important;
+  width:100%!important;
+  max-width:100%!important;
+  min-height:210px!important;
+  border:0!important;
+  background:transparent!important;
+}
+@media(max-width:760px){
+  #body table{margin:22px 0!important}
+  #body th,#body td{
+    min-width:145px!important;
+    padding:13px 14px!important;
+    font-size:15.5px!important;
+    line-height:1.65!important;
+  }
+  #body,#body p,#body li,#body dd,#body dt{
+    font-size:18px!important;
+    line-height:1.85!important;
+  }
+  #comments-section{margin-top:38px!important;padding-top:22px!important}
+  #comments-section .giscus{
+    min-height:230px!important;
+    padding:12px!important;
+    border-radius:10px!important;
+  }
+  #comments-section iframe.giscus-frame{min-height:220px!important}
+}
+@media(max-width:380px){
+  #body th,#body td{min-width:138px!important;padding:12px!important;font-size:15px!important}
+  #comments-section .giscus{padding:9px!important}
+}
+</style>
 </head>
 
 <body id="article-top">
@@ -1721,95 +1808,3 @@ function makeUniqueCover(title,slug,category){
 
 </body>
 </html>
-
-
-
-
-<!-- HACKLOGS MOBILE ARTICLE TABLE + COMMENTS READABILITY FIX -->
-<style id="hacklogs-mobile-article-reading-fix">
-/* Wide comparison tables stay readable and swipe horizontally on phones. */
-#body table{
-  display:block!important;
-  width:100%!important;
-  max-width:100%!important;
-  min-width:0!important;
-  overflow-x:auto!important;
-  overflow-y:hidden!important;
-  -webkit-overflow-scrolling:touch!important;
-  overscroll-behavior-x:contain!important;
-  scrollbar-width:thin!important;
-  scrollbar-color:#60747b #182329!important;
-  border-collapse:separate!important;
-  border-spacing:0!important;
-}
-#body table thead,#body table tbody{width:auto}
-#body th,#body td{
-  min-width:125px!important;
-  padding:13px 15px!important;
-  font-size:16px!important;
-  line-height:1.65!important;
-  vertical-align:top!important;
-  white-space:normal!important;
-  overflow-wrap:normal!important;
-  word-break:normal!important;
-  color:#D5E0E1!important;
-}
-#body th{
-  color:#C8FF62!important;
-  font-weight:750!important;
-  background:#172329!important;
-}
-#body td{background:#10191e!important}
-#body tr:nth-child(even) td{background:#142027!important}
-
-/* Keep the article's regular reading text comfortable on narrow screens. */
-#body,#body p,#body li,#body dd,#body dt{
-  font-size:18px!important;
-  line-height:1.85!important;
-}
-#body p{margin:0 0 1.15em!important}
-#body li{margin:.45em 0!important}
-
-/* Giscus is a cross-origin iframe: style its frame/container, not its internals. */
-#comments-section{width:100%;min-width:0;max-width:100%;overflow:visible!important}
-#comments-section .giscus{
-  width:100%!important;
-  min-width:0!important;
-  min-height:220px!important;
-  padding:16px!important;
-  overflow:visible!important;
-  box-sizing:border-box!important;
-}
-#comments-section iframe.giscus-frame{
-  display:block!important;
-  width:100%!important;
-  max-width:100%!important;
-  min-height:210px!important;
-  border:0!important;
-  background:transparent!important;
-}
-@media(max-width:760px){
-  #body table{margin:22px 0!important}
-  #body th,#body td{
-    min-width:145px!important;
-    padding:13px 14px!important;
-    font-size:15.5px!important;
-    line-height:1.65!important;
-  }
-  #body,#body p,#body li,#body dd,#body dt{
-    font-size:18px!important;
-    line-height:1.85!important;
-  }
-  #comments-section{margin-top:38px!important;padding-top:22px!important}
-  #comments-section .giscus{
-    min-height:230px!important;
-    padding:12px!important;
-    border-radius:10px!important;
-  }
-  #comments-section iframe.giscus-frame{min-height:220px!important}
-}
-@media(max-width:380px){
-  #body th,#body td{min-width:138px!important;padding:12px!important;font-size:15px!important}
-  #comments-section .giscus{padding:9px!important}
-}
-</style>

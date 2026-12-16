@@ -127,6 +127,117 @@ def audit_css_integrity() -> None:
     print(f"OK: CSS syntax integrity checked in {checked} stylesheet and inline-style blocks.")
 
 
+def audit_html_style_placement() -> None:
+    """Keep CSS in <head>; style tags after </body>/<html> are invalid document structure."""
+    style_pattern = re.compile(r"<style\b[^>]*>[\s\S]*?</style\s*>", re.IGNORECASE)
+    checked = 0
+    for page in ROOT.rglob("*.html"):
+        if "admin" in page.parts or "partials" in page.parts:
+            continue
+        html_source = page.read_text(encoding="utf-8", errors="replace")
+        # A <style> element inside inline SVG is valid SVG presentation CSS,
+        # not a document-level stylesheet misplaced in <body>.
+        document_source = re.sub(
+            r"<svg\b[\s\S]*?</svg\s*>",
+            "",
+            html_source,
+            flags=re.IGNORECASE,
+        )
+        head = re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>", document_source, re.IGNORECASE)
+        if not head:
+            if style_pattern.search(document_source):
+                raise SystemExit(f"ERROR: Inline CSS exists without a document head in {page.relative_to(ROOT)}")
+            continue
+        for match in style_pattern.finditer(document_source):
+            if match.start() < head.start() or match.end() > head.end():
+                raise SystemExit(
+                    f"ERROR: Inline <style> must stay inside <head> in {page.relative_to(ROOT)}"
+                )
+            checked += 1
+    print(f"OK: {checked} inline style blocks are placed inside their document heads.")
+
+
+def audit_page_layout_contract() -> None:
+    """Guard the deliberately different widths of landing, article, CVE and tools pages."""
+    chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
+    homepage = (ROOT / "index.html").read_text(encoding="utf-8")
+    article = (ROOT / "post.html").read_text(encoding="utf-8")
+    cve = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
+    tools_page = (ROOT / "tools" / "index.html").read_text(encoding="utf-8")
+    about = (ROOT / "about.html").read_text(encoding="utf-8")
+
+    if not re.search(r'<html\b[^>]*\bclass=["\'][^"\']*\bhacklogs-home\b', homepage, re.IGNORECASE):
+        raise SystemExit("ERROR: Homepage must retain its distinct hacklogs-home page identity")
+    if "html.hacklogs-home main .shell" not in chrome or "--hl-landing-max:1500px" not in chrome:
+        raise SystemExit("ERROR: Homepage is missing its wide landing-page container contract")
+    if re.search(r"body\s+\.shell\s*\{[^}]*\bwidth\s*:", homepage, re.IGNORECASE | re.DOTALL):
+        raise SystemExit("ERROR: Homepage contains a global body .shell width override")
+
+    if 'class="wrap"' not in article or 'class="article-layout"' not in article:
+        raise SystemExit("ERROR: Writeup template lost its independent article layout structure")
+    for required in (
+        "main.wrap:has(.article-layout)",
+        "--hl-article-max:1440px",
+        "--hl-reading-max:820px",
+        "grid-template-columns:minmax(0,820px) 230px!important",
+        "@media(max-width:800px)",
+        ".article-layout{display:block!important}",
+        ".toc-sidebar{display:none!important}",
+        ".mobile-toc{display:block!important}",
+    ):
+        if required not in chrome:
+            raise SystemExit(f"ERROR: Writeup layout contract is missing {required!r}")
+    article_head = re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>", article, re.IGNORECASE)
+    if (
+        not article_head
+        or not re.search(
+            r'<style\b[^>]*id=["\']hacklogs-mobile-article-reading-fix["\']',
+            article_head.group(1),
+            re.IGNORECASE,
+        )
+    ):
+        raise SystemExit("ERROR: Writeup mobile reading styles are not in the document head")
+
+    if 'id="reports"' not in cve or "body:has(#reports) main.wrap" not in chrome:
+        raise SystemExit("ERROR: CVE Explained archive has lost its independent page layout")
+    if "--hl-archive-max:1360px" not in chrome:
+        raise SystemExit("ERROR: CVE Explained archive width token is missing")
+
+    if not re.search(r'<main\b[^>]*\bclass=["\'][^"\']*\bshell\b[^"\']*\btools-main\b', tools_page, re.IGNORECASE):
+        raise SystemExit("ERROR: Tools hub must retain its own .tools-main shell")
+    if "--hl-tools-max:1380px" not in chrome or ".tools-main,.jwt-main,.bola-main" not in chrome:
+        raise SystemExit("ERROR: Tools pages are missing their independent workspace width")
+    if re.search(r"body\s+\.shell\s*\{[^}]*\bwidth\s*:", tools_page, re.IGNORECASE | re.DOTALL):
+        raise SystemExit("ERROR: Tools hub contains a global body .shell width override")
+    tools_styles = re.findall(r"<style\b[^>]*>([\s\S]*?)</style\s*>", tools_page, re.IGNORECASE)
+    if not tools_styles or len(tools_styles[0]) > 6000:
+        raise SystemExit("ERROR: Tools hub contains copied/redundant homepage CSS instead of its focused base styles")
+    for dead_home_selector in (".archive", ".report", ".signal-row", ".ticker-track", ".hunt-console"):
+        if dead_home_selector in tools_styles[0]:
+            raise SystemExit(f"ERROR: Copied homepage selector {dead_home_selector} remains in the Tools base stylesheet")
+
+    if "<main>" not in about or "<article>" not in about:
+        raise SystemExit("ERROR: Editorial/legal pages lost their reading-page structure")
+
+    shared_pages_css = (ROOT / "assets" / "hacklogs-shared-pages.css").read_text(encoding="utf-8")
+    if len(shared_pages_css) > 5000:
+        raise SystemExit("ERROR: Shared editorial stylesheet contains copied/unused page CSS")
+    for copied_selector in (".hero{", ".archive{", ".ticker-track", ".hunt-console", "header.shell"):
+        if copied_selector in shared_pages_css:
+            raise SystemExit(f"ERROR: Shared editorial stylesheet contains non-editorial selector {copied_selector}")
+    for relative in (
+        "about.html", "contact.html", "copyright.html", "disclaimer.html",
+        "editorial-policy.html", "non-affiliation.html", "privacy-policy.html", "terms.html",
+    ):
+        page_source = (ROOT / relative).read_text(encoding="utf-8", errors="replace")
+        if "HACKLOGS GLOBAL READABILITY + CONSISTENT HEADER" in page_source:
+            raise SystemExit(f"ERROR: Duplicated shared editorial typography remains in {relative}")
+    if "width:min(960px,calc(100% - 64px))" not in chrome or "max-width:820px!important" not in chrome:
+        raise SystemExit("ERROR: Static editorial/legal pages are missing their separate reading-width contract")
+
+    print("OK: Homepage, writeup, CVE archive, tools and editorial pages retain separate responsive layout contracts.")
+
+
 class PageAudit(HTMLParser):
     VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -481,6 +592,8 @@ def main() -> None:
             normalized += 1
     print(f"OK: Repeated style IDs cleaned on {normalized} HTML pages.")
     audit_css_integrity()
+    audit_html_style_placement()
+    audit_page_layout_contract()
 
     pages = [p for p in ROOT.rglob("*.html") if "admin" not in p.parts and "partials" not in p.parts]
     parsed: dict[Path, PageAudit] = {}
