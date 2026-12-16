@@ -1260,13 +1260,19 @@ jobs:
                       and bool(re.search(r"""<article\b[^>]*\bid=["']content["']""", updated_html, re.IGNORECASE))
                   )
                   wants_ad = page_name in content_ad_pages or generated_article
-                  if wants_ad and 'data-hl-ad-slot' not in updated_html:
+                  # Replace any legacy or current bottom slot before injecting
+                  # exactly one canonical slot. Some tool pages already carry
+                  # a previous version of the partial with the same DOM id.
+                  existing_ad_slot_pattern = re.compile(
+                      r"""<section\\b(?=[^>]*\\bid=["']site-bottom-ad["'])[^>]*>[\\s\\S]*?</section>""",
+                      re.IGNORECASE,
+                  )
+                  updated_html = existing_ad_slot_pattern.sub("", updated_html)
+                  if wants_ad:
                       footer_match = footer_anchor_pattern.search(updated_html)
                       if not footer_match:
                           raise SystemExit(f"ERROR: Footer anchor missing for consent-gated ad placement: {html_page}")
                       updated_html = updated_html[:footer_match.start()] + bottom_ad_markup + "\n" + updated_html[footer_match.start():]
-                      ad_pages += 1
-                  elif wants_ad:
                       ad_pages += 1
 
                   # Fail the build if a legacy tracker or direct third-party
