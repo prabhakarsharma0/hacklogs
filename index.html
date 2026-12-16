@@ -2182,7 +2182,7 @@ function makeUniqueCover(title,slug,category){
     const pageItems=matched.slice(page*pageSize,(page+1)*pageSize);
     grid.innerHTML=pageItems.map(item=>{
       const folder=item.contentType==='intelligence'?'content/intelligence':'content/writeups';
-      const preview=location.hostname.endsWith('.hacklogs.pages.dev')||location.hostname.endsWith('raw.githack.com');const href=preview?('/post.html?slug='+encodeURIComponent(item.sourceFile||item.slug)+ '&folder='+encodeURIComponent(folder)):(item.url||((item.contentType==='intelligence'?'/security-intelligence/':'/')+encodeURIComponent(item.slug)+'/'));
+      const preview=location.hostname.endsWith('.hacklogs.pages.dev')||location.hostname.endsWith('raw.githack.com');const href=preview?(item.sourceFile==='mcp-oauth-token-the-hidden-trust-gap.md'&&item.url?('https://hacklogs.com'+item.url):('/post.html?slug='+encodeURIComponent(item.sourceFile||item.slug)+ '&folder='+encodeURIComponent(folder))):(item.url||((item.contentType==='intelligence'?'/security-intelligence/':'/')+encodeURIComponent(item.slug)+'/'));
       return '<a class="report motion-in" data-cat="'+item.cat+'" href="'+href+'">'+
         '<div class="report-art" data-art="'+item.art.key+'">'+artMarkup(item)+'</div>'+
         '<div class="report-body"><div class="report-top"><span>'+formatDate(item.date)+'</span><b>'+escapeHTML(item.catLabel.toUpperCase())+'</b></div>'+
