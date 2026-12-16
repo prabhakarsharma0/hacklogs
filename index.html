@@ -1791,9 +1791,10 @@ function makeUniqueCover(title,slug,category){
       cover.append(image);
       const body=make('div','home-cve-card-body');
       const meta=make('div','home-cve-meta');
+      const identifier=make('span','',item.id||'CVE Explained');
       const severity=make('span','severity',item.severity||'Analysis');
-      const score=make('span','',item.cvss?'CVSS '+item.cvss:(item.id||'VULNERABILITY ANALYSIS'));
-      meta.append(severity,score);
+      const score=make('span','',item.cvss?'CVSS '+item.cvss:'');
+      meta.append(identifier,severity,score);
       const title=make('h3','',item.title);
       const description=make('p','',item.description||'A vulnerability explanation from the HackLogs research desk.');
       const read=make('span','home-cve-read','READ EXPLANATION ↗');
