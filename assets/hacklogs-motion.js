@@ -69,7 +69,7 @@
        }catch(error){console.warn('[HackLogs motion] Lenis unavailable; native scrolling retained.',error);}
      }
      const revealTargets=new Set();
-     document.querySelectorAll('.hl-section-head,.tools-hero-copy,.tools-console,.tool-card,.hl-service-tile,.home-cve-card,#reports>.card,.article-header,.article-body>section,.page-hero,.process-step,.about-card,.contact-card').forEach(el=>revealTargets.add(el));
+     document.querySelectorAll('.hl-section-head,.tools-hero-copy,.tools-console,.article-header,.article-body>section,.page-hero,.process-step,.about-card,.contact-card').forEach(el=>revealTargets.add(el));
      document.querySelectorAll('.reveal').forEach(section=>{
        const heading=section.querySelector('.hl-section-head,h2,h3');
        if(heading)revealTargets.add(heading);
