@@ -45,6 +45,11 @@ def topic(item):
     ]
     for pattern, kind in rules:
         if re.search(pattern, value):
+            if re.search(r"\boauth\b", value) and kind not in {"mcp-oauth", "oauth-callback"}:
+                raise SystemExit(
+                    "ERROR: OAuth report needs a dedicated cover rule and motif; "
+                    "do not fall back to a generic token or HTTP illustration."
+                )
             return kind
     if re.search(r"\boauth\b", value):
         raise SystemExit(
@@ -174,6 +179,19 @@ def main():
     if not archive:
         raise SystemExit("ERROR: No archive records found for cover generation")
     cover_map, cover_topic_map, seen = {}, {}, set()
+    topic_owners = {}
+    for candidate in archive:
+        candidate_kind = topic(candidate)
+        candidate_title = str(candidate.get("title") or "Untitled report")
+        previous_title = topic_owners.get(candidate_kind)
+        if previous_title:
+            raise SystemExit(
+                f"ERROR: Cover concept '{candidate_kind}' is reused by "
+                f"'{previous_title}' and '{candidate_title}'. Add a dedicated "
+                "topic rule and a different illustration; color changes are not enough."
+            )
+        topic_owners[candidate_kind] = candidate_title
+
     cover_dir = ROOT/"assets"/"covers"
     cover_dir.mkdir(parents=True, exist_ok=True)
 
