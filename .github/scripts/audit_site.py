@@ -179,8 +179,15 @@ def audit_page_layout_contract() -> None:
     ):
         if required not in chrome:
             raise SystemExit(f"ERROR: Writeup layout contract is missing {required!r}")
-    if not re.search(r"</head>[\s\S]*<style\b[^>]*id=["\']hacklogs-mobile-article-reading-fix["\']",
-                     article, re.IGNORECASE):
+    article_head = re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>", article, re.IGNORECASE)
+    if (
+        not article_head
+        or not re.search(
+            r'<style\b[^>]*id=["\']hacklogs-mobile-article-reading-fix["\']',
+            article_head.group(1),
+            re.IGNORECASE,
+        )
+    ):
         raise SystemExit("ERROR: Writeup mobile reading styles are not in the document head")
 
     if 'id="reports"' not in cve or "body:has(#reports) main.wrap" not in chrome:
