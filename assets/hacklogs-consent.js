@@ -265,7 +265,7 @@
 
   function ensureAdSlot() {
     if (document.querySelector("[data-hl-ad-slot]")) return;
-    const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
     const contentPage =
       path === "/" || path === "/index.html" ||
       path === "/writeups.html" ||
