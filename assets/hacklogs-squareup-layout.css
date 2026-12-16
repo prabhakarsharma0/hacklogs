@@ -1067,3 +1067,36 @@ body#article-top #content .article-cover img{
   .site-header .site-nav-trigger,
   .site-header .site-nav a{font-size:14px!important;padding:13px 12px!important}
 }
+
+
+/* FINAL HOMEPAGE FIXES — ensure the homepage scope is active and ticker loops continuously. */
+.hacklogs-home .ticker{overflow:hidden!important;white-space:nowrap!important}
+.hacklogs-home .ticker-track{
+  display:flex!important;align-items:center!important;width:max-content!important;
+  animation:hl-ticker-marquee 38s linear infinite!important;transform:translate3d(0,0,0);
+  will-change:transform!important;
+}
+.hacklogs-home .ticker-set{
+  display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;
+  justify-content:flex-start!important;align-items:center!important;gap:52px!important;
+  width:max-content!important;padding:0 26px!important;box-sizing:border-box!important;
+}
+.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
+.hacklogs-home .ticker span{flex:0 0 auto!important;white-space:nowrap!important}
+.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
+@keyframes hl-ticker-marquee{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-25%,0,0)}
+}
+/* Keep numbered service tiles quiet; lime remains an accent, not a filled badge. */
+.hacklogs-home .hl-service-icon{
+  border:1px solid #454545!important;background:#252525!important;color:#d5d5d5!important;
+}
+/* Improve footer legibility without making the footer oversized. */
+.site-footer .footer-main p,.site-footer .footer-legal p{font-size:13px!important;line-height:1.75!important}
+.site-footer .footer-column a{font-size:13px!important;line-height:1.65!important}
+.site-footer .footer-bottom{font-size:10px!important}
+@media(prefers-reduced-motion:reduce){
+  .hacklogs-home .ticker-track{animation:none!important;transform:none!important}
+  .hacklogs-home .ticker-set:not(:first-child){display:none!important}
+}
