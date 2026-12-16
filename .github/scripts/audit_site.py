@@ -788,12 +788,15 @@ def main() -> None:
         "tools/idor-bola-mapper/index.html",
         "tools/account-lineage/index.html",
     ]
+    consent_script = (ROOT / "assets" / "hacklogs-consent.js").read_text(encoding="utf-8")
+    if "function ensureAdSlot()" not in consent_script or 'path.startsWith("/tools/")' not in consent_script:
+        raise SystemExit("ERROR: Consent manager must create a single optional ad slot for tool pages")
     for name in tools:
         source = (ROOT / name).read_text(encoding="utf-8")
-        if source.count('id="site-bottom-ad"') != 1 or source.count('id="site-bottom-ad-slot"') != 1:
-            raise SystemExit(f"ERROR: Expected one responsive bottom ad slot on {name}")
-        if source.count("assets/hacklogs-ads.js") != 1:
-            raise SystemExit(f"ERROR: Expected one ad loader on {name}")
+        if source.count("assets/hacklogs-consent.js") != 1:
+            raise SystemExit(f"ERROR: Expected one site-wide consent manager on {name}")
+        if 'id="site-bottom-ad"' in source or "assets/hacklogs-ads.js" in source:
+            raise SystemExit(f"ERROR: Legacy static ad slot/loader remains on {name}; ads must be consent-gated")
 
     lineage_page = ROOT / "tools" / "account-lineage" / "index.html"
     lineage_source = lineage_page.read_text(encoding="utf-8")
