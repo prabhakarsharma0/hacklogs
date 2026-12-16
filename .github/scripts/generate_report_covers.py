@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Generate a distinct, topic-specific cover asset for each HackLogs article and CVE."""
 from __future__ import annotations
-import hashlib, html, json, random, re
+import hashlib, html, io, json, random, re
 from PIL import Image, ImageOps
 import cairocffi as cairo
 import cairosvg
@@ -205,6 +205,23 @@ def validate_topic_assignments():
         if actual != expected:
             raise SystemExit("ERROR: Cover topic regression: expected " + expected + ", received " + actual)
 
+def image_difference_hash(image):
+    """64-bit dHash that catches same-layout recolours and near-identical covers."""
+    sample = ImageOps.fit(
+        image.convert("L"),
+        (9, 8),
+        method=Image.Resampling.LANCZOS,
+        centering=(0.5, 0.5),
+    )
+    pixels = list(sample.getdata())
+    value = 0
+    for y in range(8):
+        row = y * 9
+        for x in range(8):
+            value = (value << 1) | int(pixels[row + x] > pixels[row + x + 1])
+    return value
+
+
 def resolve_uploaded_cover(item):
     """Resolve a CMS-uploaded original cover and reject unsafe or missing files."""
     source_file = str(item.get("source_file") or "").strip()
@@ -249,6 +266,7 @@ def main():
     cover_map, cover_topic_map, seen = {}, {}, set()
     topic_owners, uploaded_path_owners, uploaded_hash_owners = {}, {}, {}
     resolved_uploads = {}
+    existing_visual_signatures = []
     for candidate in archive:
         source_file = str(candidate.get("source_file") or "").strip()
         if not source_file:
@@ -256,26 +274,38 @@ def main():
                 f"ERROR: Source filename is missing for report '{candidate.get('title')}'."
             )
         uploaded_path, uploaded_url = resolve_uploaded_cover(candidate)
+        candidate_title = str(candidate.get("title") or source_file)
         if uploaded_path:
             digest = hashlib.sha256(uploaded_path.read_bytes()).hexdigest()
             prior_path = uploaded_path_owners.get(uploaded_url)
             if prior_path:
                 raise SystemExit(
                     f"ERROR: Cover image '{uploaded_url}' is reused by "
-                    f"'{prior_path}' and '{candidate.get('title')}'. Every report needs its own artwork."
+                    f"'{prior_path}' and '{candidate_title}'. Every report needs its own artwork."
                 )
             prior_hash = uploaded_hash_owners.get(digest)
             if prior_hash:
                 raise SystemExit(
-                    f"ERROR: Cover artwork for '{candidate.get('title')}' is byte-for-byte identical "
+                    f"ERROR: Cover artwork for '{candidate_title}' is byte-for-byte identical "
                     f"to '{prior_hash}'. Upload a genuinely new, topic-specific image."
                 )
-            uploaded_path_owners[uploaded_url] = str(candidate.get("title") or source_file)
-            uploaded_hash_owners[digest] = str(candidate.get("title") or source_file)
+            try:
+                with Image.open(uploaded_path) as uploaded_image:
+                    signature = image_difference_hash(uploaded_image)
+            except Exception as exc:
+                raise SystemExit(f"ERROR: Cover image for '{candidate_title}' is not a readable image: {exc}")
+            for previous_signature, previous_title in existing_visual_signatures:
+                if (signature ^ previous_signature).bit_count() <= 6:
+                    raise SystemExit(
+                        f"ERROR: Cover artwork for '{candidate_title}' is visually too similar to "
+                        f"'{previous_title}'. Recolouring or lightly editing an older composition is not enough."
+                    )
+            existing_visual_signatures.append((signature, candidate_title))
+            uploaded_path_owners[uploaded_url] = candidate_title
+            uploaded_hash_owners[digest] = candidate_title
             resolved_uploads[source_file] = (uploaded_path, uploaded_url, digest)
         else:
             candidate_kind = topic(candidate)
-            candidate_title = str(candidate.get("title") or "Untitled report")
             previous_title = topic_owners.get(candidate_kind)
             if previous_title:
                 raise SystemExit(
@@ -283,6 +313,11 @@ def main():
                     f"'{previous_title}' and '{candidate_title}'."
                 )
             topic_owners[candidate_kind] = candidate_title
+            legacy_slug = route_slug(candidate.get("url"))
+            legacy_svg = create_svg(candidate, legacy_slug)
+            legacy_png = cairosvg.svg2png(bytestring=legacy_svg.encode("utf-8"), output_width=256, output_height=134)
+            with Image.open(io.BytesIO(legacy_png)) as legacy_image:
+                existing_visual_signatures.append((image_difference_hash(legacy_image), candidate_title))
 
     cover_dir = ROOT/"assets"/"covers"
     cover_dir.mkdir(parents=True, exist_ok=True)
