@@ -748,7 +748,7 @@ def main() -> None:
         raise SystemExit(
             f"ERROR: Homepage has {homepage_cve_cards} CVE preview cards for {expected_home_cve_cards} published CVE-ID reports"
         )
-    if "Hunt. Verify." not in homepage_html or ".field-principle-copy{text-align:left}" not in homepage_html:
+    if "Hunt. Verify." not in homepage_html or ".field-principle-copy{max-width:860px;text-align:left}" not in homepage_html:
         raise SystemExit("ERROR: Homepage research standard must remain left-aligned")
     if "grid-template-columns:minmax(0,1fr)!important" not in homepage_html or ".step:before{display:none!important}" not in homepage_html:
         raise SystemExit("ERROR: Homepage field method must use the numbered vertical-list layout")
@@ -996,7 +996,7 @@ def main() -> None:
             re.IGNORECASE,
         )
         policy_links = policy_block.group(0).count("<a ") if policy_block else 0
-        if len(policy_links) != 4:
+        if policy_links != 4:
             raise SystemExit(f"ERROR: Shared footer should expose exactly four primary policy links; found {len(policy_links)}")
 
     print(
