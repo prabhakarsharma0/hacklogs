@@ -527,7 +527,7 @@ jobs:
           intelligence_files = sorted(INTELLIGENCE.glob("*.md"))
 
           def is_valid_cve_id(value):
-              return bool(re.fullmatch(r"CVE-\\d{4}-\\d{4,}", str(value or "").strip(), re.IGNORECASE))
+              return bool(re.fullmatch(r"CVE-\d{4}-\d{4,}", str(value or "").strip(), re.IGNORECASE))
 
           # Keep every published article route, but expose one canonical archive card
           # per real CVE ID. When multiple reports cover one CVE, prefer the newest.
