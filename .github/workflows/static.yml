@@ -609,8 +609,8 @@ jobs:
               sitemap_urls.append(f"""
             <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(report_file,today)}</lastmod><priority>0.7</priority></url>
           """)
-          # Merge Security Intelligence into the homepage's complete archive.
-          # Explicit Web/Mobile/Cloud categories are preserved; otherwise use INTEL.
+          # Merge CVE reports and general security analysis into the homepage archive.
+          # Only the canonical report for each CVE uses the CVE Explained category.
           for report_file in intelligence_files:
               meta = parse_frontmatter(report_file.read_text(encoding="utf-8"))
               archive_cve_id = str(meta.get("cve_id") or "").strip().upper()
