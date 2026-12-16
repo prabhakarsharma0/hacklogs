@@ -135,12 +135,20 @@ def audit_html_style_placement() -> None:
         if "admin" in page.parts or "partials" in page.parts:
             continue
         html_source = page.read_text(encoding="utf-8", errors="replace")
-        head = re.search(r"<head\b[^>]*>[\s\S]*?</head\s*>", html_source, re.IGNORECASE)
+        # A <style> element inside inline SVG is valid SVG presentation CSS,
+        # not a document-level stylesheet misplaced in <body>.
+        document_source = re.sub(
+            r"<svg\b[\s\S]*?</svg\s*>",
+            "",
+            html_source,
+            flags=re.IGNORECASE,
+        )
+        head = re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>", document_source, re.IGNORECASE)
         if not head:
-            if style_pattern.search(html_source):
+            if style_pattern.search(document_source):
                 raise SystemExit(f"ERROR: Inline CSS exists without a document head in {page.relative_to(ROOT)}")
             continue
-        for match in style_pattern.finditer(html_source):
+        for match in style_pattern.finditer(document_source):
             if match.start() < head.start() or match.end() > head.end():
                 raise SystemExit(
                     f"ERROR: Inline <style> must stay inside <head> in {page.relative_to(ROOT)}"
