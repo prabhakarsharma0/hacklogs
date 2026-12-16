@@ -68,38 +68,9 @@
          }
        }catch(error){console.warn('[HackLogs motion] Lenis unavailable; native scrolling retained.',error);}
      }
-     const revealTargets=new Set();
-     document.querySelectorAll('.hl-section-head,.tools-hero-copy,.tools-console,.article-header,.article-body>section,.page-hero,.process-step,.about-card,.contact-card').forEach(el=>revealTargets.add(el));
-     document.querySelectorAll('.reveal').forEach(section=>{
-       const heading=section.querySelector('.hl-section-head,h2,h3');
-       if(heading)revealTargets.add(heading);
-     });
-     revealTargets.forEach(el=>{
-       if(!el.isConnected||el.dataset.motionRevealed)return;
-       el.dataset.motionRevealed='true';
-       gsap.fromTo(el,{autoAlpha:0,y:26},{autoAlpha:1,y:0,duration:.78,ease:'power3.out',
-         scrollTrigger:{trigger:el,start:'top 91%',once:true,fastScrollEnd:true},
-         clearProps:'opacity,visibility,transform'
-       });
-     });
-     // A measured, staggered lift for groups of cards.
-     document.querySelectorAll('.hl-service-grid,.tools-grid,.home-cve-grid,.cards,#reports').forEach(grid=>{
-       const children=[...grid.children].filter(el=>el.matches('.hl-service-tile,.tool-card,.home-cve-card,.card'));
-       if(children.length<2)return;
-       gsap.fromTo(children,{y:22,autoAlpha:0},{y:0,autoAlpha:1,duration:.62,stagger:.09,ease:'power2.out',
-         scrollTrigger:{trigger:grid,start:'top 88%',once:true,fastScrollEnd:true},
-         clearProps:'opacity,visibility,transform'
-       });
-     });
-     // Homepage ticker is animated by native CSS, not by an optional CDN script.
-     // A short two-line hero entrance; content remains visible if GSAP is unavailable.
-     const hero=document.querySelector('.hacklogs-home .hero h1');
-     if(hero){
-       const lines=[...hero.querySelectorAll('span')];
-       gsap.fromTo(hero,{y:18,autoAlpha:0},{y:0,autoAlpha:1,duration:.85,ease:'power3.out',delay:.08,clearProps:'opacity,visibility,transform'});
-       if(lines.length)gsap.fromTo(lines,{y:12},{y:0,duration:.8,ease:'power3.out',delay:.22});
-     }
-     ST.refresh();
+     // Scroll reveals and hero entrances use local CSS + IntersectionObserver,
+      // so they continue working if optional animation CDNs are unavailable.
+      ST.refresh();
      window.__HACKLOGS_GSAP__=gsap;
    }catch(error){console.warn('[HackLogs motion] GSAP unavailable; content remains visible.',error);}
  };
