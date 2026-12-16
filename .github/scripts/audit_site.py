@@ -599,17 +599,17 @@ def audit_consent_asset_versions(pages: list[Path]) -> None:
     expected_js = f"/assets/hacklogs-consent.js?v={build_asset_version}"
     for page in pages:
         source = page.read_text(encoding="utf-8", errors="replace")
-        if re.search(r'<meta\\b[^>]*\\bhttp-equiv=["\\']refresh["\\']', source, re.IGNORECASE):
+        if re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', source, re.IGNORECASE):
             continue
-        if page.name.endswith("-preview.html") or re.fullmatch(r"google[0-9a-f]+\\.html", page.name, re.IGNORECASE):
+        if page.name.endswith("-preview.html") or re.fullmatch(r"google[0-9a-f]+\.html", page.name, re.IGNORECASE):
             continue
         css_refs = re.findall(
-            r'<link\\b(?=[^>]*\\bhref=["\\']([^"\\']*hacklogs-consent\\.css(?:\\?[^"\\']*)?)["\\'])[^>]*>',
+            r'<link\b(?=[^>]*\bhref=["\']([^"\']*hacklogs-consent\.css(?:\?[^"\']*)?)["\'])[^>]*>',
             source,
             re.IGNORECASE,
         )
         js_refs = re.findall(
-            r'<script\\b(?=[^>]*\\bsrc=["\\']([^"\\']*hacklogs-consent\\.js(?:\\?[^"\\']*)?)["\\'])[^>]*>\\s*</script>',
+            r'<script\b(?=[^>]*\bsrc=["\']([^"\']*hacklogs-consent\.js(?:\?[^"\']*)?)["\'])[^>]*>\s*</script>',
             source,
             re.IGNORECASE,
         )
