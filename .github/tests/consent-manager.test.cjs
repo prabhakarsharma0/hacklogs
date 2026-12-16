@@ -130,7 +130,7 @@ class FakeElement {
   }
 
   matches(selector) {
-    if (selector === ".site-footer") return this.classList.contains("site-footer");
+    if (selector.startsWith(".")) return this.classList.contains(selector.slice(1));
     if (selector === ".footer-bottom") return this.classList.contains("footer-bottom");
     if (selector === "[data-hl-ad-slot]") return this.dataset.hlAdSlot !== undefined;
     if (selector === ".site-bottom-ad-slot") return this.classList.contains("site-bottom-ad-slot");
