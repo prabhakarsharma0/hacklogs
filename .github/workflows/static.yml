@@ -1206,6 +1206,12 @@ jobs:
           tmpdir="$(mktemp -d)"
           trap 'rm -rf "$tmpdir"' EXIT
 
+          asset_version="${GITHUB_SHA:0:12}"
+          for asset in "assets/hacklogs-chrome.css?v=${asset_version}" "assets/hacklogs-navigation.js?v=${asset_version}"; do
+            curl --fail --silent --show-error --location "${PAGES_URL%/}/${asset}" -o /dev/null
+            echo "Verified published shared asset: ${asset}"
+          done
+
           verify_article() {
             local slug="$1"
             local expected="$2"
