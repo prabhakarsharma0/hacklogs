@@ -289,7 +289,8 @@ header.shell, main, .wrap, .intel-ad, .intel-ad-slot{min-width:0;max-width:100%}
   let activePage=1;
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   function cardMarkup(report){
-    return '<a class="card" href="'+esc(report.url||'#')+'"><div class="intel-card-cover"><img src="'+esc(report.cover_image||'')+'" alt="'+esc(report.title||report.id||'CVE report')+' — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>'+esc(report.id)+'</span><span class="severity">'+esc(report.severity)+'</span>'+(report.cvss?'<span>CVSS '+esc(report.cvss)+'</span>':'')+'</div><h3>'+esc(report.title)+'</h3><p>'+esc(report.description)+'</p><div class="foot"><span>'+esc(report.date||'Date not listed')+'</span><span>Read explanation →</span></div></a>';
+    const href=(location.hostname.endsWith('.hacklogs.pages.dev')&&report.file)?('/post.html?slug='+encodeURIComponent(report.file)+'&folder=content/intelligence'):(report.url||'#');
+    return '<a class="card" href="'+esc(href)+'"><div class="intel-card-cover"><img src="'+esc(report.cover_image||'')+'" alt="'+esc(report.title||report.id||'CVE report')+' — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>'+esc(report.id)+'</span><span class="severity">'+esc(report.severity)+'</span>'+(report.cvss?'<span>CVSS '+esc(report.cvss)+'</span>':'')+'</div><h3>'+esc(report.title)+'</h3><p>'+esc(report.description)+'</p><div class="foot"><span>'+esc(report.date||'Date not listed')+'</span><span>Read explanation →</span></div></a>';
   }
   function renderPagination(pageCount){
     if(pageCount<=1){pagination.hidden=true;pagination.replaceChildren();return;}
