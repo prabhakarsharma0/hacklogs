@@ -819,7 +819,7 @@ body{font-size:16px;line-height:1.65}
 /* Mobile viewport containment and readable archive filters */
 html, body{max-width:100%;overflow-x:clip}
 body{width:100%;min-width:0}
-main, .shell, header.shell, .archive, .archive-tools, .cards, .field-signal, .signal-streams{min-width:0;max-width:100%}
+
 img, svg, video, iframe{max-width:100%}
 @media(max-width:520px){
   .archive-tools{width:100%;min-width:0;align-items:stretch;gap:12px}
@@ -829,7 +829,7 @@ img, svg, video, iframe{max-width:100%}
   .archive-pagination #page-status{white-space:normal;overflow-wrap:anywhere}
   .archive-all{margin-left:0}
   .page-numbers{min-width:0;max-width:100%}
-  .signal-row, .signal-detail, .signal-kind, .intel-panel, .intel-copy{min-width:0}
+  
   .report, .report-body, .report-foot{min-width:0}
 }
 </style>
@@ -873,10 +873,7 @@ img, svg, video, iframe{max-width:100%}
   from{transform:translate3d(0,0,0) scale(1.06)}
   to{transform:translate3d(-8px,-8px,0) scale(1.06)}
 }
-@keyframes livePulse{
-  0%,100%{opacity:1;transform:scale(1)}
-  50%{opacity:.38;transform:scale(.9)}
-}
+
 @keyframes liveBlink{
   0%,100%{opacity:1}
   50%{opacity:.35}
@@ -977,16 +974,7 @@ html.hacklogs-home .hero-copy>p{
   font-size:18px!important;
   line-height:1.8!important;
 }
-html.hacklogs-home .hero-art{
-  display:block!important;
-  width:100%!important;
-  height:auto!important;
-  min-height:0!important;
-  max-height:none!important;
-  margin:0!important;
-  padding:0!important;
-  overflow:visible!important;
-}
+
 .hero-research-card{
   display:flex;flex-direction:column;width:100%;max-width:560px;min-width:0;margin-left:auto;
   overflow:hidden;border:1px solid #34464B;border-radius:10px;
