@@ -1343,3 +1343,122 @@ html.hacklogs-home{
   }
 }
 
+
+/* HOMEPAGE LAST-CASCADE CALIBRATION — keep the first frame fully composed. */
+@media(min-width:1101px){
+  html.hacklogs-home .hero{min-height:max(650px,calc(100svh - 136px))!important}
+}
+@media(max-width:800px){
+  html.hacklogs-home .hero{
+    min-height:calc(100svh - 118px)!important;
+    gap:10px!important;
+    padding:13px 0 15px!important;
+  }
+  html.hacklogs-home .hero h1{
+    font-size:clamp(46px,12vw,52px)!important;
+    line-height:1!important;
+    letter-spacing:-.06em!important;
+    margin:11px 0 10px!important;
+  }
+  html.hacklogs-home .hero-copy>p{
+    font-size:15.5px!important;
+    line-height:1.5!important;
+  }
+  html.hacklogs-home .hero-actions{gap:7px!important;margin-top:13px!important}
+  html.hacklogs-home .hero-actions .cta,
+  html.hacklogs-home .hero-actions .cta-secondary{
+    min-height:46px!important;
+    padding:11px 14px!important;
+    font-size:13.5px!important;
+  }
+  html.hacklogs-home .hero .scroll{
+    margin-top:12px!important;
+    font-size:10.5px!important;
+  }
+  html.hacklogs-home .hero-art{
+    height:clamp(205px,26svh,225px)!important;
+    min-height:205px!important;
+    max-height:225px!important;
+  }
+  html.hacklogs-home .hunt-console{
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:flex-start!important;
+    height:100%!important;
+    min-height:0!important;
+    padding:9px 10px 7px!important;
+  }
+  html.hacklogs-home .hunt-top{
+    flex:0 0 auto!important;
+    padding-bottom:6px!important;
+    font-size:7.5px!important;
+    line-height:1.3!important;
+    letter-spacing:.035em!important;
+  }
+  html.hacklogs-home .hunt-top b{padding:3px 4px!important}
+  html.hacklogs-home .hunt-target{
+    flex:0 0 auto!important;
+    margin:6px 0!important;
+    gap:3px 6px!important;
+  }
+  html.hacklogs-home .hunt-target small{font-size:7px!important;line-height:1.2!important}
+  html.hacklogs-home .hunt-target strong{font-size:16px!important;line-height:1.2!important}
+  html.hacklogs-home .hunt-target>span{font-size:7px!important}
+  html.hacklogs-home .hunt-work{
+    flex:0 0 auto!important;
+    grid-template-columns:70px minmax(0,1fr)!important;
+    gap:5px!important;
+    min-height:0!important;
+  }
+  html.hacklogs-home .hunt-steps{gap:4px!important}
+  html.hacklogs-home .hunt-steps span{
+    min-height:21px!important;
+    padding:0 4px!important;
+    gap:3px!important;
+    font-size:6.7px!important;
+    line-height:1.1!important;
+  }
+  html.hacklogs-home .hunt-steps span i{
+    width:12px!important;height:12px!important;font-size:7px!important;
+  }
+  html.hacklogs-home .hunt-endpoints{gap:4px!important}
+  html.hacklogs-home .hunt-endpoint{
+    min-height:22px!important;
+    grid-template-columns:6px minmax(0,1fr) auto!important;
+    gap:4px!important;
+    padding:0 5px!important;
+    font-size:7.2px!important;
+    line-height:1.15!important;
+  }
+  html.hacklogs-home .hunt-endpoint>b{font-size:7.2px!important}
+  html.hacklogs-home .hunt-finding{
+    flex:0 0 auto!important;
+    gap:6px!important;
+    margin-top:6px!important;
+    padding:5px!important;
+  }
+  html.hacklogs-home .finding-icon{
+    width:21px!important;height:21px!important;font-size:12px!important;
+  }
+  html.hacklogs-home .hunt-finding>div:nth-child(2){gap:2px!important}
+  html.hacklogs-home .hunt-finding small{font-size:6.6px!important;line-height:1.15!important}
+  html.hacklogs-home .hunt-finding strong{font-size:9.5px!important;line-height:1.15!important}
+  html.hacklogs-home .hunt-finding span{font-size:7.2px!important;line-height:1.2!important}
+  html.hacklogs-home .finding-state{
+    padding:3px 4px!important;font-size:6.4px!important;line-height:1.15!important;
+  }
+  html.hacklogs-home .hunt-foot{display:none!important}
+  html.hacklogs-home .filters button{
+    font-size:12.5px!important;
+    line-height:1.3!important;
+    min-height:44px!important;
+    padding:10px 8px!important;
+  }
+}
+@media(max-width:420px){
+  html.hacklogs-home .hero h1{font-size:clamp(45px,11.8vw,48px)!important}
+  html.hacklogs-home .hero-copy>p{font-size:15.5px!important}
+  html.hacklogs-home .hero-art{height:clamp(205px,26svh,220px)!important;min-height:205px!important}
+  html.hacklogs-home .hunt-console{padding:8px 9px 6px!important}
+}
+
