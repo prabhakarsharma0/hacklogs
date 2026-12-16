@@ -222,7 +222,7 @@ def audit_shared_footer(pages: list[Path]) -> int:
         re.IGNORECASE,
     )
     all_chrome_preload_pattern = re.compile(
-        r'<link\b(?=[^>]*\brel=["\']preload["\'])(?=[^>]*\bas=["\']style["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css(?:\?[^"\']*)?["\'])[^>]*>',
+        r'<link\b(?=[^>]*\brel=["\']preload["\'])(?=[^>]*\bas=["\']style["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome(?:-[0-9a-f]{12})?\.css(?:\?[^"\']*)?["\'])[^>]*>',
         re.IGNORECASE,
     )
     chrome_preload_pattern = re.compile(
