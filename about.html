@@ -205,56 +205,47 @@ strong { color: var(--ink); }
   <a class="hl-contact-cta" href="/contact.html">Contact Us <span aria-hidden="true">↗</span></a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
 </header>
-<main>
-<article>
-<div class="eyebrow">INDEPENDENT BUG BOUNTY & VULNERABILITY RESEARCH</div>
-<h1>About HackLogs</h1>
-<p><strong>HackLogs is an independent bug bounty and security research publication</strong> maintained by Prabhakar Sharma. It is a place to document the process behind investigating application behaviour: mapping an attack surface, questioning trust boundaries, validating a hypothesis, and explaining what the evidence does—and does not—show.</p>
-<p>The focus is practical vulnerability research, especially web applications and APIs. The work is presented as field notes and technical investigations, not as a claim that every article represents a vulnerability found in a live production target or accepted by a bug bounty program.</p>
-
-<h2>What HackLogs Covers</h2>
-<ul>
-<li><strong>Web and API security:</strong> authentication, authorization, access control, account recovery, session handling, request parsing, and application logic.</li>
-<li><strong>Bug bounty methodology:</strong> scope-aware reconnaissance, attack-surface mapping, test planning, controlled validation, and clear report writing.</li>
-<li><strong>Vulnerability research:</strong> understanding how parsers, identity flows, APIs, and trust boundaries can produce unexpected security behaviour.</li>
-<li><strong>Security intelligence:</strong> CVE analysis, vendor advisories, affected software, impact, and practical mitigation context.</li>
-<li><strong>Labs and learning notes:</strong> controlled demonstrations that explain a technique without presenting a lab result as a real-world compromise.</li>
-</ul>
-
-<h2>How to Read a HackLogs Report</h2>
-<p>Not every report represents the same kind of research. To keep the distinction clear, HackLogs uses research labels where the underlying work supports them:</p>
-<ul>
-<li><strong>Research Note:</strong> a technical writeup where a more specific validation or disclosure status has not been stated.</li>
-<li><strong>Lab Research:</strong> a controlled demonstration or intentionally vulnerable lab. It explains behaviour in that environment and does not claim a live-target finding.</li>
-<li><strong>Reproduced:</strong> the described behaviour has been reproduced in an authorized test environment.</li>
-<li><strong>Disclosure Submitted:</strong> a finding has been reported to the affected owner or program through an authorized disclosure channel.</li>
-<li><strong>Publicly Disclosed:</strong> details are published after public disclosure is permitted or already established.</li>
-<li><strong>CVE Analysis:</strong> an analysis of a publicly documented vulnerability, its affected software, impact, and mitigation.</li>
-</ul>
-<p>These labels describe the evidence and publication status of an individual report. They are not severity ratings, endorsements, or claims of bug bounty acceptance.</p>
-
-<h2>The Research Method</h2>
-<ol>
-<li><strong>Understand the feature.</strong> Map expected behaviour, user roles, application states, and trust boundaries.</li>
-<li><strong>Form a testable hypothesis.</strong> Identify what might fail and what observable evidence would support or reject the idea.</li>
-<li><strong>Test within authorization.</strong> Work only in owned labs, explicitly authorized environments, or programs whose scope and rules permit the test.</li>
-<li><strong>Validate the evidence.</strong> Re-check the result, consider alternative explanations, and distinguish observed behaviour from assumptions.</li>
-<li><strong>Explain the impact.</strong> Document the conditions, realistic security consequence, limitations, and relevant defensive lessons.</li>
-</ol>
-
-<h2>Evidence Over Hype</h2>
-<p>HackLogs aims to make technical security research understandable and reproducible. Tool output alone is not proof of a vulnerability. Potential impact is not presented as confirmed impact without supporting evidence. Lab demonstrations, reproduced behaviour, submitted disclosures, and public CVE analysis remain distinct.</p>
-<p>Where details are incomplete, a result is inconclusive, or a claim depends on a particular test setup, the limitation should be stated. Articles are educational research notes and do not imply that the same weakness exists in another application.</p>
-
-<h2>Responsible Research</h2>
-<p>All testing must respect explicit authorization, program scope, applicable law, and responsible disclosure requirements. Do not use these materials to access accounts or data without permission, disrupt services, or test systems outside an approved environment. Sensitive data should be minimized and handled responsibly. If a genuine issue is identified, follow the affected organization’s disclosure process.</p>
-
-<h2>Who Maintains HackLogs?</h2>
-<p>HackLogs is independently maintained by <strong>Prabhakar Sharma</strong>, a B.Tech graduate in Artificial Intelligence & Data Science. The platform reflects an ongoing hands-on journey across application security, vulnerability research, and AI engineering. It is a personal research publication—not a security company, testing agency, or team—and it does not claim bug bounty rewards, program acceptance, or professional experience that has not been established.</p>
-
-<p>Explore the <a href="/#research">field reports and research archive</a>, visit <a href="security-intelligence.html">Security Intelligence</a>, read the <a href="editorial-policy.html">editorial policy</a>, or <a href="contact.html">get in touch</a> with feedback or corrections.</p>
-</article>
+<main class="hl-page">
+<section class="hl-section hl-two-col">
+<div><div class="eyebrow">INDEPENDENT BUG BOUNTY &amp; VULNERABILITY RESEARCH</div><h1 style="font-size:clamp(36px,4vw,52px);line-height:1.08;margin:14px 0 18px;color:#f2f2f2">About <span class="lime">HackLogs.</span></h1>
+<p>HackLogs is an independent bug bounty and security research publication maintained by Prabhakar Sharma. It documents the process behind investigating application behaviour: mapping an attack surface, questioning trust boundaries, validating a hypothesis and explaining what the evidence does — and does not — show.</p>
+<p>The focus is practical vulnerability research, especially web applications and APIs. Reports are field notes and technical investigations, not a claim that every article represents a vulnerability found in a live production target or accepted by a bug bounty program.</p>
+<a class="hl-btn" href="/writeups.html">Explore research ↗</a></div>
+<div class="hl-visual" role="img" aria-label="HackLogs research mark"><span class="hl-visual-mark">H/</span></div>
+</section>
+<section class="hl-section"><div class="hl-section-head"><div><div class="eyebrow">OUR STORY / 01</div><h2>A field desk built around the work</h2></div><p>Practical learning, careful validation and clear technical communication are at the centre of HackLogs.</p></div>
+<div class="hl-story-grid">
+<article class="hl-story"><span class="hl-story-no">01</span><div><h3>Learn by testing</h3><p>Build understanding through controlled experiments, owned labs and authorized programs.</p></div></article>
+<article class="hl-story"><span class="hl-story-no">02</span><div><h3>Write what can be proven</h3><p>Keep claims tied to observable behaviour. State assumptions and limitations clearly.</p></div></article>
+<article class="hl-story"><span class="hl-story-no">03</span><div><h3>Share the methodology</h3><p>Explain the reasoning behind a finding so readers can understand the underlying security concept.</p></div></article>
+<article class="hl-story"><span class="hl-story-no">04</span><div><h3>Respect the boundary</h3><p>Authorization, data minimization and responsible disclosure are part of the research process.</p></div></article>
+</div></section>
+<section class="hl-section"><div class="hl-section-head"><div><div class="eyebrow">WHAT WE COVER / 02</div><h2>Research focus areas</h2></div><p>Work spans the security assumptions most often found in modern applications and identity workflows.</p></div>
+<div class="hl-service-grid">
+<article class="hl-service-tile"><span class="hl-service-icon">01</span><h4>Web &amp; API Security</h4><p>Access control, authentication, request parsing and business logic.</p></article>
+<article class="hl-service-tile"><span class="hl-service-icon">02</span><h4>Identity &amp; Sessions</h4><p>Account recovery, OAuth, session lifecycle and identity linking.</p></article>
+<article class="hl-service-tile"><span class="hl-service-icon">03</span><h4>Vulnerability Analysis</h4><p>CVE context, vendor advisories, root cause and mitigation.</p></article>
+<article class="hl-service-tile"><span class="hl-service-icon">04</span><h4>Labs &amp; Tools</h4><p>Controlled demonstrations and local-first browser security utilities.</p></article>
+</div></section>
+<section class="hl-section"><div class="hl-section-head"><div><div class="eyebrow">REPORT LABELS / 03</div><h2>How to read a HackLogs report</h2></div><p>Labels distinguish the type and status of research. They are not severity ratings, endorsements or claims of reward acceptance.</p></div>
+<div class="hl-step-grid">
+<article class="hl-step"><span class="hl-step-no">01</span><div><h3>Research Note</h3><p>A technical writeup where a more specific validation or disclosure status has not been stated.</p></div></article>
+<article class="hl-step"><span class="hl-step-no">02</span><div><h3>Lab Research</h3><p>A controlled demonstration or intentionally vulnerable lab, not a live-target finding.</p></div></article>
+<article class="hl-step"><span class="hl-step-no">03</span><div><h3>Reproduced</h3><p>The described behaviour has been reproduced in an authorized test environment.</p></div></article>
+<article class="hl-step"><span class="hl-step-no">04</span><div><h3>Disclosure Submitted</h3><p>A finding has been reported to the affected owner or program through an authorized channel.</p></div></article>
+<article class="hl-step"><span class="hl-step-no">05</span><div><h3>Publicly Disclosed</h3><p>Details are published after public disclosure is permitted or already established.</p></div></article>
+<article class="hl-step"><span class="hl-step-no">06</span><div><h3>CVE Analysis</h3><p>An analysis of a publicly documented vulnerability, its affected software, impact and mitigation.</p></div></article>
+</div></section>
+<section class="hl-section"><div class="hl-cta"><div class="eyebrow">EVIDENCE OVER HYPE</div><h2>Understand the issue.<br><em>Respect the boundary.</em></h2><p>All testing must respect explicit authorization, program scope, applicable law and responsible disclosure requirements.</p><a class="hl-btn" href="/editorial-policy.html">Read editorial policy ↗</a></div></section>
 </main>
+<footer class="site-footer"><div class="shell footer-inner">
+<div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
+<nav class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/services.html">Bug Hunting</a><a href="/writeups.html">Writeups</a><a href="/security-intelligence.html">CVE Explained</a><a href="/tools/">Tools</a><a href="/process.html">Method</a></nav>
+<nav class="footer-column"><b>HACKLOGS</b><a href="/about.html">About</a><a href="/contribute.html">Contribute</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial Policy</a></nav>
+<nav class="footer-column"><b>CONNECT</b><a href="https://github.com/prabhakarsharma0/hacklogs" target="_blank" rel="noopener noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/feed/">RSS Feed ↗</a></nav>
+<div class="footer-legal"><p>HackLogs is an independent publication. Test only systems you are authorized to assess.</p></div>
+<div class="footer-bottom"><span>© <span id="year">2026</span> HACKLOGS</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
+</div></footer>
 
 <script>const yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();</script>
 
