@@ -35,6 +35,7 @@
   function removeEmpty() {
     if (showCreative()) return;
     if (section && section.isConnected) section.classList.add("is-failed");
+    slot?.replaceChildren();
     cleanup();
     providerStarted = false;
   }
