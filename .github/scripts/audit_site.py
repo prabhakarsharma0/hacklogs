@@ -511,67 +511,58 @@ def audit_shared_footer(pages: list[Path]) -> int:
     return audited
 
 def render_homepage_highlights() -> None:
+    """Validate build-time homepage content after topic-specific covers are generated."""
     archive = json.loads((ROOT / "archive.json").read_text(encoding="utf-8"))
     intelligence = json.loads((ROOT / "intelligence.json").read_text(encoding="utf-8"))
     if not isinstance(archive, list) or not isinstance(intelligence, list):
         raise SystemExit("ERROR: Homepage archive/Intelligence JSON is not an array")
 
-    latest_bounty = max(
+    latest_writeup = max(
         (item for item in archive if item.get("content_type") != "intelligence"),
         key=lambda item: str(item.get("date") or ""),
         default=None,
     )
-    cves = [item for item in intelligence if re.match(r"^CVE-", str(item.get("id") or ""), re.IGNORECASE)]
-    latest_cve = max(cves or intelligence, key=lambda item: str(item.get("date") or ""), default=None)
-    if not latest_bounty or not latest_cve:
-        raise SystemExit("ERROR: Latest homepage highlight source item is missing")
-
-    def pretty_date(value: str) -> str:
-        try:
-            return __import__("datetime").datetime.fromisoformat(str(value).replace("Z", "+00:00")).strftime("%d %b %Y").upper()
-        except Exception:
-            return "LATEST REPORT"
-
-    def apply_row(source: str, row_id: str, item: dict, kind: str) -> str:
-        anchor_re = re.compile(
-            r'(<a\b(?=[^>]*\bid="' + re.escape(row_id) + r'")[^>]*>)([\s\S]*?)(</a>)',
-            re.IGNORECASE,
-        )
-        match = anchor_re.search(source)
-        if not match:
-            raise SystemExit(f"ERROR: Homepage highlight #{row_id} is missing")
-        opening, body, closing = match.groups()
-        destination = str(item.get("url") or "")
-        if not destination.startswith("/") or destination.startswith("//"):
-            raise SystemExit(f"ERROR: Homepage highlight #{row_id} has no local article URL")
-        opening, count = re.subn(
-            r'(href\s*=\s*)"[^"]*"',
-            'href="' + html.escape(destination, quote=True) + '"',
-            opening,
-            count=1,
-            flags=re.IGNORECASE,
-        )
-        if not count:
-            raise SystemExit(f"ERROR: Homepage highlight #{row_id} has no href attribute")
-        status = str(item.get("id") or "SECURITY ANALYSIS") if kind == "cve" else str(item.get("research_status") or "RESEARCH NOTE")
-        title = html.escape(str(item.get("title") or "Latest research"))
-        detail = html.escape(status.upper() + " / " + pretty_date(item.get("date")))
-        detail_re = re.compile(
-            r'(<span\s+class="signal-detail"\s*>\s*<strong>)[\s\S]*?(</strong>\s*<small>)[\s\S]*?(</small>\s*</span>)',
-            re.IGNORECASE,
-        )
-        body, details = detail_re.subn(lambda m: m.group(1) + title + m.group(2) + detail + m.group(3), body, count=1)
-        if not details:
-            raise SystemExit(f"ERROR: Homepage highlight #{row_id} markup changed unexpectedly")
-        return source[:match.start()] + opening + body + closing + source[match.end():]
+    if latest_writeup is None:
+        raise SystemExit("ERROR: No published writeup is available for homepage hero validation")
 
     homepage = ROOT / "index.html"
     source = homepage.read_text(encoding="utf-8")
-    source = apply_row(source, "latest-bounty", latest_bounty, "bounty")
-    source = apply_row(source, "latest-cve", latest_cve, "cve")
-    homepage.write_text(source, encoding="utf-8")
-    print("OK: Latest writeup and CVE are rendered in homepage HTML before JavaScript runs.")
+    if '<article class="hero-research-card">' not in source or "LATEST PUBLISHED WRITEUP" not in source:
+        raise SystemExit("ERROR: Latest published writeup hero was not rendered")
+    if "<!-- HACKLOGS_HERO_RESEARCH -->" in source:
+        raise SystemExit("ERROR: Homepage hero placeholder was not replaced after cover generation")
 
+    hero_fields = (
+        str(latest_writeup.get("title") or ""),
+        str(latest_writeup.get("url") or ""),
+        str(latest_writeup.get("cover_image") or ""),
+    )
+    if any(not value or html.escape(value, quote=True) not in source for value in hero_fields):
+        raise SystemExit("ERROR: Homepage hero does not match the latest writeup metadata and cover asset")
+
+    cves = [
+        item for item in intelligence
+        if re.match(r"^CVE-\d{4}-", str(item.get("id") or ""), re.IGNORECASE)
+    ]
+    expected_cards = min(3, len(cves))
+    actual_cards = source.count('<a class="home-cve-card"')
+    if actual_cards != expected_cards:
+        raise SystemExit(
+            f"ERROR: Homepage has {actual_cards} CVE preview cards; expected {expected_cards} from published CVE-ID reports"
+        )
+    if "<!-- HACKLOGS_HOME_CVE_CARDS -->" in source:
+        raise SystemExit("ERROR: Homepage CVE preview placeholder was not replaced after cover generation")
+    for item in cves[:3]:
+        for field in ("id", "title", "url", "cover_image"):
+            value = str(item.get(field) or "")
+            if not value or html.escape(value, quote=True) not in source:
+                raise SystemExit(
+                    f"ERROR: Homepage CVE preview is missing {field} from published report {item.get('id')}"
+                )
+
+    print(
+        f"OK: Homepage hero uses the latest published writeup; {actual_cards} CVE preview cards use real CVE-ID records and generated covers."
+    )
 
 def main() -> None:
     # Markdown source files and the recovery filename manifest belong in the
@@ -741,7 +732,7 @@ def main() -> None:
     for fake_marker in ("LIVE WORKSPACE", "target.example", "/api/v1/users", "SCROLL TO INVESTIGATE", "Est. 2024"):
         if fake_marker.casefold() in homepage_html.casefold():
             raise SystemExit(f"ERROR: Homepage still contains a retired/fabricated hero element: {fake_marker}")
-    cve_count = sum(1 for item in archive if re.match(r"^CVE-\d{4}-", str(item.get("cve_id") or ""), re.IGNORECASE))
+    cve_count = sum(1 for item in intelligence if re.match(r"^CVE-\d{4}-", str(item.get("id") or ""), re.IGNORECASE))
     expected_home_cve_cards = min(3, cve_count)
     homepage_cve_cards = homepage_html.count('class="home-cve-card"')
     if homepage_cve_cards != expected_home_cve_cards:

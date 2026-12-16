@@ -6,6 +6,7 @@ from PIL import Image, ImageOps
 import cairocffi as cairo
 import cairosvg
 from pathlib import Path
+from datetime import datetime
 from urllib.parse import urlsplit
 
 ROOT = Path.cwd()
@@ -468,7 +469,97 @@ def main():
     home, replaced = art_re.subn(replace_home_cover, home, count=min(6, len(archive)))
     if replaced != min(6, len(archive)):
         raise SystemExit("ERROR: Could not replace every static homepage report cover")
+
+    # These homepage features require cover_image values, which only exist after
+    # the cover-generation loop above. Render them here, never before this step.
+    hero_marker = "<!-- HACKLOGS_HERO_RESEARCH -->"
+    if hero_marker not in home:
+        raise SystemExit("ERROR: Homepage latest-research placeholder is missing")
+    hero_item = next(
+        (item for item in archive if item.get("content_type") == "writeup"),
+        archive[0] if archive else None,
+    )
+    if hero_item is None:
+        raise SystemExit("ERROR: No published writeup is available for the homepage hero")
+
+    def safe_local_asset(value, label):
+        value = str(value or "").strip()
+        if not value.startswith("/") or value.startswith("//") or ".." in Path(value).parts:
+            raise SystemExit(f"ERROR: {label} must use a safe same-origin asset path: {value!r}")
+        return html.escape(value, quote=True)
+
+    hero_title = html.escape(str(hero_item.get("title") or "Latest research"))
+    hero_description = html.escape(
+        re.sub(r"\s+", " ", str(hero_item.get("description") or "Open the latest published HackLogs research."))[:220]
+    )
+    hero_category = html.escape(str(hero_item.get("category") or "Research").upper())
+    hero_date_raw = str(hero_item.get("date") or "")
+    try:
+        hero_date_label = datetime.fromisoformat(hero_date_raw.replace("Z", "+00:00")).strftime("%d %b %Y").upper()
+    except (ValueError, TypeError):
+        hero_date_label = "LATEST RESEARCH"
+    hero_date = html.escape(hero_date_label)
+    hero_href_raw = str(hero_item.get("url") or "")
+    if not hero_href_raw.startswith("/") or hero_href_raw.startswith("//"):
+        raise SystemExit("ERROR: Homepage hero writeup must link to a same-origin article URL")
+    hero_href = html.escape(hero_href_raw, quote=True)
+    hero_cover = safe_local_asset(hero_item.get("cover_image"), "Homepage hero cover")
+    hero_markup = (
+        '<article class="hero-research-card">'
+        '<div class="hero-research-cover">'
+        f'<img src="{hero_cover}" alt="Cover artwork for {hero_title}" loading="eager" decoding="async">'
+        '</div><div class="hero-research-body">'
+        f'<div class="hero-research-meta"><span>LATEST PUBLISHED WRITEUP</span><time>{hero_date}</time></div>'
+        f'<span class="hero-research-category">{hero_category}</span>'
+        f'<h2><a href="{hero_href}">{hero_title}</a></h2>'
+        f'<p>{hero_description}</p>'
+        f'<a class="hero-research-link" href="{hero_href}">READ THE WRITEUP <b>↗</b></a>'
+        '</div></article>'
+    )
+    home = home.replace(hero_marker, hero_markup, 1)
+
+    # Only real CVE identifiers belong in this preview; general security-intelligence
+    # posts remain in the full archive but are not mislabeled as CVEs.
+    cve_marker = "<!-- HACKLOGS_HOME_CVE_CARDS -->"
+    if cve_marker not in home:
+        raise SystemExit("ERROR: Homepage CVE preview placeholder is missing")
+    cve_items = [
+        item for item in intelligence
+        if re.match(r"^CVE-\d{4}-", str(item.get("id") or ""), re.IGNORECASE)
+    ][:3]
+    if not cve_items:
+        raise SystemExit("ERROR: No published CVE-ID reports are available for the homepage preview")
+    cve_markup = []
+    for item in cve_items:
+        title = html.escape(str(item.get("title") or "CVE report"))
+        description = html.escape(
+            re.sub(r"\s+", " ", str(item.get("description") or "Read the technical analysis and mitigation guidance."))[:190]
+        )
+        cve_id = html.escape(str(item.get("id") or "CVE report"))
+        severity = html.escape(str(item.get("severity") or "Analysis").upper())
+        date_raw = str(item.get("date") or "")
+        try:
+            date_label = datetime.fromisoformat(date_raw.replace("Z", "+00:00")).strftime("%d %b %Y").upper()
+        except (ValueError, TypeError):
+            date_label = "CVE EXPLAINER"
+        date_label = html.escape(date_label)
+        href_raw = str(item.get("url") or "")
+        if not href_raw.startswith("/") or href_raw.startswith("//"):
+            raise SystemExit(f"ERROR: CVE preview item must link to a same-origin article URL: {cve_id}")
+        href = html.escape(href_raw, quote=True)
+        cover = safe_local_asset(item.get("cover_image"), f"Homepage CVE cover for {cve_id}")
+        cve_markup.append(
+            f'<a class="home-cve-card" href="{href}">'
+            f'<div class="home-cve-cover"><img src="{cover}" alt="Cover artwork for {cve_id}" loading="lazy" decoding="async"></div>'
+            '<div class="home-cve-card-body">'
+            f'<div class="home-cve-meta"><span>{cve_id}</span><span class="severity">{severity}</span></div>'
+            f'<h3>{title}</h3><p>{description}</p>'
+            f'<span class="home-cve-read">{date_label} · READ THE REPORT ↗</span>'
+            '</div></a>'
+        )
+    home = home.replace(cve_marker, "".join(cve_markup), 1)
     home_path.write_text(home, encoding="utf-8")
+    print(f"SUCCESS: Rendered latest writeup hero and {len(cve_markup)} real CVE-ID homepage cards with generated cover assets.")
 
     intel_path = ROOT/"security-intelligence.html"
     intel_html = intel_path.read_text(encoding="utf-8")
