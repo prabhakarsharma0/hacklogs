@@ -1267,12 +1267,11 @@ jobs:
                       r"""<section\b(?=[^>]*\bid=["']site-bottom-ad["'])[^>]*>[\s\S]*?</section>""",
                       re.IGNORECASE,
                   )
+                  # Slots are created by hacklogs-consent.js only after
+                  # Advertising consent. Do not bake ad containers or provider
+                  # loaders into the HTML artifact.
                   updated_html = existing_ad_slot_pattern.sub("", updated_html)
                   if wants_ad:
-                      footer_match = footer_anchor_pattern.search(updated_html)
-                      if not footer_match:
-                          raise SystemExit(f"ERROR: Footer anchor missing for consent-gated ad placement: {html_page}")
-                      updated_html = updated_html[:footer_match.start()] + bottom_ad_markup + "\n" + updated_html[footer_match.start():]
                       ad_pages += 1
 
                   # Fail the build if a legacy tracker or direct third-party
