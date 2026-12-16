@@ -249,7 +249,48 @@
     });
   }
 
+  function ensureFooterSettingsLink() {
+    const footer = document.querySelector(".site-footer");
+    const bottom = footer && footer.querySelector(".footer-bottom");
+    if (!bottom || footer.querySelector("[data-hl-open-consent]")) return;
+    const wrapper = document.createElement("div");
+    wrapper.className = "footer-cookie-settings";
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.hlOpenConsent = "";
+    button.textContent = "Cookie settings";
+    wrapper.appendChild(button);
+    bottom.parentNode.insertBefore(wrapper, bottom);
+  }
+
+  function ensureAdSlot() {
+    if (document.querySelector("[data-hl-ad-slot]")) return;
+    const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+    const contentPage =
+      path === "/" || path === "/index.html" ||
+      path === "/writeups.html" ||
+      path === "/security-intelligence.html" ||
+      path === "/post.html" ||
+      path.startsWith("/tools/");
+    const articlePage = !!document.querySelector("#content");
+    if (!contentPage && !articlePage) return;
+
+    const footer = document.querySelector(".site-footer");
+    if (!footer || !footer.parentNode) return;
+    const section = document.createElement("section");
+    section.className = "site-bottom-ad";
+    section.id = "site-bottom-ad";
+    section.dataset.hlAdSlot = "";
+    section.setAttribute("aria-label", "Advertisement");
+    section.innerHTML =
+      '<span class="site-bottom-ad-label">ADVERTISEMENT</span>' +
+      '<div class="site-bottom-ad-slot"></div>';
+    footer.parentNode.insertBefore(section, footer);
+  }
+
   function init() {
+    ensureAdSlot();
+    ensureFooterSettingsLink();
     bindSettingsTriggers();
     if (consent) {
       document.documentElement.dataset.hlConsent = "saved";
