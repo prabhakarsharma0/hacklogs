@@ -67,3 +67,17 @@
 @media(prefers-reduced-motion:reduce){
   .hl-consent-switch span,.hl-consent-switch span:after{transition:none}
 }
+
+
+/* Cookie settings control in the canonical footer. */
+.site-footer .footer-cookie-settings{
+  grid-column:1/-1!important;display:flex!important;justify-content:flex-start!important;
+  margin-top:-18px!important;
+}
+.site-footer .footer-cookie-settings button{
+  padding:7px 10px!important;border:1px solid #40534a!important;border-radius:5px!important;
+  background:#111a1d!important;color:#c2d0d3!important;
+  font:700 11px/1.4 Inter,Arial,sans-serif!important;cursor:pointer!important;
+}
+.site-footer .footer-cookie-settings button:hover{border-color:#c8ff62!important;color:#c8ff62!important}
+@media(max-width:800px){.site-footer .footer-cookie-settings{grid-column:1/-1!important;margin-top:-12px!important}}
