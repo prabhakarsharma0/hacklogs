@@ -670,3 +670,62 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
   html{scroll-behavior:auto!important}
   *,*:before,*:after{animation:none!important;transition:none!important}
 }
+
+
+/* Final composition pass: match SquareUp's thin section grids and real tool-service tiles. */
+.lime,.hl-page-banner h1 .lime,.hl-cta h2 em{color:#caff00!important}
+.hl-page-banner h1 span{color:#caff00!important}
+.hl-page-banner .chips{display:flex!important;justify-content:center!important;gap:8px!important;flex-wrap:wrap!important;margin-top:17px!important}
+.hl-page-banner .chip{border:1px solid #3b3b3b!important;border-radius:3px!important;background:#222!important;color:#c8c8c8!important;padding:7px 10px!important;font:10px/1.3 Inter,Arial,sans-serif!important}
+.hl-section-head h2{color:#f2f2f2!important;font-size:clamp(27px,2.6vw,35px)!important;font-weight:650!important}
+.hl-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.hl-service-tile{background:transparent!important;min-height:170px!important}
+.hl-service-tile h4{font-size:15px!important}
+.hl-service-tile p{font-size:12px!important}
+.hl-faq-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 28px!important;border-top:1px solid #393939!important}
+.hl-faq-grid details{border-bottom:1px solid #393939!important;padding:18px 0!important;background:transparent!important}
+.hl-faq-grid summary{list-style:none!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:14px!important;color:#f2f2f2!important;font-size:14px!important;font-weight:600!important;cursor:pointer!important}
+.hl-faq-grid summary::-webkit-details-marker{display:none!important}
+.hl-faq-grid summary:after{content:"+"!important;color:#caff00!important;font:20px ui-monospace,monospace!important}
+.hl-faq-grid details[open] summary:after{content:"−"!important}
+.hl-faq-grid details p{color:#b7b7b7!important;font-size:13px!important;line-height:1.7!important;margin:10px 0 0!important}
+
+/* The source template's Services cards are icon + heading + copy in a 4-column divider grid.
+   Keep HackLogs' live tool links, but do not retain a separate visual-card language. */
+.tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important}
+.tools-grid .tool-card{position:relative!important;min-height:205px!important}
+.tools-grid .tool-card-art{display:none!important}
+.tools-grid .tool-card-content{padding:24px 19px 21px!important}
+.tools-grid .tool-card-content:before{
+  display:grid!important;place-items:center!important;width:32px!important;height:32px!important;
+  margin:0 0 19px!important;border:1px solid #4a5b24!important;border-radius:3px!important;
+  background:#20291a!important;color:#caff00!important;font:13px/1 ui-monospace,monospace!important;
+}
+.tools-grid .tool-card:nth-child(1) .tool-card-content:before{content:"⌁"!important}
+.tools-grid .tool-card:nth-child(2) .tool-card-content:before{content:"◈"!important}
+.tools-grid .tool-card:nth-child(3) .tool-card-content:before{content:"⌘"!important}
+.tools-grid .tool-card:nth-child(4) .tool-card-content:before{content:"◎"!important}
+.tools-grid .tool-card-content small{font-size:9px!important}
+.tools-grid .tool-card-content h3{font-size:16px!important;margin:8px 0 7px!important}
+.tools-grid .tool-card-content p{font-size:12px!important;line-height:1.65!important}
+.tools-grid .tool-card-content>b{margin-top:15px!important;font-size:9px!important}
+
+/* CVE list is an editorial portfolio grid: 16:9 artwork, title, summary and metadata. */
+#reports{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#reports>.card{min-height:100%!important}
+#reports .intel-card-cover img{object-fit:cover!important}
+#reports>.card h3{font-size:18px!important}
+#reports>.card p{font-size:13px!important}
+
+/* Shared responsive breakpoints follow the supplied desktop/tablet/mobile frame pattern. */
+@media(max-width:1024px){
+ .hl-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:680px){
+ .hl-faq-grid{grid-template-columns:1fr!important}
+ .hl-service-grid,.tools-grid{grid-template-columns:1fr!important}
+ .hl-service-tile{min-height:0!important;padding:18px!important}
+ .tools-grid .tool-card-content{padding:20px!important}
+ #reports{grid-template-columns:1fr!important}
+}
