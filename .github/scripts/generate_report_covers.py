@@ -490,7 +490,7 @@ def main():
 
     hero_title = html.escape(str(hero_item.get("title") or "Latest research"))
     hero_description = html.escape(
-        re.sub(r"\\s+", " ", str(hero_item.get("description") or "Open the latest published HackLogs research."))[:220]
+        re.sub(r"\s+", " ", str(hero_item.get("description") or "Open the latest published HackLogs research."))[:220]
     )
     hero_category = html.escape(str(hero_item.get("category") or "Research").upper())
     hero_date_raw = str(hero_item.get("date") or "")
@@ -525,7 +525,7 @@ def main():
         raise SystemExit("ERROR: Homepage CVE preview placeholder is missing")
     cve_items = [
         item for item in intelligence
-        if re.match(r"^CVE-\\d{4}-", str(item.get("id") or ""), re.IGNORECASE)
+        if re.match(r"^CVE-\d{4}-", str(item.get("id") or ""), re.IGNORECASE)
     ][:3]
     if not cve_items:
         raise SystemExit("ERROR: No published CVE-ID reports are available for the homepage preview")
@@ -533,7 +533,7 @@ def main():
     for item in cve_items:
         title = html.escape(str(item.get("title") or "CVE report"))
         description = html.escape(
-            re.sub(r"\\s+", " ", str(item.get("description") or "Read the technical analysis and mitigation guidance."))[:190]
+            re.sub(r"\s+", " ", str(item.get("description") or "Read the technical analysis and mitigation guidance."))[:190]
         )
         cve_id = html.escape(str(item.get("id") or "CVE report"))
         severity = html.escape(str(item.get("severity") or "Analysis").upper())
