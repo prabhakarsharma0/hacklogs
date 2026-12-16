@@ -39,7 +39,7 @@ button,input,select,textarea{font:inherit}
 ::selection{background:#caff00;color:#101010}
 :focus-visible{outline:2px solid #caff00!important;outline-offset:3px!important}
 main,section,article,aside{min-width:0}
-.shell,.wrap{width:min(1680px,calc(100% - 48px))!important;max-width:1680px!important;margin-left:auto!important;margin-right:auto!important}
+.shell,.wrap{width:calc(100% - 48px)!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
 body,main{color:#f2f2f2!important}
 main p,main li,article p,article li{color:#b7b7b7!important;font-size:14px!important;line-height:1.75!important}
 main h1,main h2,main h3,main h4,article h1,article h2,article h3,article h4{
@@ -115,7 +115,7 @@ body>header.shell .menu,body>header.wrap .menu{
   position:relative!important;top:auto!important;border-bottom:1px solid #333!important;
   background:#1a1a1a!important;backdrop-filter:none!important;
 }
-.site-header-inner{width:min(1680px,calc(100% - 48px))!important;max-width:1680px!important;min-height:82px!important;gap:28px!important}
+.site-header-inner{width:calc(100% - 48px)!important;max-width:none!important;min-height:82px!important;gap:28px!important}
 .site-brand{gap:9px!important}
 .site-brand-mark{width:34px!important;height:34px!important;border:0!important;border-radius:4px!important;background:#caff00!important;color:#111!important;box-shadow:none!important}
 .site-brand-copy b{color:#f2f2f2!important;font-size:14px!important;letter-spacing:-.035em!important}
@@ -427,7 +427,7 @@ body>header.shell .menu,body>header.wrap .menu{
 .intel-pagination .page-status{color:#a5a5a5!important;font:10px ui-monospace,monospace!important}
 
 /* Security Tools: Figma service-tile structure; keep native artwork and every tool URL. */
-.tools-main{width:min(1680px,calc(100% - 48px))!important;max-width:1680px!important}
+.tools-main{width:calc(100% - 48px)!important;max-width:none!important}
 
 /* New Figma-derived page building blocks: services, process, about, careers and contact. */
 .hl-page{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;margin:0 auto!important}
