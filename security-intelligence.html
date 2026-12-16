@@ -290,7 +290,7 @@ header.shell, main, .wrap, .intel-ad, .intel-ad-slot{min-width:0;max-width:100%}
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const coverSvg=(title,category,index)=>{
     const xml=v=>String(v||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-    const words=String(title||'VULNERABILITY ANALYSIS').replace(/\\s+/g,' ').trim().split(' ');
+    const words=String(title||'VULNERABILITY ANALYSIS').replace(/\s+/g,' ').trim().split(' ');
     const lines=[];let line='';
     words.forEach(word=>{if((line+' '+word).trim().length>26&&line){lines.push(line);line=word;}else line=(line+' '+word).trim();});
     if(line)lines.push(line);
