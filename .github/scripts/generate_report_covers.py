@@ -14,11 +14,12 @@ COVER_ASSET_VERSION = "20261216-topic-specific-cover-art-2"
 def topic(item):
     value = " ".join(str(item.get(k) or "") for k in ("title", "description", "category", "id", "cve_id")).lower()
     rules = [
+        # Narrow article-specific concepts come first; generic terms stay at the end.
+        (r"(?=.*\bmcp\b)(?=.*\boauth\b)|model context protocol", "mcp-oauth"),
+        (r"double.take|duplicate parameters?.{0,80}oauth|oauth.{0,80}duplicate parameters?|callback parser mismatch", "oauth-callback"),
+        (r"ai hulud|malicious ai agent config|agent config.*credential|credential.*agent config", "agent-supply-chain"),
         (r"meta outage|instagram|whatsapp|facebook|platform outage|service disruption|availability incident", "outage"),
         (r"kestra|webhook|workflow orchestrat", "webhook"),
-        (r"(?=.*\bmcp\b)(?=.*\boauth\b)|model context protocol", "mcp-oauth"),
-      (r"double.take|duplicate parameters?.{0,80}oauth|oauth.{0,80}duplicate parameters?|callback parser mismatch", "oauth-callback"),
-      (r"ai hulud|malicious ai agent config|agent config.*credential|credential.*agent config", "agent-supply-chain"),
         (r"fortinet|fortimanager|fortianalyzer|authentication bypass|auth bypass|admin interface", "auth-bypass"),
         (r"three.gadget|gadget chain|gadget-chain|deserialization chain", "iis-chain"),
         (r"android app security testing|without a decompiler|apk inspection|exported component|hardcoded secrets", "android-audit"),
@@ -27,21 +28,21 @@ def topic(item):
         (r"team invitation|invite|membership", "invite"),
         (r"ssrf|cloud metadata|cloud credential", "cloud"),
         (r"password reset|forgot password|recovery", "recovery"),
-        (r"jwt|token|cookie|session", "token"),
-        (r"http|request smuggling|header", "http"),
-        (r"sql injection|hacked an application", "database"),
         (r"mastg|mobile application security", "mobile-test"),
         (r"parameter pollution|sspp|duplicate parameter", "parameters"),
-        (r"unicode|dotless|normalization|account takeover", "identity"),
         (r"polymorphic api key|api key confusion|key confusion", "api-key"),
         (r"cross.site scripting|\bxss\b|admin panel", "xss"),
         (r"account merging|account merge", "merge"),
+        (r"syncjacking|entra", "entra"),
+        (r"unicode|dotless|normalization|account takeover", "identity"),
         (r"active directory|\bad bug\b|system access", "directory"),
         (r"file upload|arbitrary upload", "upload"),
-        (r"nemesiis|microsoft iis|\biis\b", "iis"),
-        (r"syncjacking|entra", "entra"),
         (r"django|geodjango", "django"),
+        (r"nemesiis|microsoft iis|\biis\b", "iis"),
         (r"rsa|cryptograph|\b2048\b", "crypto"),
+        (r"sql injection|hacked an application", "database"),
+        (r"jwt|token|cookie|session", "token"),
+        (r"http|request smuggling|header", "http"),
     ]
     for pattern, kind in rules:
         if re.search(pattern, value):
