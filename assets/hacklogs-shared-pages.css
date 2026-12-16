@@ -829,7 +829,8 @@ main .empty{color:#A2B3BA!important;border-color:#293A43!important}
 
 
 
-/* HACKLOGS READABILITY SYSTEM — shared header{font-size:23px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:-.055em!important}
+/* HACKLOGS READABILITY SYSTEM — shared */
+header{font-size:23px!important;font-weight:900!important;line-height:1.08!important;letter-spacing:-.055em!important}
 header.shell .brandtag{font-size:9px!important;font-weight:700!important;line-height:1.45!important;letter-spacing:.12em!important;color:#C2D0D3!important}
 header.shell .nav a, header.shell .navlinks a{font-size:14px!important;font-weight:750!important;line-height:1.5!important;letter-spacing:.035em!important;color:#D5E0E1!important}
 header.shell .menu{font-size:12px!important;font-weight:850!important;padding:11px 14px!important}
