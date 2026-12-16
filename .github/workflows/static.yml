@@ -185,8 +185,8 @@ jobs:
               # Keep wide Markdown tables in their own horizontal scroller.
               # This avoids turning the table itself into a block scroll container.
               return re.sub(
-                  r"(<table\\b[\\s\\S]*?</table>)",
-                  r'<div class="table-scroll">\\1</div>',
+                  r"(<table\b[\s\S]*?</table>)",
+                  r'<div class="table-scroll">\1</div>',
                   cleaned,
                   flags=re.IGNORECASE,
               )
