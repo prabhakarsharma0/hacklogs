@@ -518,7 +518,7 @@ def render_homepage_highlights() -> None:
         raise SystemExit("ERROR: Homepage archive/Intelligence JSON is not an array")
 
     latest_writeup = max(
-        archive,
+        (item for item in archive if item.get("content_type") != "intelligence"),
         key=lambda item: str(item.get("date") or ""),
         default=None,
     )
@@ -545,7 +545,7 @@ def render_homepage_highlights() -> None:
         if re.match(r"^CVE-\d{4}-", str(item.get("id") or ""), re.IGNORECASE)
     ]
     expected_cards = min(3, len(cves))
-    actual_cards = len(re.findall(r'<a class="home-cve-card"\b', source, re.IGNORECASE))
+    actual_cards = source.count('<a class="home-cve-card"')
     if actual_cards != expected_cards:
         raise SystemExit(
             f"ERROR: Homepage has {actual_cards} CVE preview cards; expected {expected_cards} from published CVE-ID reports"
