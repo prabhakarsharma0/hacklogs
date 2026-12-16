@@ -24,6 +24,7 @@ collections:
       - { label: "Difficulty", name: "difficulty", widget: "select", options: ["Easy", "Medium", "Hard"] }
       - { label: "Research Status", name: "research_status", widget: "select", required: false, default: "Research Note", options: ["Research Note", "Lab Research", "Reproduced", "Disclosure Submitted", "Publicly Disclosed"], hint: "Choose only the status supported by the evidence and disclosure permission. Leave as Research Note if unsure." }
       - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Original Cover Artwork", name: "cover_image", widget: "image", required: true, hint: "Upload a new, topic-specific image created for THIS report. Do not reuse an older cover or only change its colours. Recommended: landscape 1200×630 PNG." }
       - { label: "Body", name: "body", widget: "markdown" }
 
   - name: "intelligence"
@@ -41,6 +42,7 @@ collections:
       - { label: "CVSS Score", name: "cvss", widget: "string", required: false }
       - { label: "Affected Software / Versions", name: "affected_versions", widget: "string", required: false }
       - { label: "Publish Date", name: "date", widget: "datetime" }
+      - { label: "Original Cover Artwork", name: "cover_image", widget: "image", required: true, hint: "Upload a new, topic-specific image created for THIS report. Do not reuse an older cover or only change its colours. Recommended: landscape 1200×630 PNG." }
       - { label: "Exploit Status", name: "exploit_status", widget: "string", required: false }
       - { label: "Analysis Status", name: "analysis_status", widget: "select", required: false, options: ["CVE Analysis", "Vendor Advisory Review", "Technical Analysis"], hint: "Use the label that describes the report; do not imply exploit verification unless supported." }
       - { label: "Official References", name: "references", widget: "list", required: false, field: { label: "URL", name: "url", widget: "string" } }
