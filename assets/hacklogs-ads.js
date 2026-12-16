@@ -1,76 +1,106 @@
+/* Consent-gated, single responsive banner placement. Never loaded before ad opt-in. */
 (() => {
   "use strict";
+  if (window.HackLogsAds) {
+    window.HackLogsAds.setConsent(!!window.HackLogsConsent?.getState?.().ads);
+    return;
+  }
 
-  const section = document.getElementById("site-bottom-ad");
-  const slot = document.getElementById("site-bottom-ad-slot");
-  if (!section || !slot || slot.dataset.loaded === "true") return;
-
-  let started = false;
-  let settled = false;
+  let enabled = false;
+  let providerStarted = false;
+  let timeoutId = 0;
   let observer = null;
   let creativeObserver = null;
+  let section = null;
+  let slot = null;
 
-  const hasCreative = () =>
-    !!slot.querySelector("iframe, ins, img, video, a[href]");
+  function findSlot() {
+    section = document.querySelector("[data-hl-ad-slot]");
+    slot = section && section.querySelector(".site-bottom-ad-slot");
+    return !!(section && slot);
+  }
 
-  const showIfReady = () => {
-    if (!hasCreative()) return false;
-    settled = true;
+  function hasCreative() {
+    return !!(slot && slot.querySelector("iframe, ins, img, video, a[href]"));
+  }
+
+  function showCreative() {
+    if (!enabled || !hasCreative()) return false;
     section.classList.add("is-visible");
     if (observer) observer.disconnect();
     if (creativeObserver) creativeObserver.disconnect();
     return true;
-  };
+  }
 
-  const removeEmptySlot = () => {
-    if (showIfReady()) return;
-    if (!settled) section.remove();
+  function removeEmpty() {
+    if (showCreative()) return;
+    if (section && section.isConnected) section.remove();
+    cleanup();
+  }
+
+  function cleanup() {
     if (observer) observer.disconnect();
     if (creativeObserver) creativeObserver.disconnect();
-  };
+    if (timeoutId) window.clearTimeout(timeoutId);
+    observer = null;
+    creativeObserver = null;
+    timeoutId = 0;
+  }
 
-  const loadAd = () => {
-    if (started || !section.isConnected) return;
-    started = true;
-    slot.dataset.loaded = "true";
-
+  function startProvider() {
+    if (!enabled || providerStarted || !findSlot()) return;
+    providerStarted = true;
     const mobile = window.matchMedia("(max-width: 760px)").matches;
     const key = mobile
       ? "079de4a3033a22360eed61baedb9ff3c"
-      : "31d3cca5fe260d26f77c77d14196fd90";
-    const width = mobile ? 320 : 300;
-    const height = mobile ? 50 : 250;
+      : "089a57b15cb49772909e5fa111cbeabf";
+    const width = mobile ? 320 : 728;
+    const height = mobile ? 50 : 90;
 
     const options = document.createElement("script");
-    options.textContent =
-      "var atOptions = { key: '" + key +
+    options.textContent = "window.atOptions = { key: '" + key +
       "', format: 'iframe', height: " + height +
       ", width: " + width + ", params: {} };";
 
     const provider = document.createElement("script");
-    provider.src = "https://bauval.org/22/" + key;
     provider.async = true;
-    provider.setAttribute("data-cfasync", "false");
-    provider.addEventListener("error", removeEmptySlot, { once: true });
+    provider.src = "https://bauval.org/22/" + key;
+    provider.referrerPolicy = "strict-origin-when-cross-origin";
+    provider.setAttribute("data-hl-external-ad", "true");
+    provider.addEventListener("error", removeEmpty, { once: true });
 
     creativeObserver = new MutationObserver(() => {
-      if (showIfReady()) creativeObserver.disconnect();
+      if (showCreative()) cleanup();
     });
     creativeObserver.observe(slot, { childList: true, subtree: true });
-
     slot.append(options, provider);
-    window.setTimeout(removeEmptySlot, 20000);
-  };
-
-  if ("IntersectionObserver" in window) {
-    observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        loadAd();
-        observer.disconnect();
-      }
-    }, { rootMargin: "400px 0px" });
-    observer.observe(section);
-  } else {
-    loadAd();
+    timeoutId = window.setTimeout(removeEmpty, 18000);
   }
+
+  function setConsent(nextEnabled) {
+    enabled = nextEnabled === true;
+    if (!enabled) {
+      cleanup();
+      if (section && section.isConnected) section.remove();
+      section = null;
+      slot = null;
+      providerStarted = false;
+      return;
+    }
+    if (!findSlot()) return;
+    if ("IntersectionObserver" in window) {
+      observer = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          startProvider();
+          if (observer) observer.disconnect();
+        }
+      }, { rootMargin: "350px 0px" });
+      observer.observe(section);
+    } else {
+      startProvider();
+    }
+  }
+
+  window.HackLogsAds = { setConsent };
+  setConsent(!!window.HackLogsConsent?.getState?.().ads);
 })();
