@@ -1593,3 +1593,22 @@ html.hacklogs-home main>section.hero.shell{
 }
 html.hacklogs-home main>section.hero.shell .hero-copy{margin-left:auto!important;margin-right:auto!important;text-align:center!important}
 html.hacklogs-home main>section.hero.shell h1{text-align:center!important;margin-left:auto!important;margin-right:auto!important}
+
+
+/* FINAL BRAND + EDGE WIDTH CORRECTION — use the original HackLogs icon and fluid content width. */
+.site-header-inner{width:min(1680px,calc(100% - 48px))!important;max-width:1680px!important}
+.site-brand-mark{
+  display:grid!important;place-items:center!important;width:42px!important;height:42px!important;
+  padding:0!important;border:0!important;border-radius:11px!important;background:transparent!important;
+  box-shadow:none!important;overflow:hidden!important;
+}
+.site-brand-mark img{display:block!important;width:42px!important;height:42px!important;max-width:none!important;object-fit:contain!important}
+.site-footer .footer-main:before{
+  display:block!important;content:"HACKLOGS/"!important;
+  font-size:clamp(42px,6vw,74px)!important;
+  color:rgba(200,255,98,.24)!important;
+}
+@media(max-width:800px){
+  .site-brand-mark,.site-brand-mark img{width:40px!important;height:40px!important}
+  .site-footer .footer-main:before{font-size:clamp(34px,10vw,48px)!important;color:rgba(200,255,98,.22)!important}
+}
