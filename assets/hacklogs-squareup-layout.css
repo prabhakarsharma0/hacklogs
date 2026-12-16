@@ -39,14 +39,14 @@ button,input,select,textarea{font:inherit}
 ::selection{background:#caff00;color:#101010}
 :focus-visible{outline:2px solid #caff00!important;outline-offset:3px!important}
 main,section,article,aside{min-width:0}
-.shell,.wrap{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;margin-left:auto!important;margin-right:auto!important}
+.shell,.wrap{width:min(1680px,calc(100% - 48px))!important;max-width:1680px!important;margin-left:auto!important;margin-right:auto!important}
 body,main{color:#f2f2f2!important}
 main p,main li,article p,article li{color:#b7b7b7!important;font-size:14px!important;line-height:1.75!important}
 main h1,main h2,main h3,main h4,article h1,article h2,article h3,article h4{
   color:#f2f2f2!important;font-family:Inter,Arial,Helvetica,sans-serif!important;
   font-weight:650!important;letter-spacing:-.035em!important;text-transform:none!important;
 }
-.eyebrow,.kicker,.tools-eyebrow,.tools-section-head span{
+.eyebrow,.kicker{
   color:#caff00!important;font:500 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
   letter-spacing:.13em!important;text-transform:uppercase!important;
 }
@@ -115,7 +115,7 @@ body>header.shell .menu,body>header.wrap .menu{
   position:relative!important;top:auto!important;border-bottom:1px solid #333!important;
   background:#1a1a1a!important;backdrop-filter:none!important;
 }
-.site-header-inner{width:min(1280px,calc(100% - 80px))!important;min-height:82px!important;gap:28px!important}
+.site-header-inner{width:min(1680px,calc(100% - 48px))!important;max-width:1680px!important;min-height:82px!important;gap:28px!important}
 .site-brand{gap:9px!important}
 .site-brand-mark{width:34px!important;height:34px!important;border:0!important;border-radius:4px!important;background:#caff00!important;color:#111!important;box-shadow:none!important}
 .site-brand-copy b{color:#f2f2f2!important;font-size:14px!important;letter-spacing:-.035em!important}
@@ -427,36 +427,7 @@ body>header.shell .menu,body>header.wrap .menu{
 .intel-pagination .page-status{color:#a5a5a5!important;font:10px ui-monospace,monospace!important}
 
 /* Security Tools: Figma service-tile structure; keep native artwork and every tool URL. */
-.tools-main{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important}
-.tools-hero{
-  display:block!important;padding:58px 0 39px!important;border-bottom:1px solid #343434!important;
-  background:transparent!important;
-}
-.tools-hero-copy{max-width:800px!important}
-.tools-hero h1{font-size:clamp(36px,4vw,52px)!important;line-height:1.08!important;letter-spacing:-.05em!important;font-weight:650!important;margin:14px 0 12px!important}
-.tools-hero h1 span{color:#caff00!important}
-.tools-hero p{max-width:800px!important;color:#b7b7b7!important;font-size:14px!important;line-height:1.75!important}
-.tools-console{display:none!important}
-.tools-status{border:1px solid #454545!important;border-radius:3px!important;background:#202020!important;color:#caff00!important;font:10px ui-monospace,monospace!important;padding:8px 10px!important;margin-top:16px!important}
-.tools-section-head{border-bottom:1px solid #343434!important;padding-bottom:15px!important;margin:32px 0 0!important}
-.tools-section-head h2{font-size:26px!important;font-weight:650!important}
-.tools-section-head span{font-size:10px!important;color:#a9a9a9!important}
-.tools-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;margin:0 0 60px!important;border-top:1px solid #3a3a3a!important;border-left:1px solid #3a3a3a!important}
-.tools-grid .tool-card{
-  display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;
-  padding:0!important;border:0!important;border-right:1px solid #3a3a3a!important;border-bottom:1px solid #3a3a3a!important;
-  border-radius:0!important;background:#1d1d1d!important;box-shadow:none!important;
-  transition:background .18s!important;
-}
-.tools-grid .tool-card:hover{transform:none!important;border-color:#3a3a3a!important;background:#242424!important;box-shadow:none!important}
-.tools-grid .tool-card:before,.tools-grid .tool-card:after{display:none!important}
-.tools-grid .tool-card-art{min-height:174px!important;border:0!important;border-bottom:1px solid #383838!important;border-radius:0!important;background:#151515!important}
-.tools-grid .tool-card-content{padding:19px 21px 20px!important}
-.tools-grid .tool-card-content small{color:#caff00!important;font:10px/1.5 ui-monospace,monospace!important;letter-spacing:.1em!important}
-.tools-grid .tool-card-content h3{margin:11px 0 7px!important;color:#f2f2f2!important;font:650 18px/1.3 Inter,Arial,sans-serif!important}
-.tools-grid .tool-card-content p{margin:0!important;color:#b7b7b7!important;font-size:13px!important;line-height:1.7!important}
-.tools-grid .tool-card-content>b{display:inline-flex!important;align-items:center!important;gap:14px!important;margin-top:16px!important;color:#caff00!important;font:600 10px ui-monospace,monospace!important}
-.tools-note{border-top:1px solid #343434!important;color:#aaa!important;font:11px/1.7 Inter,Arial,sans-serif!important}
+.tools-main{width:min(1680px,calc(100% - 48px))!important;max-width:1680px!important}
 
 /* New Figma-derived page building blocks: services, process, about, careers and contact. */
 .hl-page{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;margin:0 auto!important}
@@ -586,9 +557,7 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
 
 /* Never conceal content behind reveal observers; motion stays minimal and interaction-led. */
 .reveal,.reveal:not(.seen),.reveal.seen,.motion-in{opacity:1!important;transform:none!important;animation:none!important}
-.hacklogs-home .core,.hacklogs-home .core:before,.hacklogs-home .ticker-track,
-.tools-orbit-spin,.tools-satellite,.tools-flow-beam,.tools-live i,.tools-grid-lines,
-.headers-data-stream,.jwt-flow-beam{animation:none!important}
+.hacklogs-home .core,.hacklogs-home .core:before,.hacklogs-home .ticker-track{animation:none!important}
 
 /* Responsive: preserve existing menu/filter/pagination handlers and stack columns cleanly. */
 @media(max-width:1120px){
@@ -648,7 +617,6 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
   .hacklogs-home .report h3{font-size:17px!important}
   .hacklogs-home .report p{font-size:12px!important}
   .hacklogs-home .steps{grid-template-columns:1fr!important}
-  .tools-grid{grid-template-columns:1fr!important}
   #reports>.card h3{font-size:17px!important}
   #reports>.card p{font-size:12px!important}
   #content .article-header h1{font-size:32px!important}
@@ -686,51 +654,7 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
 .hl-faq-grid details p{color:#b7b7b7!important;font-size:13px!important;line-height:1.7!important;margin:10px 0 0!important}
 
 /* The source template's Services cards are icon + heading + copy in a 4-column divider grid.
-   Keep HackLogs' live tool links, but do not retain a separate visual-card language. */
-/* Dedicated tool cards: restore each original visual panel and give every utility its own surface. */
-.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;margin:0 0 60px!important;border:0!important}
-.tools-grid .tool-card{
-  position:relative!important;display:flex!important;flex-direction:column!important;min-height:420px!important;
-  overflow:hidden!important;padding:0!important;border:1px solid #35464a!important;border-radius:14px!important;
-  background:linear-gradient(150deg,#142027 0%,#10191d 58%,#0c1418 100%)!important;
-  box-shadow:0 12px 30px rgba(0,0,0,.16)!important;
-  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
-}
-.tools-grid .tool-card:hover{transform:translateY(-5px)!important;border-color:#829f50!important;background:linear-gradient(150deg,#1b2b2a,#111c20 68%,#10191b)!important;box-shadow:0 20px 44px rgba(0,0,0,.3),0 0 24px rgba(200,255,98,.06)!important}
-.tools-grid .tool-card:before,.tools-grid .tool-card:after{display:none!important}
-.tools-grid .tool-card-art{
-  display:block!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  flex:0 0 184px!important;height:184px!important;min-height:184px!important;padding:16px 19px!important;
-  border:0!important;border-bottom:1px solid #34474a!important;border-radius:13px 13px 0 0!important;
-}
-.tools-grid .tool-card:nth-child(1) .tool-card-art{background:radial-gradient(ellipse at 82% 18%,rgba(200,255,98,.18),transparent 45%),linear-gradient(135deg,#18312b,#102026 72%)!important}
-.tools-grid .tool-card:nth-child(2) .tool-card-art{background:radial-gradient(ellipse at 45% 56%,rgba(255,155,84,.2),transparent 55%),linear-gradient(130deg,#30241f,#142027 76%)!important}
-.tools-grid .tool-card:nth-child(3) .tool-card-art{background:radial-gradient(ellipse at 68% 40%,rgba(143,227,192,.2),transparent 50%),linear-gradient(135deg,#15302f,#102027 75%)!important}
-.tools-grid .tool-card:nth-child(4) .tool-card-art{background:radial-gradient(ellipse at 40% 35%,rgba(151,190,177,.2),transparent 52%),linear-gradient(135deg,#1c2d30,#101a20 75%)!important}
-.tools-grid .tool-card:nth-child(1){border-top:2px solid #c8ff62!important}
-.tools-grid .tool-card:nth-child(2){border-top:2px solid #ff9b54!important}
-.tools-grid .tool-card:nth-child(3){border-top:2px solid #8fe3c0!important}
-.tools-grid .tool-card:nth-child(4){border-top:2px solid #91b8b0!important}
-.tools-grid .tool-card-content{display:flex!important;flex:1 1 auto!important;min-height:220px!important;padding:24px 25px 25px!important}
-.tools-grid .tool-card-content small{font-size:10px!important;line-height:1.55!important;letter-spacing:.12em!important}
-.tools-grid .tool-card-content h3{font-size:clamp(20px,1.65vw,24px)!important;line-height:1.25!important;margin:12px 0 9px!important;letter-spacing:-.035em!important}
-.tools-grid .tool-card-content p{font-size:15px!important;line-height:1.72!important;margin:0 0 22px!important;color:#b9c8c8!important}
-.tools-grid .tool-card-content>b{margin-top:auto!important;font-size:10px!important;letter-spacing:.12em!important}
-@media(max-width:1024px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}}
-@media(max-width:680px){.tools-grid{grid-template-columns:1fr!important;gap:16px!important}.tools-grid .tool-card{min-height:0!important}.tools-grid .tool-card-art{flex-basis:170px!important;height:170px!important;min-height:170px!important}.tools-grid .tool-card-content{padding:22px!important}.tools-grid .tool-card-content h3{font-size:21px!important}}
-.tools-grid .tool-card-content:before{
-  display:grid!important;place-items:center!important;width:32px!important;height:32px!important;
-  margin:0 0 19px!important;border:1px solid #4a5b24!important;border-radius:3px!important;
-  background:#20291a!important;color:#caff00!important;font:13px/1 ui-monospace,monospace!important;
-}
-.tools-grid .tool-card:nth-child(1) .tool-card-content:before{content:"⌁"!important}
-.tools-grid .tool-card:nth-child(2) .tool-card-content:before{content:"◈"!important}
-.tools-grid .tool-card:nth-child(3) .tool-card-content:before{content:"⌘"!important}
-.tools-grid .tool-card:nth-child(4) .tool-card-content:before{content:"◎"!important}
-.tools-grid .tool-card-content small{font-size:9px!important}
-.tools-grid .tool-card-content h3{font-size:16px!important;margin:8px 0 7px!important}
-.tools-grid .tool-card-content p{font-size:12px!important;line-height:1.65!important}
-.tools-grid .tool-card-content>b{margin-top:15px!important;font-size:9px!important}
+   Keep HackLogs' live tool links{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;margin:0 0 60px!important;border:0!important}
 
 /* CVE list is an editorial portfolio grid: 16:9 artwork, title, summary and metadata. */
 #reports{grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -746,9 +670,8 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
 }
 @media(max-width:680px){
  .hl-faq-grid{grid-template-columns:1fr!important}
- .hl-service-grid,.tools-grid{grid-template-columns:1fr!important}
+ .hl-service-grid{grid-template-columns:1fr!important}
  .hl-service-tile{min-height:0!important;padding:18px!important}
- .tools-grid .tool-card-content{padding:20px!important}
  #reports{grid-template-columns:1fr!important}
 }
 
@@ -818,7 +741,6 @@ main p,main li,article p,article li{
 .hacklogs-home .report p{font-size:14px!important;line-height:1.72!important}
 .hl-work-copy h3{font-size:21px!important;line-height:1.35!important}
 .hl-work-copy p{font-size:14px!important;line-height:1.75!important}
-.tools-hero p{font-size:18px!important;line-height:1.8!important}
 
 /* Centre the complete homepage hero, rather than only centring its headline. */
 html.hacklogs-home main>.hero{
