@@ -220,7 +220,7 @@ def audit_page_layout_contract() -> None:
         if dead_home_selector in tools_styles[0]:
             raise SystemExit(f"ERROR: Copied homepage selector {dead_home_selector} remains in the Tools base stylesheet")
 
-    if "<main>" not in about or "<article>" not in about:
+    if not re.search(r"<main\\b", about, re.IGNORECASE) or not re.search(r"<article\\b", about, re.IGNORECASE):
         raise SystemExit("ERROR: Editorial/legal pages lost their reading-page structure")
 
     shared_pages_css = (ROOT / "assets" / "hacklogs-shared-pages.css").read_text(encoding="utf-8")
