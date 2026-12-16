@@ -527,10 +527,15 @@ def main():
     cve_marker = "<!-- HACKLOGS_HOME_CVE_CARDS -->"
     if cve_marker not in home:
         raise SystemExit("ERROR: Homepage CVE preview placeholder is missing")
-    cve_items = [
-        item for item in intelligence
-        if re.match(r"^CVE-\d{4}-", str(item.get("id") or ""), re.IGNORECASE)
-    ][:3]
+    cve_items = []
+    seen_cve_ids = set()
+    for item in intelligence:
+        cve_id = str(item.get("id") or "").upper()
+        if re.match(r"^CVE-\d{4}-", cve_id) and cve_id not in seen_cve_ids:
+            cve_items.append(item)
+            seen_cve_ids.add(cve_id)
+        if len(cve_items) == 6:
+            break
     if not cve_items:
         raise SystemExit("ERROR: No published CVE-ID reports are available for the homepage preview")
     cve_markup = []
