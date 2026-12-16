@@ -845,81 +845,7 @@ img, svg, video, iframe{max-width:100%}
 
 /* Fake animated terminal removed; homepage now features a real published report. */
 
-/* DESKTOP FIRST-FOLD FIT — keep the hero and field-notes rail in view. */
-@media (min-width:801px){
-  header{height:72px}
-  .hero{
-    min-height:0;
-    padding:22px 0 24px;
-    gap:30px;
-  }
-  .hero h1{margin:20px 0 18px}
-  .hero-actions{margin-top:22px}
-  .scroll{margin-top:25px}
-  .hero-art{
-    height:min(410px,calc(100svh - 370px));
-    min-height:350px;
-    padding:8px 0;
-  }
-  .hunt-console{
-    height:100%;
-    min-height:0;
-    padding:16px 18px 12px;
-  }
-  .hunt-target{margin:13px 0 14px}
-  .hunt-steps{gap:6px}
-  .hunt-steps span,.hunt-endpoint{min-height:31px}
-  .hunt-finding{margin-top:13px;padding:10px}
-  .hunt-foot{margin-top:10px;padding-top:8px}
-  .ticker{padding:12px 0}
-}
-
-/* FINAL POLISH: seamless marquee, stronger contrast, tighter first fold. */
-.ticker{color:#d3e0e2!important;font-size:clamp(11px,.9vw,13px)!important;letter-spacing:.105em!important;padding:14px 0!important}
-.ticker-track{display:flex!important;flex-wrap:nowrap!important;width:max-content!important;min-width:max-content!important;animation:fieldNotesMarquee 26s linear infinite!important;transform:translate3d(0,0,0)}
-.ticker-set{display:flex!important;flex:0 0 max-content!important;min-width:100vw;justify-content:space-around!important;align-items:center!important;gap:0!important}
-.ticker-set span{display:block;flex:none;padding:0 clamp(13px,2vw,30px)!important;border-right:1px solid #34464e!important;color:#d3e0e2!important;font-size:inherit!important;line-height:1.5!important;letter-spacing:inherit!important}
-.ticker-set b{color:var(--acid)!important;font-weight:700!important}
-@keyframes fieldNotesMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-25%,0,0)}}
-@media(min-width:801px){
- .hero{min-height:0!important;padding:14px 0 17px!important;gap:26px!important}
- .hero h1{margin:16px 0 16px!important}
- .hero-actions{margin-top:19px!important}
- .scroll{margin-top:20px!important}
- .hero-art{height:min(390px,calc(100svh - 385px))!important;min-height:330px!important}
-}
-@media(max-width:800px){
- .hero{padding:30px 0 28px!important;gap:16px!important}
- .hero h1{margin:18px 0 16px!important}
- .hero-actions{margin-top:19px!important}
- .scroll{margin-top:24px!important}
- .ticker{padding:12px 0!important}
- .ticker-set{justify-content:flex-start!important}
- .ticker-set span{padding:0 18px!important;font-size:11px!important}
-}
-@media(max-width:420px){
- .hero{padding:24px 0 24px!important}
- .hero h1{margin:16px 0 14px!important}
- .ticker-set span{padding:0 15px!important;font-size:10px!important}
-}
-
-/* Desktop hunt console: let the full investigation panel determine its height. */
-@media(min-width:801px){
- .hero-art{
-   height:auto!important;
-   min-height:460px!important;
-   align-self:center!important;
-   overflow:visible!important;
-   padding:12px 0!important;
- }
- .hunt-console{
-   height:auto!important;
-   min-height:430px!important;
-   overflow:visible!important;
-   padding-bottom:16px!important;
- }
- .hunt-foot{padding-bottom:2px!important}
-}
+/* Previous first-fold console sizing removed with the simulated workspace. */
 
 /* SHARED FOOTER BRAND WATERMARK — visible HACKLOGS wordmark, not a generic monogram */
 
@@ -1086,7 +1012,7 @@ html.hacklogs-home .hero-art{
   display:inline-flex;align-items:center;gap:12px;margin-top:18px;color:#C8FF62;
   font:800 12px/1.5 Inter,Arial,sans-serif;letter-spacing:.045em;text-decoration:none;
 }
-html.hacklogs-home .ticker{min-height:54px!important;padding:13px 0!important;font-size:13px!important}
+html.hacklogs-home .ticker{min-height:54px!important;padding:13px 0!important;font-size:13px!important;color:#D3E0E2!important;letter-spacing:.09em!important}
 html.hacklogs-home .ticker-set span{padding-inline:26px!important;font-size:13px!important;line-height:1.55!important;letter-spacing:.075em!important}
 html.hacklogs-home .archive{padding:86px 0 90px!important}
 html.hacklogs-home .archive-head{margin-bottom:30px!important}
