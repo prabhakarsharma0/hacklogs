@@ -218,6 +218,20 @@ def audit_page_layout_contract() -> None:
 
     if "<main>" not in about or "<article>" not in about:
         raise SystemExit("ERROR: Editorial/legal pages lost their reading-page structure")
+
+    shared_pages_css = (ROOT / "assets" / "hacklogs-shared-pages.css").read_text(encoding="utf-8")
+    if len(shared_pages_css) > 5000:
+        raise SystemExit("ERROR: Shared editorial stylesheet contains copied/unused page CSS")
+    for copied_selector in (".hero{", ".archive{", ".ticker-track", ".hunt-console", "header.shell"):
+        if copied_selector in shared_pages_css:
+            raise SystemExit(f"ERROR: Shared editorial stylesheet contains non-editorial selector {copied_selector}")
+    for relative in (
+        "about.html", "contact.html", "copyright.html", "disclaimer.html",
+        "editorial-policy.html", "non-affiliation.html", "privacy-policy.html", "terms.html",
+    ):
+        page_source = (ROOT / relative).read_text(encoding="utf-8", errors="replace")
+        if "HACKLOGS GLOBAL READABILITY + CONSISTENT HEADER" in page_source:
+            raise SystemExit(f"ERROR: Duplicated shared editorial typography remains in {relative}")
     if "width:min(960px,calc(100% - 64px))" not in chrome or "max-width:820px!important" not in chrome:
         raise SystemExit("ERROR: Static editorial/legal pages are missing their separate reading-width contract")
 
