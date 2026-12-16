@@ -408,8 +408,8 @@ def audit_shared_footer(pages: list[Path]) -> int:
     if not re.fullmatch(r"[0-9a-f]{12}", build_asset_version):
         raise SystemExit("ERROR: Build commit is not available for shared asset versioning")
 
-    chrome_href = re.escape(f"/assets/hacklogs-chrome-{build_asset_version}.css")
-    navigation_href = re.escape(f"/assets/hacklogs-navigation-{build_asset_version}.js")
+    chrome_href = re.escape(f"/assets/hacklogs-chrome.css?v={build_asset_version}")
+    navigation_href = re.escape(f"/assets/hacklogs-navigation.js?v={build_asset_version}")
     all_chrome_link_pattern = re.compile(
         r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome(?:-[0-9a-f]{12})?\.css(?:\?[^"\']*)?["\'])[^>]*>',
         re.IGNORECASE,
