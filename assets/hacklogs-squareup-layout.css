@@ -760,3 +760,22 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
   repeating-radial-gradient(ellipse at 20% 120%,transparent 0 15px,rgba(202,255,0,.045) 16px,transparent 17px 27px),
   #121212!important}
 }
+
+
+/* Footer grid: one brand column plus three compact navigation columns, then full-width legal row. */
+.site-footer .footer-inner{
+ display:grid!important;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr))!important;
+ align-items:start!important;column-gap:38px!important;row-gap:24px!important;
+}
+.site-footer .footer-main{grid-column:1!important}
+.site-footer .footer-column:nth-of-type(1){grid-column:2!important}
+.site-footer .footer-column:nth-of-type(2){grid-column:3!important}
+.site-footer .footer-column:nth-of-type(3){grid-column:4!important}
+.site-footer .footer-legal,.site-footer .footer-bottom{grid-column:1/-1!important}
+@media(max-width:760px){
+ .site-footer .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:24px!important;row-gap:22px!important}
+ .site-footer .footer-main{grid-column:1/-1!important}
+ .site-footer .footer-column:nth-of-type(1),.site-footer .footer-column:nth-of-type(2){grid-column:auto!important}
+ .site-footer .footer-column:nth-of-type(3){grid-column:1/-1!important}
+ .site-footer .footer-legal,.site-footer .footer-bottom{grid-column:1/-1!important}
+}
