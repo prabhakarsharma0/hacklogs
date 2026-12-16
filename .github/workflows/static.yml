@@ -1230,7 +1230,7 @@ jobs:
                       stripped_ad_loaders += 1
 
                   # Add the consent stylesheet and script to every public page.
-                  if consent_css_tag not in updated_html:
+                  if not re.search(r"""<link\b(?=[^>]*\bhref=["']/assets/hacklogs-consent\.css(?:\?[^"']*)?["'])[^>]*>""", updated_html, re.IGNORECASE):
                       updated_html = re.sub(
                           r"</head>",
                           "  " + consent_css_tag + "\n</head>",
@@ -1238,7 +1238,7 @@ jobs:
                           count=1,
                           flags=re.IGNORECASE,
                       )
-                  if consent_js_tag not in updated_html:
+                  if not re.search(r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-consent\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""", updated_html, re.IGNORECASE):
                       if not re.search(r"</body>", updated_html, re.IGNORECASE):
                           raise SystemExit(f"ERROR: Cannot inject consent manager; body close missing in {html_page}")
                       updated_html = re.sub(
