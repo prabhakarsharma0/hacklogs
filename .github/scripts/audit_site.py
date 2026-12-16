@@ -219,6 +219,15 @@ def audit_shared_footer(pages: list[Path]) -> int:
         r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css(?:\?[^"\']*)?["\'])[^>]*>',
         re.IGNORECASE,
     )
+    all_chrome_preload_pattern = re.compile(
+        r'<link\b(?=[^>]*\brel=["\']preload["\'])(?=[^>]*\bas=["\']style["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css(?:\?[^"\']*)?["\'])[^>]*>',
+        re.IGNORECASE,
+    )
+    chrome_preload_pattern = re.compile(
+        r'<link\b(?=[^>]*\brel=["\']preload["\'])(?=[^>]*\bas=["\']style["\'])(?=[^>]*\bhref=["\']'
+        + chrome_href + r'["\'])[^>]*>',
+        re.IGNORECASE,
+    )
     chrome_link_pattern = re.compile(
         r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']'
         + chrome_href + r'["\'])[^>]*>',
@@ -283,6 +292,14 @@ def audit_shared_footer(pages: list[Path]) -> int:
                 f"ERROR: {relative} must load exactly one current shared chrome stylesheet "
                 f"and no stale/duplicate stylesheet references "
                 f"(found {len(all_chrome_links)} total, {len(chrome_links)} current)"
+            )
+        all_chrome_preloads = all_chrome_preload_pattern.findall(source)
+        chrome_preloads = chrome_preload_pattern.findall(source)
+        if len(all_chrome_preloads) != 1 or len(chrome_preloads) != 1:
+            raise SystemExit(
+                f"ERROR: {relative} must preload exactly one current shared chrome stylesheet "
+                f"and no stale/duplicate preload references "
+                f"(found {len(all_chrome_preloads)} total, {len(chrome_preloads)} current)"
             )
         all_nav_loaders = all_nav_loader_pattern.findall(source)
         nav_loaders = nav_loader_pattern.findall(source)
