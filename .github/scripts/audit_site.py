@@ -741,9 +741,9 @@ def main() -> None:
     for fake_marker in ("LIVE WORKSPACE", "target.example", "/api/v1/users", "SCROLL TO INVESTIGATE", "Est. 2024"):
         if fake_marker.casefold() in homepage_html.casefold():
             raise SystemExit(f"ERROR: Homepage still contains a retired/fabricated hero element: {fake_marker}")
-    cve_count = sum(1 for item in archive if re.match(r"^CVE-\\d{4}-", str(item.get("cve_id") or ""), re.IGNORECASE))
+    cve_count = sum(1 for item in archive if re.match(r"^CVE-\d{4}-", str(item.get("cve_id") or ""), re.IGNORECASE))
     expected_home_cve_cards = min(3, cve_count)
-    homepage_cve_cards = len(re.findall(r'class=["\\']home-cve-card["\\']', homepage_html, re.IGNORECASE))
+    homepage_cve_cards = homepage_html.count('class="home-cve-card"')
     if homepage_cve_cards != expected_home_cve_cards:
         raise SystemExit(
             f"ERROR: Homepage has {homepage_cve_cards} CVE preview cards for {expected_home_cve_cards} published CVE-ID reports"
@@ -991,11 +991,11 @@ def main() -> None:
         if 'href="/feed/"' not in footer_source or 'href="/feed.xml"' in footer_source:
             raise SystemExit("ERROR: Shared footer RSS link must point to the readable /feed/ page")
         policy_block = re.search(
-            r'<nav class="footer-column footer-policies"[\\s\\S]*?</nav>',
+            r'<nav class="footer-column footer-policies"[\s\S]*?</nav>',
             footer_source,
             re.IGNORECASE,
         )
-        policy_links = re.findall(r'<a\\b[^>]*href=', policy_block.group(0), re.IGNORECASE) if policy_block else []
+        policy_links = policy_block.group(0).count("<a ") if policy_block else 0
         if len(policy_links) != 4:
             raise SystemExit(f"ERROR: Shared footer should expose exactly four primary policy links; found {len(policy_links)}")
 
