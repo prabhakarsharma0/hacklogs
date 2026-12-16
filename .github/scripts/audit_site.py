@@ -518,7 +518,7 @@ def render_homepage_highlights() -> None:
         raise SystemExit("ERROR: Homepage archive/Intelligence JSON is not an array")
 
     intelligence_ids = [str(item.get("id") or "").upper() for item in intelligence]
-    if any(not re.fullmatch(r"CVE-\\d{4}-\\d{4,}", cve_id) for cve_id in intelligence_ids):
+    if any(not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve_id) for cve_id in intelligence_ids):
         raise SystemExit("ERROR: CVE Explained data contains an entry without a valid CVE identifier")
     if len(intelligence_ids) != len(set(intelligence_ids)):
         raise SystemExit("ERROR: CVE Explained data contains duplicate CVE identifiers")
@@ -530,7 +530,7 @@ def render_homepage_highlights() -> None:
     ]
     archive_cve_ids = [str(item.get("cve_id") or "").strip().upper() for item in archive_cve_items]
     if (
-        any(not re.fullmatch(r"CVE-\\d{4}-\\d{4,}", cve_id) for cve_id in archive_cve_ids)
+        any(not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve_id) for cve_id in archive_cve_ids)
         or len(archive_cve_ids) != len(set(archive_cve_ids))
         or set(archive_cve_ids) != set(intelligence_ids)
     ):
