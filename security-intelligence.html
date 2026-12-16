@@ -288,9 +288,20 @@ header.shell, main, .wrap, .intel-ad, .intel-ad-slot{min-width:0;max-width:100%}
   let activeFilter='All';
   let activePage=1;
   const esc=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
-  function cardMarkup(report){
+  const coverSvg=(title,category,index)=>{
+    const xml=v=>String(v||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+    const words=String(title||'VULNERABILITY ANALYSIS').replace(/\\s+/g,' ').trim().split(' ');
+    const lines=[];let line='';
+    words.forEach(word=>{if((line+' '+word).trim().length>26&&line){lines.push(line);line=word;}else line=(line+' '+word).trim();});
+    if(line)lines.push(line);
+    const heading=lines.slice(0,2).map((v,i)=>'<text x="58" y="'+(338+i*54)+'" fill="#f2f2f2" font-family="Arial,sans-serif" font-size="38" font-weight="700">'+xml(v)+'</text>').join('');
+    const serial=String(index+1).padStart(2,'0');
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="900" height="506" viewBox="0 0 900 506"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#292b27"/><stop offset="1" stop-color="#0c100d"/></linearGradient><radialGradient id="glow"><stop stop-color="#caff00" stop-opacity=".25"/><stop offset="1" stop-color="#caff00" stop-opacity="0"/></radialGradient><pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M28 0H0V28" fill="none" stroke="#caff00" stroke-opacity=".12"/></pattern></defs><rect width="900" height="506" fill="url(#bg)"/><rect width="900" height="506" fill="url(#grid)"/><ellipse cx="710" cy="240" rx="260" ry="230" fill="url(#glow)"/><g transform="translate(710 240)" stroke="#caff00" fill="none"><circle r="155" stroke-opacity=".45" stroke-width="2"/><circle r="110" stroke-opacity=".3" stroke-dasharray="6 8"/><circle r="62" stroke-opacity=".65"/><path d="M-190 0H190M0-190V190M-125-125L125 125M125-125L-125 125" stroke-opacity=".22"/></g><text x="58" y="58" fill="#caff00" font-family="monospace" font-size="13" letter-spacing="3">H/ HACKLOGS — CVE EXPLAINED</text><text x="842" y="58" text-anchor="end" fill="#caff00" font-family="monospace" font-size="13">'+serial+'</text><path d="M58 82H842" stroke="#caff00" stroke-opacity=".35"/><text x="58" y="285" fill="#caff00" font-family="monospace" font-size="13" letter-spacing="2">'+xml(String(category||'ANALYSIS').toUpperCase().slice(0,24))+'</text>'+heading+'<path d="M58 444H842" stroke="#caff00" stroke-opacity=".3"/><text x="58" y="474" fill="#a9b1a8" font-family="monospace" font-size="11" letter-spacing="2">ROOT CAUSE / IMPACT / MITIGATION</text><text x="842" y="474" text-anchor="end" fill="#caff00" font-family="monospace" font-size="11">HACKLOGS.COM</text></svg>';
+    return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+  };
+  function cardMarkup(report,index){
     const href=(location.hostname.endsWith('.hacklogs.pages.dev')&&report.file)?('/post.html?slug='+encodeURIComponent(report.file)+'&folder=content/intelligence'):(report.url||'#');
-    return '<a class="card" href="'+esc(href)+'"><div class="intel-card-cover"><img src="'+esc(report.cover_image||'')+'" alt="'+esc(report.title||report.id||'CVE report')+' — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>'+esc(report.id)+'</span><span class="severity">'+esc(report.severity)+'</span>'+(report.cvss?'<span>CVSS '+esc(report.cvss)+'</span>':'')+'</div><h3>'+esc(report.title)+'</h3><p>'+esc(report.description)+'</p><div class="foot"><span>'+esc(report.date||'Date not listed')+'</span><span>Read explanation →</span></div></a>';
+    return '<a class="card" href="'+esc(href)+'"><div class="intel-card-cover"><img src="'+coverSvg(report.title,report.id||report.severity,index||0)+'" data-source-cover="'+esc(report.cover_image||'')+'" alt="'+esc(report.title||report.id||'CVE report')+' — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>'+esc(report.id)+'</span><span class="severity">'+esc(report.severity)+'</span>'+(report.cvss?'<span>CVSS '+esc(report.cvss)+'</span>':'')+'</div><h3>'+esc(report.title)+'</h3><p>'+esc(report.description)+'</p><div class="foot"><span>'+esc(report.date||'Date not listed')+'</span><span>Read explanation →</span></div></a>';
   }
   function renderPagination(pageCount){
     if(pageCount<=1){pagination.hidden=true;pagination.replaceChildren();return;}
