@@ -1017,3 +1017,35 @@ body#article-top #content .article-header h1{font-size:clamp(34px,4.1vw,48px)!im
 #reports .card p{font-size:14px!important;line-height:1.75!important}
 #reports .intel-card-cover{aspect-ratio:16/9!important;overflow:hidden!important}
 #reports .intel-card-cover img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+
+
+/* Keep article covers visibly designed even while the markdown body is loading. */
+body#article-top #content .article-cover{
+  position:relative!important;
+  aspect-ratio:1200/630!important;
+  min-height:220px!important;
+  overflow:hidden!important;
+  border:1px solid #455236!important;
+  border-radius:5px!important;
+  background:
+    radial-gradient(ellipse at 77% 48%,rgba(202,255,0,.22),transparent 32%),
+    repeating-linear-gradient(0deg,rgba(202,255,0,.075) 0 1px,transparent 1px 32px),
+    repeating-linear-gradient(90deg,rgba(202,255,0,.075) 0 1px,transparent 1px 32px),
+    linear-gradient(135deg,#252b24,#111511 60%,#0c100d)!important;
+}
+body#article-top #content .article-cover:empty:before{
+  content:"H/  HACKLOGS — FIELD NOTES"!important;
+  position:absolute!important;left:28px!important;top:25px!important;
+  color:#caff00!important;font:600 12px/1.5 ui-monospace,monospace!important;
+  letter-spacing:.16em!important;
+}
+body#article-top #content .article-cover:empty:after{
+  content:"RECON  /  VALIDATE  /  DISCLOSE"!important;
+  position:absolute!important;left:28px!important;bottom:24px!important;
+  color:#aeb7a6!important;font:11px/1.5 ui-monospace,monospace!important;
+  letter-spacing:.14em!important;
+}
+body#article-top #content .article-cover img{
+  position:relative!important;z-index:1!important;width:100%!important;height:100%!important;
+  display:block!important;object-fit:cover!important;
+}
