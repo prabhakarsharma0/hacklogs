@@ -1264,7 +1264,7 @@ jobs:
                   # exactly one canonical slot. Some tool pages already carry
                   # a previous version of the partial with the same DOM id.
                   existing_ad_slot_pattern = re.compile(
-                      r"""<section\\b(?=[^>]*\\bid=["']site-bottom-ad["'])[^>]*>[\\s\\S]*?</section>""",
+                      r"""<section\b(?=[^>]*\bid=["']site-bottom-ad["'])[^>]*>[\s\S]*?</section>""",
                       re.IGNORECASE,
                   )
                   updated_html = existing_ad_slot_pattern.sub("", updated_html)
