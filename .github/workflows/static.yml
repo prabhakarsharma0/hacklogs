@@ -1161,7 +1161,8 @@ jobs:
               re.IGNORECASE,
           )
           legacy_ad_sections = (
-              re.compile(r"""<section\b[^>]*\bid=["'](?:archive-ad|intel-ad)["'][^>]*>[\s\S]*?</section>""", re.IGNORECASE),
+              re.compile(r"""<div\b(?=[^>]*\bid=["']archive-ad["'])[^>]*>[\s\S]*?<div\b(?=[^>]*\bid=["']archive-ad-content["'])[^>]*>[\s\S]*?</div>\s*</div>""", re.IGNORECASE),
+              re.compile(r"""<section\b(?=[^>]*\bid=["']intel-ad["'])[^>]*>[\s\S]*?</section>""", re.IGNORECASE),
               re.compile(r"""<section\b(?=[^>]*\bclass=["'][^"']*\bad-section\b[^"']*["'])[^>]*>[\s\S]*?</section>""", re.IGNORECASE),
           )
           old_ad_loader_blocks = (
