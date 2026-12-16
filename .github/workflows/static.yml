@@ -59,6 +59,10 @@ jobs:
 
           STATIC_PAGES = [
               "about.html",
+              "contribute.html",
+              "process.html",
+              "services.html",
+              "writeups.html",
               "contact.html",
               "copyright.html",
               "non-affiliation.html",
