@@ -666,8 +666,15 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
 .hl-page-banner .chips{display:flex!important;justify-content:center!important;gap:8px!important;flex-wrap:wrap!important;margin-top:17px!important}
 .hl-page-banner .chip{border:1px solid #3b3b3b!important;border-radius:3px!important;background:#222!important;color:#c8c8c8!important;padding:7px 10px!important;font:10px/1.3 Inter,Arial,sans-serif!important}
 .hl-section-head h2{color:#f2f2f2!important;font-size:clamp(27px,2.6vw,35px)!important;font-weight:650!important}
-.hl-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
-.hl-service-tile{background:transparent!important;min-height:170px!important}
+.hl-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:18px!important;border:0!important}
+.hl-service-grid .hl-service-tile{border:1px solid #3b4940!important;border-radius:12px!important;min-height:220px!important;padding:24px 22px!important;box-shadow:0 10px 26px rgba(0,0,0,.12)!important}
+.hl-service-grid .hl-service-tile:nth-child(1){background:radial-gradient(ellipse at 92% 0%,rgba(200,255,98,.13),transparent 48%),linear-gradient(145deg,#202b22,#151d1c)!important}
+.hl-service-grid .hl-service-tile:nth-child(2){background:radial-gradient(ellipse at 92% 0%,rgba(255,155,84,.12),transparent 48%),linear-gradient(145deg,#2a2420,#171d1d)!important}
+.hl-service-grid .hl-service-tile:nth-child(3){background:radial-gradient(ellipse at 92% 0%,rgba(143,227,192,.13),transparent 48%),linear-gradient(145deg,#1b2a29,#141c20)!important}
+.hl-service-grid .hl-service-tile:nth-child(4){background:radial-gradient(ellipse at 92% 0%,rgba(145,184,176,.13),transparent 48%),linear-gradient(145deg,#202a2b,#151c20)!important}
+.hl-service-grid .hl-service-icon{width:42px!important;height:42px!important;border-radius:10px!important}
+@media(max-width:1024px){.hl-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}
+@media(max-width:680px){.hl-service-grid{grid-template-columns:1fr!important;gap:14px!important}.hl-service-grid .hl-service-tile{min-height:0!important;padding:21px!important}}
 .hl-service-tile h4{font-size:15px!important}
 .hl-service-tile p{font-size:12px!important}
 .hl-faq-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 28px!important;border-top:1px solid #393939!important}
@@ -680,10 +687,37 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
 
 /* The source template's Services cards are icon + heading + copy in a 4-column divider grid.
    Keep HackLogs' live tool links, but do not retain a separate visual-card language. */
-.tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important}
-.tools-grid .tool-card{position:relative!important;min-height:205px!important}
-.tools-grid .tool-card-art{display:none!important}
-.tools-grid .tool-card-content{padding:24px 19px 21px!important}
+/* Dedicated tool cards: restore each original visual panel and give every utility its own surface. */
+.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;margin:0 0 60px!important;border:0!important}
+.tools-grid .tool-card{
+  position:relative!important;display:flex!important;flex-direction:column!important;min-height:420px!important;
+  overflow:hidden!important;padding:0!important;border:1px solid #35464a!important;border-radius:14px!important;
+  background:linear-gradient(150deg,#142027 0%,#10191d 58%,#0c1418 100%)!important;
+  box-shadow:0 12px 30px rgba(0,0,0,.16)!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+.tools-grid .tool-card:hover{transform:translateY(-5px)!important;border-color:#829f50!important;background:linear-gradient(150deg,#1b2b2a,#111c20 68%,#10191b)!important;box-shadow:0 20px 44px rgba(0,0,0,.3),0 0 24px rgba(200,255,98,.06)!important}
+.tools-grid .tool-card:before,.tools-grid .tool-card:after{display:none!important}
+.tools-grid .tool-card-art{
+  display:block!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  flex:0 0 184px!important;height:184px!important;min-height:184px!important;padding:16px 19px!important;
+  border:0!important;border-bottom:1px solid #34474a!important;border-radius:13px 13px 0 0!important;
+}
+.tools-grid .tool-card:nth-child(1) .tool-card-art{background:radial-gradient(ellipse at 82% 18%,rgba(200,255,98,.18),transparent 45%),linear-gradient(135deg,#18312b,#102026 72%)!important}
+.tools-grid .tool-card:nth-child(2) .tool-card-art{background:radial-gradient(ellipse at 45% 56%,rgba(255,155,84,.2),transparent 55%),linear-gradient(130deg,#30241f,#142027 76%)!important}
+.tools-grid .tool-card:nth-child(3) .tool-card-art{background:radial-gradient(ellipse at 68% 40%,rgba(143,227,192,.2),transparent 50%),linear-gradient(135deg,#15302f,#102027 75%)!important}
+.tools-grid .tool-card:nth-child(4) .tool-card-art{background:radial-gradient(ellipse at 40% 35%,rgba(151,190,177,.2),transparent 52%),linear-gradient(135deg,#1c2d30,#101a20 75%)!important}
+.tools-grid .tool-card:nth-child(1){border-top:2px solid #c8ff62!important}
+.tools-grid .tool-card:nth-child(2){border-top:2px solid #ff9b54!important}
+.tools-grid .tool-card:nth-child(3){border-top:2px solid #8fe3c0!important}
+.tools-grid .tool-card:nth-child(4){border-top:2px solid #91b8b0!important}
+.tools-grid .tool-card-content{display:flex!important;flex:1 1 auto!important;min-height:220px!important;padding:24px 25px 25px!important}
+.tools-grid .tool-card-content small{font-size:10px!important;line-height:1.55!important;letter-spacing:.12em!important}
+.tools-grid .tool-card-content h3{font-size:clamp(20px,1.65vw,24px)!important;line-height:1.25!important;margin:12px 0 9px!important;letter-spacing:-.035em!important}
+.tools-grid .tool-card-content p{font-size:15px!important;line-height:1.72!important;margin:0 0 22px!important;color:#b9c8c8!important}
+.tools-grid .tool-card-content>b{margin-top:auto!important;font-size:10px!important;letter-spacing:.12em!important}
+@media(max-width:1024px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}}
+@media(max-width:680px){.tools-grid{grid-template-columns:1fr!important;gap:16px!important}.tools-grid .tool-card{min-height:0!important}.tools-grid .tool-card-art{flex-basis:170px!important;height:170px!important;min-height:170px!important}.tools-grid .tool-card-content{padding:22px!important}.tools-grid .tool-card-content h3{font-size:21px!important}}
 .tools-grid .tool-card-content:before{
   display:grid!important;place-items:center!important;width:32px!important;height:32px!important;
   margin:0 0 19px!important;border:1px solid #4a5b24!important;border-radius:3px!important;
