@@ -1082,3 +1082,35 @@ html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child){display:flex
   html.hacklogs-home body.hacklogs-home .ticker-track{animation:none!important;transform:none!important}
   html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child){display:none!important}
 }
+
+
+/* Homepage service tiles: four separate, readable cards with breathing room. */
+.hacklogs-home .hl-service-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:18px!important;border:0!important;margin-top:28px!important;
+}
+.hacklogs-home .hl-service-grid .hl-service-tile{
+  min-width:0!important;min-height:220px!important;padding:24px 22px!important;
+  border:1px solid #3b4940!important;border-radius:12px!important;
+  box-shadow:0 10px 26px rgba(0,0,0,.12)!important;
+}
+.hacklogs-home .hl-service-grid .hl-service-tile:nth-child(1){background:radial-gradient(ellipse at 92% 0%,rgba(200,255,98,.13),transparent 48%),linear-gradient(145deg,#202b22,#151d1c)!important}
+.hacklogs-home .hl-service-grid .hl-service-tile:nth-child(2){background:radial-gradient(ellipse at 92% 0%,rgba(255,155,84,.12),transparent 48%),linear-gradient(145deg,#2a2420,#171d1d)!important}
+.hacklogs-home .hl-service-grid .hl-service-tile:nth-child(3){background:radial-gradient(ellipse at 92% 0%,rgba(143,227,192,.13),transparent 48%),linear-gradient(145deg,#1b2a29,#141c20)!important}
+.hacklogs-home .hl-service-grid .hl-service-tile:nth-child(4){background:radial-gradient(ellipse at 92% 0%,rgba(145,184,176,.13),transparent 48%),linear-gradient(145deg,#202a2b,#151c20)!important}
+.hacklogs-home .hl-service-grid .hl-service-icon{width:42px!important;height:42px!important;border-radius:10px!important}
+@media(max-width:1024px){.hacklogs-home .hl-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}
+@media(max-width:680px){.hacklogs-home .hl-service-grid{grid-template-columns:1fr!important;gap:14px!important}.hacklogs-home .hl-service-grid .hl-service-tile{min-height:0!important;padding:21px!important}}
+
+/* Six featured CVE explanations: three columns on desktop, stacked responsively. */
+.hacklogs-home .home-cve-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:20px!important}
+.hacklogs-home .home-cve-card{min-width:0!important;border:1px solid #34443d!important;border-radius:12px!important;overflow:hidden!important;background:linear-gradient(150deg,#17221f,#11191c)!important;transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important}
+.hacklogs-home .home-cve-card:hover{transform:translateY(-5px)!important;border-color:#829f50!important;box-shadow:0 18px 38px rgba(0,0,0,.24)!important}
+.hacklogs-home .home-cve-cover{aspect-ratio:16/9!important;overflow:hidden!important}
+.hacklogs-home .home-cve-cover img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.hacklogs-home .home-cve-card-body{padding:20px!important}
+.hacklogs-home .home-cve-meta{display:flex!important;flex-wrap:wrap!important;gap:7px 10px!important}
+.hacklogs-home .home-cve-card h3{font-size:19px!important;line-height:1.32!important}
+.hacklogs-home .home-cve-card p{font-size:14px!important;line-height:1.7!important}
+@media(max-width:1024px){.hacklogs-home .home-cve-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}}
+@media(max-width:680px){.hacklogs-home .home-cve-grid{grid-template-columns:1fr!important;gap:15px!important}}
