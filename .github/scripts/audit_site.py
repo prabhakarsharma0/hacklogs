@@ -517,6 +517,25 @@ def render_homepage_highlights() -> None:
     if not isinstance(archive, list) or not isinstance(intelligence, list):
         raise SystemExit("ERROR: Homepage archive/Intelligence JSON is not an array")
 
+    intelligence_ids = [str(item.get("id") or "").upper() for item in intelligence]
+    if any(not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve_id) for cve_id in intelligence_ids):
+        raise SystemExit("ERROR: CVE Explained data contains an entry without a well-formed CVE ID")
+    if len(intelligence_ids) != len(set(intelligence_ids)):
+        raise SystemExit("ERROR: CVE Explained data contains duplicate CVE identifiers")
+
+    archive_cve_items = [
+        item for item in archive
+        if item.get("content_type") == "intelligence"
+        and str(item.get("category") or "").casefold() == "security intelligence"
+    ]
+    archive_cve_ids = [str(item.get("cve_id") or "").strip().upper() for item in archive_cve_items]
+    if (
+        any(not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve_id) for cve_id in archive_cve_ids)
+        or len(archive_cve_ids) != len(set(archive_cve_ids))
+        or set(archive_cve_ids) != set(intelligence_ids)
+    ):
+        raise SystemExit("ERROR: Homepage CVE Explained category is not aligned to unique, well-formed CVE reports")
+
     latest_writeup = max(
         (item for item in archive if item.get("content_type") != "intelligence"),
         key=lambda item: str(item.get("date") or ""),
