@@ -910,11 +910,10 @@ def main() -> None:
                 f"ERROR: Article must contain exactly one H1 (the page title); "
                 f"found {len(h1_tags)} in {page.relative_to(ROOT)}"
             )
-        for required in ('id="desktop-banner"', 'id="mobile-banner"', 'class="native-ad-box"'):
-            if required not in source:
-                raise SystemExit(f"ERROR: Article ad placement missing {required} in {page.relative_to(ROOT)}")
-        if source.count("bauval.org/21/c3b599486a806364dfa16421d2339fcf") != 1:
-            raise SystemExit(f"ERROR: Expected one native ad in {page.relative_to(ROOT)}")
+        if "assets/hacklogs-consent.js" not in source or 'id="content"' not in source:
+            raise SystemExit(f"ERROR: Article is missing the consent-gated ad controller/content anchor in {page.relative_to(ROOT)}")
+        if any(legacy in source for legacy in ('id="desktop-banner"', 'id="mobile-banner"', 'class="native-ad-box"', "bauval.org/")):
+            raise SystemExit(f"ERROR: Legacy direct article ad placement remains in {page.relative_to(ROOT)}")
 
     for page in ROOT.rglob("*"):
         if page.is_file() and page.suffix.lower() in {".html", ".js", ".css"}:
