@@ -31,7 +31,7 @@ html.lenis,html.lenis body{height:auto}
 .hacklogs-home .ticker-track{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:max-content!important;min-width:100%!important;animation:hl-field-notes-marquee 38s linear infinite!important;will-change:transform}
 @keyframes hl-field-notes-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 .hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.hacklogs-home .ticker-track{animation:none!important;transform:none!important}}
+@media(prefers-reduced-motion:reduce){.hacklogs-home .ticker-track{animation-duration:90s!important;animation-iteration-count:infinite!important;animation-play-state:running!important;transform:translate3d(0,0,0)!important}}
 .hacklogs-home .ticker-set,.hacklogs-home .ticker-set:not(:first-child){
  display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
  align-items:center!important;gap:clamp(22px,3.2vw,52px)!important;white-space:nowrap!important
@@ -54,4 +54,34 @@ html.lenis,html.lenis body{height:auto}
 @media(max-width:760px){
  .hacklogs-vanta-layer{display:none!important}
  .hacklogs-home .ticker-set{gap:18px!important}
+}
+
+
+/* Local scroll reveals are the dependable baseline; GSAP remains an enhancement. */
+html.hl-native-motion [data-hl-motion-state="pending"]{
+  opacity:0!important;transform:translate3d(0,22px,0)!important;
+  transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1)!important;
+  transition-delay:var(--hl-motion-delay,0ms)!important;
+}
+html.hl-native-motion [data-hl-motion-state="visible"]{
+  opacity:1!important;transform:none!important;
+}
+@keyframes hlHeroEntry{
+  from{opacity:0;transform:translate3d(0,16px,0)}
+  to{opacity:1;transform:none}
+}
+html.hl-native-motion.hacklogs-home .hero h1{
+  animation:hlHeroEntry .85s cubic-bezier(.2,.7,.2,1) both!important;
+}
+html.hl-native-motion.hacklogs-home .hero .kicker,
+html.hl-native-motion.hacklogs-home .hero .eyebrow{
+  animation:hlHeroEntry .65s .08s cubic-bezier(.2,.7,.2,1) both!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html.hl-native-motion [data-hl-motion-state="pending"]{
+    opacity:1!important;transform:none!important;transition:none!important;
+  }
+  html.hl-native-motion.hacklogs-home .hero h1,
+  html.hl-native-motion.hacklogs-home .hero .kicker,
+  html.hl-native-motion.hacklogs-home .hero .eyebrow{animation:none!important}
 }

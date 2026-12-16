@@ -1,0 +1,89 @@
+/* HackLogs motion system
+   Uses Lenis for scroll interpolation, GSAP + ScrollTrigger for sequencing,
+   and a restrained Vanta.NET hero canvas on capable desktop devices.
+   Motion is progressive enhancement: content remains visible if any CDN fails. */
+:root{--hl-motion-accent:#c8ff62;--hl-motion-ease:cubic-bezier(.22,.68,0,1)}
+/* Smooth-scrolling state is opt-in after the JS runtime is ready. */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+.lenis.lenis-smooth iframe{pointer-events:none}
+/* Subtle pointer spotlight inspired by interactive component libraries. */
+[data-motion-card]{position:relative;isolation:isolate;--motion-x:50%;--motion-y:50%}
+[data-motion-card]:after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
+ background:radial-gradient(360px circle at var(--motion-x) var(--motion-y),rgba(200,255,98,.095),transparent 62%);
+ opacity:0;transition:opacity .28s ease
+}
+[data-motion-card]:hover:after{opacity:1}
+[data-motion-card]>*{position:relative;z-index:1}
+/* Vanta is an atmospheric background, never a content layer. */
+.hacklogs-vanta-layer{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;opacity:.34}
+.hacklogs-vanta-layer canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important}
+.hacklogs-home .hero{position:relative!important;isolation:isolate;overflow:hidden}
+.hacklogs-home .hero-copy,.hacklogs-home .hero-art{position:relative;z-index:2}
+.hacklogs-home .hero:after{z-index:1!important;pointer-events:none}
+.hacklogs-home .hero-copy{z-index:2!important}
+/* Continuous field-notes ticker. Four identical sets make the -50% loop seamless. */
+.hacklogs-home .ticker{overflow:hidden!important}
+/* Native marquee: independent of GSAP/CDN availability. */
+.hacklogs-home .ticker-track{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:max-content!important;min-width:100%!important;animation:hl-field-notes-marquee 38s linear infinite!important;will-change:transform}
+@keyframes hl-field-notes-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.hacklogs-home .ticker-track{animation-duration:90s!important;animation-iteration-count:infinite!important;animation-play-state:running!important;transform:translate3d(0,0,0)!important}}
+.hacklogs-home .ticker-set,.hacklogs-home .ticker-set:not(:first-child){
+ display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
+ align-items:center!important;gap:clamp(22px,3.2vw,52px)!important;white-space:nowrap!important
+}
+.hacklogs-home .ticker-set span{flex:0 0 auto!important;white-space:nowrap!important}
+/* Premium hover response without layout jumps. */
+.hl-service-tile,.tool-card,.home-cve-card,#reports>.card,.cards>.card{
+ transition:transform .32s var(--hl-motion-ease),border-color .28s ease,box-shadow .32s ease!important
+}
+@media(hover:hover) and (pointer:fine){
+ .hl-service-tile:hover,.tool-card:hover,.home-cve-card:hover,#reports>.card:hover,.cards>.card:hover{
+  transform:translateY(-5px)!important;box-shadow:0 18px 42px rgba(0,0,0,.22)!important
+ }
+}
+@media(prefers-reduced-motion:reduce){
+ html.lenis,html.lenis body{scroll-behavior:auto!important}
+ *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+ .hacklogs-vanta-layer{display:none!important}
+}
+@media(max-width:760px){
+ .hacklogs-vanta-layer{display:none!important}
+ .hacklogs-home .ticker-set{gap:18px!important}
+}
+
+
+/* Local scroll reveals are the dependable baseline; GSAP remains an enhancement. */
+html.hl-native-motion [data-hl-motion-state="pending"]{
+  opacity:0!important;transform:translate3d(0,22px,0)!important;
+  transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1)!important;
+  transition-delay:var(--hl-motion-delay,0ms)!important;
+}
+html.hl-native-motion [data-hl-motion-state="visible"]{
+  opacity:1!important;transform:none!important;
+}
+@keyframes hlHeroEntry{
+  from{opacity:0;transform:translate3d(0,16px,0)}
+  to{opacity:1;transform:none}
+}
+html.hl-native-motion.hacklogs-home .hero h1{
+  animation:hlHeroEntry .85s cubic-bezier(.2,.7,.2,1) both!important;
+}
+html.hl-native-motion.hacklogs-home .hero .kicker,
+html.hl-native-motion.hacklogs-home .hero .eyebrow{
+  animation:hlHeroEntry .65s .08s cubic-bezier(.2,.7,.2,1) both!important;
+}
+@media(prefers-reduced-motion:reduce){
+  html.hl-native-motion [data-hl-motion-state="pending"]{
+    opacity:1!important;transform:none!important;transition:none!important;
+  }
+  html.hl-native-motion.hacklogs-home .hero h1,
+  html.hl-native-motion.hacklogs-home .hero .kicker,
+  html.hl-native-motion.hacklogs-home .hero .eyebrow{animation:none!important}
+}
+
+.site-bottom-ad.is-failed{display:none!important}

@@ -1,0 +1,30 @@
+name: Validate HackLogs consent and motion
+
+on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - "**/*.html"
+      - "assets/**"
+      - ".github/scripts/validate_consent.py"
+      - ".github/workflows/pr-validation.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Validate JavaScript syntax
+        run: |
+          node --check assets/hacklogs-consent.js
+          node --check assets/hacklogs-ads.js
+          node --check assets/hacklogs-motion.js
+
+      - name: Validate public page consent and ad gates
+        run: python .github/scripts/validate_consent.py

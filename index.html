@@ -4,8 +4,6 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1014">
 <!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S5T1M15MJ4"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-S5T1M15MJ4");</script>
 <link rel="canonical" href="https://hacklogs.com/">
 <link rel="alternate" type="application/rss+xml" title="HackLogs RSS Feed" href="https://hacklogs.com/feed.xml">
 <meta name="description" content="HackLogs publishes evidence-led bug bounty writeups, vulnerability analysis, and practical security research focused on responsible disclosure.">
@@ -1103,6 +1101,7 @@ html.hacklogs-home .step p{
   <!-- HACKLOGS_INTELLIGENCE_DATA -->
 <link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
 <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261216readable2">
+  <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
 </head>
 <body id="top" class="hacklogs-home">
 <header class="shell">
@@ -1124,31 +1123,7 @@ html.hacklogs-home .step p{
   <!-- HACKLOGS_HERO_RESEARCH -->
 </div></section>
 <div class="ticker" role="region" aria-label="HackLogs focus areas"><div class="ticker-track"><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div></div></div>
-<section class="shell hl-section reveal" id="domains">
-<div class="hl-section-head"><div><div class="eyebrow">OUR RESEARCH DOMAINS</div><h2>Where we investigate.</h2></div><p>Practical research across the trust boundaries that shape modern applications — from object access to identity and session behaviour.</p></div>
-<div class="hl-service-grid">
-<a class="hl-service-tile" href="/services.html"><span class="hl-service-icon">01</span><h4>Web &amp; API Security</h4><p>IDOR/BOLA, authorization, request handling and business logic.</p></a>
-<a class="hl-service-tile" href="/services.html"><span class="hl-service-icon">02</span><h4>Identity &amp; Sessions</h4><p>Account takeover, OAuth, recovery and session lifecycle.</p></a>
-<a class="hl-service-tile" href="/services.html"><span class="hl-service-icon">03</span><h4>Mobile &amp; Cloud</h4><p>Application behaviour, storage and cloud trust boundaries.</p></a>
-<a class="hl-service-tile" href="/services.html"><span class="hl-service-icon">04</span><h4>Vulnerability Analysis</h4><p>CVE context, root cause, affected software and mitigation.</p></a>
-</div></section>
-<section class="shell hl-section reveal" id="why-hacklogs">
-<div class="hl-section-head"><div><div class="eyebrow">THE HACKLOGS STANDARD</div><h2>Why evidence comes first.</h2></div><p>Security research is useful when the reasoning is clear, the test is authorized and the impact is supported by what was actually observed.</p></div>
-<div class="hl-service-grid">
-<article class="hl-service-tile"><span class="hl-service-icon">A</span><h4>Scope first</h4><p>Respect program rules, explicit permission and testing boundaries.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">B</span><h4>Proof over noise</h4><p>Document observable behaviour; do not inflate claims or impact.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">C</span><h4>Reproducible</h4><p>Make the technical path clear enough for another reviewer to follow.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">D</span><h4>Responsible</h4><p>Minimize data exposure and disclose through the approved channel.</p></article>
-</div></section>
-<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">OUR WORK / FIELD REPORTS</div><h2>Writeups from the field.</h2></div><p>Explore the research archive: real technical questions, controlled validation and practical security lessons.</p></div><div class="archive-tools"><div class="filters"><button type="button" class="active" data-filter="all" aria-pressed="true">ALL / ...</button><button type="button" data-filter="web" aria-pressed="false">WEB / ...</button><button type="button" data-filter="mobile" aria-pressed="false">MOBILE / ...</button><button type="button" data-filter="cloud" aria-pressed="false">CLOUD / ...</button><button type="button" data-filter="intel" aria-pressed="false">CVE EXPLAINED / ...</button></div><div class="archive-search"><span class="search-icon" aria-hidden="true">⌕</span><input class="search" id="search" type="search" placeholder="Search writeups, CVEs and vulnerabilities…" aria-label="Search writeups, CVEs and vulnerabilities"><button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>×</button></div></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="#research">FULL ARCHIVE ↗</a></div><div class="archive-ad" id="archive-ad" role="region" aria-label="Advertisement"><span>ADVERTISEMENT</span><div class="archive-ad-content" id="archive-ad-content"></div></div></section>
-<section class="shell field-principle reveal" id="featured">
-  <div class="field-principle-copy">
-    <span class="eyebrow">THE HACKLOGS RESEARCH STANDARD</span>
-    <h2>Hunt. Verify. <em>Disclose.</em></h2>
-    <p>Every report should show what was tested, what the evidence proves, and what the responsible next step looks like. No inflated claims. No findings without proof.</p>
-    <a href="/editorial-policy.html">READ OUR EDITORIAL STANDARD <b>↗</b></a>
-  </div>
-</section>
+<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">OUR WORK / FIELD REPORTS</div><h2>Writeups from the field.</h2></div><p>Explore the research archive: real technical questions, controlled validation and practical security lessons.</p></div><div class="archive-tools"><div class="filters"><button type="button" class="active" data-filter="all" aria-pressed="true">ALL / ...</button><button type="button" data-filter="web" aria-pressed="false">WEB / ...</button><button type="button" data-filter="mobile" aria-pressed="false">MOBILE / ...</button><button type="button" data-filter="cloud" aria-pressed="false">CLOUD / ...</button><button type="button" data-filter="intel" aria-pressed="false">CVE EXPLAINED / ...</button></div><div class="archive-search"><span class="search-icon" aria-hidden="true">⌕</span><input class="search" id="search" type="search" placeholder="Search writeups, CVEs and vulnerabilities…" aria-label="Search writeups, CVEs and vulnerabilities"><button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>×</button></div></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="#research">FULL ARCHIVE ↗</a></div></section>
 <section class="shell home-cve-section reveal" id="intelligence">
   <div class="home-cve-heading">
     <div>
@@ -1280,106 +1255,7 @@ function makeUniqueCover(title,slug,category){
  '<g transform="translate(58 78)"><text x="0" y="0" fill="'+mint+'" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="3">'+label+'</text><path d="M0 18h235" stroke="'+mint+'" stroke-opacity=".45"/><text x="0" y="58" fill="'+white+'" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700">'+esc(titleText)+'</text><text x="0" y="91" fill="#91A9AE" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">HACKLOGS / FIELD NOTES</text><rect x="0" y="118" width="9" height="9" rx="2" fill="'+accent+'"/><text x="18" y="127" fill="#B6C8C8" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2">'+esc((category||'SECURITY RESEARCH').toUpperCase().slice(0,26))+'</text></g><g>'+bars+'</g><text x="900" y="330" text-anchor="end" fill="#8FA6AA" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2">HL / '+Math.abs(seed).toString(16).slice(0,6).toUpperCase()+'</text></svg>';
 }
 
-  // --------------------------------
-  // AD BANNERS
-  // --------------------------------
-
-  function loadBanner(container, key, width, height) {
-    if (!container || container.dataset.loaded) return;
-
-    container.dataset.loaded = 'true';
-
-    const options = document.createElement('script');
-
-    options.textContent =
-      `atOptions = {
-        'key': '${key}',
-        'format': 'iframe',
-        'height': ${height},
-        'width': ${width},
-        'params': {}
-      };`;
-
-    const script = document.createElement('script');
-    script.src = `https://bauval.org/22/${key}`;
-    script.setAttribute('data-cfasync', 'false');
-
-    container.appendChild(options);
-    container.appendChild(script);
-  }
-
-  // Reveal an ad section only when its provider inserts a real creative.
-  function revealWhenAdExists(container) {
-    if (!container) return;
-    const section = container.closest('.ad-section');
-    if (!section) return;
-
-    const hasCreative = () =>
-      !!container.querySelector('iframe, img, video, a[href]') ||
-      (container.children.length > 0 &&
-       Array.from(container.children).some(node =>
-         node.tagName !== 'SCRIPT' && node.textContent.trim().length > 0
-       ));
-
-    const reveal = () => {
-      if (hasCreative()) {
-        section.classList.add('visible');
-        observer.disconnect();
-      }
-    };
-
-    const observer = new MutationObserver(reveal);
-    observer.observe(container, { childList: true, subtree: true });
-    reveal();
-  }
-
-  revealWhenAdExists(document.getElementById('desktop-banner'));
-  revealWhenAdExists(document.getElementById('mobile-banner'));
-  revealWhenAdExists(document.getElementById('native-ad'));
-
-  // Load the below-comments native ad only as the reader approaches it.
-  const nativeAd = document.getElementById('native-ad');
-  const nativeAdSection = nativeAd && nativeAd.closest('.bottom-ad');
-  const loadNativeAd = () => {
-    if (!nativeAd || nativeAd.dataset.loaded) return;
-    nativeAd.dataset.loaded = 'true';
-    const nativeScript = document.createElement('script');
-    nativeScript.async = true;
-    nativeScript.fetchPriority = 'low';
-    nativeScript.src = 'https://bauval.org/21/c3b599486a806364dfa16421d2339fcf';
-    nativeScript.setAttribute('data-cfasync', 'false');
-    nativeAd.appendChild(nativeScript);
-  };
-  if (nativeAdSection && 'IntersectionObserver' in window) {
-    const nativeAdObserver = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        loadNativeAd();
-        nativeAdObserver.disconnect();
-      }
-    }, { rootMargin: '350px 0px' });
-    nativeAdObserver.observe(nativeAdSection);
-  } else {
-    loadNativeAd();
-  }
-
-  const isMobile = window.matchMedia('(max-width: 760px)').matches;
-
-  if (isMobile) {
-    loadBanner(
-      document.getElementById('mobile-banner'),
-      '079de4a3033a22360eed61baedb9ff3c',
-      320,
-      50
-    );
-  } else {
-    loadBanner(
-      document.getElementById('desktop-banner'),
-      '089a57b15cb49772909e5fa111cbeabf',
-      728,
-      90
-    );
-  }
-
+  // Advertising is consent-gated by HackLogsConsent.
   // --------------------------------
   // SHARE BUTTON
   // --------------------------------
@@ -1741,32 +1617,6 @@ function makeUniqueCover(title,slug,category){
 
 
 
-<script id="hacklogs-homepage-archive-ad-loader">
-(()=> {
-  const section=document.getElementById('archive-ad');
-  const slot=document.getElementById('archive-ad-content');
-  if(!section||!slot||slot.dataset.loaded)return;
-  slot.dataset.loaded='1';
-  const show=()=>{if(slot.querySelector('iframe,ins')){section.classList.add('visible');return true;}return false;};
-  const observer=new MutationObserver(()=>{if(show())observer.disconnect();});
-  observer.observe(slot,{childList:true,subtree:true});
-  const mobile=window.matchMedia('(max-width:760px)').matches;
-  const key=mobile?'079de4a3033a22360eed61baedb9ff3c':'089a57b15cb49772909e5fa111cbeabf';
-  const width=mobile?320:728,height=mobile?50:90;
-  const load=()=>{
-    const options=document.createElement('script');
-    options.textContent='atOptions={"key":"'+key+'","format":"iframe","height":'+height+',"width":'+width+',"params":{}};';
-    const loader=document.createElement('script');
-    loader.src='https://bauval.org/22/'+key;
-    loader.setAttribute('data-cfasync','false');
-    slot.append(options,loader);
-  };
-  if(document.readyState==='complete')setTimeout(load,800);
-  else window.addEventListener('load',()=>setTimeout(load,800),{once:true});
-  setTimeout(()=>{if(!show())section.remove();observer.disconnect();},15000);
-})();
-</script>
-
 <script id="HACKLOGS_HOME_CVE_RENDERER">
 (()=> {
   const grid=document.getElementById('home-cve-grid');
@@ -1818,4 +1668,5 @@ function makeUniqueCover(title,slug,category){
 })();
 </script>
 <script src="/assets/hacklogs-motion.js?v=20261216motion1" defer></script>
+  <script src="/assets/hacklogs-consent.js?v=20261216-consent1" defer></script>
 </body></html>

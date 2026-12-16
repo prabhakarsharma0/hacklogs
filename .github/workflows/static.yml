@@ -1132,36 +1132,157 @@ jobs:
                   normalized_chrome_pages += 1
           print(f"SUCCESS: Applied canonical navigation and shared footer/chrome to {normalized_chrome_pages} HTML pages.")
 
-          ad_pages = {
+          # Clean legacy direct trackers and inject one site-wide consent manager.
+          # Basic opt-in: Google Analytics and the external ad provider remain unloaded
+          # until the visitor explicitly enables their respective purposes.
+          consent_css_path = Path("assets/hacklogs-consent.css")
+          consent_js_path = Path("assets/hacklogs-consent.js")
+          ads_js_path = Path("assets/hacklogs-ads.js")
+          for asset_path in (consent_css_path, consent_js_path, ads_js_path):
+              if not asset_path.is_file():
+                  raise SystemExit(f"ERROR: Consent/ads asset is missing: {asset_path}")
+
+          build_asset_version = CONTENT_REF[:12]
+          consent_css_tag = f'<link rel="stylesheet" href="/assets/hacklogs-consent.css?v={build_asset_version}">'
+          consent_js_tag = f'<script src="/assets/hacklogs-consent.js?v={build_asset_version}" defer></script>'
+
+          # Remove the old direct Google tag snippets. A fresh Google tag is
+          # now inserted by hacklogs-consent.js only after analytics opt-in.
+          ga_loader_pattern = re.compile(
+              r"""<script\b(?=[^>]*\bsrc=["']https://www\.googletagmanager\.com/gtag/js[^"']*["'])[^>]*>\s*</script>""",
+              re.IGNORECASE,
+          )
+          ga_inline_pattern = re.compile(
+              r"""<script\b(?![^>]*\bsrc=)[^>]*>[\s\S]*?gtag\s*\(\s*["']config["']\s*,\s*["']G-S5T1M15MJ4["'][\s\S]*?</script>""",
+              re.IGNORECASE,
+          )
+          legacy_ads_script_pattern = re.compile(
+              r"""<script\b[^>]*>(?:(?!</script>)[\s\S])*bauval\.org(?:(?!</script>)[\s\S])*</script>""",
+              re.IGNORECASE,
+          )
+          legacy_ad_sections = (
+              re.compile(r"""<div\b(?=[^>]*\bid=["']archive-ad["'])[^>]*>[\s\S]*?<div\b(?=[^>]*\bid=["']archive-ad-content["'])[^>]*>[\s\S]*?</div>\s*</div>""", re.IGNORECASE),
+              re.compile(r"""<section\b(?=[^>]*\bid=["']intel-ad["'])[^>]*>[\s\S]*?</section>""", re.IGNORECASE),
+              re.compile(r"""<section\b(?=[^>]*\bclass=["'][^"']*\bad-section\b[^"']*["'])[^>]*>[\s\S]*?</section>""", re.IGNORECASE),
+          )
+          old_ad_loader_blocks = (
+              re.compile(r"""<script\b(?=[^>]*\bid=["']hacklogs-homepage-archive-ad-loader["'])[^>]*>[\s\S]*?</script>""", re.IGNORECASE),
+              re.compile(r"""<script\b(?=[^>]*\bid=["']hacklogs-intelligence-ad-loader["'])[^>]*>[\s\S]*?</script>""", re.IGNORECASE),
+          )
+          old_ads_asset_pattern = re.compile(
+              r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-ads\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""",
+              re.IGNORECASE,
+          )
+          legacy_ad_code_pattern = re.compile(
+              r"""\n[ \t]*// -{8,}[ \t]*\n[ \t]*// AD BANNERS[\s\S]*?\n[ \t]*// -{8,}[ \t]*\n[ \t]*// SHARE BUTTON""",
+              re.IGNORECASE,
+          )
+
+          content_ad_pages = {
+              "index.html",
+              "writeups.html",
+              "security-intelligence.html",
+              "post.html",
               "tools/index.html",
               "tools/jwt-decoder/index.html",
               "tools/security-headers-checker/index.html",
               "tools/idor-bola-mapper/index.html",
+              "tools/account-lineage/index.html",
           }
-          ad_partial_path = Path("partials/site-bottom-ad.html")
-          if not ad_partial_path.is_file():
-              raise SystemExit("ERROR: Shared bottom ad partial is missing")
-          bottom_ad_markup = ad_partial_path.read_text(encoding="utf-8").strip()
-          ad_script_tag = '<script src="/assets/hacklogs-ads.js?v=20261212-1" defer></script>'
-          ad_slot_pattern = re.compile(r"""id=["']site-bottom-ad["']""", re.IGNORECASE)
-          normalized_ad_pages = 0
-          for page_name in sorted(ad_pages):
-              ad_page = Path(page_name)
-              if not ad_page.is_file():
-                  raise SystemExit(f"ERROR: Ad placement page is missing: {page_name}")
-              page_html = ad_page.read_text(encoding="utf-8")
-              if not footer_pattern.search(page_html):
-                  raise SystemExit(f"ERROR: Footer anchor missing for ad placement: {page_name}")
-              if not ad_slot_pattern.search(page_html):
-                  footer_match = footer_pattern.search(page_html)
-                  page_html = page_html[:footer_match.start()] + bottom_ad_markup + "\n" + page_html[footer_match.start():]
-              if ad_script_tag not in page_html:
-                  if not re.search(r"</body>", page_html, re.IGNORECASE):
-                      raise SystemExit(f"ERROR: Body closing tag missing for ad script: {page_name}")
-                  page_html = re.sub(r"</body>", "  " + ad_script_tag + "\n</body>", page_html, count=1, flags=re.IGNORECASE)
-              ad_page.write_text(page_html, encoding="utf-8")
-              normalized_ad_pages += 1
-          print(f"SUCCESS: Added one lazy responsive ad slot to {normalized_ad_pages} tools pages.")
+          bottom_ad_markup = Path("partials/site-bottom-ad.html").read_text(encoding="utf-8").strip()
+          footer_anchor_pattern = re.compile(
+              r"""<footer\b[^>]*class=["'][^"']*\bsite-footer\b[^"']*["'][^>]*>""",
+              re.IGNORECASE,
+          )
+          consent_pages = 0
+          ad_pages = 0
+          stripped_ga = 0
+          stripped_ad_loaders = 0
+
+          for html_page in Path(".").rglob("*.html"):
+              if "partials" in html_page.parts or "admin" in html_page.parts or ".git" in html_page.parts:
+                  continue
+              if html_page.name.endswith("-preview.html"):
+                  continue
+              original_html = html_page.read_text(encoding="utf-8")
+              updated_html = original_html
+              redirect_only = bool(re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', updated_html, re.IGNORECASE))
+              redirect_only = redirect_only or bool(re.fullmatch(r"google[0-9a-f]+\.html", html_page.name, re.IGNORECASE))
+
+              if not redirect_only:
+                  before = updated_html
+                  updated_html = ga_loader_pattern.sub("", updated_html)
+                  updated_html = ga_inline_pattern.sub("", updated_html)
+                  if updated_html != before:
+                      stripped_ga += 1
+
+                  before = updated_html
+                  for pattern in old_ad_loader_blocks:
+                      updated_html = pattern.sub("", updated_html)
+                  updated_html = old_ads_asset_pattern.sub("", updated_html)
+                  updated_html = legacy_ads_script_pattern.sub("", updated_html)
+                  updated_html = legacy_ad_code_pattern.sub(
+                      "\n  // Advertising is injected only after an explicit opt-in through HackLogs consent settings.\n  // --------------------------------\n  // SHARE BUTTON",
+                      updated_html,
+                  )
+                  for pattern in legacy_ad_sections:
+                      updated_html = pattern.sub("", updated_html)
+                  if updated_html != before:
+                      stripped_ad_loaders += 1
+
+                  # Add the consent stylesheet and script to every public page.
+                  if not re.search(r"""<link\b(?=[^>]*\bhref=["']/assets/hacklogs-consent\.css(?:\?[^"']*)?["'])[^>]*>""", updated_html, re.IGNORECASE):
+                      updated_html = re.sub(
+                          r"</head>",
+                          "  " + consent_css_tag + "\n</head>",
+                          updated_html,
+                          count=1,
+                          flags=re.IGNORECASE,
+                      )
+                  if not re.search(r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-consent\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""", updated_html, re.IGNORECASE):
+                      if not re.search(r"</body>", updated_html, re.IGNORECASE):
+                          raise SystemExit(f"ERROR: Cannot inject consent manager; body close missing in {html_page}")
+                      updated_html = re.sub(
+                          r"</body>",
+                          "  " + consent_js_tag + "\n</body>",
+                          updated_html,
+                          count=1,
+                          flags=re.IGNORECASE,
+                      )
+                  consent_pages += 1
+
+                  # Add one bottom banner to research, article and tool pages only.
+                  # Legal, contact and informational pages remain ad-free.
+                  page_name = html_page.as_posix()
+                  generated_article = (
+                      html_page.name == "index.html"
+                      and len(html_page.parts) == 2
+                      and bool(re.search(r"""<article\b[^>]*\bid=["']content["']""", updated_html, re.IGNORECASE))
+                  )
+                  wants_ad = page_name in content_ad_pages or generated_article
+                  if wants_ad and 'data-hl-ad-slot' not in updated_html:
+                      footer_match = footer_anchor_pattern.search(updated_html)
+                      if not footer_match:
+                          raise SystemExit(f"ERROR: Footer anchor missing for consent-gated ad placement: {html_page}")
+                      updated_html = updated_html[:footer_match.start()] + bottom_ad_markup + "\n" + updated_html[footer_match.start():]
+                      ad_pages += 1
+                  elif wants_ad:
+                      ad_pages += 1
+
+                  # Fail the build if a legacy tracker or direct third-party
+                  # advertising loader survives the cleanup pass.
+                  script_blocks = re.findall(r"<script\b[^>]*>[\s\S]*?</script>", updated_html, flags=re.IGNORECASE)
+                  if "googletagmanager.com/gtag/js" in updated_html or any("googletagmanager.com/gtag/js" in block for block in script_blocks):
+                      raise SystemExit(f"ERROR: Direct Google Analytics loader survived in {html_page}")
+                  if any("bauval.org" in block for block in script_blocks):
+                      raise SystemExit(f"ERROR: Direct ad-provider script survived in {html_page}")
+
+              if updated_html != original_html:
+                  html_page.write_text(updated_html, encoding="utf-8")
+
+          print(f"SUCCESS: Consent manager injected into {consent_pages} public HTML pages.")
+          print(f"SUCCESS: One optional ad slot prepared on {ad_pages} research/article/tool pages.")
+          print(f"SUCCESS: Removed legacy direct GA snippets from {stripped_ga} pages and legacy ad loaders from {stripped_ad_loaders} pages.")
 
           # Preview pages are internal design/test artifacts, not public website content.
           for preview_name in ("softswiss-style-preview.html", "article-page-preview.html"):
