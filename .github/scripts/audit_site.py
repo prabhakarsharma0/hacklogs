@@ -195,7 +195,7 @@ def audit_shared_footer(pages: list[Path]) -> int:
 
     for css_file in ROOT.rglob("*.css"):
         relative_css = css_file.relative_to(ROOT).as_posix()
-        immutable_chrome_copy = bool(re.fullmatch(r"assets/hacklogs-chrome-[0-9a-f]{12}\\.css", relative_css))
+        immutable_chrome_copy = bool(re.fullmatch(r"assets/hacklogs-chrome-[0-9a-f]{12}\.css", relative_css))
         if css_file == chrome_css or immutable_chrome_copy:
             continue
         if has_footer_selector(css_file.read_text(encoding="utf-8", errors="replace")):
@@ -218,7 +218,7 @@ def audit_shared_footer(pages: list[Path]) -> int:
     chrome_href = re.escape(f"/assets/hacklogs-chrome-{build_asset_version}.css")
     navigation_href = re.escape(f"/assets/hacklogs-navigation-{build_asset_version}.js")
     all_chrome_link_pattern = re.compile(
-        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css(?:\?[^"\']*)?["\'])[^>]*>',
+        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome(?:-[0-9a-f]{12})?\.css(?:\?[^"\']*)?["\'])[^>]*>',
         re.IGNORECASE,
     )
     all_chrome_preload_pattern = re.compile(
@@ -236,7 +236,7 @@ def audit_shared_footer(pages: list[Path]) -> int:
         re.IGNORECASE,
     )
     all_nav_loader_pattern = re.compile(
-        r'<script\b(?=[^>]*\bsrc=["\']/assets/hacklogs-navigation\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script>',
+        r'<script\b(?=[^>]*\bsrc=["\']/assets/hacklogs-navigation(?:-[0-9a-f]{12})?\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script>',
         re.IGNORECASE,
     )
 
