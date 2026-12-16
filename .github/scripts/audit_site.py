@@ -403,29 +403,36 @@ def main() -> None:
             raise SystemExit(f"ERROR: Missing clean article route: {destination}")
         short_pages.append(target)
         cover = str(item.get("cover_image") or "")
-        if not re.fullmatch(r"/assets/covers/[a-z0-9-]+-[a-f0-9]{10}\.svg", cover):
-            raise SystemExit(f"ERROR: Cover path is not content-versioned for {item.get('title')}: {cover}")
         cover_file = ROOT / cover.lstrip("/")
-        if not cover_file.is_file():
-            raise SystemExit(f"ERROR: Missing topic-specific cover image for {item.get('title')}")
         topic = str(item.get("cover_topic") or "")
         if not topic or topic == "research":
             raise SystemExit(f"ERROR: Generic or missing cover topic for {item.get('title')}")
-        svg = cover_file.read_text(encoding="utf-8")
-        topic_marker = re.search(r'data-topic="([a-z0-9-]+)"', svg)
-        if not topic_marker or topic_marker.group(1) != topic:
-            raise SystemExit(f"ERROR: Cover artwork topic does not match archive metadata for {item.get('title')}")
-        title_markup = re.search(r'<text x="0" y="76"[^>]*>([\s\S]*?)</text>', svg)
-        if not title_markup:
-            raise SystemExit(f"ERROR: Cover title text is missing for {item.get('title')}")
-        rendered_title = html.unescape(re.sub(r'<[^>]+>', ' ', title_markup.group(1)))
-        rendered_title = re.sub(r'\s+', ' ', rendered_title).strip()
-        expected_title = re.sub(r'\s+', ' ', str(item.get('title') or '')).strip()
-        if rendered_title != expected_title:
-            raise SystemExit(
-                f"ERROR: Cover title is clipped or does not match the full article title: "
-                f"{item.get('title')} (rendered: {rendered_title})"
-            )
+
+        legacy_svg = re.fullmatch(r"/assets/covers/[a-z0-9-]+-[a-f0-9]{10}\.svg", cover)
+        uploaded_image = re.fullmatch(r"/images/uploads/[A-Za-z0-9._/-]+\.(?:png|jpe?g|webp)", cover, re.IGNORECASE)
+        if not (legacy_svg or uploaded_image):
+            raise SystemExit(f"ERROR: Cover path is neither a versioned legacy SVG nor a CMS-uploaded original image: {item.get('title')} — {cover}")
+        if not cover_file.is_file():
+            raise SystemExit(f"ERROR: Missing topic-specific cover image for {item.get('title')}: {cover}")
+
+        if legacy_svg:
+            svg = cover_file.read_text(encoding="utf-8")
+            topic_marker = re.search(r'data-topic="([a-z0-9-]+)"', svg)
+            if not topic_marker or topic_marker.group(1) != topic:
+                raise SystemExit(f"ERROR: Cover artwork topic does not match archive metadata for {item.get('title')}")
+            title_markup = re.search(r'<text x="0" y="76"[^>]*>([\s\S]*?)</text>', svg)
+            if not title_markup:
+                raise SystemExit(f"ERROR: Cover title text is missing for {item.get('title')}")
+            rendered_title = html.unescape(re.sub(r'<[^>]+>', ' ', title_markup.group(1)))
+            rendered_title = re.sub(r'\s+', ' ', rendered_title).strip()
+            expected_title = re.sub(r'\s+', ' ', str(item.get('title') or '')).strip()
+            if rendered_title != expected_title:
+                raise SystemExit(
+                    f"ERROR: Cover title is clipped or does not match the full article title: "
+                    f"{item.get('title')} (rendered: {rendered_title})"
+                )
+        elif not topic.startswith("uploaded-"):
+            raise SystemExit(f"ERROR: CMS-uploaded original cover is missing its per-report identity for {item.get('title')}")
         cover_topics.append(topic)
         cover_paths.append(cover)
     if len(set(cover_paths)) != len(archive):
