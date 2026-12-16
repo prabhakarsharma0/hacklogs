@@ -49,6 +49,84 @@ def normalize_style_ids(page: Path) -> bool:
     return changed
 
 
+def audit_css_source(source: str, label: str) -> None:
+    """Reject unterminated CSS comments/strings and unbalanced rule blocks."""
+    depth = 0
+    in_comment = False
+    quote: str | None = None
+    escaped = False
+
+    index = 0
+    while index < len(source):
+        char = source[index]
+        following = source[index + 1] if index + 1 < len(source) else ""
+
+        if in_comment:
+            if char == "*" and following == "/":
+                in_comment = False
+                index += 2
+                continue
+            index += 1
+            continue
+
+        if quote:
+            if escaped:
+                escaped = False
+            elif char == "\\":
+                escaped = True
+            elif char == quote:
+                quote = None
+            index += 1
+            continue
+
+        if char == "/" and following == "*":
+            in_comment = True
+            index += 2
+            continue
+        if char == "*" and following == "/":
+            raise SystemExit(f"ERROR: Unexpected CSS comment terminator in {label} at character {index}")
+        if char in {"'", '"'}:
+            quote = char
+        elif char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth < 0:
+                raise SystemExit(f"ERROR: Unexpected CSS closing brace in {label} at character {index}")
+        index += 1
+
+    if in_comment:
+        raise SystemExit(f"ERROR: Unterminated CSS comment in {label}")
+    if quote:
+        raise SystemExit(f"ERROR: Unterminated CSS string in {label}")
+    if depth:
+        raise SystemExit(f"ERROR: Unbalanced CSS rule braces in {label} (balance {depth})")
+
+
+def audit_css_integrity() -> None:
+    """Validate standalone stylesheets and every inline style block before deploy."""
+    checked = 0
+    for stylesheet in ROOT.rglob("*.css"):
+        if ".git" in stylesheet.parts:
+            continue
+        audit_css_source(
+            stylesheet.read_text(encoding="utf-8", errors="replace"),
+            stylesheet.relative_to(ROOT).as_posix(),
+        )
+        checked += 1
+
+    style_pattern = re.compile(r"<style\b[^>]*>([\s\S]*?)</style\s*>", re.IGNORECASE)
+    for page in ROOT.rglob("*.html"):
+        if ".git" in page.parts:
+            continue
+        source = page.read_text(encoding="utf-8", errors="replace")
+        for number, match in enumerate(style_pattern.finditer(source), start=1):
+            audit_css_source(match.group(1), f"{page.relative_to(ROOT).as_posix()} inline style #{number}")
+            checked += 1
+
+    print(f"OK: CSS syntax integrity checked in {checked} stylesheet and inline-style blocks.")
+
+
 class PageAudit(HTMLParser):
     VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -402,6 +480,7 @@ def main() -> None:
         if normalize_style_ids(page):
             normalized += 1
     print(f"OK: Repeated style IDs cleaned on {normalized} HTML pages.")
+    audit_css_integrity()
 
     pages = [p for p in ROOT.rglob("*.html") if "admin" not in p.parts and "partials" not in p.parts]
     parsed: dict[Path, PageAudit] = {}
