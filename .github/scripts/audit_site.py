@@ -732,7 +732,7 @@ def main() -> None:
     for fake_marker in ("LIVE WORKSPACE", "target.example", "/api/v1/users", "SCROLL TO INVESTIGATE", "Est. 2024"):
         if fake_marker.casefold() in homepage_html.casefold():
             raise SystemExit(f"ERROR: Homepage still contains a retired/fabricated hero element: {fake_marker}")
-    cve_count = sum(1 for item in archive if re.match(r"^CVE-\d{4}-", str(item.get("cve_id") or ""), re.IGNORECASE))
+    cve_count = sum(1 for item in intelligence if re.match(r"^CVE-\d{4}-", str(item.get("id") or ""), re.IGNORECASE))
     expected_home_cve_cards = min(3, cve_count)
     homepage_cve_cards = homepage_html.count('class="home-cve-card"')
     if homepage_cve_cards != expected_home_cve_cards:
