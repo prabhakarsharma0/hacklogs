@@ -1023,13 +1023,26 @@ main, .wrap, .shell, .article-header, #content, .article-body, .comments-section
   #comments-section .giscus{padding:9px!important}
 }
 </style>
+  <link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261216b">
+<script src="/assets/hacklogs-cover-fallbacks.js?v=20261216b" defer></script>
 </head>
 
 <body id="article-top">
 
-<header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="article-nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/tools/">Tools ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="article-menu" aria-expanded="false" aria-controls="article-nav">MENU +</button></header>
-
-<main class="wrap">
+<header class="shell">
+  <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
+  <nav class="nav" id="article-nav" aria-label="Primary navigation">
+    <a href="/">Home</a>
+    <a href="/services.html">Bug Hunting</a>
+    <a href="/writeups.html">Writeups</a>
+    <a href="/security-intelligence.html">CVE Explained</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about.html">About</a>
+    <a class="mobile-nav-contact" href="/contact.html">Contact Us ↗</a>
+  </nav>
+  <a class="hl-contact-cta" href="/contact.html">Contact Us <span aria-hidden="true">↗</span></a>
+  <button class="menu" id="article-menu" type="button" aria-expanded="false" aria-controls="article-nav">MENU +</button>
+</header><main class="wrap">
 
   <!-- TOP BANNER AD -->
   <section class="ad-section top-ad" aria-label="Advertisement">
@@ -1112,6 +1125,16 @@ main, .wrap, .shell, .article-header, #content, .article-body, .comments-section
   </section>
 
 </main>
+<footer class="site-footer"><div class="shell footer-inner">
+<div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
+<nav class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/services.html">Bug Hunting</a><a href="/writeups.html">Writeups</a><a href="/security-intelligence.html">CVE Explained</a><a href="/tools/">Tools</a><a href="/process.html">Method</a></nav>
+<nav class="footer-column"><b>HACKLOGS</b><a href="/about.html">About</a><a href="/contribute.html">Contribute</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial Policy</a></nav>
+<nav class="footer-column"><b>CONNECT</b><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/feed/">RSS Feed ↗</a></nav>
+<div class="footer-legal"><p>HackLogs is an independent publication. Test only systems you are authorized to assess.</p></div>
+<div class="footer-bottom"><span>© <span id="year">2026</span> HACKLOGS</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
+</div></footer>
+<script>document.querySelectorAll('#year').forEach(function(n){n.textContent=new Date().getFullYear()});</script>
+
 
 
 <script>const yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();</script>
@@ -1666,7 +1689,7 @@ function makeUniqueCover(title,slug,category){
         .replace(/\.md$/i, '')
         .replace(/[-_]/g, ' ');
 
-      const title = (meta.title || fallbackTitle).replace(/\\s+/g, ' ').trim();
+      const title = (meta.title || fallbackTitle).replace(/\s+/g, ' ').trim();
 
       const articleSlug = file
         .replace(/\.md$/i, '')
@@ -1675,7 +1698,26 @@ function makeUniqueCover(title,slug,category){
         .replace(/^-|-$/g, '');
 
       const coverEl=document.getElementById('article-cover');
-      if(coverEl&&window.HACKLOGS_COVER_IMAGE){const coverImage=document.createElement('img');coverImage.src=window.HACKLOGS_COVER_IMAGE;coverImage.alt=title+' — topic-specific cover artwork';coverImage.loading='eager';coverImage.decoding='async';coverEl.replaceChildren(coverImage);}
+      if(coverEl){
+        const coverXml=value=>String(value||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&apos;'}[ch]));
+        const makeArticleCover=()=>{
+          const label=coverXml((meta.category||'FIELD REPORT').toUpperCase().slice(0,26));
+          const words=String(title).replace(/\s+/g,' ').trim().split(' ');
+          const lines=[];let line='';
+          words.forEach(word=>{if((line+' '+word).trim().length>26&&line){lines.push(line);line=word;}else line=(line+' '+word).trim();});
+          if(line)lines.push(line);
+          const titleSvg=lines.slice(0,2).map((v,i)=>'<text x="72" y="'+(444+i*58)+'" fill="#f2f2f2" font-family="Arial,sans-serif" font-size="42" font-weight="700">'+coverXml(v)+'</text>').join('');
+          const svg='<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630"><defs><linearGradient id="b" x2="1" y2="1"><stop stop-color="#252b24"/><stop offset="1" stop-color="#0d110e"/></linearGradient><radialGradient id="g"><stop stop-color="#caff00" stop-opacity=".24"/><stop offset="1" stop-color="#caff00" stop-opacity="0"/></radialGradient><pattern id="p" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#caff00" stroke-opacity=".1"/></pattern></defs><rect width="1200" height="630" fill="url(#b)"/><rect width="1200" height="630" fill="url(#p)"/><ellipse cx="900" cy="305" rx="330" ry="280" fill="url(#g)"/><g transform="translate(900 305)" fill="none" stroke="#caff00"><circle r="190" stroke-opacity=".48" stroke-width="2"/><circle r="138" stroke-opacity=".35" stroke-dasharray="7 9"/><circle r="82" stroke-opacity=".6"/><path d="M-225 0H225M0-225V225M-150-150L150 150M150-150L-150 150" stroke-opacity=".28"/></g><text x="72" y="76" fill="#caff00" font-family="monospace" font-size="17" letter-spacing="4">H/ HACKLOGS — FIELD NOTES</text><path d="M72 110H1128" stroke="#caff00" stroke-opacity=".38"/><text x="72" y="380" fill="#caff00" font-family="monospace" font-size="16" letter-spacing="3">'+label+'</text>'+titleSvg+'<path d="M72 565H1128" stroke="#caff00" stroke-opacity=".3"/><text x="72" y="600" fill="#a9b1a8" font-family="monospace" font-size="13" letter-spacing="3">RECON / VALIDATE / DISCLOSE</text><text x="1128" y="600" fill="#caff00" font-family="monospace" font-size="13" text-anchor="end">HACKLOGS.COM</text></svg>';
+          return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+        };
+        const coverImage=document.createElement('img');
+        coverImage.alt=title+' — HackLogs research cover';
+        coverImage.loading='eager';
+        coverImage.decoding='async';
+        coverImage.src=window.HACKLOGS_COVER_IMAGE||makeArticleCover();
+        coverImage.addEventListener('error',()=>{if(coverImage.dataset.fallback!=='true'){coverImage.dataset.fallback='true';coverImage.src=makeArticleCover();}},{once:true});
+        coverEl.replaceChildren(coverImage);
+      }
 
       const prefix = (window.HACKLOGS_CONTENT_TYPE === 'CVE' || window.HACKLOGS_CONTENT_TYPE === 'Security Intelligence' || window.HACKLOGS_CONTENT_FOLDER === 'content/intelligence' || params.get('folder') === 'content/intelligence') ? '/security-intelligence/' : '/';
       let canonicalLink = document.querySelector('link[rel="canonical"]');

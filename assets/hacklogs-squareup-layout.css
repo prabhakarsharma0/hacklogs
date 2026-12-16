@@ -1,0 +1,1118 @@
+/* HACKLOGS — SquareUp / Produce UI Figma layout adaptation
+   Exact design direction: near-black canvas, lime square mark, centred wave hero,
+   compressed banner headings, thin divider grids and image-led work cards.
+   Visual layer only: existing CMS, archive, CVE, analytics, comments and tool scripts stay intact. */
+
+:root{
+  color-scheme:dark!important;
+  --sq-bg:#1a1a1a!important;
+  --sq-bg-deep:#111111!important;
+  --sq-panel:#202020!important;
+  --sq-panel-2:#262626!important;
+  --sq-line:#343434!important;
+  --sq-text:#f2f2f2!important;
+  --sq-muted:#b7b7b7!important;
+  --sq-dim:#8a8a8a!important;
+  --sq-lime:#caff00!important;
+  --bg:#1a1a1a!important;
+  --panel:#202020!important;
+  --panel2:#262626!important;
+  --fg:#f2f2f2!important;
+  --text:#f2f2f2!important;
+  --ink:#f2f2f2!important;
+  --muted:#b7b7b7!important;
+  --copy:#b7b7b7!important;
+  --line:#343434!important;
+  --acid:#caff00!important;
+  --gold:#caff00!important;
+  --mint:#caff00!important;
+  --red:#ff9c72!important;
+}
+html{background:#1a1a1a!important;scroll-behavior:smooth;scroll-padding-top:94px}
+body{
+  margin:0!important;background:#1a1a1a!important;color:#f2f2f2!important;
+  font-family:Inter,Arial,Helvetica,sans-serif!important;-webkit-font-smoothing:antialiased!important;
+}
+a{color:inherit;text-decoration:none}
+img,svg,video,iframe{max-width:100%}
+button,input,select,textarea{font:inherit}
+::selection{background:#caff00;color:#101010}
+:focus-visible{outline:2px solid #caff00!important;outline-offset:3px!important}
+main,section,article,aside{min-width:0}
+.shell,.wrap{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;margin-left:auto!important;margin-right:auto!important}
+body,main{color:#f2f2f2!important}
+main p,main li,article p,article li{color:#b7b7b7!important;font-size:14px!important;line-height:1.75!important}
+main h1,main h2,main h3,main h4,article h1,article h2,article h3,article h4{
+  color:#f2f2f2!important;font-family:Inter,Arial,Helvetica,sans-serif!important;
+  font-weight:650!important;letter-spacing:-.035em!important;text-transform:none!important;
+}
+.eyebrow,.kicker,.tools-eyebrow,.tools-section-head span{
+  color:#caff00!important;font:500 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.13em!important;text-transform:uppercase!important;
+}
+
+/* SquareUp header geometry: brand left, compact centred links, lime contact action. */
+body>header.shell,body>header.wrap{
+  width:100%!important;max-width:none!important;height:82px!important;min-height:82px!important;
+  margin:0!important;padding:0 max(28px,calc((100vw - 1280px)/2))!important;
+  display:grid!important;grid-template-columns:auto minmax(0,1fr) auto!important;
+  align-items:center!important;gap:28px!important;position:relative!important;z-index:50!important;
+  border:0!important;border-bottom:1px solid #333!important;border-radius:0!important;
+  background:#1a1a1a!important;box-shadow:none!important;backdrop-filter:none!important;
+}
+body>header.shell .brand,body>header.wrap .brand{
+  display:flex!important;align-items:center!important;gap:9px!important;white-space:nowrap!important;
+  color:#f2f2f2!important;min-width:max-content!important;
+}
+body>header.shell .brandmark,body>header.wrap .brandmark{
+  display:grid!important;place-items:center!important;width:34px!important;height:34px!important;
+  border:0!important;border-radius:4px!important;background:#caff00!important;color:#101010!important;
+  box-shadow:none!important;font:900 14px/1 ui-monospace,monospace!important;
+}
+body>header.shell .brandname,body>header.wrap .brandname{
+  color:#f3f3f3!important;font-size:14px!important;font-weight:800!important;
+  letter-spacing:-.035em!important;line-height:1.1!important;
+}
+body>header.shell .brandname i,body>header.wrap .brandname i{color:#caff00!important;font-style:normal!important}
+body>header.shell .brandtag,body>header.wrap .brandtag{
+  color:#929292!important;font-size:8px!important;letter-spacing:.09em!important;margin-top:3px!important;
+}
+body>header.shell .nav,body>header.wrap .nav{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  gap:3px!important;min-width:0!important;width:100%!important;
+  color:#e7e7e7!important;font:500 12px/1.2 Inter,Arial,sans-serif!important;
+  letter-spacing:0!important;text-transform:none!important;white-space:nowrap!important;
+}
+body>header.shell .nav a,body>header.wrap .nav a{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  padding:11px 12px!important;border:1px solid transparent!important;border-radius:4px!important;
+  color:#d2d2d2!important;font:500 12px/1.2 Inter,Arial,sans-serif!important;
+  letter-spacing:0!important;white-space:nowrap!important;transition:background .18s,color .18s,border-color .18s!important;
+}
+body>header.shell .nav a:after,body>header.wrap .nav a:after{display:none!important}
+body>header.shell .nav a:hover,body>header.wrap .nav a:hover,
+body>header.shell .nav a[aria-current="page"],body>header.wrap .nav a[aria-current="page"]{
+  color:#fff!important;background:#292929!important;border-color:#383838!important;
+}
+body>header.shell .nav a[href="/contact.html"],body>header.wrap .nav a[href="/contact.html"]{
+  display:none!important;
+}
+body>header.shell .headstatus,body>header.wrap .headstatus{display:none!important}
+body>header.shell .menu,body>header.wrap .menu{
+  display:none!important;background:#222!important;color:#f2f2f2!important;
+  border:1px solid #444!important;border-radius:4px!important;padding:9px 12px!important;
+  font:600 10px ui-monospace,monospace!important;letter-spacing:.1em!important;
+}
+.hl-contact-cta{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-width:112px!important;min-height:40px!important;padding:10px 16px!important;
+  border:1px solid #caff00!important;border-radius:4px!important;background:#caff00!important;
+  color:#111!important;font:700 12px/1 Inter,Arial,sans-serif!important;white-space:nowrap!important;
+  transition:background .18s,transform .18s!important;
+}
+.hl-contact-cta:hover{background:#dcff54!important;transform:translateY(-1px)!important}
+.site-header{
+  position:relative!important;top:auto!important;border-bottom:1px solid #333!important;
+  background:#1a1a1a!important;backdrop-filter:none!important;
+}
+.site-header-inner{width:min(1280px,calc(100% - 80px))!important;min-height:82px!important;gap:28px!important}
+.site-brand{gap:9px!important}
+.site-brand-mark{width:34px!important;height:34px!important;border:0!important;border-radius:4px!important;background:#caff00!important;color:#111!important;box-shadow:none!important}
+.site-brand-copy b{color:#f2f2f2!important;font-size:14px!important;letter-spacing:-.035em!important}
+.site-brand-copy b span{color:#caff00!important}
+.site-brand-copy small{color:#929292!important;font-size:8px!important;letter-spacing:.09em!important}
+.site-nav{gap:3px!important;justify-content:center!important}
+.site-nav-link,.site-nav-trigger{padding:11px 12px!important;border-radius:4px!important;color:#d2d2d2!important;font:500 12px/1.2 Inter,Arial,sans-serif!important}
+.site-nav-link:hover,.site-nav-trigger:hover,.site-nav-group.is-open>.site-nav-trigger{background:#292929!important;color:#fff!important}
+.site-mega{border:1px solid #444!important;border-radius:5px!important;background:#202020!important;box-shadow:0 18px 40px #0009!important}
+.site-mega-card{border:1px solid #363636!important;border-radius:3px!important;background:#252525!important}
+.site-mega-card:hover{border-color:#caff00!important;background:#2a2a2a!important}
+.site-mega-eyebrow,.site-mega-view,.site-mega-text-link{color:#caff00!important}
+.site-mega-cta{background:#caff00!important;color:#101010!important;border-radius:3px!important}
+
+/* Original SquareUp wave language — restrained and static, not pulsing/scroll-reveal. */
+.hl-wave,.page-banner,.hl-page-banner{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:#121212!important;border-bottom:1px solid #343434!important;
+}
+.hl-wave:before,.page-banner:before,.hl-page-banner:before{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
+  background:
+    radial-gradient(ellipse at 48% 115%,rgba(202,255,0,.10),transparent 54%),
+    repeating-radial-gradient(ellipse at 48% 118%,transparent 0 17px,rgba(202,255,0,.08) 18px,transparent 19px 29px)!important;
+  opacity:.85!important;transform:scaleX(1.12)!important;pointer-events:none!important;
+}
+.hl-wave:after,.page-banner:after,.hl-page-banner:after{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.32),transparent 55%,rgba(0,0,0,.18))!important;
+  pointer-events:none!important;
+}
+.hl-page-banner{
+  min-height:210px!important;display:grid!important;place-items:center!important;
+  padding:42px 24px!important;text-align:center!important;
+}
+.hl-page-banner .inner{width:min(850px,100%)!important;margin:auto!important;position:relative!important;z-index:1!important}
+.hl-page-banner h1{font-size:clamp(30px,3.2vw,42px)!important;line-height:1.12!important;font-weight:650!important;letter-spacing:-.045em!important;margin:0 0 10px!important}
+.hl-page-banner p{max-width:760px!important;margin:0 auto!important;color:#b7b7b7!important;font-size:13px!important;line-height:1.7!important}
+.hl-page-banner .eyebrow{margin-bottom:10px!important}
+.hl-page-banner .chips{display:flex!important;justify-content:center!important;gap:8px!important;flex-wrap:wrap!important;margin-top:17px!important}
+.hl-chip,.hl-page-banner .chip{
+  border:1px solid #414141!important;border-radius:3px!important;padding:6px 9px!important;
+  color:#d1d1d1!important;background:#222!important;font:10px ui-monospace,monospace!important;
+}
+
+/* Homepage hero composition copied from SquareUp: centred title, audience chips, two CTAs, wave. */
+.hacklogs-home .hero{
+  width:100%!important;max-width:none!important;min-height:590px!important;
+  margin:0!important;padding:75px 28px 58px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  gap:0!important;text-align:center!important;position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 50% 118%,rgba(202,255,0,.12),transparent 57%),
+    repeating-radial-gradient(ellipse at 50% 118%,transparent 0 17px,rgba(202,255,0,.07) 18px,transparent 19px 29px),
+    #141414!important;
+  border-bottom:1px solid #333!important;
+}
+.hacklogs-home .hero:before{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
+  background-image:radial-gradient(rgba(255,255,255,.06) .6px,transparent .6px)!important;
+  background-size:6px 6px!important;opacity:.2!important;pointer-events:none!important;
+}
+.hacklogs-home .hero:after{display:none!important}
+.hacklogs-home .hero-copy{
+  width:min(900px,100%)!important;max-width:900px!important;margin:0 auto!important;
+  text-align:center!important;position:relative!important;z-index:1!important;
+}
+.hacklogs-home .hero .kicker{
+  font-size:10px!important;letter-spacing:.14em!important;color:#caff00!important;
+}
+.hacklogs-home .hero h1{
+  max-width:900px!important;margin:21px auto 16px!important;
+  color:#f2f2f2!important;font-size:clamp(42px,4.3vw,62px)!important;
+  line-height:1.09!important;letter-spacing:-.055em!important;font-weight:650!important;
+}
+.hacklogs-home .hero h1 span{color:#caff00!important}
+.hacklogs-home .hero-copy>p{
+  max-width:710px!important;margin:0 auto!important;color:#b7b7b7!important;
+  font-size:15px!important;line-height:1.75!important;
+}
+.hacklogs-home .hero-actions{justify-content:center!important;gap:12px!important;margin-top:25px!important}
+.hacklogs-home .cta,.hl-btn{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:14px!important;
+  min-height:40px!important;padding:11px 16px!important;border:1px solid #caff00!important;border-radius:4px!important;
+  background:#caff00!important;color:#101010!important;font:700 11px/1.2 Inter,Arial,sans-serif!important;
+  box-shadow:none!important;letter-spacing:0!important;transition:background .18s,transform .18s!important;
+}
+.hacklogs-home .cta:hover,.hl-btn:hover{background:#dcff54!important;transform:translateY(-1px)!important;box-shadow:none!important}
+.hacklogs-home .cta-secondary,.hl-btn.secondary{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:12px!important;
+  min-height:40px!important;padding:11px 16px!important;border:1px solid #4a4a4a!important;border-radius:4px!important;
+  background:#1e1e1e!important;color:#f2f2f2!important;font:600 11px/1.2 Inter,Arial,sans-serif!important;
+}
+.hacklogs-home .cta-secondary:hover,.hl-btn.secondary:hover{border-color:#caff00!important;color:#caff00!important;background:#222!important}
+.hacklogs-home .hero-art{display:none!important}
+.hacklogs-home .hero .micro{color:#8e8e8e!important}
+.hacklogs-home .hero .hero-audience,.hacklogs-home .hero .chips{
+  display:flex!important;justify-content:center!important;gap:7px!important;flex-wrap:wrap!important;margin-top:19px!important;
+}
+.hacklogs-home .hero .chip{
+  border:1px solid #3b3b3b!important;border-radius:3px!important;background:#202020!important;
+  padding:7px 10px!important;color:#c8c8c8!important;font:10px Inter,Arial,sans-serif!important;
+}
+
+/* SquareUp style partner/coverage strip — no invented client logos or endorsements. */
+.hacklogs-home .ticker{
+  overflow:hidden!important;display:block!important;white-space:normal!important;
+  padding:17px 0!important;background:#202020!important;border-block:1px solid #373737!important;
+}
+.hacklogs-home .ticker-track{display:block!important;width:auto!important;animation:none!important;transform:none!important}
+.hacklogs-home .ticker-set{display:flex!important;justify-content:space-around!important;align-items:center!important;gap:16px!important;flex-wrap:wrap!important}
+.hacklogs-home .ticker-set:not(:first-child){display:none!important}
+.hacklogs-home .ticker span{
+  padding:0 12px!important;border:0!important;color:#d0d0d0!important;
+  font:600 10px/1.5 Inter,Arial,sans-serif!important;letter-spacing:.09em!important;
+}
+.hacklogs-home .ticker b{color:#caff00!important;font-weight:700!important}
+
+/* Section rhythm and headings follow the reference: compact headings, thin rules, generous page gutters. */
+.hacklogs-home .archive,.hacklogs-home .feature,.hacklogs-home .method,.hacklogs-home .home-cve-section{
+  width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;
+  padding-top:78px!important;padding-bottom:82px!important;
+}
+.hacklogs-home .archive-head,.hacklogs-home .section-top,.hacklogs-home .method-head,
+.hacklogs-home .home-cve-heading{
+  display:flex!important;justify-content:space-between!important;align-items:end!important;
+  gap:30px!important;margin-bottom:30px!important;
+}
+.hacklogs-home .archive-head h2,.hacklogs-home .section-top h2,.hacklogs-home .method-head h2,
+.hacklogs-home .home-cve-heading h2{
+  color:#f2f2f2!important;font-size:clamp(30px,3vw,40px)!important;
+  line-height:1.12!important;letter-spacing:-.045em!important;font-weight:650!important;
+  margin:9px 0 0!important;
+}
+.hacklogs-home .archive-head p,.hacklogs-home .section-top p,.hacklogs-home .method-head p,
+.hacklogs-home .home-cve-intro p{
+  max-width:410px!important;color:#b7b7b7!important;font-size:13px!important;line-height:1.7!important;
+}
+.hacklogs-home .archive-tools{
+  border-block:1px solid #393939!important;padding:13px 0!important;margin-bottom:19px!important;
+}
+.hacklogs-home .filters button{
+  border:1px solid #414141!important;border-radius:3px!important;background:#222!important;
+  color:#cacaca!important;padding:8px 11px!important;font:500 10px/1.2 Inter,Arial,sans-serif!important;
+}
+.hacklogs-home .filters button.active,.hacklogs-home .filters button[aria-pressed="true"]{
+  background:#caff00!important;border-color:#caff00!important;color:#111!important;
+}
+.hacklogs-home .search{
+  border:1px solid #414141!important;border-radius:3px!important;background:#202020!important;
+  color:#f2f2f2!important;padding:10px 12px!important;font-size:12px!important;
+}
+.hacklogs-home .search::placeholder{color:#919191!important}
+.hacklogs-home .search:focus{border-color:#caff00!important;box-shadow:0 0 0 2px #caff001a!important}
+
+/* Writeup cards use the original Works portfolio geometry: image first, title and text below, two columns. */
+.hacklogs-home .cards{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important}
+.hacklogs-home .report{
+  display:flex!important;flex-direction:column!important;position:relative!important;overflow:hidden!important;
+  min-height:0!important;border:1px solid #3a3a3a!important;border-radius:0!important;
+  background:#202020!important;box-shadow:none!important;transform:none!important;
+  transition:border-color .18s,background .18s!important;animation:none!important;
+}
+.hacklogs-home .report:hover{
+  border-color:#858585!important;background:#242424!important;
+  transform:none!important;box-shadow:none!important;
+}
+.hacklogs-home .report:before,.hacklogs-home .report:after{display:none!important}
+.hacklogs-home .report-art{
+  display:block!important;position:relative!important;width:100%!important;min-height:0!important;
+  aspect-ratio:16/9!important;overflow:hidden!important;background:#141414!important;
+  border:0!important;border-bottom:1px solid #3a3a3a!important;
+}
+.hacklogs-home .report-art:before,.hacklogs-home .report-art:after{display:none!important}
+.hacklogs-home .report-art img,.hacklogs-home .report-cover-image{
+  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+  object-position:center!important;transition:transform .22s ease!important;
+}
+.hacklogs-home .report:hover .report-art img{transform:scale(1.025)!important}
+.hacklogs-home .report-body{display:flex!important;flex:1!important;flex-direction:column!important;min-width:0!important;padding:18px 20px 17px!important}
+.hacklogs-home .report-top{display:flex!important;justify-content:space-between!important;gap:10px!important;color:#a6a6a6!important;font:10px/1.4 Inter,Arial,sans-serif!important;letter-spacing:.03em!important}
+.hacklogs-home .report-top b{color:#caff00!important;font-weight:600!important}
+.hacklogs-home .report .research-status{
+  align-self:flex-start!important;margin-top:11px!important;padding:4px 7px!important;
+  border:1px solid #494949!important;border-radius:2px!important;background:#242424!important;
+  color:#caff00!important;font:9px/1.3 Inter,Arial,sans-serif!important;letter-spacing:.03em!important;
+}
+.hacklogs-home .report h3{
+  color:#f2f2f2!important;font-size:18px!important;line-height:1.32!important;
+  letter-spacing:-.025em!important;font-weight:650!important;margin:12px 0 7px!important;
+}
+.hacklogs-home .report p{color:#b7b7b7!important;font-size:13px!important;line-height:1.65!important;margin:0!important}
+.hacklogs-home .report-foot{
+  display:flex!important;justify-content:space-between!important;align-items:center!important;gap:12px!important;
+  margin-top:auto!important;padding-top:13px!important;border-top:1px solid #393939!important;
+  color:#909090!important;font:9px/1.4 ui-monospace,monospace!important;
+}
+.hacklogs-home .report-foot b{color:#caff00!important;font-weight:600!important}
+.hacklogs-home .report.featured{grid-column:auto!important;display:flex!important;min-height:0!important}
+.hacklogs-home .report.featured .report-art{height:auto!important;min-height:0!important;border-right:0!important}
+.hacklogs-home .report.featured .report-body{padding:18px 20px 17px!important}
+.hacklogs-home .report.featured h3{font-size:18px!important}
+.hacklogs-home .archive-pagination{
+  margin-top:23px!important;padding-top:16px!important;border-top:1px solid #393939!important;
+}
+.hacklogs-home .archive-pagination button,.hacklogs-home .archive-all{
+  padding:8px 12px!important;border:1px solid #414141!important;border-radius:3px!important;
+  background:#222!important;color:#ddd!important;font:10px Inter,Arial,sans-serif!important;
+}
+.hacklogs-home .archive-pagination button:hover,.hacklogs-home .archive-all:hover{
+  border-color:#caff00!important;color:#caff00!important;
+}
+.hacklogs-home .archive-pagination button:disabled{opacity:.42!important}
+
+/* Research standard feature panel — border/divider treatment, no floating gradients. */
+.hacklogs-home .field-principle{
+  width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;
+  margin:15px auto!important;padding:55px 0!important;border-block:1px solid #393939!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.hacklogs-home .field-principle-copy{max-width:760px!important}
+.hacklogs-home .field-principle h2{font-size:clamp(32px,3vw,42px)!important;font-weight:650!important;color:#f2f2f2!important}
+.hacklogs-home .field-principle h2 em{color:#caff00!important;font-style:normal!important}
+.hacklogs-home .field-principle p{color:#b7b7b7!important;font-size:14px!important;line-height:1.75!important}
+.hacklogs-home .field-principle a{color:#caff00!important;font:600 10px ui-monospace,monospace!important;letter-spacing:.08em!important}
+
+/* CVE teasers on the home page and the CVE archive share the Work-card image geometry. */
+.hacklogs-home .home-cve-section{border-bottom:1px solid #393939!important}
+.hacklogs-home .home-cve-section .home-cve-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:18px!important;
+}
+.hacklogs-home .home-cve-section .home-cve-card,
+.hacklogs-home .home-cve-section .card{
+  position:relative!important;overflow:hidden!important;display:block!important;
+  border:1px solid #3a3a3a!important;border-radius:0!important;background:#202020!important;
+  padding:0!important;box-shadow:none!important;transition:border-color .18s,background .18s!important;
+}
+.hacklogs-home .home-cve-section .home-cve-card:hover,
+.hacklogs-home .home-cve-section .card:hover{border-color:#858585!important;background:#242424!important;transform:none!important;box-shadow:none!important}
+.hacklogs-home .home-cve-section .home-cve-card:before,
+.hacklogs-home .home-cve-section .home-cve-card:after,
+.hacklogs-home .home-cve-section .card:before,
+.hacklogs-home .home-cve-section .card:after{display:none!important}
+.hacklogs-home .home-cve-section .home-cve-card img,
+.hacklogs-home .home-cve-section .card img{
+  display:block!important;width:100%!important;aspect-ratio:16/9!important;object-fit:cover!important;
+  border-bottom:1px solid #393939!important;
+}
+.hacklogs-home .home-cve-section .home-cve-card h3,
+.hacklogs-home .home-cve-section .card h3{padding:16px 18px 0!important;margin:0!important;font-size:18px!important}
+.hacklogs-home .home-cve-section .home-cve-card p,
+.hacklogs-home .home-cve-section .card p{padding:8px 18px 18px!important;margin:0!important;font-size:13px!important}
+.hacklogs-home .home-cve-intro a{color:#caff00!important;font:600 10px ui-monospace,monospace!important}
+
+/* Home method strip: three concise steps, aligned with SquareUp feature tiles. */
+.hacklogs-home .method{width:100%!important;max-width:none!important;background:#141414!important;border-block:1px solid #343434!important}
+.hacklogs-home .method>.shell{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important}
+.hacklogs-home .method-head h2{font-size:clamp(32px,3.5vw,44px)!important}
+.hacklogs-home .steps{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0!important;border-top:1px solid #393939!important;border-left:1px solid #393939!important}
+.hacklogs-home .step{
+  position:relative!important;overflow:hidden!important;min-height:210px!important;padding:24px!important;
+  border:0!important;border-right:1px solid #393939!important;border-bottom:1px solid #393939!important;
+  border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+.hacklogs-home .step:after{display:none!important}
+.hacklogs-home .step small{color:#caff00!important;font:600 10px ui-monospace,monospace!important}
+.hacklogs-home .step h3{font-size:18px!important;line-height:1.3!important;margin:21px 0 8px!important}
+.hacklogs-home .step p{font-size:13px!important;color:#b7b7b7!important;line-height:1.7!important}
+.hacklogs-home .step-icon{border:1px solid #4a4a4a!important;border-radius:3px!important;color:#caff00!important}
+
+/* CVE Explained archive: same image-first 2-column Work layout; keep filters/pagination untouched. */
+#reports{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:18px!important;align-items:stretch!important;
+}
+#reports>.card{
+  display:flex!important;flex-direction:column!important;min-width:0!important;padding:0!important;
+  overflow:hidden!important;border:1px solid #3a3a3a!important;border-radius:0!important;
+  background:#202020!important;box-shadow:none!important;transition:border-color .18s,background .18s!important;
+}
+#reports>.card:hover{border-color:#858585!important;background:#242424!important;transform:none!important;box-shadow:none!important}
+#reports .intel-card-cover{
+  width:100%!important;aspect-ratio:16/9!important;margin:0!important;padding:0!important;
+  overflow:hidden!important;border:0!important;border-bottom:1px solid #393939!important;border-radius:0!important;background:#141414!important;
+}
+#reports .intel-card-cover img{
+  display:block!important;width:100%!important;height:100%!important;max-width:none!important;
+  object-fit:cover!important;object-position:center!important;transition:transform .22s ease!important;
+}
+#reports>.card:hover .intel-card-cover img{transform:scale(1.025)!important}
+#reports .meta{display:flex!important;gap:9px!important;flex-wrap:wrap!important;padding:16px 18px 0!important;color:#9f9f9f!important;font:10px/1.4 Inter,Arial,sans-serif!important}
+#reports .meta .severity{color:#caff00!important}
+#reports>.card h3{margin:10px 18px 7px!important;padding:0!important;color:#f2f2f2!important;font:650 18px/1.32 Inter,Arial,sans-serif!important;letter-spacing:-.025em!important}
+#reports>.card p{margin:0!important;padding:0 18px 18px!important;color:#b7b7b7!important;font:13px/1.65 Inter,Arial,sans-serif!important}
+#reports>.card .foot{
+  display:flex!important;justify-content:space-between!important;gap:10px!important;
+  margin-top:auto!important;padding:12px 18px!important;border-top:1px solid #393939!important;
+  color:#929292!important;font:9px/1.4 ui-monospace,monospace!important;
+}
+#reports>.card .foot span:last-child{color:#caff00!important}
+#reports>.empty{grid-column:1/-1!important;padding:30px!important;border:1px dashed #4a4a4a!important;color:#b7b7b7!important}
+.intel-pagination{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;flex-wrap:wrap!important;margin-top:22px!important}
+.intel-pagination button{
+  border:1px solid #444!important;border-radius:3px!important;background:#202020!important;
+  color:#e7e7e7!important;padding:8px 11px!important;font:10px Inter,Arial,sans-serif!important;
+}
+.intel-pagination button[aria-current="page"]{background:#caff00!important;border-color:#caff00!important;color:#111!important}
+.intel-pagination button:disabled{opacity:.4!important}
+.intel-pagination .page-status{color:#a5a5a5!important;font:10px ui-monospace,monospace!important}
+
+/* Security Tools: Figma service-tile structure; keep native artwork and every tool URL. */
+.tools-main{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important}
+.tools-hero{
+  display:block!important;padding:58px 0 39px!important;border-bottom:1px solid #343434!important;
+  background:transparent!important;
+}
+.tools-hero-copy{max-width:800px!important}
+.tools-hero h1{font-size:clamp(36px,4vw,52px)!important;line-height:1.08!important;letter-spacing:-.05em!important;font-weight:650!important;margin:14px 0 12px!important}
+.tools-hero h1 span{color:#caff00!important}
+.tools-hero p{max-width:800px!important;color:#b7b7b7!important;font-size:14px!important;line-height:1.75!important}
+.tools-console{display:none!important}
+.tools-status{border:1px solid #454545!important;border-radius:3px!important;background:#202020!important;color:#caff00!important;font:10px ui-monospace,monospace!important;padding:8px 10px!important;margin-top:16px!important}
+.tools-section-head{border-bottom:1px solid #343434!important;padding-bottom:15px!important;margin:32px 0 0!important}
+.tools-section-head h2{font-size:26px!important;font-weight:650!important}
+.tools-section-head span{font-size:10px!important;color:#a9a9a9!important}
+.tools-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0!important;margin:0 0 60px!important;border-top:1px solid #3a3a3a!important;border-left:1px solid #3a3a3a!important}
+.tools-grid .tool-card{
+  display:flex!important;flex-direction:column!important;min-width:0!important;min-height:0!important;
+  padding:0!important;border:0!important;border-right:1px solid #3a3a3a!important;border-bottom:1px solid #3a3a3a!important;
+  border-radius:0!important;background:#1d1d1d!important;box-shadow:none!important;
+  transition:background .18s!important;
+}
+.tools-grid .tool-card:hover{transform:none!important;border-color:#3a3a3a!important;background:#242424!important;box-shadow:none!important}
+.tools-grid .tool-card:before,.tools-grid .tool-card:after{display:none!important}
+.tools-grid .tool-card-art{min-height:174px!important;border:0!important;border-bottom:1px solid #383838!important;border-radius:0!important;background:#151515!important}
+.tools-grid .tool-card-content{padding:19px 21px 20px!important}
+.tools-grid .tool-card-content small{color:#caff00!important;font:10px/1.5 ui-monospace,monospace!important;letter-spacing:.1em!important}
+.tools-grid .tool-card-content h3{margin:11px 0 7px!important;color:#f2f2f2!important;font:650 18px/1.3 Inter,Arial,sans-serif!important}
+.tools-grid .tool-card-content p{margin:0!important;color:#b7b7b7!important;font-size:13px!important;line-height:1.7!important}
+.tools-grid .tool-card-content>b{display:inline-flex!important;align-items:center!important;gap:14px!important;margin-top:16px!important;color:#caff00!important;font:600 10px ui-monospace,monospace!important}
+.tools-note{border-top:1px solid #343434!important;color:#aaa!important;font:11px/1.7 Inter,Arial,sans-serif!important}
+
+/* New Figma-derived page building blocks: services, process, about, careers and contact. */
+.hl-page{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;margin:0 auto!important}
+.hl-section{padding:70px 0!important;border-bottom:1px solid #343434!important}
+.hl-section-head{display:flex!important;align-items:end!important;justify-content:space-between!important;gap:30px!important;margin-bottom:26px!important}
+.hl-section-head h2{color:#f2f2f2!important;font-size:clamp(27px,2.6vw,34px)!important;line-height:1.15!important;font-weight:650!important;margin:9px 0 0!important;letter-spacing:-.04em!important}
+.hl-section-head p{max-width:470px!important;color:#b7b7b7!important;font-size:13px!important;line-height:1.7!important;margin:0!important}
+.hl-group{padding:27px 0 32px!important;border-top:1px solid #393939!important}
+.hl-group h3{color:#f2f2f2!important;font-size:19px!important;line-height:1.3!important;margin:0 0 9px!important}
+.hl-group>p{max-width:760px!important;color:#b7b7b7!important;font-size:13px!important;line-height:1.7!important;margin:0 0 20px!important}
+.hl-service-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;border-top:1px solid #3a3a3a!important;border-left:1px solid #3a3a3a!important}
+.hl-service-tile{
+  min-width:0!important;min-height:175px!important;padding:20px 19px!important;
+  border:0!important;border-right:1px solid #3a3a3a!important;border-bottom:1px solid #3a3a3a!important;
+  background:transparent!important;transition:background .18s!important;
+}
+.hl-service-tile:hover{background:#222!important;transform:none!important}
+.hl-service-icon{
+  display:grid!important;place-items:center!important;width:31px!important;height:31px!important;
+  border:1px solid #4a5b24!important;border-radius:3px!important;background:#20291a!important;
+  color:#caff00!important;font:13px ui-monospace,monospace!important;
+}
+.hl-service-tile h4{margin:17px 0 7px!important;color:#f2f2f2!important;font:600 15px/1.3 Inter,Arial,sans-serif!important}
+.hl-service-tile p{margin:0!important;color:#aaa!important;font:12px/1.65 Inter,Arial,sans-serif!important}
+.hl-step-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;border-top:1px solid #3a3a3a!important;border-left:1px solid #3a3a3a!important}
+.hl-step{
+  min-width:0!important;min-height:185px!important;padding:22px 24px!important;
+  display:grid!important;grid-template-columns:84px minmax(0,1fr)!important;gap:15px!important;align-items:start!important;
+  border:0!important;border-right:1px solid #3a3a3a!important;border-bottom:1px solid #3a3a3a!important;
+  background:transparent!important;position:relative!important;overflow:hidden!important;
+}
+.hl-step-no{color:#caff00!important;font-size:53px!important;line-height:1!important;letter-spacing:-.07em!important;font-weight:600!important}
+.hl-step h3{font-size:18px!important;line-height:1.28!important;margin:5px 0 8px!important;font-weight:650!important}
+.hl-step p{color:#b7b7b7!important;font-size:12px!important;line-height:1.7!important;margin:0!important}
+.hl-story-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;border-top:1px solid #3a3a3a!important;border-left:1px solid #3a3a3a!important}
+.hl-story{
+  display:grid!important;grid-template-columns:76px minmax(0,1fr)!important;gap:14px!important;
+  padding:22px!important;border:0!important;border-right:1px solid #3a3a3a!important;border-bottom:1px solid #3a3a3a!important;
+  background:transparent!important;min-height:140px!important;
+}
+.hl-story-no{color:#caff00!important;font-size:49px!important;line-height:1!important;letter-spacing:-.075em!important;font-weight:600!important}
+.hl-story h3{font-size:17px!important;line-height:1.28!important;margin:4px 0 7px!important}
+.hl-story p{font-size:12px!important;line-height:1.68!important;margin:0!important;color:#b7b7b7!important}
+.hl-two-col{display:grid!important;grid-template-columns:1fr 1fr!important;gap:26px!important;align-items:center!important}
+.hl-visual{
+  min-height:270px!important;display:grid!important;place-items:center!important;position:relative!important;overflow:hidden!important;
+  border:1px solid #393939!important;background:
+  radial-gradient(circle at 50% 50%,rgba(202,255,0,.13),transparent 44%),
+  repeating-radial-gradient(ellipse at 50% 50%,transparent 0 16px,rgba(202,255,0,.09) 17px,transparent 18px 29px),
+  #121212!important;
+}
+.hl-visual-mark{width:76px!important;height:76px!important;display:grid!important;place-items:center!important;border:1px solid #caff00!important;background:#caff00!important;color:#121212!important;font:800 30px ui-monospace,monospace!important;box-shadow:0 0 42px rgba(202,255,0,.17)!important}
+.hl-cta{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  padding:48px 28px!important;text-align:center!important;border:1px solid #3a3a3a!important;
+  background:#121212!important;
+}
+.hl-cta h2{margin:0 0 10px!important;color:#f2f2f2!important;font-size:clamp(28px,3vw,40px)!important;line-height:1.12!important}
+.hl-cta h2 em{color:#caff00!important;font-style:normal!important}
+.hl-cta p{max-width:680px!important;margin:0 auto 20px!important;color:#b7b7b7!important;font-size:13px!important}
+.hl-cta .hl-btn{position:relative!important;z-index:1!important}
+.hl-contact-layout{display:grid!important;grid-template-columns:.9fr 1.1fr!important;gap:24px!important;align-items:start!important}
+.hl-contact-list{display:grid!important;gap:0!important;border-top:1px solid #3a3a3a!important}
+.hl-contact-link{display:block!important;padding:18px 0!important;border-bottom:1px solid #3a3a3a!important;color:#f2f2f2!important}
+.hl-contact-link small{display:block!important;color:#caff00!important;font:10px ui-monospace,monospace!important;margin-bottom:7px!important}
+.hl-contact-link strong{font-size:16px!important;font-weight:600!important}
+.hl-contact-link p{margin:5px 0 0!important;font-size:12px!important;color:#aaa!important}
+.hl-contact-note{padding:21px!important;border:1px solid #3a3a3a!important;background:#202020!important}
+.hl-contact-note h3{font-size:18px!important;margin:0 0 8px!important}
+.hl-contact-note p{font-size:13px!important;margin:0!important;color:#b7b7b7!important}
+
+/* Current About + Contact content gets Figma's banner/section rhythm while retaining its facts/links. */
+body#top>main>article{
+  width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;
+  margin:0 auto!important;padding:0 0 70px!important;
+}
+body#top>main>article>.eyebrow:first-child{display:block!important}
+body#top>main>article>h1:first-of-type{
+  margin:0 -40px 0!important;padding:50px 25px!important;width:calc(100% + 80px)!important;
+  min-height:190px!important;display:grid!important;place-items:center!important;text-align:center!important;
+  font-size:clamp(30px,3vw,42px)!important;font-weight:650!important;line-height:1.12!important;
+  background:#121212!important;border-bottom:1px solid #343434!important;
+}
+body#top>main>article>h2{
+  margin:42px 0 15px!important;padding:0 0 14px!important;border-bottom:1px solid #393939!important;
+  font-size:24px!important;font-weight:650!important;line-height:1.2!important;
+}
+body#top>main>article>p,body#top>main>article>ul,body#top>main>article>ol{
+  max-width:980px!important;color:#b7b7b7!important;font-size:14px!important;line-height:1.8!important;
+}
+body#top>main>article li{margin:8px 0!important}
+body#top>main>article a{color:#caff00!important}
+body#top>main>article strong,body#top>main>article b{color:#f2f2f2!important}
+body#top>main>article .contact-link{
+  display:block!important;padding:18px 20px!important;margin:13px 0!important;
+  border:1px solid #3a3a3a!important;border-radius:0!important;background:#202020!important;
+  color:#f2f2f2!important;max-width:750px!important;
+}
+body#top>main>article .contact-link:hover{border-color:#777!important;background:#242424!important}
+
+/* Writeup detail template remains dynamic; only page geometry/typography are re-skinned. */
+#content .article-header{
+  padding:34px 0 26px!important;border-bottom:1px solid #393939!important;
+  background:transparent!important;border-radius:0!important;
+}
+#content .article-header h1{font-size:clamp(32px,3.2vw,46px)!important;line-height:1.12!important;font-weight:650!important;color:#f2f2f2!important}
+#content .article-header .description{font-size:15px!important;color:#b7b7b7!important;line-height:1.75!important}
+#content .article-cover{border:1px solid #383838!important;border-radius:0!important;overflow:hidden!important}
+#content .article-layout{gap:38px!important}
+#content #body.article p,#content #body.article li{color:#c2c2c2!important;font-size:15px!important;line-height:1.85!important}
+#content #body.article h2,#content #body.article h3,#content #body.article h4{color:#f2f2f2!important;font-weight:650!important}
+#content #body.article h2{border-bottom:1px solid #3b3b3b!important;padding-bottom:12px!important}
+#content #body.article a{color:#caff00!important}
+#content #body.article pre,#content #body.article .code-block{border:1px solid #3a3a3a!important;border-radius:0!important;background:#111!important}
+#content #body.article blockquote{border-left:3px solid #caff00!important;background:#222!important;border-radius:0!important;color:#ddd!important}
+#content .toc-sidebar,#content .mobile-toc,#content .comments-section{border:1px solid #3a3a3a!important;border-radius:0!important;background:#202020!important}
+#content .toc-title,#content .comments-heading h2{color:#f2f2f2!important}
+#content .toc-list a{color:#b7b7b7!important}
+#content .toc-list a:hover{color:#caff00!important}
+
+/* Existing legal pages inherit the same exact canvas, spacing and type scale. */
+main.wrap,main.shell{color:#f2f2f2!important}
+main.wrap>h1,main.shell>h1{font-size:clamp(30px,3vw,42px)!important;line-height:1.12!important;font-weight:650!important;color:#f2f2f2!important}
+main.wrap h2,main.shell h2{font-size:22px!important;font-weight:650!important;color:#f2f2f2!important}
+main.wrap p,main.shell p,main.wrap li,main.shell li{color:#b7b7b7!important;font-size:14px!important;line-height:1.8!important}
+main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radius:0!important;background:#202020!important}
+
+/* Footer keeps the SquareUp compact multi-column rhythm. */
+.site-footer{background:#111!important;border-top:1px solid #343434!important;color:#b7b7b7!important}
+.site-footer .footer-inner{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;padding:44px 0 24px!important;column-gap:42px!important;row-gap:25px!important}
+.site-footer .footer-logo,.site-footer .footer-logo span{color:#f2f2f2!important}
+.site-footer .footer-logo span,.site-footer .footer-tag,.site-footer .footer-column>b{color:#caff00!important}
+.site-footer .footer-main p,.site-footer .footer-legal p{color:#aaa!important;font-size:12px!important;line-height:1.7!important}
+.site-footer .footer-column a{color:#b7b7b7!important;font-size:12px!important}
+.site-footer .footer-column a:hover,.site-footer .footer-bottom a:hover{color:#caff00!important}
+.site-footer .footer-legal,.site-footer .footer-bottom{border-color:#333!important}
+.site-footer .footer-bottom{color:#8e8e8e!important;font-size:9px!important}
+
+/* Never conceal content behind reveal observers; motion stays minimal and interaction-led. */
+.reveal,.reveal:not(.seen),.reveal.seen,.motion-in{opacity:1!important;transform:none!important;animation:none!important}
+.hacklogs-home .core,.hacklogs-home .core:before,.hacklogs-home .ticker-track,
+.tools-orbit-spin,.tools-satellite,.tools-flow-beam,.tools-live i,.tools-grid-lines,
+.headers-data-stream,.jwt-flow-beam{animation:none!important}
+
+/* Responsive: preserve existing menu/filter/pagination handlers and stack columns cleanly. */
+@media(max-width:1120px){
+  body>header.shell,body>header.wrap{grid-template-columns:auto 1fr auto!important;gap:14px!important;padding:0 20px!important}
+  body>header.shell .nav,body>header.wrap .nav{gap:0!important}
+  body>header.shell .nav a,body>header.wrap .nav a{padding:10px 7px!important;font-size:11px!important}
+}
+@media(max-width:920px){
+  body>header.shell,body>header.wrap{height:70px!important;min-height:70px!important;grid-template-columns:auto 1fr auto!important}
+  body>header.shell .nav,body>header.wrap .nav{
+    display:none!important;position:absolute!important;top:100%!important;left:0!important;right:0!important;
+    width:100%!important;padding:9px 18px 16px!important;background:#1a1a1a!important;
+    border-bottom:1px solid #3a3a3a!important;box-shadow:0 18px 30px #0008!important;
+    align-items:stretch!important;flex-direction:column!important;gap:1px!important;
+  }
+  body>header.shell .nav.open,body>header.wrap .nav.open{display:flex!important}
+  body>header.shell .nav a,body>header.wrap .nav a{justify-content:flex-start!important;padding:13px 12px!important;font-size:13px!important}
+  body>header.shell .menu,body>header.wrap .menu{display:block!important;justify-self:end!important}
+  body>header.shell .hl-contact-cta,body>header.wrap .hl-contact-cta{display:none!important}
+  .site-header-inner{width:calc(100% - 36px)!important;min-height:70px!important}
+  .site-nav{display:none!important}
+  .shell,.wrap,.hl-page,.tools-main,body#top>main>article{width:calc(100% - 36px)!important}
+  .hacklogs-home .hero{min-height:510px!important;padding:62px 18px 44px!important}
+  .hacklogs-home .hero h1{font-size:clamp(38px,7vw,52px)!important}
+  .hacklogs-home .archive,.hacklogs-home .feature,.hacklogs-home .method,.hacklogs-home .home-cve-section{width:calc(100% - 36px)!important;padding-top:58px!important;padding-bottom:60px!important}
+  .hacklogs-home .field-principle{width:calc(100% - 36px)!important}
+}
+@media(max-width:680px){
+  body>header.shell,body>header.wrap{padding:0 14px!important}
+  body>header.shell .brandname,body>header.wrap .brandname{font-size:13px!important}
+  body>header.shell .brandtag,body>header.wrap .brandtag{font-size:7px!important}
+  .hl-page-banner{min-height:175px!important;padding:34px 18px!important}
+  .hl-page-banner h1{font-size:29px!important}
+  .hl-page-banner p{font-size:12px!important}
+  .hl-section{padding:48px 0!important}
+  .hl-section-head{display:block!important}
+  .hl-section-head p{margin-top:10px!important}
+  .hl-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .hl-step-grid,.hl-story-grid{grid-template-columns:1fr!important}
+  .hl-step{grid-template-columns:64px minmax(0,1fr)!important;min-height:155px!important;padding:18px!important;gap:12px!important}
+  .hl-step-no{font-size:42px!important}
+  .hl-story{grid-template-columns:61px minmax(0,1fr)!important;padding:17px!important}
+  .hl-story-no{font-size:40px!important}
+  .hl-two-col,.hl-contact-layout{grid-template-columns:1fr!important}
+  .hl-visual{min-height:210px!important}
+  .hl-cta{padding:34px 19px!important}
+  .hacklogs-home .hero{min-height:460px!important;padding:48px 17px 38px!important}
+  .hacklogs-home .hero h1{font-size:clamp(35px,9vw,45px)!important;line-height:1.12!important}
+  .hacklogs-home .hero-copy>p{font-size:13px!important}
+  .hacklogs-home .ticker-set{justify-content:center!important;gap:6px!important}
+  .hacklogs-home .ticker span{font-size:8px!important;padding:0 7px!important}
+  .hacklogs-home .archive-head,.hacklogs-home .section-top,.hacklogs-home .method-head,.hacklogs-home .home-cve-heading{display:block!important}
+  .hacklogs-home .archive-head p,.hacklogs-home .section-top p,.hacklogs-home .method-head p,.hacklogs-home .home-cve-intro p{margin-top:10px!important}
+  .hacklogs-home .cards,.hacklogs-home .home-cve-section .home-cve-grid,#reports{grid-template-columns:1fr!important}
+  .hacklogs-home .report{min-height:0!important}
+  .hacklogs-home .report-body{padding:16px!important}
+  .hacklogs-home .report h3{font-size:17px!important}
+  .hacklogs-home .report p{font-size:12px!important}
+  .hacklogs-home .steps{grid-template-columns:1fr!important}
+  .tools-grid{grid-template-columns:1fr!important}
+  #reports>.card h3{font-size:17px!important}
+  #reports>.card p{font-size:12px!important}
+  #content .article-header h1{font-size:32px!important}
+  #content #body.article p,#content #body.article li{font-size:14px!important}
+  .site-footer .footer-inner{width:calc(100% - 36px)!important;padding:32px 0 20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto!important}
+  *,*:before,*:after{animation:none!important;transition:none!important}
+}
+
+
+/* Final composition pass: match SquareUp's thin section grids and real tool-service tiles. */
+.lime,.hl-page-banner h1 .lime,.hl-cta h2 em{color:#caff00!important}
+.hl-page-banner h1 span{color:#caff00!important}
+.hl-page-banner .chips{display:flex!important;justify-content:center!important;gap:8px!important;flex-wrap:wrap!important;margin-top:17px!important}
+.hl-page-banner .chip{border:1px solid #3b3b3b!important;border-radius:3px!important;background:#222!important;color:#c8c8c8!important;padding:7px 10px!important;font:10px/1.3 Inter,Arial,sans-serif!important}
+.hl-section-head h2{color:#f2f2f2!important;font-size:clamp(27px,2.6vw,35px)!important;font-weight:650!important}
+.hl-service-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+.hl-service-tile{background:transparent!important;min-height:170px!important}
+.hl-service-tile h4{font-size:15px!important}
+.hl-service-tile p{font-size:12px!important}
+.hl-faq-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 28px!important;border-top:1px solid #393939!important}
+.hl-faq-grid details{border-bottom:1px solid #393939!important;padding:18px 0!important;background:transparent!important}
+.hl-faq-grid summary{list-style:none!important;display:flex!important;justify-content:space-between!important;align-items:center!important;gap:14px!important;color:#f2f2f2!important;font-size:14px!important;font-weight:600!important;cursor:pointer!important}
+.hl-faq-grid summary::-webkit-details-marker{display:none!important}
+.hl-faq-grid summary:after{content:"+"!important;color:#caff00!important;font:20px ui-monospace,monospace!important}
+.hl-faq-grid details[open] summary:after{content:"−"!important}
+.hl-faq-grid details p{color:#b7b7b7!important;font-size:13px!important;line-height:1.7!important;margin:10px 0 0!important}
+
+/* The source template's Services cards are icon + heading + copy in a 4-column divider grid.
+   Keep HackLogs' live tool links, but do not retain a separate visual-card language. */
+.tools-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important}
+.tools-grid .tool-card{position:relative!important;min-height:205px!important}
+.tools-grid .tool-card-art{display:none!important}
+.tools-grid .tool-card-content{padding:24px 19px 21px!important}
+.tools-grid .tool-card-content:before{
+  display:grid!important;place-items:center!important;width:32px!important;height:32px!important;
+  margin:0 0 19px!important;border:1px solid #4a5b24!important;border-radius:3px!important;
+  background:#20291a!important;color:#caff00!important;font:13px/1 ui-monospace,monospace!important;
+}
+.tools-grid .tool-card:nth-child(1) .tool-card-content:before{content:"⌁"!important}
+.tools-grid .tool-card:nth-child(2) .tool-card-content:before{content:"◈"!important}
+.tools-grid .tool-card:nth-child(3) .tool-card-content:before{content:"⌘"!important}
+.tools-grid .tool-card:nth-child(4) .tool-card-content:before{content:"◎"!important}
+.tools-grid .tool-card-content small{font-size:9px!important}
+.tools-grid .tool-card-content h3{font-size:16px!important;margin:8px 0 7px!important}
+.tools-grid .tool-card-content p{font-size:12px!important;line-height:1.65!important}
+.tools-grid .tool-card-content>b{margin-top:15px!important;font-size:9px!important}
+
+/* CVE list is an editorial portfolio grid: 16:9 artwork, title, summary and metadata. */
+#reports{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#reports>.card{min-height:100%!important}
+#reports .intel-card-cover img{object-fit:cover!important}
+#reports>.card h3{font-size:18px!important}
+#reports>.card p{font-size:13px!important}
+
+/* Shared responsive breakpoints follow the supplied desktop/tablet/mobile frame pattern. */
+@media(max-width:1024px){
+ .hl-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:680px){
+ .hl-faq-grid{grid-template-columns:1fr!important}
+ .hl-service-grid,.tools-grid{grid-template-columns:1fr!important}
+ .hl-service-tile{min-height:0!important;padding:18px!important}
+ .tools-grid .tool-card-content{padding:20px!important}
+ #reports{grid-template-columns:1fr!important}
+}
+
+
+/* Mobile keeps the primary Contact action inside the collapsed Figma navigation. */
+.mobile-nav-contact{display:none!important}
+@media(max-width:920px){
+ body>header.shell .nav .mobile-nav-contact,body>header.wrap .nav .mobile-nav-contact{
+   display:flex!important;align-items:center!important;justify-content:flex-start!important;
+   margin-top:7px!important;padding:13px 12px!important;border:1px solid #caff00!important;
+   border-radius:3px!important;background:#caff00!important;color:#111!important;font-weight:700!important;
+ }
+}
+/* Hero typography follows the original compact title scale; retain an uncluttered centre. */
+.hacklogs-home .hero .hero-for{color:#b8b8b8!important;font:11px/1.4 Inter,Arial,sans-serif!important;margin-right:2px!important}
+.hacklogs-home .hero .chips{gap:6px!important}
+.hacklogs-home .hero .chip{padding:7px 10px!important}
+.hacklogs-home .hero .hero-actions{margin-top:22px!important}
+.hacklogs-home .hero .cta,.hacklogs-home .hero .cta-secondary{min-height:39px!important}
+.hl-page-banner{
+ background:
+  radial-gradient(ellipse at 16% 120%,rgba(202,255,0,.09),transparent 57%),
+  repeating-radial-gradient(ellipse at 8% 120%,transparent 0 17px,rgba(202,255,0,.055) 18px,transparent 19px 29px),
+  #121212!important;
+}
+.hl-page-banner .inner{position:relative!important;z-index:1!important}
+.hl-page-banner h1{max-width:920px!important;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:680px){
+ .hl-page-banner{background:
+  radial-gradient(ellipse at 20% 115%,rgba(202,255,0,.08),transparent 60%),
+  repeating-radial-gradient(ellipse at 20% 120%,transparent 0 15px,rgba(202,255,0,.045) 16px,transparent 17px 27px),
+  #121212!important}
+}
+
+
+/* Footer grid: one brand column plus three compact navigation columns, then full-width legal row. */
+.site-footer .footer-inner{
+ display:grid!important;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr))!important;
+ align-items:start!important;column-gap:38px!important;row-gap:24px!important;
+}
+.site-footer .footer-main{grid-column:1!important}
+.site-footer .footer-column:nth-of-type(1){grid-column:2!important}
+.site-footer .footer-column:nth-of-type(2){grid-column:3!important}
+.site-footer .footer-column:nth-of-type(3){grid-column:4!important}
+.site-footer .footer-legal,.site-footer .footer-bottom{grid-column:1/-1!important}
+@media(max-width:760px){
+ .site-footer .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:24px!important;row-gap:22px!important}
+ .site-footer .footer-main{grid-column:1/-1!important}
+ .site-footer .footer-column:nth-of-type(1),.site-footer .footer-column:nth-of-type(2){grid-column:auto!important}
+ .site-footer .footer-column:nth-of-type(3){grid-column:1/-1!important}
+ .site-footer .footer-legal,.site-footer .footer-bottom{grid-column:1/-1!important}
+}
+
+
+/* ===== Final readability, navigation and interaction polish ===== */
+/* Larger, even navigation labels on every page, including the dedicated tools area. */
+body>header.shell .nav a,body>header.wrap .nav a{
+  padding:12px 11px!important;
+  font-size:14px!important;
+  line-height:1.25!important;
+  font-weight:550!important;
+}
+body>header.shell .nav,body>header.wrap .nav{gap:4px!important}
+body>header.shell .hl-contact-cta,body>header.wrap .hl-contact-cta{font-size:13px!important}
+body>header.shell .mobile-nav-contact,body>header.wrap .mobile-nav-contact{display:none!important}
+@media(max-width:1120px){
+  body>header.shell .nav a,body>header.wrap .nav a{padding:10px 7px!important;font-size:13px!important}
+}
+@media(max-width:920px){
+  body>header.shell .nav a,body>header.wrap .nav a{font-size:14px!important;padding:13px 12px!important}
+  body>header.shell .mobile-nav-contact,body>header.wrap .mobile-nav-contact{display:flex!important}
+}
+
+/* Shared text rhythm: avoid tiny body copy and inconsistent card typography. */
+main p,main li,article p,article li{
+  font-size:15.5px!important;
+  line-height:1.78!important;
+}
+.hl-section-head p,.hl-group>p,.hl-page-banner p{
+  font-size:15px!important;
+  line-height:1.75!important;
+}
+.hl-service-tile h4{font-size:17px!important;line-height:1.35!important}
+.hl-service-tile p{font-size:14px!important;line-height:1.7!important}
+.hacklogs-home .report h3{font-size:20px!important;line-height:1.35!important}
+.hacklogs-home .report p{font-size:14px!important;line-height:1.72!important}
+.hl-work-copy h3{font-size:21px!important;line-height:1.35!important}
+.hl-work-copy p{font-size:14px!important;line-height:1.75!important}
+.tools-hero p{font-size:18px!important;line-height:1.8!important}
+
+/* Centre the complete homepage hero, rather than only centring its headline. */
+html.hacklogs-home main>.hero{
+  width:100%!important;max-width:none!important;min-height:590px!important;
+  margin:0!important;padding:76px 24px 62px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;text-align:center!important;
+}
+html.hacklogs-home main>.hero .hero-copy{
+  width:min(900px,100%)!important;max-width:900px!important;
+  margin:0 auto!important;text-align:center!important;
+}
+html.hacklogs-home main>.hero .hero-copy>p{
+  width:min(760px,100%)!important;max-width:760px!important;margin:0 auto!important;
+  font-size:17px!important;line-height:1.75!important;
+}
+html.hacklogs-home main>.hero .hero-actions,
+html.hacklogs-home main>.hero .chips{
+  justify-content:center!important;align-items:center!important;
+}
+html.hacklogs-home main>.hero .hero-art{display:none!important}
+html.hacklogs-home main>.hero .hero h1{margin-left:auto!important;margin-right:auto!important}
+@media(max-width:920px){
+  html.hacklogs-home main>.hero{min-height:510px!important;padding:60px 18px 46px!important}
+  html.hacklogs-home main>.hero .hero-copy>p{font-size:16px!important}
+}
+
+/* The field-notes ticker is a real continuous marquee; duplicate row makes the loop seamless. */
+html.hacklogs-home .ticker{
+  display:block!important;overflow:hidden!important;white-space:nowrap!important;
+}
+html.hacklogs-home .ticker-track{
+  display:flex!important;width:max-content!important;min-width:max-content!important;
+  animation:fieldNotesMarquee 30s linear infinite!important;
+  transform:translate3d(0,0,0)!important;will-change:transform!important;
+}
+html.hacklogs-home .ticker-set,
+html.hacklogs-home .ticker-set:not(:first-child){
+  display:flex!important;flex:none!important;align-items:center!important;
+  gap:0!important;flex-wrap:nowrap!important;
+}
+html.hacklogs-home .ticker-set span{
+  display:inline-flex!important;flex:none!important;white-space:nowrap!important;
+  padding:0 28px!important;font-size:12px!important;letter-spacing:.12em!important;
+}
+html.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
+@keyframes fieldNotesMarquee{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-50%,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  html.hacklogs-home .ticker-track{animation-duration:90s!important}
+}
+
+/* Richer service/research tiles: layered light, atmospheric texture and tactile hover. */
+.hl-service-grid .hl-service-tile{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  min-height:205px!important;padding:24px 22px!important;
+  border-right:1px solid #414141!important;border-bottom:1px solid #414141!important;
+  background:linear-gradient(145deg,#222722 0%,#1c201d 54%,#191c1a 100%)!important;
+  transition:transform .24s ease,border-color .24s ease,background .24s ease,box-shadow .24s ease!important;
+}
+.hl-service-grid .hl-service-tile:before{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
+  background:
+    radial-gradient(circle at 90% 8%,rgba(202,255,0,.15),transparent 35%),
+    linear-gradient(135deg,rgba(255,255,255,.045),transparent 44%)!important;
+  opacity:.42!important;transition:opacity .24s ease!important;pointer-events:none!important;
+}
+.hl-service-grid .hl-service-tile:after{
+  content:""!important;position:absolute!important;left:22px!important;right:22px!important;
+  bottom:0!important;height:2px!important;
+  background:linear-gradient(90deg,#caff00,rgba(202,255,0,0))!important;
+  opacity:.22!important;transform:scaleX(.35)!important;transform-origin:left!important;
+  transition:opacity .24s ease,transform .24s ease!important;pointer-events:none!important;
+}
+.hl-service-grid .hl-service-tile>*{position:relative!important;z-index:1!important}
+.hl-service-grid .hl-service-tile:hover{
+  transform:translateY(-6px)!important;border-color:#758b3b!important;
+  background:linear-gradient(145deg,#292f24 0%,#20251e 55%,#1c211c 100%)!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.24),0 0 28px rgba(202,255,0,.055)!important;
+}
+.hl-service-grid .hl-service-tile:hover:before{opacity:1!important}
+.hl-service-grid .hl-service-tile:hover:after{opacity:1!important;transform:scaleX(1)!important}
+.hl-service-grid .hl-service-icon{
+  width:38px!important;height:38px!important;border-color:#617a2d!important;
+  background:linear-gradient(145deg,#2b381e,#20291a)!important;
+  box-shadow:0 5px 18px rgba(202,255,0,.07)!important;
+  transition:transform .24s ease,box-shadow .24s ease!important;
+}
+.hl-service-grid .hl-service-tile:hover .hl-service-icon{
+  transform:translateY(-2px) rotate(-4deg)!important;
+  box-shadow:0 0 22px rgba(202,255,0,.16)!important;
+}
+.hl-service-grid .hl-service-tile h4{font-size:18px!important;margin-top:20px!important}
+.hl-service-grid .hl-service-tile p{font-size:14px!important;line-height:1.72!important}
+
+/* Portfolio and CVE cards get the same restrained depth and image interaction. */
+.hacklogs-home .report{
+  border-radius:5px!important;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease,background .25s ease!important;
+}
+.hacklogs-home .report:hover{
+  transform:translateY(-6px)!important;border-color:#718a36!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.24),0 0 26px rgba(202,255,0,.05)!important;
+}
+.hacklogs-home .report-art img,.hacklogs-home .report-cover-image{transition:transform .45s cubic-bezier(.2,.7,.2,1)!important}
+.hacklogs-home .report:hover .report-art img{transform:scale(1.045)!important}
+.hl-work-card{
+  position:relative!important;overflow:hidden!important;border-radius:5px!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.12)!important;
+  transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important;
+}
+.hl-work-card:hover{
+  transform:translateY(-6px)!important;border-color:#718a36!important;
+  box-shadow:0 18px 38px rgba(0,0,0,.28),0 0 24px rgba(202,255,0,.055)!important;
+}
+.hl-work-art{position:relative!important;background:radial-gradient(ellipse at 70% 45%,#35432a,#171d18 55%,#101310)!important}
+.hl-work-art:after{
+  content:""!important;position:absolute!important;inset:0!important;pointer-events:none!important;
+  background:linear-gradient(180deg,rgba(0,0,0,.02),rgba(0,0,0,.2))!important;
+}
+.hl-work-card:hover .hl-work-art img{transform:scale(1.045)!important}
+.home-cve-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+.home-cve-card:hover{transform:translateY(-5px)!important;box-shadow:0 18px 34px rgba(0,0,0,.24)!important;border-color:#718a36!important}
+
+/* Editorial footer: layered lime glow, fine grid and clearer brand columns. */
+.site-footer{
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(202,255,0,.13),transparent 38%),
+    radial-gradient(ellipse at 95% 80%,rgba(202,255,0,.055),transparent 34%),
+    linear-gradient(135deg,#171b17 0%,#101310 48%,#0d100e 100%)!important;
+  border-top:1px solid #53652d!important;
+}
+.site-footer:before{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
+  background-image:linear-gradient(rgba(202,255,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(202,255,0,.045) 1px,transparent 1px)!important;
+  background-size:42px 42px!important;mask-image:linear-gradient(135deg,#000,transparent 78%)!important;
+  pointer-events:none!important;
+}
+.site-footer:after{
+  content:"HACKLOGS"!important;position:absolute!important;z-index:-1!important;
+  right:-18px!important;bottom:-55px!important;color:rgba(202,255,0,.035)!important;
+  font:900 clamp(90px,18vw,230px)/.85 Inter,Arial,sans-serif!important;
+  letter-spacing:-.09em!important;white-space:nowrap!important;pointer-events:none!important;
+}
+.site-footer .footer-inner{position:relative!important;z-index:1!important;padding-top:56px!important;padding-bottom:28px!important}
+.site-footer .footer-main{max-width:330px!important}
+.site-footer .footer-logo{font-size:25px!important;letter-spacing:-.06em!important}
+.site-footer .footer-tag{display:inline-block!important;margin-top:12px!important;padding:7px 9px!important;border:1px solid #53652d!important;background:#1a2115!important;border-radius:3px!important;font-size:10px!important;letter-spacing:.12em!important}
+.site-footer .footer-column>b{display:block!important;margin-bottom:13px!important;font-size:11px!important;letter-spacing:.13em!important}
+.site-footer .footer-column a{display:block!important;padding:4px 0!important;font-size:14px!important;line-height:1.55!important}
+.site-footer .footer-column a:hover{transform:translateX(3px)!important}
+.site-footer .footer-legal{padding-top:18px!important}
+.site-footer .footer-bottom{padding-top:18px!important}
+@media(max-width:760px){
+  .site-footer .footer-inner{width:calc(100% - 36px)!important;padding-top:38px!important}
+  .site-footer .footer-column a{font-size:14px!important}
+  .hl-service-grid .hl-service-tile{min-height:185px!important;padding:20px 18px!important}
+}
+
+
+/* Same readable research type scale on individual writeup and CVE reading pages. */
+body#article-top #content .article,
+body#article-top #content #body,
+body#article-top #content #body p,
+body#article-top #content #body li,
+body#article-top #content #body dd,
+body#article-top #content #body dt{
+  font-size:18px!important;
+  line-height:1.88!important;
+  color:#d5ded3!important;
+}
+body#article-top #content #body p{margin:0 0 1.18em!important}
+body#article-top #content #body li{margin:.42em 0!important}
+body#article-top #content #body h1{font-size:clamp(31px,3.5vw,40px)!important;line-height:1.22!important}
+body#article-top #content #body h2{font-size:clamp(26px,2.9vw,34px)!important;line-height:1.3!important}
+body#article-top #content #body h3{font-size:23px!important;line-height:1.35!important}
+body#article-top #content #body h4{font-size:20px!important;line-height:1.4!important}
+body#article-top #content #body blockquote{font-size:17px!important;line-height:1.8!important}
+body#article-top #content #body pre,
+body#article-top #content #body pre code{font-size:14px!important;line-height:1.75!important}
+body#article-top #content .article-header .description{font-size:17px!important;line-height:1.78!important}
+body#article-top #content .article-header h1{font-size:clamp(34px,4.1vw,48px)!important;line-height:1.16!important}
+@media(max-width:760px){
+  body#article-top #content .article,
+  body#article-top #content #body,
+  body#article-top #content #body p,
+  body#article-top #content #body li{font-size:17px!important;line-height:1.82!important}
+  body#article-top #content #body h1{font-size:29px!important}
+  body#article-top #content #body h2{font-size:25px!important}
+  body#article-top #content #body h3{font-size:21px!important}
+  body#article-top #content .article-header .description{font-size:16px!important}
+}
+
+/* CVE cards share the same image-first scale and readable metadata. */
+#reports .card h3{font-size:20px!important;line-height:1.35!important}
+#reports .card p{font-size:14px!important;line-height:1.75!important}
+#reports .intel-card-cover{aspect-ratio:16/9!important;overflow:hidden!important}
+#reports .intel-card-cover img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
+
+
+/* Keep article covers visibly designed even while the markdown body is loading. */
+body#article-top #content .article-cover{
+  position:relative!important;
+  aspect-ratio:1200/630!important;
+  min-height:220px!important;
+  overflow:hidden!important;
+  border:1px solid #455236!important;
+  border-radius:5px!important;
+  background:
+    radial-gradient(ellipse at 77% 48%,rgba(202,255,0,.22),transparent 32%),
+    repeating-linear-gradient(0deg,rgba(202,255,0,.075) 0 1px,transparent 1px 32px),
+    repeating-linear-gradient(90deg,rgba(202,255,0,.075) 0 1px,transparent 1px 32px),
+    linear-gradient(135deg,#252b24,#111511 60%,#0c100d)!important;
+}
+body#article-top #content .article-cover:empty:before{
+  content:"H/  HACKLOGS — FIELD NOTES"!important;
+  position:absolute!important;left:28px!important;top:25px!important;
+  color:#caff00!important;font:600 12px/1.5 ui-monospace,monospace!important;
+  letter-spacing:.16em!important;
+}
+body#article-top #content .article-cover:empty:after{
+  content:"RECON  /  VALIDATE  /  DISCLOSE"!important;
+  position:absolute!important;left:28px!important;bottom:24px!important;
+  color:#aeb7a6!important;font:11px/1.5 ui-monospace,monospace!important;
+  letter-spacing:.14em!important;
+}
+body#article-top #content .article-cover img{
+  position:relative!important;z-index:1!important;width:100%!important;height:100%!important;
+  display:block!important;object-fit:cover!important;
+}
+
+
+/* Article-template header uses the shared site-header component rather than .shell. */
+.site-header .site-nav-link,
+.site-header .site-nav-trigger,
+.site-header .site-nav a{
+  color:#d2d2d2!important;
+  font:550 14px/1.25 Inter,Arial,sans-serif!important;
+  padding:12px 11px!important;
+}
+.site-header .site-nav{gap:4px!important}
+.site-header .site-brand-copy b{font-size:16px!important}
+.site-header .site-brand-copy small{font-size:9px!important}
+@media(max-width:920px){
+  .site-header .site-nav-link,
+  .site-header .site-nav-trigger,
+  .site-header .site-nav a{font-size:14px!important;padding:13px 12px!important}
+}
+
+
+/* FINAL HOMEPAGE FIXES — ensure the homepage scope is active and ticker loops continuously. */
+.hacklogs-home .ticker{overflow:hidden!important;white-space:nowrap!important}
+.hacklogs-home .ticker-track{
+  display:flex!important;align-items:center!important;width:max-content!important;
+  animation:hl-ticker-marquee 38s linear infinite!important;transform:translate3d(0,0,0);
+  will-change:transform!important;
+}
+.hacklogs-home .ticker-set{
+  display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;
+  justify-content:flex-start!important;align-items:center!important;gap:52px!important;
+  width:max-content!important;padding:0 26px!important;box-sizing:border-box!important;
+}
+.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
+.hacklogs-home .ticker span{flex:0 0 auto!important;white-space:nowrap!important}
+.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
+@keyframes hl-ticker-marquee{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-25%,0,0)}
+}
+/* Keep numbered service tiles quiet; lime remains an accent, not a filled badge. */
+.hacklogs-home .hl-service-icon{
+  border:1px solid #454545!important;background:#252525!important;color:#d5d5d5!important;
+}
+/* Improve footer legibility without making the footer oversized. */
+.site-footer .footer-main p,.site-footer .footer-legal p{font-size:13px!important;line-height:1.75!important}
+.site-footer .footer-column a{font-size:13px!important;line-height:1.65!important}
+.site-footer .footer-bottom{font-size:10px!important}
+@media(prefers-reduced-motion:reduce){
+  .hacklogs-home .ticker-track{animation:none!important;transform:none!important}
+  .hacklogs-home .ticker-set:not(:first-child){display:none!important}
+}
+
+/* Ensure the homepage marquee wins over legacy inline ticker rules. */
+html.hacklogs-home body.hacklogs-home .ticker-track{
+  display:flex!important;width:max-content!important;
+  animation:hl-ticker-marquee 38s linear infinite!important;
+  transform:translate3d(0,0,0);will-change:transform!important;
+}
+html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
+@keyframes hl-ticker-marquee{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-25%,0,0)}
+}
+@media(prefers-reduced-motion:reduce){
+  html.hacklogs-home body.hacklogs-home .ticker-track{animation:none!important;transform:none!important}
+  html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child){display:none!important}
+}

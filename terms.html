@@ -71,10 +71,23 @@ p, li{color:var(--muted)}
 
 
 <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
+  <link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261216c">
 </head>
 <body id="top">
-<header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="security-intelligence.html">Security Intelligence ↗</a><a href="/tools/">Tools ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
-<main><article>
+<header class="shell">
+  <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <a href="/">Home</a>
+    <a href="/services.html">Bug Hunting</a>
+    <a href="/writeups.html">Writeups</a>
+    <a href="/security-intelligence.html">CVE Explained</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about.html">About</a>
+    <a class="mobile-nav-contact" href="/contact.html">Contact Us ↗</a>
+  </nav>
+  <a class="hl-contact-cta" href="/contact.html">Contact Us <span aria-hidden="true">↗</span></a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
+</header><main><article>
 <div class="eyebrow">Website Guidelines</div>
 <h1>Terms of Use</h1>
 <p class="updated">Last updated: December 3, 2026</p>
@@ -103,6 +116,16 @@ p, li{color:var(--muted)}
 <h2>11. Copyright and Takedown Requests</h2>
 <p>If you believe material on HackLogs infringes your rights or requires an attribution correction, please follow our <a href="/copyright.html">Copyright &amp; Takedown Policy</a>.</p>
 </article></main>
+<footer class="site-footer"><div class="shell footer-inner">
+<div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
+<nav class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/services.html">Bug Hunting</a><a href="/writeups.html">Writeups</a><a href="/security-intelligence.html">CVE Explained</a><a href="/tools/">Tools</a><a href="/process.html">Method</a></nav>
+<nav class="footer-column"><b>HACKLOGS</b><a href="/about.html">About</a><a href="/contribute.html">Contribute</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial Policy</a></nav>
+<nav class="footer-column"><b>CONNECT</b><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/feed/">RSS Feed ↗</a></nav>
+<div class="footer-legal"><p>HackLogs is an independent publication. Test only systems you are authorized to assess.</p></div>
+<div class="footer-bottom"><span>© <span id="year">2026</span> HACKLOGS</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
+</div></footer>
+<script>document.querySelectorAll('#year').forEach(function(n){n.textContent=new Date().getFullYear()});</script>
+
 
 <script>const yearNode=document.getElementById('year');if(yearNode)yearNode.textContent=new Date().getFullYear();</script>
 

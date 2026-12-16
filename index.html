@@ -1097,15 +1097,45 @@ html.hacklogs-home .step p{
   .home-cve-card p{font-size:16px!important}
 }
 </style>
+  <link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261216c">
+<script src="/assets/hacklogs-cover-fallbacks.js?v=20261216c" defer></script>
 </head>
-<body id="top">
-<header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="/">Home</a><a href="#research">Bug Hunting</a><a href="/security-intelligence.html">Security Intelligence ↗</a><a href="/tools/">Tools ↗</a><a href="/about.html">About</a><a href="/contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header>
-<main>
-<section class="shell hero"><div class="hero-copy"><div class="kicker">Bug hunting &amp; bug bounty field desk</div><h1>Find the flaw.<br><span>Prove impact.</span></h1><p>Practical bug bounty research, evidence-led vulnerability analysis, and responsible security investigations.</p><div class="hero-actions"><a class="cta" href="#research">START BUG HUNTING <b>↗</b></a><a class="cta-secondary" href="/security-intelligence.html">EXPLORE CVE EXPLAINED ↗</a></div></div><div class="hero-art" aria-label="Latest published HackLogs research">
+<body id="top" class="hacklogs-home">
+<header class="shell">
+  <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <a href="/">Home</a>
+    <a href="/services.html">Bug Hunting</a>
+    <a href="/writeups.html">Writeups</a>
+    <a href="/security-intelligence.html">CVE Explained</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about.html">About</a>
+    <a class="mobile-nav-contact" href="/contact.html">Contact Us ↗</a>
+  </nav>
+  <a class="hl-contact-cta" href="/contact.html">Contact Us <span aria-hidden="true">↗</span></a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
+</header><main>
+<section class="shell hero"><div class="hero-copy"><div class="kicker">HACKLOGS / BUG BOUNTY FIELD DESK</div><h1>Find the flaw.<br><span>Prove impact.</span></h1><p>Practical bug bounty research, evidence-led vulnerability analysis, and responsible security investigations.</p><div class="chips"><span class="hero-for">For</span><span class="chip">WEB &amp; API</span><span class="chip">IDENTITY &amp; SESSIONS</span><span class="chip">MOBILE</span><span class="chip">CLOUD</span></div><div class="hero-actions"><a class="cta" href="/writeups.html">OUR RESEARCH <b>↗</b></a><a class="cta-secondary" href="/contact.html">CONTACT US ↗</a></div></div><div class="hero-art" aria-label="Latest published HackLogs research">
   <!-- HACKLOGS_HERO_RESEARCH -->
 </div></section>
 <div class="ticker" role="region" aria-label="HackLogs focus areas"><div class="ticker-track"><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON & ATTACK SURFACE</span><span>AUTHORIZATION TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div></div></div>
-<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">LATEST FIELD REPORTS</div><h2>Hunting logs.</h2></div><p>Independent bug bounty research. Evidence-led writeups. Responsible disclosure.</p></div><div class="archive-tools"><div class="filters"><button type="button" class="active" data-filter="all" aria-pressed="true">ALL / ...</button><button type="button" data-filter="web" aria-pressed="false">WEB / ...</button><button type="button" data-filter="mobile" aria-pressed="false">MOBILE / ...</button><button type="button" data-filter="cloud" aria-pressed="false">CLOUD / ...</button><button type="button" data-filter="intel" aria-pressed="false">CVE EXPLAINED / ...</button></div><div class="archive-search"><span class="search-icon" aria-hidden="true">⌕</span><input class="search" id="search" type="search" placeholder="Search writeups, CVEs and vulnerabilities…" aria-label="Search writeups, CVEs and vulnerabilities"><button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>×</button></div></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="#research">FULL ARCHIVE ↗</a></div><div class="archive-ad" id="archive-ad" role="region" aria-label="Advertisement"><span>ADVERTISEMENT</span><div class="archive-ad-content" id="archive-ad-content"></div></div></section>
+<section class="shell hl-section reveal" id="domains">
+<div class="hl-section-head"><div><div class="eyebrow">OUR RESEARCH DOMAINS</div><h2>Where we investigate.</h2></div><p>Practical research across the trust boundaries that shape modern applications — from object access to identity and session behaviour.</p></div>
+<div class="hl-service-grid">
+<a class="hl-service-tile" href="/services.html"><span class="hl-service-icon">01</span><h4>Web &amp; API Security</h4><p>IDOR/BOLA, authorization, request handling and business logic.</p></a>
+<a class="hl-service-tile" href="/services.html"><span class="hl-service-icon">02</span><h4>Identity &amp; Sessions</h4><p>Account takeover, OAuth, recovery and session lifecycle.</p></a>
+<a class="hl-service-tile" href="/services.html"><span class="hl-service-icon">03</span><h4>Mobile &amp; Cloud</h4><p>Application behaviour, storage and cloud trust boundaries.</p></a>
+<a class="hl-service-tile" href="/services.html"><span class="hl-service-icon">04</span><h4>Vulnerability Analysis</h4><p>CVE context, root cause, affected software and mitigation.</p></a>
+</div></section>
+<section class="shell hl-section reveal" id="why-hacklogs">
+<div class="hl-section-head"><div><div class="eyebrow">THE HACKLOGS STANDARD</div><h2>Why evidence comes first.</h2></div><p>Security research is useful when the reasoning is clear, the test is authorized and the impact is supported by what was actually observed.</p></div>
+<div class="hl-service-grid">
+<article class="hl-service-tile"><span class="hl-service-icon">A</span><h4>Scope first</h4><p>Respect program rules, explicit permission and testing boundaries.</p></article>
+<article class="hl-service-tile"><span class="hl-service-icon">B</span><h4>Proof over noise</h4><p>Document observable behaviour; do not inflate claims or impact.</p></article>
+<article class="hl-service-tile"><span class="hl-service-icon">C</span><h4>Reproducible</h4><p>Make the technical path clear enough for another reviewer to follow.</p></article>
+<article class="hl-service-tile"><span class="hl-service-icon">D</span><h4>Responsible</h4><p>Minimize data exposure and disclose through the approved channel.</p></article>
+</div></section>
+<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">OUR WORK / FIELD REPORTS</div><h2>Writeups from the field.</h2></div><p>Explore the research archive: real technical questions, controlled validation and practical security lessons.</p></div><div class="archive-tools"><div class="filters"><button type="button" class="active" data-filter="all" aria-pressed="true">ALL / ...</button><button type="button" data-filter="web" aria-pressed="false">WEB / ...</button><button type="button" data-filter="mobile" aria-pressed="false">MOBILE / ...</button><button type="button" data-filter="cloud" aria-pressed="false">CLOUD / ...</button><button type="button" data-filter="intel" aria-pressed="false">CVE EXPLAINED / ...</button></div><div class="archive-search"><span class="search-icon" aria-hidden="true">⌕</span><input class="search" id="search" type="search" placeholder="Search writeups, CVEs and vulnerabilities…" aria-label="Search writeups, CVEs and vulnerabilities"><button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>×</button></div></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="#research">FULL ARCHIVE ↗</a></div><div class="archive-ad" id="archive-ad" role="region" aria-label="Advertisement"><span>ADVERTISEMENT</span><div class="archive-ad-content" id="archive-ad-content"></div></div></section>
 <section class="shell field-principle reveal" id="featured">
   <div class="field-principle-copy">
     <span class="eyebrow">THE HACKLOGS RESEARCH STANDARD</span>
@@ -1129,11 +1159,572 @@ html.hacklogs-home .step p{
     <!-- HACKLOGS_HOME_CVE_CARDS -->
   </div>
 </section>
-<section class="method reveal" id="method"><div class="shell"><div class="method-head"><div><div class="eyebrow">The HackLogs field method / 02</div><h2>A hunter’s<br>workflow.</h2></div><p>Good reports begin with disciplined recon, controlled validation, and clear evidence.</p></div><div class="steps"><article class="step" data-ghost="01"><span class="step-icon">⌕</span><small>01 / RECON</small><h3>Map the surface.</h3><p>Identify exposed assets, map endpoints, and look for unexpected behavior.</p></article><article class="step" data-ghost="02"><span class="step-icon">⌁</span><small>02 / VALIDATE</small><h3>Prove the weakness.</h3><p>Reproduce the issue safely, confirm the security boundary, and capture reliable evidence.</p></article><article class="step" data-ghost="03"><span class="step-icon">↗</span><small>03 / REPORT</small><h3>Report with clarity.</h3><p>Explain realistic impact, document clear steps, and respect program scope.</p></article></div></div></section>
-
+<section class="shell hl-section reveal" id="research-tools">
+<div class="hl-section-head"><div><div class="eyebrow">THE RESEARCH WORKBENCH</div><h2>Tools for the field.</h2></div><p>Small browser-based utilities designed to support authorized testing and evidence organization.</p></div>
+<div class="hl-service-grid">
+<a class="hl-service-tile" href="/tools/jwt-decoder/"><span class="hl-service-icon">01</span><h4>JWT Decoder</h4><p>Inspect token headers and claims locally. Signature is not verified.</p></a>
+<a class="hl-service-tile" href="/tools/security-headers-checker/"><span class="hl-service-icon">02</span><h4>Security Headers</h4><p>Review HTTP response security headers and hardening controls.</p></a>
+<a class="hl-service-tile" href="/tools/idor-bola-mapper/"><span class="hl-service-icon">03</span><h4>IDOR / BOLA Mapper</h4><p>Map request routes from a local HAR export for manual review.</p></a>
+<a class="hl-service-tile" href="/tools/account-lineage/"><span class="hl-service-icon">04</span><h4>AccountLineage</h4><p>Organize identity lifecycle observations without request replay.</p></a>
+</div><p style="margin-top:18px"><a href="/tools/" style="color:#caff00;font:600 10px ui-monospace,monospace">VIEW ALL SECURITY TOOLS ↗</a></p>
+</section>
+<section class="shell hl-section reveal" id="home-faq">
+<div class="hl-section-head"><div><div class="eyebrow">QUICK ANSWERS</div><h2>Frequently asked questions.</h2></div><p>What HackLogs publishes, how testing is approached and how to read the field reports.</p></div>
+<div class="hl-faq-grid">
+<details><summary>What is HackLogs?</summary><p>An independent bug bounty and security research publication sharing writeups, CVE explanations and practical browser-based tools.</p></details>
+<details><summary>Does every writeup describe a live-target vulnerability?</summary><p>No. Research notes, lab demonstrations, reproduced behaviour and disclosed findings are labelled distinctly. Read each report's status and scope.</p></details>
+<details><summary>Does HackLogs test without permission?</summary><p>No. Testing should be limited to owned labs, explicitly authorized environments or programs where the target and technique are permitted.</p></details>
+<details><summary>Which topics are covered?</summary><p>IDOR/BOLA, account takeover, OAuth, session handling, SSRF, API security, mobile, cloud and vulnerability analysis.</p></details>
+</div>
+</section>
+<section class="shell hl-section reveal" id="home-contact">
+<div class="hl-cta"><div class="eyebrow">HAVE A RESEARCH IDEA?</div><h2>Let's start a<br><em>security conversation.</em></h2><p>Share feedback, technical corrections, tool suggestions or a collaboration idea with HackLogs.</p><a class="hl-btn" href="/contact.html">Contact HackLogs ↗</a></div>
+</section>
 </main>
-<!-- HACKLOGS_ARCHIVE_DATA -->
-<!-- HACKLOGS_INTELLIGENCE_DATA -->
+<footer class="site-footer"><div class="shell footer-inner">
+<div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
+<nav class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/services.html">Bug Hunting</a><a href="/writeups.html">Writeups</a><a href="/security-intelligence.html">CVE Explained</a><a href="/tools/">Tools</a><a href="/process.html">Method</a></nav>
+<nav class="footer-column"><b>HACKLOGS</b><a href="/about.html">About</a><a href="/contribute.html">Contribute</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial Policy</a></nav>
+<nav class="footer-column"><b>CONNECT</b><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/feed/">RSS Feed ↗</a></nav>
+<div class="footer-legal"><p>HackLogs is an independent publication. Test only systems you are authorized to assess.</p></div>
+<div class="footer-bottom"><span>© <span id="year">2026</span> HACKLOGS</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
+</div></footer>
+<script>document.querySelectorAll('#year').forEach(function(n){n.textContent=new Date().getFullYear()});</script>
+
+<script id="hacklogs-archive-data" type="application/json">[
+  {
+    "title": "MCP OAuth Token Theft: The Hidden Trust Gap",
+    "category": "Web Security",
+    "date": "2026-12-16T10:02:00.000+05:30",
+    "description": "Learn how MCP OAuth issuer validation flaws can expose client credentials and tokens, with real CVEs, safe testing steps and practical fixes.",
+    "research_status": "Research Note",
+    "slug": "mcp-oauth-token-theft-the-hidden-trust-gap",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "mcp-oauth-token-theft-the-hidden-trust-gap.md",
+    "cover_image": "/assets/covers/mcp-oauth-49add8918b.svg",
+    "url": "/mcp-oauth/",
+    "cover_topic": "mcp-oauth"
+  },
+  {
+    "title": "AI Hulud: The Hidden Risk in AI Agent Configs",
+    "category": "Cloud Security",
+    "date": "2026-12-15T18:05:00.000+05:30",
+    "description": "AI Hulud used stolen GitHub tokens to plant malicious agent configs, turning trusted repositories into potential credential-theft launchpads.",
+    "research_status": "Research Note",
+    "slug": "ai-hulud-the-hidden-risk-in-ai-agent-configs",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "ai-hulud-the-hidden-risk-in-ai-agent-configs.md",
+    "cover_image": "/assets/covers/ai-hulud-817e9eb345.svg",
+    "url": "/ai-hulud/",
+    "cover_topic": "agent-supply-chain"
+  },
+  {
+    "title": "Instagram, WhatsApp & Facebook Went Down — What Happened?",
+    "category": "Security Intelligence",
+    "date": "2026-12-14T14:34:00.000+05:30",
+    "description": "Instagram and WhatsApp outage on December 14, 2026: what users reported across Facebook and Meta services, what recovered, and what remains unknown.",
+    "research_status": "Security Analysis",
+    "slug": "instagram-whatsapp-facebook-went-down-what-happened",
+    "content_type": "intelligence",
+    "cve_id": "",
+    "severity": "Analysis",
+    "url": "/instagram-whatsapp/",
+    "source_file": "instagram-whatsapp-facebook-went-down-—-what-happened.md",
+    "cover_image": "/assets/covers/instagram-whatsapp-5272635f66.svg",
+    "cover_topic": "outage"
+  },
+  {
+    "title": "Kestra Webhook Enumeration: How Error Messages Exposed Internal Workflows",
+    "category": "Cloud Security",
+    "date": "2026-12-14T11:03:00.000+05:30",
+    "description": "Kestra's public webhook endpoint exposed flow and namespace names through different 404 errors. Learn the root cause, impact, fix, and safe testing approach.",
+    "research_status": "Publicly Disclosed",
+    "slug": "the-open-url-bug-how-a-simple-prefix-check-leaks-your-entire-cloud-infrastructure",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "the-open-url-bug-how-a-simple-prefix-check-leaks-your-entire-cloud-infrastructure.md",
+    "cover_image": "/assets/covers/open-url-588c5b1abd.svg",
+    "url": "/open-url/",
+    "cover_topic": "webhook"
+  },
+  {
+    "title": "CVE-2026-147577: Fortinet's FortiManager Auth Bypass",
+    "category": "Security Intelligence",
+    "date": "2026-12-13T11:09:00.000+05:30",
+    "description": "CVE-2026-147577 is an actively exploited Fortinet authentication bypass affecting FortiManager and FortiAnalyzer, enabling unauthenticated command execution.",
+    "research_status": "CVE Report",
+    "slug": "cve-2026-147577-fortinets-fortimanager-auth-bypass",
+    "content_type": "intelligence",
+    "cve_id": "CVE-2026-147577",
+    "severity": "Critical",
+    "url": "/cve-2026-147577/",
+    "source_file": "cve-2026-147577-fortinets-fortimanager-auth-bypass.md",
+    "cover_image": "/assets/covers/cve-2026-147577-fdcab83b90.svg",
+    "cover_topic": "auth-bypass"
+  },
+  {
+    "title": "Double-Take OAuth: One Parameter, Two Callbacks",
+    "category": "Web Security",
+    "date": "2026-12-13T10:25:00.000+05:30",
+    "description": "Hunt OAuth callback parser mismatches where duplicate parameters are validated and consumed differently, using a practical local lab and bug bounty workflow.",
+    "research_status": "Research Note",
+    "slug": "double-take-oauth-one-parameter-two-callbacks",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "double-take-oauth-one-parameter-two-callbacks.md",
+    "cover_image": "/assets/covers/double-take-a19f99ec5d.svg",
+    "url": "/double-take/",
+    "cover_topic": "oauth-callback"
+  },
+  {
+    "title": "Django4Shell: The GeoDjango Bug That Writes Files and Runs Code",
+    "category": "Security Intelligence",
+    "date": "2026-12-12T12:40:00.000+05:30",
+    "description": "A high-severity flaw in Django's GeoDjango RasterField lets an authenticated attacker write files anywhere on the server, leading to remote code execution.",
+    "research_status": "CVE Report",
+    "slug": "django4shell-the-geodjango-bug-that-writes-files-and-runs-code",
+    "content_type": "intelligence",
+    "cve_id": "CVE-2026-124827",
+    "severity": "High",
+    "url": "/cve-2026-124827/",
+    "source_file": "django4shell-the-geodjango-bug-that-writes-files-and-runs-code.md",
+    "cover_image": "/assets/covers/cve-2026-124827-55b82a8fd9.svg",
+    "cover_topic": "django"
+  },
+  {
+    "title": "The XSS That Waited: How Customer Data Executed Inside the Admin Panel",
+    "category": "Web Security",
+    "date": "2026-12-12T11:46:00.000+05:30",
+    "description": "A blind-ish stored XSS let customer data execute in an internal admin console. Here is the exact injection point, the execution path, and how to fix it.",
+    "research_status": "Research Note",
+    "slug": "the-xss-that-waited-how-customer-data-executed-inside-the-admin-panel",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "the-xss-that-waited-how-customer-data-executed-inside-the-admin-panel.md",
+    "cover_image": "/assets/covers/blind-xss-6e3d7e8b30.svg",
+    "url": "/blind-xss/",
+    "cover_topic": "xss"
+  },
+  {
+    "title": "CVE-2026-142748: NemesIIS — Critical Microsoft IIS Vulnerability Explained",
+    "category": "Security Intelligence",
+    "date": "2026-12-11T10:04:00.000+05:30",
+    "description": "Learn how CVE-2026-142748 (NemesIIS) affects Microsoft IIS and .NET Framework, its real-world risks, affected versions, and protection steps.",
+    "research_status": "CVE Report",
+    "slug": "cve-2026-142748-nemesiis-critical-microsoft-iis-vulnerability-explained",
+    "content_type": "intelligence",
+    "cve_id": "CVE-2026-142748",
+    "severity": "Critical",
+    "url": "/cve-2026-142748/",
+    "source_file": "cve-2026-142748-nemesiis-—-critical-microsoft-iis-vulnerability-explained.md",
+    "cover_image": "/assets/covers/cve-2026-142748-054ebc6844.svg",
+    "cover_topic": "iis"
+  },
+  {
+    "title": "Dirty Stream: The Android Bug That Lets Any App Overwrite Your File",
+    "category": "Mobile Security",
+    "date": "2026-12-11T09:07:00.000+05:30",
+    "description": "",
+    "research_status": "Publicly Disclosed",
+    "slug": "dirty-stream-the-android-bug-that-lets-any-app-overwrite-your-file",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "dirty-stream-the-android-bug-that-lets-any-app-overwrite-your-file.md",
+    "cover_image": "/assets/covers/dirty-stream-a8ec60c68e.svg",
+    "url": "/dirty-stream/",
+    "cover_topic": "android"
+  },
+  {
+    "title": "NemesIIS: The Three-Gadget Chain Behind the 9.8 IIS RCE",
+    "category": "Security Intelligence",
+    "date": "2026-12-10T09:36:00.000+05:30",
+    "description": "NemesIIS is not one bug. It is a chain of three logic flaws: legacy path handling, cookieless session confusion, and unescaped VB.NET compilation. Here is the exact mechanics.",
+    "research_status": "CVE Report",
+    "slug": "nemesiis-the-three-gadget-chain-behind-the-9-8-iis-rce",
+    "content_type": "intelligence",
+    "cve_id": "CVE-2026-142748",
+    "severity": "Critical",
+    "url": "/cve-2026-142748-2/",
+    "source_file": "nemesiis-the-three-gadget-chain-behind-the-9-8-iis-rce.md",
+    "cover_image": "/assets/covers/cve-2026-142748-2-7ef7b538c6.svg",
+    "cover_topic": "iis-chain"
+  },
+  {
+    "title": "The Two Keys That Broke the Cloud: Polymorphic API Key Confusion",
+    "category": "Cloud Security",
+    "date": "2026-12-10T09:05:00.000+05:30",
+    "description": "What happens when a cloud API accepts two authentication headers at the same time? I found out. And it gave me access to S3 buckets and Lambda functions.",
+    "research_status": "Research Note",
+    "slug": "the-two-keys-that-broke-the-cloud-polymorphic-api-key-confusion",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "the-two-keys-that-broke-the-cloud-polymorphic-api-key-confusion.md",
+    "cover_image": "/assets/covers/two-keys-df17d5750d.svg",
+    "url": "/two-keys/",
+    "cover_topic": "api-key"
+  },
+  {
+    "title": "The Dotless \"i\" That Stole Accounts: Unicode Normalization ATO Explained",
+    "category": "Web Security",
+    "date": "2026-12-09T09:59:00.000+05:30",
+    "description": "How a single Unicode character can bypass email verification and give you someone else's account. A hands-on breakdown of the bug class that scanners miss.",
+    "research_status": "Research Note",
+    "slug": "the-dotless-i-that-stole-accounts-unicode-normalization-ato-explained",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "the-dotless-i-that-stole-accounts-unicode-normalization-ato-explained.md",
+    "cover_image": "/assets/covers/dotless-stole-ee9b772d15.svg",
+    "url": "/dotless-stole/",
+    "cover_topic": "identity"
+  },
+  {
+    "title": "CVE-2026-20961 (Syncjacking): The Entra Bug That Turns Small Write Access Into Admin",
+    "category": "Security Intelligence",
+    "date": "2026-12-09T09:50:00.000+05:30",
+    "description": "A publicly disclosed zero-day in Microsoft Entra Connect Sync lets an attacker turn write access on an on-premises account into full admin rights in the cloud. Here is how Syncjacking works and how to stay safe.",
+    "research_status": "CVE Report",
+    "slug": "cve-2026-20961-syncjacking-the-entra-bug-that-turns-small-write-access-into-admin",
+    "content_type": "intelligence",
+    "cve_id": "CVE-2026-20961",
+    "severity": "Analysis",
+    "url": "/cve-2026-20961/",
+    "source_file": "cve-2026-20961-syncjacking-the-entra-bug-that-turns-small-write-access-into-admin.md",
+    "cover_image": "/assets/covers/cve-2026-20961-463fc06e8a.svg",
+    "cover_topic": "entra"
+  },
+  {
+    "title": "CVE-2026-118148: The AD Bug That Gives SYSTEM Access",
+    "category": "Security Intelligence",
+    "date": "2026-12-08T08:51:00.000+05:30",
+    "description": "A new Active Directory flaw lets a low-privileged user hijack Kerberos tickets and gain SYSTEM access. Here is how it works, why it matters, and how to stay safe.",
+    "research_status": "CVE Report",
+    "slug": "cve-2026-118148-the-ad-bug-that-gives-system-access",
+    "content_type": "intelligence",
+    "cve_id": "CVE-2026-118148",
+    "severity": "Critical",
+    "url": "/cve-2026-118148/",
+    "source_file": "cve-2026-118148-the-ad-bug-that-gives-system-access.md",
+    "cover_image": "/assets/covers/cve-2026-118148-0302d50399.svg",
+    "cover_topic": "directory"
+  },
+  {
+    "title": "OWASP MASTG v2: The Mobile Bug Hunters Still Miss",
+    "category": "Mobile Security",
+    "date": "2026-12-08T08:46:00.000+05:30",
+    "description": "Explore OWASP MASTG v2, its mobile security tests and demos, and how to validate Android app weaknesses with reproducible evidence.",
+    "research_status": "Research Note",
+    "slug": "owasp-mastg-v2-the-mobile-bug-hunters-still-miss",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "owasp-mastg-v2-the-mobile-bug-hunters-still-miss.md",
+    "cover_image": "/assets/covers/owasp-mastg-6a9f29b4ff.svg",
+    "url": "/owasp-mastg/",
+    "cover_topic": "mobile-test"
+  },
+  {
+    "title": "Client-Side Path Traversal (CSPT)",
+    "category": "Web Security",
+    "date": "2026-12-07T09:35:00.000+05:30",
+    "description": "Learn how Client-Side Path Traversal (CSPT) can hijack fetch() calls, bypass authorization, and delete user data. A hands-on lab with Node.js, the exact exploit, and the fix.",
+    "research_status": "Research Note",
+    "slug": "client-side-path-traversal-cspt-the-bug-that-turns-your-browser-into-the-attacker",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "client-side-path-traversal-cspt-the-bug-that-turns-your-browser-into-the-attacker.md",
+    "cover_image": "/assets/covers/client-side-fd2d56387a.svg",
+    "url": "/client-side/",
+    "cover_topic": "path"
+  },
+  {
+    "title": "The Day the Internet Thought RSA-2048 Was Broken (And What Actually Happened)",
+    "category": "Security Intelligence",
+    "date": "2026-12-07T08:55:00.000+05:30",
+    "description": "An unverified RSA-2048 rumour spread after an AI breakthrough claim. Here is what Reuters, Anthropic and US cybersecurity agencies actually confirmed.",
+    "research_status": "Security Analysis",
+    "slug": "the-day-the-internet-thought-rsa-2048-was-broken-and-what-actually-happened",
+    "content_type": "intelligence",
+    "cve_id": "",
+    "severity": "Analysis",
+    "url": "/thought-rsa/",
+    "source_file": "the-day-the-internet-thought-rsa-2048-was-broken-and-what-actually-happened.md",
+    "cover_image": "/assets/covers/thought-rsa-a731d253c1.svg",
+    "cover_topic": "crypto"
+  },
+  {
+    "title": "Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters",
+    "category": "Web Security",
+    "date": "2026-12-05T12:54:00.000+05:30",
+    "description": "Learn how Server-Side Parameter Pollution (SSPP) can bypass authorization and leak data. A hands-on lab with Python Flask, hidden URL-encoding tricks, real attack scenarios, and the exact fix.",
+    "research_status": "Lab Research",
+    "slug": "server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters.md",
+    "cover_image": "/assets/covers/server-side-03dd5cd113.svg",
+    "url": "/server-side/",
+    "cover_topic": "parameters"
+  },
+  {
+    "title": "CVE-2026-1357 — Unauthenticated Arbitrary File Upload → Remote Code Execution",
+    "category": "Security Intelligence",
+    "date": "2026-12-05T09:59:00.000+05:30",
+    "description": "CVE-2026-1357: critical unauthenticated file upload bug in WPvivid Backup plugin (CVSS 9.8) hit 800,000+ WordPress sites. What it is, why it matters, and how to check if you're affected.",
+    "research_status": "CVE Report",
+    "slug": "cve-2026-1357-unauthenticated-arbitrary-file-upload-remote-code-execution",
+    "content_type": "intelligence",
+    "cve_id": "CVE-2026-1357",
+    "severity": "Critical",
+    "url": "/cve-2026-1357/",
+    "source_file": "cve-2026-1357-unauthenticated-arbitrary-file-upload-remote-code-execution.md",
+    "cover_image": "/assets/covers/cve-2026-1357-f70af1c85e.svg",
+    "cover_topic": "upload"
+  },
+  {
+    "title": "Android App Security Testing: Find Bugs Without a Decompiler",
+    "category": "Mobile Security",
+    "date": "2026-12-04T09:51:00.000+05:30",
+    "description": "Learn practical Android app security testing without a decompiler. Explore APK inspection, hardcoded secrets, exported components and safe validation steps.",
+    "research_status": "Research Note",
+    "slug": "how-to-find-real-bugs-in-android-apps-without-a-decompiler",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "how-to-find-real-bugs-in-android-apps-without-a-decompiler.md",
+    "cover_image": "/assets/covers/find-real-ae55fdd7e9.svg",
+    "url": "/find-real/",
+    "cover_topic": "android-audit"
+  },
+  {
+    "title": "Account Merging Vulnerabilities: How They Can Break Security",
+    "category": "Web Security",
+    "date": "2026-12-03T10:04:00.000+05:30",
+    "description": "Understand account merging vulnerabilities, identity verification risks and how weak merge flows can expose accounts. Includes a controlled lab and remediation guidance.",
+    "research_status": "Research Note",
+    "slug": "why-account-merging-breaks-security",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "why-account-merging-breaks-security.md",
+    "cover_image": "/assets/covers/account-merging-278c822db7.svg",
+    "url": "/account-merging/",
+    "cover_topic": "merge"
+  },
+  {
+    "title": "SSRF Attacks: How Cloud Metadata Can Expose Credentials",
+    "category": "Cloud Security",
+    "date": "2026-12-02T09:46:00.000+05:30",
+    "description": "Learn how server-side request forgery can reach cloud metadata services in a controlled lab, why temporary credentials are at risk and how to mitigate SSRF.",
+    "research_status": "Research Note",
+    "slug": "how-ssrf-attacks-steal-cloud-credentials",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "how-ssrf-attacks-steal-cloud-credentials.md",
+    "cover_image": "/assets/covers/ssrf-attacks-93b665557e.svg",
+    "url": "/ssrf-attacks/",
+    "cover_topic": "cloud"
+  },
+  {
+    "title": "Team Invitation Vulnerabilities: Role Escalation and Reusable Links",
+    "category": "Web Security",
+    "date": "2026-12-01T07:16:00.000+05:30",
+    "description": "Explore common team invitation security flaws, including client-controlled roles and reusable invite links, with a local lab and practical remediation steps.",
+    "research_status": "Research Note",
+    "slug": "how-hackers-abuse-team-invitations",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "how-hackers-abuse-team-invitations.md",
+    "cover_image": "/assets/covers/hackers-abuse-ec77e0fe90.svg",
+    "url": "/hackers-abuse/",
+    "cover_topic": "invite"
+  },
+  {
+    "title": "Password Reset Vulnerabilities: How Forgot Password Flows Fail",
+    "category": "Web Security",
+    "date": "2026-11-30T08:33:00.000+05:30",
+    "description": "Learn to assess password reset security, including account enumeration, weak reset tokens and recovery-flow mistakes using a controlled lab.",
+    "research_status": "Research Note",
+    "slug": "how-to-hack-forgot-password-pages",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "how-to-hack-forgot-password-pages.md",
+    "cover_image": "/assets/covers/hack-forgot-521e6f4667.svg",
+    "url": "/hack-forgot/",
+    "cover_topic": "recovery"
+  },
+  {
+    "title": "JWT and Cookie Security Testing: How Authentication Breaks",
+    "category": "Web Security",
+    "date": "2026-11-29T10:17:00.000+05:30",
+    "description": "Understand JWT and cookie security testing through a local authentication lab covering token validation, expiry, signing secrets and cookie protections.",
+    "research_status": "Research Note",
+    "slug": "how-to-hack-jwt-tokens-and-cookies-how-login-really-works-and-where-it-breaks",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "how-to-hack-jwt-tokens-and-cookies-how-login-really-works-and-where-it-breaks.md",
+    "cover_image": "/assets/covers/hack-jwt-715b85ee4a.svg",
+    "url": "/hack-jwt/",
+    "cover_topic": "token"
+  },
+  {
+    "title": "HTTP Request Analysis for Bug Bounty: Headers, Methods and Trust",
+    "category": "Web Security",
+    "date": "2026-11-28T13:30:00.000+05:30",
+    "description": "Learn HTTP request analysis for bug bounty testing by editing raw requests, comparing responses, examining headers and validating trust assumptions in a local lab.",
+    "research_status": "Research Note",
+    "slug": "http-like-a-bug-hunter-hand-written-requests-hidden-headers-and-a-bug-i-built-myself",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "http-like-a-bug-hunter-—-hand-written-requests-hidden-headers-and-a-bug-i-built-myself.md",
+    "cover_image": "/assets/covers/http-like-da8fe1e3fd.svg",
+    "url": "/http-like/",
+    "cover_topic": "http"
+  },
+  {
+    "title": "SQL Injection in Web Applications: Lessons from an Authorized Assessment",
+    "category": "Web Security",
+    "date": "2026-11-27T10:12:00.000+05:30",
+    "description": "Review an authorized web application assessment describing a suspected SQL injection path, reported database exposure, evidence limitations and remediation lessons.",
+    "research_status": "Research Note",
+    "slug": "i-hacked-an-application-and-what-i-found-was-worse-than-expected",
+    "content_type": "writeup",
+    "cve_id": "",
+    "severity": "",
+    "source_file": "i-hacked-an-application…-and-what-i-found-was-worse-than-expected.md",
+    "cover_image": "/assets/covers/hacked-found-8bfc918cc8.svg",
+    "url": "/hacked-found/",
+    "cover_topic": "database"
+  }
+]
+</script>
+<script id="hacklogs-intelligence-data" type="application/json">[
+  {
+    "id": "",
+    "title": "Instagram, WhatsApp & Facebook Went Down — What Happened?",
+    "description": "Instagram and WhatsApp outage on December 14, 2026: what users reported across Facebook and Meta services, what recovered, and what remains unknown.",
+    "severity": "Analysis",
+    "cvss": "",
+    "date": "2026-12-14T14:34:00.000+05:30",
+    "url": "/instagram-whatsapp/",
+    "file": "instagram-whatsapp-facebook-went-down-—-what-happened.md",
+    "cover_image": "/assets/covers/instagram-whatsapp-5272635f66.svg",
+    "cover_topic": "outage"
+  },
+  {
+    "id": "CVE-2026-147577",
+    "title": "CVE-2026-147577: Fortinet's FortiManager Auth Bypass",
+    "description": "CVE-2026-147577 is an actively exploited Fortinet authentication bypass affecting FortiManager and FortiAnalyzer, enabling unauthenticated command execution.",
+    "severity": "Critical",
+    "cvss": "9.6",
+    "date": "2026-12-13T11:09:00.000+05:30",
+    "url": "/cve-2026-147577/",
+    "file": "cve-2026-147577-fortinets-fortimanager-auth-bypass.md",
+    "cover_image": "/assets/covers/cve-2026-147577-fdcab83b90.svg",
+    "cover_topic": "auth-bypass"
+  },
+  {
+    "id": "CVE-2026-124827",
+    "title": "Django4Shell: The GeoDjango Bug That Writes Files and Runs Code",
+    "description": "A high-severity flaw in Django's GeoDjango RasterField lets an authenticated attacker write files anywhere on the server, leading to remote code execution.",
+    "severity": "High",
+    "cvss": "8.8",
+    "date": "2026-12-12T12:40:00.000+05:30",
+    "url": "/cve-2026-124827/",
+    "file": "django4shell-the-geodjango-bug-that-writes-files-and-runs-code.md",
+    "cover_image": "/assets/covers/cve-2026-124827-55b82a8fd9.svg",
+    "cover_topic": "django"
+  },
+  {
+    "id": "CVE-2026-142748",
+    "title": "CVE-2026-142748: NemesIIS — Critical Microsoft IIS Vulnerability Explained",
+    "description": "Learn how CVE-2026-142748 (NemesIIS) affects Microsoft IIS and .NET Framework, its real-world risks, affected versions, and protection steps.",
+    "severity": "Critical",
+    "cvss": "9.8",
+    "date": "2026-12-11T10:04:00.000+05:30",
+    "url": "/cve-2026-142748/",
+    "file": "cve-2026-142748-nemesiis-—-critical-microsoft-iis-vulnerability-explained.md",
+    "cover_image": "/assets/covers/cve-2026-142748-054ebc6844.svg",
+    "cover_topic": "iis"
+  },
+  {
+    "id": "CVE-2026-142748",
+    "title": "NemesIIS: The Three-Gadget Chain Behind the 9.8 IIS RCE",
+    "description": "NemesIIS is not one bug. It is a chain of three logic flaws: legacy path handling, cookieless session confusion, and unescaped VB.NET compilation. Here is",
+    "severity": "Critical",
+    "cvss": "9.8",
+    "date": "2026-12-10T09:36:00.000+05:30",
+    "url": "/cve-2026-142748-2/",
+    "file": "nemesiis-the-three-gadget-chain-behind-the-9-8-iis-rce.md",
+    "cover_image": "/assets/covers/cve-2026-142748-2-7ef7b538c6.svg",
+    "cover_topic": "iis-chain"
+  },
+  {
+    "id": "CVE-2026-20961",
+    "title": "CVE-2026-20961 (Syncjacking): The Entra Bug That Turns Small Write Access Into Admin",
+    "description": "A publicly disclosed zero-day in Microsoft Entra Connect Sync lets an attacker turn write access on an on-premises account into full admin rights in the",
+    "severity": "Analysis",
+    "cvss": "7.2",
+    "date": "2026-12-09T09:50:00.000+05:30",
+    "url": "/cve-2026-20961/",
+    "file": "cve-2026-20961-syncjacking-the-entra-bug-that-turns-small-write-access-into-admin.md",
+    "cover_image": "/assets/covers/cve-2026-20961-463fc06e8a.svg",
+    "cover_topic": "entra"
+  },
+  {
+    "id": "CVE-2026-118148",
+    "title": "CVE-2026-118148: The AD Bug That Gives SYSTEM Access",
+    "description": "A new Active Directory flaw lets a low-privileged user hijack Kerberos tickets and gain SYSTEM access. Here is how it works, why it matters, and how to stay",
+    "severity": "Critical",
+    "cvss": "8.8",
+    "date": "2026-12-08T08:51:00.000+05:30",
+    "url": "/cve-2026-118148/",
+    "file": "cve-2026-118148-the-ad-bug-that-gives-system-access.md",
+    "cover_image": "/assets/covers/cve-2026-118148-0302d50399.svg",
+    "cover_topic": "directory"
+  },
+  {
+    "id": "Security Analysis",
+    "title": "The Day the Internet Thought RSA-2048 Was Broken (And What Actually Happened)",
+    "description": "An unverified RSA-2048 rumour spread after an AI breakthrough claim. Here is what Reuters, Anthropic and US cybersecurity agencies actually confirmed.",
+    "severity": "Analysis",
+    "cvss": "",
+    "date": "2026-12-07T08:55:00.000+05:30",
+    "url": "/thought-rsa/",
+    "file": "the-day-the-internet-thought-rsa-2048-was-broken-and-what-actually-happened.md",
+    "cover_image": "/assets/covers/thought-rsa-a731d253c1.svg",
+    "cover_topic": "crypto"
+  },
+  {
+    "id": "CVE-2026-1357",
+    "title": "CVE-2026-1357 — Unauthenticated Arbitrary File Upload → Remote Code Execution",
+    "description": "CVE-2026-1357: critical unauthenticated file upload bug in WPvivid Backup plugin (CVSS 9.8) hit 800,000+ WordPress sites. What it is, why it matters, and how",
+    "severity": "Critical",
+    "cvss": "9.8",
+    "date": "2026-12-05T09:59:00.000+05:30",
+    "url": "/cve-2026-1357/",
+    "file": "cve-2026-1357-unauthenticated-arbitrary-file-upload-remote-code-execution.md",
+    "cover_image": "/assets/covers/cve-2026-1357-f70af1c85e.svg",
+    "cover_topic": "upload"
+  }
+]
+</script>
 <script>
 (()=> {
   document.body.classList.add('motion-ready');
@@ -1591,7 +2182,7 @@ function makeUniqueCover(title,slug,category){
     const pageItems=matched.slice(page*pageSize,(page+1)*pageSize);
     grid.innerHTML=pageItems.map(item=>{
       const folder=item.contentType==='intelligence'?'content/intelligence':'content/writeups';
-      const href=location.hostname.endsWith('raw.githack.com')?'post.html?slug='+encodeURIComponent(item.slug)+'&folder='+encodeURIComponent(folder):(item.url||((item.contentType==='intelligence'?'/security-intelligence/':'/')+encodeURIComponent(item.slug)+'/'));
+      const preview=location.hostname.endsWith('.hacklogs.pages.dev')||location.hostname.endsWith('raw.githack.com');const href=preview?(item.url?('https://hacklogs.com'+item.url):('/post.html?slug='+encodeURIComponent(item.sourceFile||item.slug)+ '&folder='+encodeURIComponent(folder))):(item.url||((item.contentType==='intelligence'?'/security-intelligence/':'/')+encodeURIComponent(item.slug)+'/'));
       return '<a class="report motion-in" data-cat="'+item.cat+'" href="'+href+'">'+
         '<div class="report-art" data-art="'+item.art.key+'">'+artMarkup(item)+'</div>'+
         '<div class="report-body"><div class="report-top"><span>'+formatDate(item.date)+'</span><b>'+escapeHTML(item.catLabel.toUpperCase())+'</b></div>'+
@@ -1627,7 +2218,7 @@ function makeUniqueCover(title,slug,category){
       allItems=docs.map(item=>{
         const catLabel=item.category||'Research';
         const cat=category(catLabel);
-        return {title:item.title,catLabel,date:item.date||'',description:String(item.description||'').replace(/\s+/g,' ').slice(0,180),slug:item.slug,url:item.url||'',coverImage:item.cover_image||'',researchStatus:item.research_status||'Research Note',cat,contentType:item.content_type||'writeup',cveId:item.cve_id||'',severity:item.severity||'',art:artFor(item.title,cat)};
+        return {title:item.title,catLabel,date:item.date||'',description:String(item.description||'').replace(/\s+/g,' ').slice(0,180),slug:item.slug,sourceFile:item.source_file||item.slug+'.md',url:item.url||'',coverImage:item.cover_image||'',researchStatus:item.research_status||'Research Note',cat,contentType:item.content_type||'writeup',cveId:item.cve_id||'',severity:item.severity||'',art:artFor(item.title,cat)};
       }).filter(item=>item.title&&item.slug);
       if(!allItems.length)throw new Error('No valid reports');
       const counts={all:allItems.length,web:allItems.filter(x=>x.cat==='web').length,mobile:allItems.filter(x=>x.cat==='mobile').length,cloud:allItems.filter(x=>x.cat==='cloud').length,intel:allItems.filter(x=>x.cat==='intel').length};
@@ -1700,6 +2291,56 @@ function makeUniqueCover(title,slug,category){
   if(document.readyState==='complete')setTimeout(load,800);
   else window.addEventListener('load',()=>setTimeout(load,800),{once:true});
   setTimeout(()=>{if(!show())section.remove();observer.disconnect();},15000);
+})();
+</script>
+
+<script id="HACKLOGS_HOME_CVE_RENDERER">
+(()=> {
+  const grid=document.getElementById('home-cve-grid');
+  const dataNode=document.getElementById('hacklogs-intelligence-data');
+  if(!grid||!dataNode||grid.dataset.rendered==='true')return;
+  try{
+    const reports=JSON.parse(dataNode.textContent||'[]');
+    if(!Array.isArray(reports))throw new Error('Invalid intelligence data');
+    const latest=reports.filter(item=>item&&item.title&&item.url).slice(0,3);
+    const make=(tag,className,text)=>{
+      const node=document.createElement(tag);
+      if(className)node.className=className;
+      if(text!==undefined)node.textContent=String(text);
+      return node;
+    };
+    const cards=latest.map(item=>{
+      const link=make('a','home-cve-card');
+      link.href=(location.hostname.endsWith('.hacklogs.pages.dev')&&item.url)?('https://hacklogs.com'+item.url):item.url;
+      const cover=make('div','home-cve-cover');
+      const image=make('img');
+      image.src=item.cover_image||'/favicon.svg';
+      image.alt=(item.title||'CVE Explained')+' — HackLogs vulnerability cover';
+      image.loading='lazy';
+      image.decoding='async';
+      cover.append(image);
+      const body=make('div','home-cve-card-body');
+      const meta=make('div','home-cve-meta');
+      const severity=make('span','severity',item.severity||'Analysis');
+      const score=make('span','',item.cvss?'CVSS '+item.cvss:(item.id||'VULNERABILITY ANALYSIS'));
+      meta.append(severity,score);
+      const title=make('h3','',item.title);
+      const description=make('p','',item.description||'A vulnerability explanation from the HackLogs research desk.');
+      const read=make('span','home-cve-read','READ EXPLANATION ↗');
+      body.append(meta,title,description,read);
+      link.append(cover,body);
+      return link;
+    });
+    if(cards.length){
+      grid.replaceChildren(...cards);
+      grid.dataset.rendered='true';
+    }else{
+      grid.replaceChildren(make('p','empty','CVE explainers will appear here when published.'));
+    }
+  }catch(error){
+    console.error('HackLogs home CVE cards could not render:',error);
+    grid.replaceChildren();
+  }
 })();
 </script>
 </body></html>
