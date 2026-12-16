@@ -174,13 +174,21 @@ jobs:
                   extensions=["fenced_code", "tables", "sane_lists", "nl2br", "toc"],
                   output_format="html",
               )
-              return bleach.clean(
+              cleaned = bleach.clean(
                   rendered,
                   tags=MARKDOWN_TAGS,
                   attributes=MARKDOWN_ATTRIBUTES,
                   protocols={"http", "https", "mailto"},
                   strip=True,
                   strip_comments=True,
+              )
+              # Keep wide Markdown tables in their own horizontal scroller.
+              # This avoids turning the table itself into a block scroll container.
+              return re.sub(
+                  r"(<table\b[\s\S]*?</table>)",
+                  r'<div class="table-scroll">\1</div>',
+                  cleaned,
+                  flags=re.IGNORECASE,
               )
 
           def normalize_heading_text(value):

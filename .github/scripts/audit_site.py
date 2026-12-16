@@ -1013,7 +1013,7 @@ def main() -> None:
             raise SystemExit(f"ERROR: Retired homepage template selector remains: {retired_selector}")
 
     article_template = (ROOT / "post.html").read_text(encoding="utf-8")
-    for required_article_rule in ("minmax(0, 72ch)", "max-width: 72ch", "overflow-x:auto!important"):
+    for required_article_rule in ("minmax(0, 72ch)", "max-width: 72ch", "table-scroll", "overflow-x:auto!important", "display:table!important"):
         if required_article_rule not in article_template:
             raise SystemExit(f"ERROR: Article reading/table layout is missing {required_article_rule}")
 

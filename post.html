@@ -912,6 +912,29 @@ main, .wrap, .shell, .article-header, #content, .article-body, .comments-section
     max-width: 100% !important;
   }
 }
+
+/* Markdown tables scroll inside a wrapper; the table retains its native table layout. */
+.article .table-scroll,
+#body .table-scroll{
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;
+  margin:22px 0!important;
+  border:1px solid #293A43;
+  border-radius:8px;
+}
+.article .table-scroll table,
+#body .table-scroll table{
+  display:table!important;
+  width:max-content!important;
+  min-width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  overflow:visible!important;
+  border:0!important;
+}
 </style>
 <style id="hacklogs-mobile-article-reading-fix">
 /* Wide comparison tables stay readable and swipe horizontally on phones. */
