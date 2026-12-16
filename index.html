@@ -1772,7 +1772,7 @@ function makeUniqueCover(title,slug,category){
   try{
     const reports=JSON.parse(dataNode.textContent||'[]');
     if(!Array.isArray(reports))throw new Error('Invalid intelligence data');
-    const latest=reports.filter(item=>item&&item.title&&item.url&&/^CVE-\\d{4}-/i.test(String(item.id||''))).slice(0,3);
+    const latest=reports.filter(item=>item&&item.title&&item.url&&/^CVE-\d{4}-/i.test(String(item.id||''))).slice(0,3);
     const make=(tag,className,text)=>{
       const node=document.createElement(tag);
       if(className)node.className=className;
