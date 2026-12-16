@@ -50,8 +50,8 @@
  const initGsap=async()=>{
    if(!canAnimate)return;
    try{
-     await loadScript('https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js');
-     await loadScript('https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js');
+     await loadScript('https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/gsap.min.js');
+     await loadScript('https://cdn.jsdelivr.net/npm/gsap@3.15.1/dist/ScrollTrigger.min.js');
      if(!window.gsap||!window.ScrollTrigger)return;
      const gsap=window.gsap,ST=window.ScrollTrigger;
      gsap.registerPlugin(ST);
