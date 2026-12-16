@@ -1100,3 +1100,20 @@ html.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!impor
   html.hacklogs-home .ticker-track{animation:hl-ticker-marquee 90s linear infinite!important;transform:translate3d(0,0,0)!important}
   html.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
 }
+
+
+/* FINAL REDUCED-MOTION MARQUEE OVERRIDE
+   This intentionally outranks the older identical high-specificity rule
+   that disabled the ticker with animation:none!important. */
+@media (prefers-reduced-motion: reduce) {
+  html.hacklogs-home body.hacklogs-home .ticker-track {
+    animation: hl-ticker-marquee 90s linear infinite!important;
+    animation-play-state: running!important;
+    animation-iteration-count: infinite!important;
+    transform: translate3d(0,0,0)!important;
+    will-change: transform!important;
+  }
+  html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child) {
+    display: flex!important;
+  }
+}
