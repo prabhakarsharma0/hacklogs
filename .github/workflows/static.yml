@@ -665,7 +665,7 @@ jobs:
               raise SystemExit("ERROR: No published writeup is available for the homepage hero")
           hero_title = html_escape.escape(str(hero_item.get("title") or "Latest research"))
           hero_description = html_escape.escape(
-              re.sub(r"\\s+", " ", str(hero_item.get("description") or "Open the latest published HackLogs research."))[:220]
+              re.sub(r"\s+", " ", str(hero_item.get("description") or "Open the latest published HackLogs research."))[:220]
           )
           hero_category = html_escape.escape(str(hero_item.get("category") or "Research").upper())
           hero_date = html_escape.escape(archive_date(hero_item.get("date")))
@@ -757,7 +757,7 @@ jobs:
               raise SystemExit("ERROR: Homepage CVE preview placeholder is missing")
           cve_items = [
               item for item in archive_items
-              if re.match(r"^CVE-\\d{4}-", str(item.get("cve_id") or ""), re.IGNORECASE)
+              if re.match(r"^CVE-\d{4}-", str(item.get("cve_id") or ""), re.IGNORECASE)
           ][:3]
           if not cve_items:
               raise SystemExit("ERROR: No CVE-ID reports are available for the homepage preview")
@@ -765,7 +765,7 @@ jobs:
           for item in cve_items:
               title = html_escape.escape(str(item.get("title") or "CVE report"))
               description = html_escape.escape(
-                  re.sub(r"\\s+", " ", str(item.get("description") or "Read the technical analysis and mitigation guidance."))[:190]
+                  re.sub(r"\s+", " ", str(item.get("description") or "Read the technical analysis and mitigation guidance."))[:190]
               )
               cve_id = html_escape.escape(str(item.get("cve_id") or "CVE report"))
               severity = html_escape.escape(str(item.get("severity") or "Analysis").upper())
