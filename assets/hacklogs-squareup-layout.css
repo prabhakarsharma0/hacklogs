@@ -584,17 +584,6 @@ main.wrap h2,main.shell h2{font-size:22px!important;font-weight:650!important;co
 main.wrap p,main.shell p,main.wrap li,main.shell li{color:#b7b7b7!important;font-size:14px!important;line-height:1.8!important}
 main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radius:0!important;background:#202020!important}
 
-/* Footer keeps the SquareUp compact multi-column rhythm. */
-.site-footer{background:#111!important;border-top:1px solid #343434!important;color:#b7b7b7!important}
-.site-footer .footer-inner{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;padding:44px 0 24px!important;column-gap:42px!important;row-gap:25px!important}
-.site-footer .footer-logo,.site-footer .footer-logo span{color:#f2f2f2!important}
-.site-footer .footer-logo span,.site-footer .footer-tag,.site-footer .footer-column>b{color:#caff00!important}
-.site-footer .footer-main p,.site-footer .footer-legal p{color:#aaa!important;font-size:12px!important;line-height:1.7!important}
-.site-footer .footer-column a{color:#b7b7b7!important;font-size:12px!important}
-.site-footer .footer-column a:hover,.site-footer .footer-bottom a:hover{color:#caff00!important}
-.site-footer .footer-legal,.site-footer .footer-bottom{border-color:#333!important}
-.site-footer .footer-bottom{color:#8e8e8e!important;font-size:9px!important}
-
 /* Never conceal content behind reveal observers; motion stays minimal and interaction-led. */
 .reveal,.reveal:not(.seen),.reveal.seen,.motion-in{opacity:1!important;transform:none!important;animation:none!important}
 .hacklogs-home .core,.hacklogs-home .core:before,.hacklogs-home .ticker-track,
@@ -664,7 +653,6 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
   #reports>.card p{font-size:12px!important}
   #content .article-header h1{font-size:32px!important}
   #content #body.article p,#content #body.article li{font-size:14px!important}
-  .site-footer .footer-inner{width:calc(100% - 36px)!important;padding:32px 0 20px!important}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto!important}
@@ -759,25 +747,6 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
   radial-gradient(ellipse at 20% 115%,rgba(202,255,0,.08),transparent 60%),
   repeating-radial-gradient(ellipse at 20% 120%,transparent 0 15px,rgba(202,255,0,.045) 16px,transparent 17px 27px),
   #121212!important}
-}
-
-
-/* Footer grid: one brand column plus three compact navigation columns, then full-width legal row. */
-.site-footer .footer-inner{
- display:grid!important;grid-template-columns:minmax(0,1.45fr) repeat(3,minmax(0,1fr))!important;
- align-items:start!important;column-gap:38px!important;row-gap:24px!important;
-}
-.site-footer .footer-main{grid-column:1!important}
-.site-footer .footer-column:nth-of-type(1){grid-column:2!important}
-.site-footer .footer-column:nth-of-type(2){grid-column:3!important}
-.site-footer .footer-column:nth-of-type(3){grid-column:4!important}
-.site-footer .footer-legal,.site-footer .footer-bottom{grid-column:1/-1!important}
-@media(max-width:760px){
- .site-footer .footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;column-gap:24px!important;row-gap:22px!important}
- .site-footer .footer-main{grid-column:1/-1!important}
- .site-footer .footer-column:nth-of-type(1),.site-footer .footer-column:nth-of-type(2){grid-column:auto!important}
- .site-footer .footer-column:nth-of-type(3){grid-column:1/-1!important}
- .site-footer .footer-legal,.site-footer .footer-bottom{grid-column:1/-1!important}
 }
 
 
@@ -941,40 +910,7 @@ html.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!impor
 .hl-work-card:hover .hl-work-art img{transform:scale(1.045)!important}
 .home-cve-card{transition:transform .25s ease,border-color .25s ease,box-shadow .25s ease!important}
 .home-cve-card:hover{transform:translateY(-5px)!important;box-shadow:0 18px 34px rgba(0,0,0,.24)!important;border-color:#718a36!important}
-
-/* Editorial footer: layered lime glow, fine grid and clearer brand columns. */
-.site-footer{
-  position:relative!important;isolation:isolate!important;overflow:hidden!important;
-  background:
-    radial-gradient(ellipse at 12% 0%,rgba(202,255,0,.13),transparent 38%),
-    radial-gradient(ellipse at 95% 80%,rgba(202,255,0,.055),transparent 34%),
-    linear-gradient(135deg,#171b17 0%,#101310 48%,#0d100e 100%)!important;
-  border-top:1px solid #53652d!important;
-}
-.site-footer:before{
-  content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
-  background-image:linear-gradient(rgba(202,255,0,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(202,255,0,.045) 1px,transparent 1px)!important;
-  background-size:42px 42px!important;mask-image:linear-gradient(135deg,#000,transparent 78%)!important;
-  pointer-events:none!important;
-}
-.site-footer:after{
-  content:"HACKLOGS"!important;position:absolute!important;z-index:-1!important;
-  right:-18px!important;bottom:-55px!important;color:rgba(202,255,0,.035)!important;
-  font:900 clamp(90px,18vw,230px)/.85 Inter,Arial,sans-serif!important;
-  letter-spacing:-.09em!important;white-space:nowrap!important;pointer-events:none!important;
-}
-.site-footer .footer-inner{position:relative!important;z-index:1!important;padding-top:56px!important;padding-bottom:28px!important}
-.site-footer .footer-main{max-width:330px!important}
-.site-footer .footer-logo{font-size:25px!important;letter-spacing:-.06em!important}
-.site-footer .footer-tag{display:inline-block!important;margin-top:12px!important;padding:7px 9px!important;border:1px solid #53652d!important;background:#1a2115!important;border-radius:3px!important;font-size:10px!important;letter-spacing:.12em!important}
-.site-footer .footer-column>b{display:block!important;margin-bottom:13px!important;font-size:11px!important;letter-spacing:.13em!important}
-.site-footer .footer-column a{display:block!important;padding:4px 0!important;font-size:14px!important;line-height:1.55!important}
-.site-footer .footer-column a:hover{transform:translateX(3px)!important}
-.site-footer .footer-legal{padding-top:18px!important}
-.site-footer .footer-bottom{padding-top:18px!important}
 @media(max-width:760px){
-  .site-footer .footer-inner{width:calc(100% - 36px)!important;padding-top:38px!important}
-  .site-footer .footer-column a{font-size:14px!important}
   .hl-service-grid .hl-service-tile{min-height:185px!important;padding:20px 18px!important}
 }
 
@@ -1092,10 +1028,6 @@ body#article-top #content .article-cover img{
 .hacklogs-home .hl-service-icon{
   border:1px solid #454545!important;background:#252525!important;color:#d5d5d5!important;
 }
-/* Improve footer legibility without making the footer oversized. */
-.site-footer .footer-main p,.site-footer .footer-legal p{font-size:13px!important;line-height:1.75!important}
-.site-footer .footer-column a{font-size:13px!important;line-height:1.65!important}
-.site-footer .footer-bottom{font-size:10px!important}
 @media(prefers-reduced-motion:reduce){
   .hacklogs-home .ticker-track{animation:none!important;transform:none!important}
   .hacklogs-home .ticker-set:not(:first-child){display:none!important}
