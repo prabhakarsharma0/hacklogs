@@ -530,7 +530,7 @@ jobs:
               return bool(re.fullmatch(r"CVE-\d{4}-\d{4,}", str(value or "").strip(), re.IGNORECASE))
 
           # Keep every published article route, but expose one canonical archive card
-          # per real CVE ID. When multiple reports cover one CVE, prefer the newest.
+          # per well-formed CVE ID. When multiple reports cover one CVE, prefer the newest.
           primary_cve_reports = {}
           for candidate_file in intelligence_files:
               candidate_meta = parse_frontmatter(candidate_file.read_text(encoding="utf-8"))
