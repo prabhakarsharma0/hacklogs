@@ -363,7 +363,7 @@ img,svg,video,iframe{max-width:100%}
  .tool-card-art{height:172px!important}
  .headers-art-caption{font-size:7px}
 }
-/* Three-tool collection layout and the API authorization preview. */
+/* Four-tool collection layout and the API authorization preview. */
 .tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:17px!important}
 .tool-card-content{padding:20px 19px 22px!important}
 .tool-card-content h3{font-size:22px!important}
@@ -392,10 +392,38 @@ img,svg,video,iframe{max-width:100%}
 @media(prefers-reduced-motion:reduce){.bola-mini-links i{animation-duration:8s!important}}
 </style>
   <link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261216c">
+<style id="tools-final-card-brand-fix">
+/* Original HackLogs mark, consistent with the site favicon. */
+.brandmark{display:grid!important;place-items:center!important;width:42px!important;height:42px!important;padding:0!important;border:0!important;border-radius:11px!important;background:transparent!important;box-shadow:none!important;overflow:hidden!important}
+.brandmark:after{display:none!important}
+.brandmark img{display:block!important;width:42px!important;height:42px!important;max-width:none!important;object-fit:contain!important}
+/* Four separate tool cards with clear edges, depth and individual visual treatments. */
+.tools-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px!important;margin:0 0 60px!important}
+.tool-card{
+ display:flex!important;flex-direction:column!important;min-width:0!important;min-height:390px!important;
+ padding:0!important;overflow:hidden!important;border:1px solid #35464a!important;border-radius:16px!important;
+ background:linear-gradient(150deg,#142027 0%,#10191d 58%,#0c1418 100%)!important;
+ box-shadow:0 12px 30px rgba(0,0,0,.18)!important;
+ transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease!important;
+}
+.tool-card:nth-child(1){background:linear-gradient(145deg,#152b2a,#10191d 72%)!important}
+.tool-card:nth-child(2){background:linear-gradient(145deg,#29231f,#11191d 72%)!important}
+.tool-card:nth-child(3){background:linear-gradient(145deg,#14272d,#10191d 72%)!important}
+.tool-card:nth-child(4){background:linear-gradient(145deg,#1b2a2a,#10191d 72%)!important}
+.tool-card:hover{transform:translateY(-4px)!important;border-color:#829f50!important;box-shadow:0 20px 46px rgba(0,0,0,.3)!important}
+.tool-card-art{flex:0 0 180px!important;height:180px!important;min-height:180px!important;border-radius:15px 15px 0 0!important;border-bottom:1px solid #34474a!important}
+.tool-card-content{display:flex!important;flex:1 1 auto!important;min-height:205px!important;padding:23px 24px 24px!important}
+.tool-card-content small{font-size:11px!important;line-height:1.6!important}
+.tool-card-content h3{font-size:23px!important;line-height:1.25!important}
+.tool-card-content p{font-size:15px!important;line-height:1.75!important}
+@media(max-width:900px){.tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}.tool-card{min-height:380px!important}.tool-card-content{padding:20px!important}}
+@media(max-width:720px){.tools-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}.tool-card{width:100%!important;min-height:0!important}.tool-card-content{min-height:0!important;padding:22px 20px 23px!important}}
+@media(max-width:430px){.tools-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important}.tool-card-art{height:166px!important;min-height:166px!important;flex-basis:166px!important}.tool-card-content{padding:19px 17px 20px!important}.tool-card-content h3{font-size:22px!important}.tool-card-content p{font-size:16px!important}}
+</style>
 </head>
 <body id="top">
 <header class="shell">
-  <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
+  <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark"><img src="/favicon.svg" width="42" height="42" alt=""></span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
   <nav class="nav" id="nav" aria-label="Primary navigation">
     <a href="/">Home</a>
     <a href="/services.html">Bug Hunting</a>
