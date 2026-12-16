@@ -46,9 +46,9 @@
 
 <style>
 /* HACKLOGS GLOBAL READABILITY + CONSISTENT HEADER */
-html{font-size:16px!important}
-body{font-size:16px!important;line-height:1.8!important;color:#C2D0D3!important}
-main p, main li, article p, article li, .wrap>p, .content p, .policy-content p, .policy-content li{font-size:17px!important;line-height:1.85!important;color:#C2D0D3!important}
+html{font-size:17px!important}
+body{font-size:17px!important;line-height:1.85!important;color:#C2D0D3!important}
+main p, main li, article p, article li, .wrap>p, .content p, .policy-content p, .policy-content li{font-size:18px!important;line-height:1.9!important;color:#C2D0D3!important}
 main h1, article h1{line-height:1.12!important}
 main h2, article h2{line-height:1.25!important}
 main h3, article h3{line-height:1.3!important}
@@ -61,13 +61,13 @@ input, textarea, select{font-size:16px!important}
 
 
 @media(max-width:800px){
- body{font-size:16px!important}
- main p, main li, article p, article li, .wrap>p, .content p, .policy-content p, .policy-content li{font-size:16px!important;line-height:1.8!important}
+ body{font-size:17px!important}
+ main p, main li, article p, article li, .wrap>p, .content p, .policy-content p, .policy-content li{font-size:17px!important;line-height:1.85!important}
  header .nav a, header .navlinks a, .nav a, .navlinks a{font-size:13px!important}
  small, small a, .eyebrow, .updated, .meta, .nav-note, .toc-title, .toc-link, .tag, .label, .category, .severity{font-size:12px!important}
 }
 @media(max-width:430px){
- main p, main li, article p, article li, .wrap>p, .content p, .policy-content p, .policy-content li{font-size:16px!important}
+ main p, main li, article p, article li, .wrap>p, .content p, .policy-content p, .policy-content li{font-size:17px!important;line-height:1.85!important}
 }
 </style>
 <style id="hacklogs-intelligence-ad">
@@ -109,7 +109,8 @@ header.shell, main, .wrap, .intel-ad, .intel-ad-slot{min-width:0;max-width:100%}
   margin:14px 0 10px!important;color:#EDF5F5!important;
 }
 #reports .card p{
-  font-size:17px!important;line-height:1.8!important;color:#C2D0D3!important;
+  margin:0!important;
+  font-size:18px!important;line-height:1.85!important;color:#C2D0D3!important;
 }
 #reports .card .foot{
   font-size:12px!important;line-height:1.6!important;letter-spacing:.035em!important;
@@ -121,10 +122,10 @@ header.shell, main, .wrap, .intel-ad, .intel-ad-slot{min-width:0;max-width:100%}
 #reports .intel-card-cover{margin-bottom:18px!important}
 @media(max-width:650px){
   #reports .card h3{font-size:24px!important;line-height:1.3!important}
-  #reports .card p{font-size:16px!important;line-height:1.75!important}
+  #reports .card p{font-size:17px!important;line-height:1.8!important}
   #reports .meta,#reports .meta span,#reports .meta .severity{font-size:12px!important}
-  #reports .card .foot{font-size:11px!important}
-  .filters button{font-size:12px!important;padding:10px 12px!important}
+  #reports .card .foot{font-size:12px!important}
+  .filters button{font-size:13px!important;padding:10px 12px!important}
 }
 </style>
 </head><body id="top"><header class="shell"><a class="brand" href="/"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD NOTES</span></span></a><nav class="nav" id="nav"><a href="/">Home</a><a href="/#research">Bug Hunting</a><a href="security-intelligence.html">CVE Explained ↗</a><a href="/tools/">Tools ↗</a><a href="about.html">About</a><a href="contact.html">Contact</a><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener">LinkedIn ↗</a></nav><span class="headstatus">FIELD DESK / BUG HUNTING</span><button class="menu" id="menu" aria-expanded="false">MENU +</button></header><main class="wrap"><div class="eyebrow">HackLogs / CVE Explained</div><h1>Understand the vulnerability.<br><em style="color:var(--gold)">Know what to do next.</em></h1><p class="intro">Clear CVE explanations with clear explanations of affected software, severity, real-world impact, exploit status and practical mitigation. Each report is grounded in official vendor advisories and trusted vulnerability references.</p><section class="head"><h2>Latest CVE Explainers</h2><span class="count" id="count">Loading reports...</span></section><div class="filters" id="filters"><button data-filter="All" aria-pressed="true">All</button><button data-filter="Critical" aria-pressed="false">Critical</button><button data-filter="High" aria-pressed="false">High</button><button data-filter="Medium" aria-pressed="false">Medium</button><button data-filter="Low" aria-pressed="false">Low</button><button data-filter="Analysis" aria-pressed="false">Analysis</button></div><div class="grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div><nav class="intel-pagination" id="intel-pagination" aria-label="CVE report pages" hidden></nav><section class="intel-ad" id="intel-ad" aria-label="Advertisement"><span class="intel-ad-label">ADVERTISEMENT</span><div class="intel-ad-slot" id="intel-ad-slot"></div></section></main><script id="hacklogs-intelligence-data" type="application/json">[]</script><script>
