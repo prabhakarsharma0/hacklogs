@@ -525,6 +525,24 @@ jobs:
           INTELLIGENCE = Path("content/intelligence")
           INTELLIGENCE.mkdir(parents=True, exist_ok=True)
           intelligence_files = sorted(INTELLIGENCE.glob("*.md"))
+
+          def is_valid_cve_id(value):
+              return bool(re.fullmatch(r"CVE-\\d{4}-\\d{4,}", str(value or "").strip(), re.IGNORECASE))
+
+          # Keep every published article route, but expose one canonical archive card
+          # per real CVE ID. When multiple reports cover one CVE, prefer the newest.
+          primary_cve_reports = {}
+          for candidate_file in intelligence_files:
+              candidate_meta = parse_frontmatter(candidate_file.read_text(encoding="utf-8"))
+              candidate_cve_id = str(candidate_meta.get("cve_id") or "").strip().upper()
+              if not is_valid_cve_id(candidate_cve_id):
+                  continue
+              candidate_rank = (str(candidate_meta.get("date") or ""), candidate_file.name.casefold())
+              current = primary_cve_reports.get(candidate_cve_id)
+              current_rank = (current[0], current[1].name.casefold()) if current else None
+              if current_rank is None or candidate_rank > current_rank:
+                  primary_cve_reports[candidate_cve_id] = (candidate_rank[0], candidate_file)
+
           intelligence_items = []
           intelligence_slugs = set()
           intelligence_short_urls = {}
@@ -535,6 +553,11 @@ jobs:
               intelligence_slugs.add(slug)
               raw = report_file.read_text(encoding="utf-8")
               meta = parse_frontmatter(raw)
+              report_cve_id = str(meta.get("cve_id") or "").strip().upper()
+              is_primary_cve_report = (
+                  is_valid_cve_id(report_cve_id)
+                  and primary_cve_reports[report_cve_id][1] == report_file
+              )
               short_slug = make_short_slug(report_file.name, meta, used_short_slugs)
               short_url = f"{BASE}/{short_slug}/"
               intelligence_short_urls[report_file.name] = f"/{short_slug}/"
@@ -572,7 +595,17 @@ jobs:
               legacy_redirects.append((Path("security-intelligence") / slug / "index.html", short_url))
               redirect_lines.append((short_slug, short_url))
               print(f"Generated short intelligence page: {short_url}")
-              intelligence_items.append({"id":meta.get("cve_id",meta.get("report_type","Security Analysis")),"title":title,"description":description,"severity":meta.get("severity","Analysis"),"cvss":meta.get("cvss",""),"date":meta.get("date",""),"url":"/"+short_slug+"/","file":report_file.name})
+              if is_primary_cve_report:
+                  intelligence_items.append({
+                      "id": report_cve_id,
+                      "title": title,
+                      "description": description,
+                      "severity": meta.get("severity", "Analysis"),
+                      "cvss": meta.get("cvss", ""),
+                      "date": meta.get("date", ""),
+                      "url": "/" + short_slug + "/",
+                      "file": report_file.name,
+                  })
               sitemap_urls.append(f"""
             <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(report_file,today)}</lastmod><priority>0.7</priority></url>
           """)
@@ -580,9 +613,24 @@ jobs:
           # Explicit Web/Mobile/Cloud categories are preserved; otherwise use INTEL.
           for report_file in intelligence_files:
               meta = parse_frontmatter(report_file.read_text(encoding="utf-8"))
+              archive_cve_id = str(meta.get("cve_id") or "").strip().upper()
+              archive_is_cve = is_valid_cve_id(archive_cve_id)
+              archive_is_primary_cve = (
+                  archive_is_cve
+                  and primary_cve_reports[archive_cve_id][1] == report_file
+              )
+              # Only canonical CVE records use the homepage's CVE Explained category.
+              # Secondary technical deep-dives remain discoverable under their own category;
+              # non-CVE incident/cryptography analysis stays outside the CVE filter.
+              if archive_is_primary_cve:
+                  archive_category_name = "Security Intelligence"
+              elif archive_is_cve:
+                  archive_category_name = meta.get("category") or "Web Security"
+              else:
+                  archive_category_name = meta.get("category") or "Security Analysis"
               archive_items.append({
                   "title": meta.get("title") or meta.get("cve_id") or report_file.stem,
-                  "category": "Security Intelligence",
+                  "category": archive_category_name,
                   "date": meta.get("date", ""),
                   "description": meta.get("description", ""),
                   "research_status": meta.get("report_type", "Security Analysis"),
