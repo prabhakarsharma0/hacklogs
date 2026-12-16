@@ -1086,8 +1086,20 @@ jobs:
                   # Preload the shared chrome stylesheet early in <head> while retaining
                   # its later stylesheet link so page-specific CSS keeps its cascade order.
                   build_asset_version = CONTENT_REF[:12]
-                  chrome_css_href = f"/assets/hacklogs-chrome.css?v={build_asset_version}"
-                  navigation_js_href = f"/assets/hacklogs-navigation.js?v={build_asset_version}"
+                  # Use immutable, commit-specific asset paths so aggressive edge caches
+                  # cannot keep serving an older shared stylesheet after a deployment.
+                  chrome_css_path = Path(f"assets/hacklogs-chrome-{build_asset_version}.css")
+                  chrome_css_path.write_text(
+                      Path("assets/hacklogs-chrome.css").read_text(encoding="utf-8"),
+                      encoding="utf-8",
+                  )
+                  navigation_js_path = Path(f"assets/hacklogs-navigation-{build_asset_version}.js")
+                  navigation_js_path.write_text(
+                      Path("assets/hacklogs-navigation.js").read_text(encoding="utf-8"),
+                      encoding="utf-8",
+                  )
+                  chrome_css_href = f"/{chrome_css_path.as_posix()}"
+                  navigation_js_href = f"/{navigation_js_path.as_posix()}"
                   chrome_preload = f'<link rel="preload" as="style" href="{chrome_css_href}">'
                   updated_html = re.sub(
                       r"(<head\b[^>]*>)",
