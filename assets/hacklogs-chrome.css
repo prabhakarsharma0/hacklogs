@@ -1461,36 +1461,55 @@ html.hacklogs-home{
 
 
 
-/* HACKLOGS SITE-WIDE LAYOUT SYSTEM — single final alignment layer.
-   Shared max width: 1320px. Desktop gutters: 24px minimum / 60px at 1440px.
-   Mobile gutters: 16px. Long-form reading column: 820px. */
+
+/* HACKLOGS PAGE-TYPE LAYOUT — distinct widths, shared visual alignment.
+   Desktop: 32px base gutters. Tablet: 24px. Mobile: 16px.
+   Landing pages stay expansive; reports stay readable; archives/tools use their own grids. */
 :root{
-  --hl-content-max:1320px;
+  --hl-landing-max:1500px;
+  --hl-archive-max:1360px;
+  --hl-tools-max:1380px;
+  --hl-article-max:1440px;
   --hl-reading-max:820px;
-  --hl-page-gutter:24px;
-  --violet:#C8FF62;
-  --cyan:#8FE3C0;
+  --hl-desktop-gutter:32px;
 }
 html,body{max-width:100%;overflow-x:clip}
 body{min-width:0}
 img,svg,video,iframe{max-width:100%}
 
-/* One shared left/right edge for the global header and footer. */
+/* Shared chrome: target the real header.shell used by every page. */
+header.shell,
 .site-header-inner,
 .site-footer .footer-inner{
-  width:min(var(--hl-content-max),calc(100% - 48px))!important;
-  max-width:var(--hl-content-max)!important;
-  margin-inline:auto!important;
+  width:min(1440px,calc(100% - 64px))!important;
+  max-width:1440px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
   padding-left:0!important;
   padding-right:0!important;
+  box-sizing:border-box!important;
 }
 
-/* Homepage: every section, including the nested Method wrapper, shares
-   the exact same content edge. No full-bleed text and no boxed scroll stage. */
+/* Landing page: wide editorial canvas, not a narrow card/container. */
 html.hacklogs-home{
   scroll-snap-type:none!important;
   scroll-padding-top:0!important;
-  scroll-behavior:auto!important;
+}
+html.hacklogs-home main{
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:0!important;
+}
+html.hacklogs-home main>.shell,
+html.hacklogs-home main .shell{
+  width:min(var(--hl-landing-max),calc(100% - 64px))!important;
+  max-width:var(--hl-landing-max)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:0!important;
+  padding-right:0!important;
+  box-sizing:border-box!important;
 }
 html.hacklogs-home .hero,
 html.hacklogs-home #research,
@@ -1501,43 +1520,23 @@ html.hacklogs-home #method{
   scroll-snap-stop:normal!important;
   scroll-margin-top:0!important;
 }
-html.hacklogs-home main{
+
+/* Writeups: generous page canvas, restrained reading column and adjacent TOC. */
+main.wrap:has(.article-layout){
+  width:min(var(--hl-article-max),calc(100% - 64px))!important;
+  max-width:var(--hl-article-max)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+.article-header{
   width:100%!important;
-  max-width:none!important;
-  margin:0!important;
-  padding:0!important;
-}
-html.hacklogs-home main .shell{
-  width:min(var(--hl-content-max),calc(100% - 48px))!important;
-  max-width:var(--hl-content-max)!important;
+  max-width:1200px!important;
   margin-left:auto!important;
   margin-right:auto!important;
-  padding-left:0!important;
-  padding-right:0!important;
-  box-sizing:border-box!important;
 }
-
-/* Standard content widths across article, CVE, 404 and tools pages. */
-main.wrap{
-  width:min(1240px,calc(100% - 48px))!important;
-  max-width:1240px!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  padding-left:0!important;
-  padding-right:0!important;
-}
-.tools-main,
-.jwt-main,
-.bola-main{
-  width:min(var(--hl-content-max),calc(100% - 48px))!important;
-  max-width:var(--hl-content-max)!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  padding-left:0!important;
-  padding-right:0!important;
-}
-
-/* Long-form reports stay comfortably readable on wide monitors. */
+.article-header .description{max-width:820px!important}
 .article-layout{
   width:100%!important;
   max-width:1100px!important;
@@ -1545,20 +1544,40 @@ main.wrap{
   margin-right:auto!important;
   grid-template-columns:minmax(0,820px) 230px!important;
   column-gap:40px!important;
-  justify-content:start!important;
+  justify-content:center!important;
 }
-.article-layout>.article{width:100%!important;max-width:820px!important;min-width:0!important}
-.article-header{max-width:1100px;margin-left:auto;margin-right:auto}
-.article-header .description{max-width:780px}
-.article-header .article-cover{width:100%}
+.article-layout>.article{
+  width:100%!important;
+  max-width:820px!important;
+  min-width:0!important;
+}
 .article pre,.article table{max-width:100%}
 .article pre{overflow-x:auto}
 
-/* About, Contact and policy pages use an editorial reading column rather
-   than placing the whole document inside a decorative card. */
+/* CVE archive: its own multi-column listing width, wider than an article. */
+body:has(#reports) main.wrap{
+  width:min(var(--hl-archive-max),calc(100% - 64px))!important;
+  max-width:var(--hl-archive-max)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+
+/* Tools hub: wider workspace layout, independent of the writeup reading width. */
+.tools-main,.jwt-main,.bola-main{
+  width:min(var(--hl-tools-max),calc(100% - 64px))!important;
+  max-width:var(--hl-tools-max)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  padding-left:0!important;
+  padding-right:0!important;
+}
+
+/* Static editorial/legal pages: narrow text measure without a decorative box. */
 body:not(:has(>main.wrap)):has(>main>article) main:not(.shell){
-  width:min(900px,calc(100% - 48px))!important;
-  max-width:900px!important;
+  width:min(960px,calc(100% - 64px))!important;
+  max-width:960px!important;
   margin:44px auto 68px!important;
   padding:0!important;
 }
@@ -1573,10 +1592,8 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
   box-shadow:none!important;
 }
 
-/* Replace legacy violet accents in article navigation and controls with
-   the current HackLogs green palette. */
-.toc-link:hover,
-.toc-link.active{
+/* Current green/mint brand accents for legacy article UI. */
+.toc-link:hover,.toc-link.active{
   border-left-color:#C8FF62!important;
   background:rgba(200,255,98,.08)!important;
   color:#C8FF62!important;
@@ -1603,7 +1620,7 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
 .article a{color:#C8FF62!important}
 .meta-dot{color:#81949B!important}
 
-/* Keep small utility labels legible without inflating dense code consoles. */
+/* Readable supporting text without enlarging dense code labels. */
 .tools-note{font-size:12px!important;line-height:1.7!important}
 .tool-card-content small{font-size:11px!important;line-height:1.6!important}
 .tool-card-content p{font-size:16px!important;line-height:1.7!important}
@@ -1611,7 +1628,7 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
 #reports .meta{font-size:12px!important;line-height:1.6!important}
 #reports .foot{font-size:12px!important;line-height:1.5!important}
 
-/* Consistent keyboard focus and touch sizing; visual hover remains subtle. */
+/* Consistent keyboard focus and touch sizing. Existing motion is preserved. */
 :where(a,button,input,textarea,select,[tabindex]):focus-visible{
   outline:2px solid #C8FF62!important;
   outline-offset:3px!important;
@@ -1619,17 +1636,20 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
 :where(button,.button,.btn,.cta,.cta-secondary,.intel-action,.share-button,.retry){
   min-height:44px;
 }
-@media(max-width:920px){
-  .site-header-inner{
-    width:calc(100% - 40px)!important;
+@media(max-width:1100px){
+  header.shell,.site-header-inner,.site-footer .footer-inner{
+    width:calc(100% - 48px)!important;
     max-width:none!important;
   }
-  .site-footer .footer-inner{
-    width:calc(100% - 40px)!important;
+  html.hacklogs-home main>.shell,
+  html.hacklogs-home main .shell,
+  main.wrap:has(.article-layout),
+  body:has(#reports) main.wrap,
+  .tools-main,.jwt-main,.bola-main,
+  body:not(:has(>main.wrap)):has(>main>article) main:not(.shell){
+    width:calc(100% - 48px)!important;
     max-width:none!important;
   }
-}
-@media(max-width:850px){
   .article-layout{
     grid-template-columns:minmax(0,1fr) 205px!important;
     column-gap:26px!important;
@@ -1638,36 +1658,31 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
 @media(max-width:700px){
   .article-layout{display:block!important}
   .article-layout>.article{max-width:none!important}
-}
-@media(max-width:800px){
-  html.hacklogs-home main .shell{
-    width:calc(100% - 36px)!important;
-    max-width:none!important;
-  }
-  main.wrap,
-  .tools-main,.jwt-main,.bola-main{
-    width:calc(100% - 36px)!important;
-    max-width:none!important;
-  }
   body:not(:has(>main.wrap)):has(>main>article) main:not(.shell){
-    width:calc(100% - 36px)!important;
-    max-width:none!important;
     margin:32px auto 54px!important;
   }
-  .site-header-inner,.site-footer .footer-inner{
+}
+@media(max-width:800px){
+  html.hacklogs-home main>.shell,
+  html.hacklogs-home main .shell,
+  main.wrap:has(.article-layout),
+  body:has(#reports) main.wrap,
+  .tools-main,.jwt-main,.bola-main,
+  body:not(:has(>main.wrap)):has(>main>article) main:not(.shell){
     width:calc(100% - 36px)!important;
-    max-width:none!important;
+  }
+  header.shell,.site-header-inner,.site-footer .footer-inner{
+    width:calc(100% - 36px)!important;
   }
 }
 @media(max-width:420px){
+  html.hacklogs-home main>.shell,
   html.hacklogs-home main .shell,
-  main.wrap,
+  main.wrap:has(.article-layout),
+  body:has(#reports) main.wrap,
   .tools-main,.jwt-main,.bola-main,
-  body:not(:has(>main.wrap)):has(>main>article) main:not(.shell){
+  body:not(:has(>main.wrap)):has(>main>article) main:not(.shell),
+  header.shell,.site-header-inner,.site-footer .footer-inner{
     width:calc(100% - 32px)!important;
   }
-  .site-header-inner,.site-footer .footer-inner{
-    width:calc(100% - 32px)!important;
-  }
-  body:not(:has(>main.wrap)):has(>main>article) main>article{padding:0!important}
 }
