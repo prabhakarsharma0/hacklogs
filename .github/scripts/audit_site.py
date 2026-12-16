@@ -172,7 +172,7 @@ def audit_page_layout_contract() -> None:
 
     if not re.search(r'<html\b[^>]*\bclass=["\'][^"\']*\bhacklogs-home\b', homepage, re.IGNORECASE):
         raise SystemExit("ERROR: Homepage must retain its distinct hacklogs-home page identity")
-    if "html.hacklogs-home main .shell" not in chrome or "--hl-landing-max:1500px" not in chrome:
+    if "html.hacklogs-home main .shell" not in chrome or "--hl-landing-max:1680px" not in chrome:
         raise SystemExit("ERROR: Homepage is missing its wide landing-page container contract")
     if re.search(r"body\s+\.shell\s*\{[^}]*\bwidth\s*:", homepage, re.IGNORECASE | re.DOTALL):
         raise SystemExit("ERROR: Homepage contains a global body .shell width override")
@@ -181,7 +181,7 @@ def audit_page_layout_contract() -> None:
         raise SystemExit("ERROR: Writeup template lost its independent article layout structure")
     for required in (
         "main.wrap:has(.article-layout)",
-        "--hl-article-max:1440px",
+        "--hl-article-max:1600px",
         "--hl-reading-max:820px",
         "grid-template-columns:minmax(0,820px) 230px!important",
         "@media(max-width:800px)",
@@ -540,11 +540,14 @@ def render_homepage_highlights() -> None:
     if any(not value or html.escape(value, quote=True) not in source for value in hero_fields):
         raise SystemExit("ERROR: Homepage hero does not match the latest writeup metadata and cover asset")
 
-    cves = [
-        item for item in intelligence
-        if re.match(r"^CVE-\d{4}-", str(item.get("id") or ""), re.IGNORECASE)
-    ]
-    expected_cards = min(3, len(cves))
+    cves = []
+    seen_cve_ids = set()
+    for item in intelligence:
+        cve_id = str(item.get("id") or "").upper()
+        if re.match(r"^CVE-\d{4}-", cve_id) and cve_id not in seen_cve_ids:
+            cves.append(item)
+            seen_cve_ids.add(cve_id)
+    expected_cards = min(6, len(cves))
     actual_cards = source.count('<a class="home-cve-card"')
     if actual_cards != expected_cards:
         raise SystemExit(
@@ -552,7 +555,7 @@ def render_homepage_highlights() -> None:
         )
     if "<!-- HACKLOGS_HOME_CVE_CARDS -->" in source:
         raise SystemExit("ERROR: Homepage CVE preview placeholder was not replaced after cover generation")
-    for item in cves[:3]:
+    for item in cves[:6]:
         for field in ("id", "title", "url", "cover_image"):
             value = str(item.get(field) or "")
             if not value or html.escape(value, quote=True) not in source:
