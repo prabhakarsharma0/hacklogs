@@ -1554,7 +1554,7 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
   .site-footer .footer-bottom{flex-direction:column!important;align-items:flex-start!important}
 }
 @media(max-width:430px){
-  .site-footer .footer-inner{width:calc(100% - 30px)!important;grid-template-columns:minmax(0,1fr)!important;row-gap:17px!important}
-  .site-footer .footer-main,.site-footer .footer-bottom{grid-column:auto!important}
-  .site-footer .footer-column:nth-child(4){grid-column:auto!important}
+  .site-footer .footer-inner{width:calc(100% - 30px)!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:15px!important}
+  .site-footer .footer-main,.site-footer .footer-bottom{grid-column:1/-1!important}
+  .site-footer .footer-column:nth-child(4){grid-column:1/-1!important}
 }
