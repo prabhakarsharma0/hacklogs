@@ -3,7 +3,7 @@
 /* HACKLOGS READABILITY BASELINE — comfortable body copy, restrained metadata */
 body{font-size:17px!important;line-height:1.8!important}
 p{font-size:17px;line-height:1.85}
-.hero-copy>p, .archive-head>p, .method-head>p, .intel-copy>p, .signal-heading>p{font-size:17.5px!important;line-height:1.8!important;color:#C2D0D3!important}
+
 .kicker, .eyebrow{font-size:13px!important}
 .micro, .scroll, .art-index, .art-bottom, .orbit-label{font-size:12px!important}
 .ticker{font-size:13px!important}
@@ -13,18 +13,18 @@ p{font-size:17px;line-height:1.85}
 .research-status{font-size:12px!important}
 .filters button{font-size:13px!important}
 .search{font-size:16px!important}
-.signal-kind b{font-size:13px!important}
-.signal-kind small, .signal-detail small{font-size:12.5px!important;line-height:1.65!important}
-.signal-detail strong{font-size:18px!important}
-.signal-foot, .archive-pagination, .archive-pagination button, .archive-all{font-size:13px!important}
-.intel-action{font-size:14px!important}
+
+
+
+
+
 
 @media(max-width:800px){
  body{font-size:17px!important}
- .hero-copy>p, .archive-head>p, .method-head>p, .intel-copy>p, .signal-heading>p{font-size:17px!important;line-height:1.8!important}
+ 
  .step p, .report p{font-size:16.5px!important;line-height:1.8!important}
  .report-top, .report-foot, .step small{font-size:12.5px!important}
- .signal-kind b, .signal-kind small, .signal-detail small, .signal-foot{font-size:12px!important}
+ 
  .micro, .scroll, .art-index, .art-bottom, .orbit-label{font-size:11.5px!important}
  
 }
@@ -228,22 +228,8 @@ main.wrap h3{font-size:clamp(19px,2vw,23px)!important;font-weight:750!important;
 
 /* Keep the featured Intelligence link inside the narrow mobile grid column. */
 @media(max-width:430px){
-  .intel-action{
-    width:100%!important;
-    max-width:100%!important;
-    min-width:0!important;
-    box-sizing:border-box!important;
-    white-space:normal!important;
-    flex-wrap:wrap!important;
-    overflow-wrap:anywhere!important;
-    padding-left:0!important;
-    gap:8px!important;
-  }
-  .intel-action span{
-    min-width:0!important;
-    max-width:100%!important;
-    overflow-wrap:anywhere!important;
-  }
+  
+  
 }
 
 /* HACKLOGS SHARED HEADER — SINGLE SOURCE OF TRUTH */
@@ -453,14 +439,14 @@ main.wrap h3{font-size:clamp(19px,2vw,23px)!important;font-weight:750!important;
 @media(min-width:921px){
   .hero{grid-template-columns:minmax(0,1fr) minmax(0,.92fr)!important;gap:24px!important}
   .hero-art{height:auto!important;min-height:0!important;padding:8px 12px!important;align-self:center!important}
-  .hunt-console{width:min(100%,470px)!important;min-height:0!important;height:auto!important;padding:14px 15px 12px!important}
-  .hunt-target{margin:10px 0 11px!important}
-  .hunt-work{grid-template-columns:96px minmax(0,1fr)!important;gap:9px!important}
-  .hunt-steps{gap:5px!important}
-  .hunt-steps span,.hunt-endpoint{min-height:29px!important}
-  .hunt-endpoint{font-size:9px!important;padding:0 8px!important}
-  .hunt-finding{margin-top:11px!important;padding:9px!important}
-  .hunt-foot{margin-top:9px!important;padding-top:8px!important}
+  
+  
+  
+  
+  
+  
+  
+  
 }
 @media(max-width:920px){
   .site-header-inner{min-height:72px!important}
@@ -497,7 +483,7 @@ main.wrap h3{font-size:clamp(19px,2vw,23px)!important;font-weight:750!important;
 @media(max-width:800px){
   .hero h1{font-size:clamp(56px,12vw,78px)!important;line-height:.98!important;letter-spacing:-.035em!important}
   .hero-art{height:auto!important;min-height:0!important;padding:4px 0!important;margin:0!important}
-  .hunt-console{width:min(100%,460px)!important;min-height:0!important;height:auto!important;padding:12px 12px 10px!important}
+  
 }
 @media(prefers-reduced-motion:reduce){
   .site-mega,.site-nav-trigger span,.site-mega-card,.site-mega-report,.site-mega-view,.site-mega-cta,.site-nav-backdrop{transition:none!important}
@@ -757,14 +743,14 @@ main.wrap h3{font-size:clamp(19px,2vw,23px)!important;font-weight:750!important;
 
 /* HOMEPAGE FIELD INTELLIGENCE — remove compounded section spacing. */
 .archive{padding-bottom:28px!important}
-#featured.field-signal{padding-top:32px!important}
+
 @media(max-width:800px){
   .archive{padding-bottom:22px!important}
-  #featured.field-signal{padding-top:22px!important}
+  
 }
 @media(max-width:430px){
   .archive{padding-bottom:18px!important}
-  #featured.field-signal{padding-top:18px!important}
+  
 }
 
 /* MOBILE NAV — one close control and one bounded, independently scrollable panel. */
@@ -991,12 +977,8 @@ main.wrap h3{font-size:clamp(19px,2vw,23px)!important;font-weight:750!important;
 .site-footer .footer-column>b{font-size:12px!important}
 .site-footer .footer-column a{font-size:15px!important;line-height:1.65!important}
 .site-footer .footer-legal{font-size:13px!important;line-height:1.7!important}
-button,.button,.btn,.cta,.cta-secondary,.intel-action,.share-button,.retry{
-  font-size:14px!important;
-}
-:where(button,.button,.btn,.cta,.cta-secondary,.intel-action,.share-button,.retry){
-  min-height:44px;
-}
+
+
 @media(max-width:1180px) and (min-width:921px){
   .site-header-inner{gap:10px!important}
   .site-nav{gap:0!important}
@@ -1103,13 +1085,7 @@ html.hacklogs-home{
   border:1px solid #627A50!important;
   background:#111B20!important;
   color:#EAF2EF!important;
-}html.hacklogs-home .hero-actions .cta-secondary:hover{border-color:#C8FF62!important;color:#C8FF62!important}html.hacklogs-home .hero .scroll{
-  margin-top:29px!important;
-  gap:13px!important;
-  font-size:12px!important;
-  line-height:1.5!important;
-  letter-spacing:.1em!important;
-}html.hacklogs-home .hero .scroll .sig{width:34px!important;height:34px!important;font-size:12px!important}html.hacklogs-home .hero .scroll b{font-size:19px!important}html.hacklogs-home .hero-art{
+}html.hacklogs-home .hero-actions .cta-secondary:hover{border-color:#C8FF62!important;color:#C8FF62!important}html.hacklogs-home .hero-art{
   width:100%!important;
   height:clamp(420px,52svh,500px)!important;
   min-height:420px!important;
@@ -1119,14 +1095,7 @@ html.hacklogs-home{
   margin:0!important;
   padding:0!important;
   overflow:hidden!important;
-}html.hacklogs-home .hunt-console{
-  width:min(100%,620px)!important;
-  height:100%!important;
-  min-height:420px!important;
-  margin:0 auto!important;
-  padding:22px 23px 17px!important;
-  border-radius:11px!important;
-}html.hacklogs-home .hunt-top,html.hacklogs-home .hunt-foot{font-size:10px!important;line-height:1.5!important}html.hacklogs-home .hunt-target small{font-size:10px!important}html.hacklogs-home .hunt-target>span{font-size:10px!important}html.hacklogs-home .hunt-steps span{min-height:36px!important;font-size:10px!important}html.hacklogs-home .hunt-endpoint{min-height:36px!important;font-size:11px!important}html.hacklogs-home .hunt-endpoint>b{font-size:10px!important}html.hacklogs-home .hunt-finding{padding:13px!important}html.hacklogs-home .hunt-finding small{font-size:9px!important}html.hacklogs-home .hunt-finding strong{font-size:14px!important}html.hacklogs-home .hunt-finding span{font-size:10.5px!important}html.hacklogs-home .finding-state{font-size:9px!important}html.hacklogs-home .ticker{
+}html.hacklogs-home .ticker{
   min-height:50px!important;
   display:flex!important;
   align-items:center!important;
@@ -1213,15 +1182,10 @@ html.hacklogs-home{
   padding:10px 13px!important;
   border-radius:5px!important;
   font:700 12px/1.3 Inter,Arial,sans-serif!important;
-}html.hacklogs-home .archive-all{font-size:12px!important;letter-spacing:.04em!important}html.hacklogs-home #featured.field-signal{padding:80px 0 86px!important}html.hacklogs-home .signal-heading{gap:36px!important;margin-bottom:31px!important}html.hacklogs-home .signal-heading h2{font-size:clamp(48px,5vw,68px)!important;line-height:.98!important}html.hacklogs-home .signal-heading>p{max-width:390px!important;font-size:17px!important;line-height:1.75!important;color:#C6D3D6!important}html.hacklogs-home .signal-row{
-  grid-template-columns:64px 255px minmax(0,1fr) 38px!important;
-  gap:20px!important;
-  min-height:116px!important;
-  padding:20px 14px!important;
-}html.hacklogs-home .signal-index{font-size:29px!important}html.hacklogs-home .signal-kind b{font-size:13px!important;line-height:1.45!important}html.hacklogs-home .signal-kind small,html.hacklogs-home .signal-detail small{font-size:12px!important;line-height:1.55!important}html.hacklogs-home .signal-detail strong{font-size:21px!important;line-height:1.35!important}html.hacklogs-home .signal-foot{font-size:12px!important;line-height:1.5!important}html.hacklogs-home .intel-panel{min-height:230px!important;padding:47px 0!important;gap:30px!important}html.hacklogs-home .intel-index span{font-size:36px!important}html.hacklogs-home .intel-index i{font-size:10px!important}html.hacklogs-home .intel-copy h2{font-size:clamp(40px,4vw,52px)!important;line-height:1.08!important}html.hacklogs-home .intel-copy p{font-size:16.5px!important;line-height:1.75!important;color:#C6D3D6!important}html.hacklogs-home .intel-action{min-height:48px!important;padding:13px 0 13px 22px!important;font-size:13px!important;line-height:1.4!important}html.hacklogs-home .method{padding:82px 0 90px!important}html.hacklogs-home .method-head{gap:28px!important;margin-bottom:32px!important}html.hacklogs-home .method-head h2{font-size:clamp(46px,5vw,64px)!important;line-height:1!important}html.hacklogs-home .method-head p{max-width:390px!important;font-size:16.5px!important;line-height:1.75!important;color:#C6D3D6!important}html.hacklogs-home .steps{gap:17px!important}html.hacklogs-home .step{min-height:245px!important;padding:27px!important;border-radius:8px!important}html.hacklogs-home .step small{font-size:11.5px!important;line-height:1.5!important}html.hacklogs-home .step h3{font-size:25px!important;line-height:1.25!important}html.hacklogs-home .step p{font-size:16px!important;line-height:1.7!important;color:#C3D0D2!important}html.hacklogs-home :where(.hero,.archive,#featured,#intelligence,#method) :focus-visible{
+}html.hacklogs-home .archive-all{font-size:12px!important;letter-spacing:.04em!important}html.hacklogs-home .method{padding:82px 0 90px!important}html.hacklogs-home .method-head{gap:28px!important;margin-bottom:32px!important}html.hacklogs-home .method-head h2{font-size:clamp(46px,5vw,64px)!important;line-height:1!important}html.hacklogs-home .method-head p{max-width:390px!important;font-size:16.5px!important;line-height:1.75!important;color:#C6D3D6!important}html.hacklogs-home .steps{gap:17px!important}html.hacklogs-home .step{min-height:245px!important;padding:27px!important;border-radius:8px!important}html.hacklogs-home .step small{font-size:11.5px!important;line-height:1.5!important}html.hacklogs-home .step h3{font-size:25px!important;line-height:1.25!important}html.hacklogs-home .step p{font-size:16px!important;line-height:1.7!important;color:#C3D0D2!important}html.hacklogs-home :where(.hero,.archive,#featured,#intelligence,#method) :focus-visible{
   outline:2px solid #C8FF62!important;
   outline-offset:4px!important;
-}@media(max-width:1100px) and (min-width:801px){html.hacklogs-home .hero{gap:28px!important;grid-template-columns:minmax(0,1fr) minmax(0,.95fr)!important}html.hacklogs-home .hero h1{font-size:clamp(66px,7vw,86px)!important}html.hacklogs-home .hero-art{height:440px!important;min-height:400px!important}html.hacklogs-home .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.hacklogs-home .report .report-art,html.hacklogs-home .report.featured .report-art{height:150px!important;min-height:150px!important}html.hacklogs-home .signal-row{grid-template-columns:52px 210px minmax(0,1fr) 32px!important;gap:14px!important}
+}@media(max-width:1100px) and (min-width:801px){html.hacklogs-home .hero{gap:28px!important;grid-template-columns:minmax(0,1fr) minmax(0,.95fr)!important}html.hacklogs-home .hero h1{font-size:clamp(66px,7vw,86px)!important}html.hacklogs-home .hero-art{height:440px!important;min-height:400px!important}html.hacklogs-home .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important}html.hacklogs-home .report .report-art,html.hacklogs-home .report.featured .report-art{height:150px!important;min-height:150px!important}
 }@media(max-width:800px){html.hacklogs-home{scroll-padding-top:72px!important}html.hacklogs-home .hero,html.hacklogs-home #research,html.hacklogs-home #featured,html.hacklogs-home #intelligence,html.hacklogs-home #method{scroll-margin-top:72px!important}html.hacklogs-home .hero{
     min-height:calc(100svh - 117px)!important;
     display:flex!important;
@@ -1246,7 +1210,7 @@ html.hacklogs-home{
     min-height:48px!important;
     padding:12px 15px!important;
     font-size:13.5px!important;
-  }html.hacklogs-home .hero .scroll{margin-top:16px!important;font-size:12px!important}html.hacklogs-home .hero .scroll .sig{width:30px!important;height:30px!important}html.hacklogs-home .hero-art{
+  }html.hacklogs-home .hero-art{
     width:100%!important;
     height:clamp(220px,30svh,270px)!important;
     min-height:220px!important;
@@ -1254,19 +1218,11 @@ html.hacklogs-home{
     margin:0!important;
     padding:0!important;
     overflow:hidden!important;
-  }html.hacklogs-home .hunt-console{
-    width:100%!important;height:100%!important;min-height:0!important;
-    padding:12px 12px 10px!important;border-radius:8px!important;
-  }html.hacklogs-home .hunt-top,html.hacklogs-home .hunt-foot{font-size:8px!important;letter-spacing:.045em!important}html.hacklogs-home .hunt-top{padding-bottom:9px!important}html.hacklogs-home .hunt-top b{padding:4px 5px!important}html.hacklogs-home .hunt-target{margin:10px 0!important;gap:4px 8px!important}html.hacklogs-home .hunt-target small{font-size:8px!important}html.hacklogs-home .hunt-target strong{font-size:18px!important}html.hacklogs-home .hunt-target>span{font-size:8px!important}html.hacklogs-home .hunt-work{grid-template-columns:78px minmax(0,1fr)!important;gap:7px!important}html.hacklogs-home .hunt-steps{gap:5px!important}html.hacklogs-home .hunt-steps span{min-height:26px!important;padding:0 5px!important;gap:4px!important;font-size:7px!important;letter-spacing:0!important}html.hacklogs-home .hunt-steps span i{width:14px!important;height:14px!important;font-size:8px!important}html.hacklogs-home .hunt-endpoints{gap:5px!important}html.hacklogs-home .hunt-endpoint{min-height:27px!important;grid-template-columns:7px minmax(0,1fr) auto!important;gap:5px!important;padding:0 6px!important;font-size:8px!important}html.hacklogs-home .hunt-endpoint>b{font-size:8px!important}html.hacklogs-home .hunt-finding{gap:8px!important;margin-top:9px!important;padding:7px!important}html.hacklogs-home .finding-icon{width:25px!important;height:25px!important;font-size:14px!important}html.hacklogs-home .hunt-finding small{font-size:7px!important}html.hacklogs-home .hunt-finding strong{font-size:11px!important}html.hacklogs-home .hunt-finding span{font-size:8px!important}html.hacklogs-home .finding-state{padding:4px 5px!important;font-size:7px!important}html.hacklogs-home .hunt-foot{margin-top:8px!important;padding-top:7px!important;font-size:7px!important}html.hacklogs-home .ticker{min-height:45px!important;padding:10px 0!important}html.hacklogs-home .ticker-set span{padding-inline:15px!important;font-size:10.5px!important}html.hacklogs-home .archive{min-height:0!important;padding:44px 0 48px!important}html.hacklogs-home .archive-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;margin-bottom:18px!important}html.hacklogs-home .archive-head h2{font-size:clamp(42px,10vw,52px)!important}html.hacklogs-home .archive-head>p{font-size:17px!important;line-height:1.8!important}html.hacklogs-home .archive-tools{flex-direction:column!important;align-items:stretch!important;gap:12px!important;padding:13px 0!important;margin-bottom:16px!important}html.hacklogs-home .filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}html.hacklogs-home .filters button{width:100%!important;min-height:44px!important;padding:10px 8px!important;font-size:13px!important;white-space:normal!important}html.hacklogs-home .archive-search{width:100%!important;min-width:0!important}html.hacklogs-home .search{width:100%!important;min-height:46px!important;font-size:15.5px!important}html.hacklogs-home .cards{grid-template-columns:minmax(0,1fr)!important;gap:15px!important}html.hacklogs-home .report{min-height:0!important}html.hacklogs-home .report .report-art,html.hacklogs-home .report.featured .report-art{
+  }html.hacklogs-home .ticker{min-height:45px!important;padding:10px 0!important}html.hacklogs-home .ticker-set span{padding-inline:15px!important;font-size:10.5px!important}html.hacklogs-home .archive{min-height:0!important;padding:44px 0 48px!important}html.hacklogs-home .archive-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;margin-bottom:18px!important}html.hacklogs-home .archive-head h2{font-size:clamp(42px,10vw,52px)!important}html.hacklogs-home .archive-head>p{font-size:17px!important;line-height:1.8!important}html.hacklogs-home .archive-tools{flex-direction:column!important;align-items:stretch!important;gap:12px!important;padding:13px 0!important;margin-bottom:16px!important}html.hacklogs-home .filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}html.hacklogs-home .filters button{width:100%!important;min-height:44px!important;padding:10px 8px!important;font-size:13px!important;white-space:normal!important}html.hacklogs-home .archive-search{width:100%!important;min-width:0!important}html.hacklogs-home .search{width:100%!important;min-height:46px!important;font-size:15.5px!important}html.hacklogs-home .cards{grid-template-columns:minmax(0,1fr)!important;gap:15px!important}html.hacklogs-home .report{min-height:0!important}html.hacklogs-home .report .report-art,html.hacklogs-home .report.featured .report-art{
     height:auto!important;min-height:0!important;flex-basis:auto!important;
     aspect-ratio:1200/630!important;
-  }html.hacklogs-home .report .report-body{padding:17px!important}html.hacklogs-home .report .report-top{font-size:12px!important}html.hacklogs-home .report h3,html.hacklogs-home .report.featured h3{font-size:23px!important;line-height:1.3!important;margin:15px 0 10px!important}html.hacklogs-home .report p{font-size:17px!important;line-height:1.8!important}html.hacklogs-home .report .report-foot{padding-top:17px!important;font-size:12px!important}html.hacklogs-home .archive-pagination{flex-wrap:wrap!important;gap:7px!important}html.hacklogs-home .archive-pagination button,html.hacklogs-home .page-numbers button{min-height:44px!important}html.hacklogs-home #featured.field-signal{padding:52px 0 56px!important}html.hacklogs-home .signal-heading{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:12px!important;margin-bottom:20px!important}html.hacklogs-home .signal-heading h2{font-size:clamp(42px,10vw,54px)!important}html.hacklogs-home .signal-heading>p{font-size:17px!important;line-height:1.8!important}html.hacklogs-home .signal-row{
-    grid-template-columns:42px minmax(0,1fr) 25px!important;
-    gap:8px 11px!important;
-    min-height:0!important;
-    padding:16px 8px!important;
-  }html.hacklogs-home .signal-index{font-size:22px!important}html.hacklogs-home .signal-kind{grid-column:2!important}html.hacklogs-home .signal-kind b{font-size:12.5px!important}html.hacklogs-home .signal-kind small,html.hacklogs-home .signal-detail small{font-size:12px!important;line-height:1.6!important}html.hacklogs-home .signal-detail{grid-column:2!important}html.hacklogs-home .signal-detail strong{font-size:18.5px!important;line-height:1.4!important}html.hacklogs-home .signal-arrow{grid-column:3!important;grid-row:1/3!important}html.hacklogs-home .intel-panel{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;padding:28px 0!important}html.hacklogs-home .intel-index{display:none!important}html.hacklogs-home .intel-copy h2{font-size:clamp(32px,8vw,40px)!important}html.hacklogs-home .intel-copy p{font-size:17px!important;line-height:1.8!important}html.hacklogs-home .intel-action{min-height:46px!important;margin:0!important;padding:10px 0!important;border:0!important;font-size:14.5px!important}html.hacklogs-home .method{padding:48px 0 54px!important}html.hacklogs-home .method-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;margin-bottom:20px!important}html.hacklogs-home .method-head h2{font-size:clamp(40px,9.5vw,50px)!important}html.hacklogs-home .method-head p{font-size:17px!important;line-height:1.8!important}html.hacklogs-home .steps{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}html.hacklogs-home .step{min-height:0!important;padding:21px!important}html.hacklogs-home .step h3{font-size:22px!important;margin:23px 0 8px!important}html.hacklogs-home .step p{font-size:16.5px!important;line-height:1.8!important}
-}@media(max-width:420px){html.hacklogs-home .hero{gap:11px!important}html.hacklogs-home .hero h1{font-size:clamp(46px,12.4vw,52px)!important}html.hacklogs-home .hero-copy>p{font-size:17px!important;line-height:1.75!important}html.hacklogs-home .hero-art{height:clamp(215px,28svh,245px)!important;min-height:215px!important}html.hacklogs-home .hunt-console{padding:10px!important}html.hacklogs-home .hunt-work{grid-template-columns:72px minmax(0,1fr)!important}html.hacklogs-home .hunt-steps span{font-size:6.7px!important}html.hacklogs-home .hunt-endpoint{font-size:7.5px!important}html.hacklogs-home .hunt-finding small{font-size:6.5px!important}html.hacklogs-home .hunt-finding strong{font-size:10px!important}html.hacklogs-home .hunt-finding span{font-size:7.5px!important}html.hacklogs-home .finding-state{font-size:6.5px!important}html.hacklogs-home .archive-head h2{font-size:43px!important}
+  }html.hacklogs-home .report .report-body{padding:17px!important}html.hacklogs-home .report .report-top{font-size:12px!important}html.hacklogs-home .report h3,html.hacklogs-home .report.featured h3{font-size:23px!important;line-height:1.3!important;margin:15px 0 10px!important}html.hacklogs-home .report p{font-size:17px!important;line-height:1.8!important}html.hacklogs-home .report .report-foot{padding-top:17px!important;font-size:12px!important}html.hacklogs-home .archive-pagination{flex-wrap:wrap!important;gap:7px!important}html.hacklogs-home .archive-pagination button,html.hacklogs-home .page-numbers button{min-height:44px!important}html.hacklogs-home .method{padding:48px 0 54px!important}html.hacklogs-home .method-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;margin-bottom:20px!important}html.hacklogs-home .method-head h2{font-size:clamp(40px,9.5vw,50px)!important}html.hacklogs-home .method-head p{font-size:17px!important;line-height:1.8!important}html.hacklogs-home .steps{grid-template-columns:minmax(0,1fr)!important;gap:11px!important}html.hacklogs-home .step{min-height:0!important;padding:21px!important}html.hacklogs-home .step h3{font-size:22px!important;margin:23px 0 8px!important}html.hacklogs-home .step p{font-size:16.5px!important;line-height:1.8!important}
+}@media(max-width:420px){html.hacklogs-home .hero{gap:11px!important}html.hacklogs-home .hero h1{font-size:clamp(46px,12.4vw,52px)!important}html.hacklogs-home .hero-copy>p{font-size:17px!important;line-height:1.75!important}html.hacklogs-home .hero-art{height:clamp(215px,28svh,245px)!important;min-height:215px!important}html.hacklogs-home .archive-head h2{font-size:43px!important}
 }/* Homepage keeps its authored motion; natural scrolling is restored below. */
 
 
@@ -1297,83 +1253,34 @@ html.hacklogs-home{
     padding:11px 14px!important;
     font-size:13.5px!important;
   }
-  html.hacklogs-home .hero .scroll{
-    margin-top:12px!important;
-    font-size:12px!important;
-  }
+  
   html.hacklogs-home .hero-art{
     height:clamp(205px,26svh,225px)!important;
     min-height:205px!important;
     max-height:225px!important;
   }
-  html.hacklogs-home .hunt-console{
-    display:flex!important;
-    flex-direction:column!important;
-    justify-content:flex-start!important;
-    height:100%!important;
-    min-height:0!important;
-    padding:9px 10px 7px!important;
-  }
-  html.hacklogs-home .hunt-top{
-    flex:0 0 auto!important;
-    padding-bottom:6px!important;
-    font-size:7.5px!important;
-    line-height:1.3!important;
-    letter-spacing:.035em!important;
-  }
-  html.hacklogs-home .hunt-top b{padding:3px 4px!important}
-  html.hacklogs-home .hunt-target{
-    flex:0 0 auto!important;
-    margin:6px 0!important;
-    gap:3px 6px!important;
-  }
-  html.hacklogs-home .hunt-target small{font-size:7px!important;line-height:1.2!important}
-  html.hacklogs-home .hunt-target strong{font-size:16px!important;line-height:1.2!important}
-  html.hacklogs-home .hunt-target>span{font-size:7px!important}
-  html.hacklogs-home .hunt-work{
-    flex:0 0 auto!important;
-    grid-template-columns:70px minmax(0,1fr)!important;
-    gap:5px!important;
-    min-height:0!important;
-  }
-  html.hacklogs-home .hunt-steps{gap:4px!important}
-  html.hacklogs-home .hunt-steps span{
-    min-height:21px!important;
-    padding:0 4px!important;
-    gap:3px!important;
-    font-size:6.7px!important;
-    line-height:1.1!important;
-  }
-  html.hacklogs-home .hunt-steps span i{
-    width:12px!important;height:12px!important;font-size:7px!important;
-  }
-  html.hacklogs-home .hunt-endpoints{gap:4px!important}
-  html.hacklogs-home .hunt-endpoint{
-    min-height:22px!important;
-    grid-template-columns:6px minmax(0,1fr) auto!important;
-    gap:4px!important;
-    padding:0 5px!important;
-    font-size:7.2px!important;
-    line-height:1.15!important;
-  }
-  html.hacklogs-home .hunt-endpoint>b{font-size:7.2px!important}
-  html.hacklogs-home .hunt-finding{
-    flex:0 0 auto!important;
-    gap:6px!important;
-    margin-top:6px!important;
-    padding:5px!important;
-  }
-  html.hacklogs-home .finding-icon{
-    width:21px!important;height:21px!important;font-size:12px!important;
-  }
-  html.hacklogs-home .hunt-finding>div:nth-child(2){gap:2px!important}
-  html.hacklogs-home .hunt-finding small{font-size:6.6px!important;line-height:1.15!important}
-  html.hacklogs-home .hunt-finding strong{font-size:9.5px!important;line-height:1.15!important}
-  html.hacklogs-home .hunt-finding span{font-size:7.2px!important;line-height:1.2!important}
-  html.hacklogs-home .finding-state{
-    padding:3px 4px!important;font-size:6.4px!important;line-height:1.15!important;
-  }
-  html.hacklogs-home .hunt-foot{display:none!important}
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
   html.hacklogs-home .filters button{
     font-size:12.5px!important;
     line-height:1.3!important;
@@ -1385,7 +1292,7 @@ html.hacklogs-home{
   html.hacklogs-home .hero h1{font-size:clamp(45px,11.8vw,48px)!important}
   html.hacklogs-home .hero-copy>p{font-size:17px!important;line-height:1.75!important}
   html.hacklogs-home .hero-art{height:clamp(205px,26svh,220px)!important;min-height:205px!important}
-  html.hacklogs-home .hunt-console{padding:8px 9px 6px!important}
+  
 }
 
 
@@ -1563,9 +1470,7 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
   outline:2px solid #C8FF62!important;
   outline-offset:3px!important;
 }
-:where(button,.button,.btn,.cta,.cta-secondary,.intel-action,.share-button,.retry){
-  min-height:44px;
-}
+
 @media(max-width:1100px){
   .site-header-inner,.site-footer .footer-inner{
     width:calc(100% - 48px)!important;
@@ -1620,10 +1525,5 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
 }
 
 /* Shared CTA typography; navigation typography belongs to .site-header. */
-.cta, .hero-actions .cta, button.cta, .button, .intel-action, .share-button{
-  font-size:14px!important;
-  font-weight:850!important;
-  line-height:1.35!important;
-  letter-spacing:.045em!important;
-}
+
 .cta, .hero-actions .cta{padding:17px 20px!important;gap:20px!important}
