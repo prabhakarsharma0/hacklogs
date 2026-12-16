@@ -1,89 +1,251 @@
-/* HackLogs motion system
-   Uses Lenis for scroll interpolation, GSAP + ScrollTrigger for sequencing,
-   and a restrained Vanta.NET hero canvas on capable desktop devices.
-   Motion is progressive enhancement: content remains visible if any CDN fails. */
-:root{--hl-motion-accent:#c8ff62;--hl-motion-ease:cubic-bezier(.22,.68,0,1)}
-/* Smooth-scrolling state is opt-in after the JS runtime is ready. */
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
-.lenis.lenis-stopped{overflow:hidden}
-.lenis.lenis-smooth iframe{pointer-events:none}
-/* Subtle pointer spotlight inspired by interactive component libraries. */
-[data-motion-card]{position:relative;isolation:isolate;--motion-x:50%;--motion-y:50%}
-[data-motion-card]:after{
- content:"";position:absolute;inset:0;z-index:0;pointer-events:none;border-radius:inherit;
- background:radial-gradient(360px circle at var(--motion-x) var(--motion-y),rgba(200,255,98,.095),transparent 62%);
- opacity:0;transition:opacity .28s ease
+/* HackLogs consent UI — compact, accessible and responsive. */
+:root{
+  --hl-consent-bg:#10191e;
+  --hl-consent-panel:#152229;
+  --hl-consent-line:#34474e;
+  --hl-consent-text:#edf5f5;
+  --hl-consent-muted:#b7c7ca;
+  --hl-consent-accent:#c8ff62;
 }
-[data-motion-card]:hover:after{opacity:1}
-[data-motion-card]>*{position:relative;z-index:1}
-/* Vanta is an atmospheric background, never a content layer. */
-.hacklogs-vanta-layer{position:absolute!important;inset:0!important;z-index:0!important;overflow:hidden!important;pointer-events:none!important;opacity:.34}
-.hacklogs-vanta-layer canvas{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;pointer-events:none!important}
-.hacklogs-home .hero{position:relative!important;isolation:isolate;overflow:hidden}
-.hacklogs-home .hero-copy,.hacklogs-home .hero-art{position:relative;z-index:2}
-.hacklogs-home .hero:after{z-index:1!important;pointer-events:none}
-.hacklogs-home .hero-copy{z-index:2!important}
-/* Continuous field-notes ticker. Four identical sets make the -50% loop seamless. */
-.hacklogs-home .ticker{overflow:hidden!important}
-/* Native marquee: independent of GSAP/CDN availability. */
-.hacklogs-home .ticker-track{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:max-content!important;min-width:100%!important;animation:hl-field-notes-marquee 38s linear infinite!important;will-change:transform}
-@keyframes hl-field-notes-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
-.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
-@media(prefers-reduced-motion:reduce){.hacklogs-home .ticker-track{animation-duration:90s!important;animation-iteration-count:infinite!important;animation-play-state:running!important;transform:translate3d(0,0,0)!important}}
-.hacklogs-home .ticker-set,.hacklogs-home .ticker-set:not(:first-child){
- display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
- align-items:center!important;gap:clamp(22px,3.2vw,52px)!important;white-space:nowrap!important
+.hl-consent-banner{
+  position:fixed!important;
+  z-index:10050!important;
+  inset:auto 18px 18px!important;
+  width:min(1080px,calc(100vw - 36px))!important;
+  max-height:min(78dvh,440px);
+  margin-inline:auto!important;
+  padding:22px 24px!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1fr) auto!important;
+  align-items:center!important;
+  gap:24px!important;
+  overflow:auto!important;
+  color:var(--hl-consent-text)!important;
+  background:linear-gradient(145deg,#17252c,#10191e 72%)!important;
+  border:1px solid var(--hl-consent-line)!important;
+  border-top:2px solid var(--hl-consent-accent)!important;
+  border-radius:12px!important;
+  box-shadow:0 18px 64px rgba(0,0,0,.48)!important;
+  font:15px/1.65 Arial,sans-serif!important;
 }
-.hacklogs-home .ticker-set span{flex:0 0 auto!important;white-space:nowrap!important}
-/* Premium hover response without layout jumps. */
-.hl-service-tile,.tool-card,.home-cve-card,#reports>.card,.cards>.card{
- transition:transform .32s var(--hl-motion-ease),border-color .28s ease,box-shadow .32s ease!important
+.hl-consent-banner[hidden]{display:none!important}
+.hl-consent-copy{min-width:0}
+.hl-consent-eyebrow{
+  display:block;
+  margin:0 0 7px;
+  color:var(--hl-consent-accent);
+  font:700 10px/1.4 ui-monospace,SFMono-Regular,Consolas,monospace;
+  letter-spacing:.16em;
 }
-@media(hover:hover) and (pointer:fine){
- .hl-service-tile:hover,.tool-card:hover,.home-cve-card:hover,#reports>.card:hover,.cards>.card:hover{
-  transform:translateY(-5px)!important;box-shadow:0 18px 42px rgba(0,0,0,.22)!important
- }
+.hl-consent-banner h2,.hl-consent-dialog h2{
+  margin:0 0 8px!important;
+  color:var(--hl-consent-text)!important;
+  font:750 clamp(20px,2.3vw,26px)/1.2 Arial,sans-serif!important;
+  letter-spacing:-.025em;
 }
-@media(prefers-reduced-motion:reduce){
- html.lenis,html.lenis body{scroll-behavior:auto!important}
- *,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
- .hacklogs-vanta-layer{display:none!important}
+.hl-consent-banner p,.hl-consent-dialog p{
+  margin:0 0 9px!important;
+  color:var(--hl-consent-muted)!important;
+  font:14px/1.65 Arial,sans-serif!important;
 }
+.hl-consent-banner a,.hl-consent-policy-link{
+  color:var(--hl-consent-accent)!important;
+  font-size:13px!important;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.hl-consent-actions{
+  display:flex!important;
+  flex-wrap:wrap!important;
+  align-items:center!important;
+  justify-content:flex-end!important;
+  gap:9px!important;
+  min-width:210px;
+}
+.hl-consent-button,.hl-consent-text-button,.hl-consent-close{
+  min-height:42px!important;
+  padding:10px 14px!important;
+  border:1px solid #50636a!important;
+  border-radius:6px!important;
+  color:var(--hl-consent-text)!important;
+  background:#17252b!important;
+  font:700 13px/1.25 Arial,sans-serif!important;
+  cursor:pointer!important;
+  transition:background .16s ease,border-color .16s ease,color .16s ease!important;
+}
+.hl-consent-button:hover,.hl-consent-text-button:hover,.hl-consent-close:hover{
+  border-color:var(--hl-consent-accent)!important;
+  color:var(--hl-consent-accent)!important;
+}
+.hl-consent-button.primary{
+  border-color:var(--hl-consent-accent)!important;
+  color:#101810!important;
+  background:var(--hl-consent-accent)!important;
+}
+.hl-consent-button.primary:hover{background:#d8ff91!important}
+.hl-consent-text-button{
+  border-color:transparent!important;
+  background:transparent!important;
+}
+.hl-consent-dialog{
+  width:min(560px,calc(100vw - 32px))!important;
+  max-width:560px!important;
+  max-height:min(88dvh,760px)!important;
+  margin:auto!important;
+  padding:0!important;
+  overflow:auto!important;
+  color:var(--hl-consent-text)!important;
+  background:var(--hl-consent-bg)!important;
+  border:1px solid var(--hl-consent-line)!important;
+  border-top:2px solid var(--hl-consent-accent)!important;
+  border-radius:12px!important;
+  box-shadow:0 24px 90px rgba(0,0,0,.62)!important;
+}
+.hl-consent-dialog::backdrop{background:rgba(3,8,11,.76);backdrop-filter:blur(3px)}
+.hl-consent-settings{
+  display:grid;
+  gap:17px;
+  padding:24px;
+}
+.hl-consent-dialog-head{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:16px;
+}
+.hl-consent-close{
+  flex:0 0 auto;
+  min-width:40px!important;
+  min-height:40px!important;
+  padding:5px!important;
+  font-size:22px!important;
+}
+.hl-consent-settings-intro{margin:0!important}
+.hl-consent-choice{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:15px 0;
+  border-top:1px solid rgba(92,116,124,.36);
+}
+.hl-consent-choice>div{min-width:0}
+.hl-consent-choice strong{
+  display:block;
+  margin-bottom:4px;
+  color:var(--hl-consent-text);
+  font-size:15px;
+}
+.hl-consent-choice p{margin:0!important;font-size:13px!important}
+.hl-consent-switch{
+  position:relative;
+  display:inline-flex;
+  flex:0 0 auto;
+  align-items:center;
+  gap:9px;
+  min-width:48px;
+  cursor:pointer;
+}
+.hl-consent-switch input{
+  position:absolute;
+  width:1px;
+  height:1px;
+  opacity:0;
+}
+.hl-consent-switch span{
+  position:relative;
+  display:block;
+  width:46px;
+  height:26px;
+  border:1px solid #6a7a80;
+  border-radius:99px;
+  background:#28363c;
+  transition:background .18s ease,border-color .18s ease;
+}
+.hl-consent-switch span::after{
+  content:"";
+  position:absolute;
+  top:3px;
+  left:3px;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:#d7e0e2;
+  transition:transform .18s ease,background .18s ease;
+}
+.hl-consent-switch input:checked+span{
+  border-color:var(--hl-consent-accent);
+  background:rgba(200,255,98,.23);
+}
+.hl-consent-switch input:checked+span::after{
+  transform:translateX(20px);
+  background:var(--hl-consent-accent);
+}
+.hl-consent-switch input:focus-visible+span{
+  outline:2px solid var(--hl-consent-accent);
+  outline-offset:3px;
+}
+.hl-consent-switch input:disabled+span{opacity:.7;cursor:not-allowed}
+.hl-consent-switch em{
+  color:var(--hl-consent-accent);
+  font-size:11px;
+  font-style:normal;
+  white-space:nowrap;
+}
+.hl-consent-dialog-actions{
+  display:flex;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:9px;
+  padding-top:4px;
+}
+.hl-consent-policy-link{justify-self:start}
+.footer-cookie-settings{
+  display:flex;
+  justify-content:flex-start;
+  margin:0 0 14px;
+}
+.footer-cookie-settings button{
+  padding:5px 0;
+  border:0;
+  color:#aebdc0;
+  background:transparent;
+  font:12px/1.5 Arial,sans-serif;
+  text-decoration:underline;
+  text-underline-offset:3px;
+  cursor:pointer;
+}
+.footer-cookie-settings button:hover{color:var(--hl-consent-accent)}
 @media(max-width:760px){
- .hacklogs-vanta-layer{display:none!important}
- .hacklogs-home .ticker-set{gap:18px!important}
+  .hl-consent-banner{
+    inset:auto 10px 10px!important;
+    width:calc(100vw - 20px)!important;
+    max-height:min(82dvh,620px);
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:13px!important;
+    padding:17px 17px 15px!important;
+    border-radius:10px!important;
+  }
+  .hl-consent-banner h2{font-size:21px!important}
+  .hl-consent-banner p{font-size:13px!important;line-height:1.55!important}
+  .hl-consent-actions{
+    min-width:0;
+    display:grid!important;
+    grid-template-columns:1fr 1fr!important;
+    gap:8px!important;
+  }
+  .hl-consent-actions .primary{grid-column:1/-1}
+  .hl-consent-actions button{width:100%;min-height:42px!important}
+  .hl-consent-text-button{grid-column:1/-1}
+  .hl-consent-settings{padding:19px;gap:14px}
+  .hl-consent-choice{gap:12px}
 }
-
-
-/* Local scroll reveals are the dependable baseline; GSAP remains an enhancement. */
-html.hl-native-motion [data-hl-motion-state="pending"]{
-  opacity:0!important;transform:translate3d(0,22px,0)!important;
-  transition:opacity .68s cubic-bezier(.2,.7,.2,1),transform .68s cubic-bezier(.2,.7,.2,1)!important;
-  transition-delay:var(--hl-motion-delay,0ms)!important;
-}
-html.hl-native-motion [data-hl-motion-state="visible"]{
-  opacity:1!important;transform:none!important;
-}
-@keyframes hlHeroEntry{
-  from{opacity:0;transform:translate3d(0,16px,0)}
-  to{opacity:1;transform:none}
-}
-html.hl-native-motion.hacklogs-home .hero h1{
-  animation:hlHeroEntry .85s cubic-bezier(.2,.7,.2,1) both!important;
-}
-html.hl-native-motion.hacklogs-home .hero .kicker,
-html.hl-native-motion.hacklogs-home .hero .eyebrow{
-  animation:hlHeroEntry .65s .08s cubic-bezier(.2,.7,.2,1) both!important;
+@media(max-width:380px){
+  .hl-consent-banner{padding:14px!important}
+  .hl-consent-actions{grid-template-columns:1fr!important}
+  .hl-consent-actions .primary,.hl-consent-text-button{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){
-  html.hl-native-motion [data-hl-motion-state="pending"]{
-    opacity:1!important;transform:none!important;transition:none!important;
-  }
-  html.hl-native-motion.hacklogs-home .hero h1,
-  html.hl-native-motion.hacklogs-home .hero .kicker,
-  html.hl-native-motion.hacklogs-home .hero .eyebrow{animation:none!important}
+  .hl-consent-button,.hl-consent-text-button,.hl-consent-close,
+  .hl-consent-switch span,.hl-consent-switch span::after{transition:none!important}
 }
-
-.site-bottom-ad.is-failed{display:none!important}
