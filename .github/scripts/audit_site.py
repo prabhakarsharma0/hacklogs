@@ -204,12 +204,12 @@ def audit_page_layout_contract() -> None:
 
     if 'id="reports"' not in cve or "body:has(#reports) main.wrap" not in chrome:
         raise SystemExit("ERROR: CVE Explained archive has lost its independent page layout")
-    if "--hl-archive-max:1360px" not in chrome:
+    if "--hl-archive-max:1600px" not in chrome:
         raise SystemExit("ERROR: CVE Explained archive width token is missing")
 
     if not re.search(r'<main\b[^>]*\bclass=["\'][^"\']*\bshell\b[^"\']*\btools-main\b', tools_page, re.IGNORECASE):
         raise SystemExit("ERROR: Tools hub must retain its own .tools-main shell")
-    if "--hl-tools-max:1380px" not in chrome or ".tools-main,.jwt-main,.bola-main" not in chrome:
+    if "--hl-tools-max:1600px" not in chrome or ".tools-main,.jwt-main,.bola-main" not in chrome:
         raise SystemExit("ERROR: Tools pages are missing their independent workspace width")
     if re.search(r"body\s+\.shell\s*\{[^}]*\bwidth\s*:", tools_page, re.IGNORECASE | re.DOTALL):
         raise SystemExit("ERROR: Tools hub contains a global body .shell width override")
