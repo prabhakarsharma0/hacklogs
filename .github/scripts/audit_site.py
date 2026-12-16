@@ -160,6 +160,10 @@ def audit_html_style_placement() -> None:
 def audit_page_layout_contract() -> None:
     """Guard the deliberately different widths of landing, article, CVE and tools pages."""
     chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
+    if "header.shell" in chrome:
+        raise SystemExit("ERROR: Legacy header.shell CSS returned after the shared site-header migration")
+    if ".site-header{" not in chrome or ".site-header-inner{" not in chrome:
+        raise SystemExit("ERROR: Canonical shared header styles are missing")
     homepage = (ROOT / "index.html").read_text(encoding="utf-8")
     article = (ROOT / "post.html").read_text(encoding="utf-8")
     cve = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
