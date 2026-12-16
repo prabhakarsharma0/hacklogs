@@ -1019,3 +1019,15 @@ header.shell .headstatus{font-size:11px!important;font-weight:750!important;colo
  .site-footer .footer-main{padding:15px 13px!important}
  .site-footer .footer-bottom{font-size:8.5px!important}
 }
+
+/* WIDE DESKTOP ALIGNMENT — shared header and footer use the same page width. */
+@media (min-width: 1101px) {
+  header.shell {
+    width: min(1440px, calc(100% - 64px)) !important;
+    max-width: 1440px !important;
+  }
+  .site-footer .footer-inner {
+    width: min(1440px, calc(100% - 64px)) !important;
+    max-width: 1440px !important;
+  }
+}

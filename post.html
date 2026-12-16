@@ -967,6 +967,21 @@ main, .wrap, .shell, .article-header, #content, .article-body, .comments-section
 </style>
 
 <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
+<style id="hacklogs-wide-article-layout-v1">
+/* Article pages use the same wider desktop grid; smaller screens retain their current rules. */
+@media (min-width: 1101px) {
+  main.wrap {
+    width: min(1440px, calc(100% - 64px)) !important;
+    max-width: 1440px !important;
+  }
+  .article-cover {
+    width: 100% !important;
+    max-width: 1120px !important;
+    margin-left: auto !important;
+    margin-right: auto !important;
+  }
+}
+</style>
 </head>
 
 <body id="article-top">
