@@ -586,6 +586,44 @@ def render_homepage_highlights() -> None:
         f"OK: Homepage hero uses the latest published writeup; {actual_cards} CVE preview cards use real CVE-ID records and generated covers."
     )
 
+def audit_consent_asset_versions(pages: list[Path]) -> None:
+    """Ensure every public page references exactly one consent asset at this build's cache key."""
+    try:
+        build_asset_version = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True, cwd=ROOT
+        ).strip()[:12]
+    except (OSError, subprocess.CalledProcessError) as error:
+        raise SystemExit(f"ERROR: Could not determine consent asset build version: {error}")
+
+    expected_css = f"/assets/hacklogs-consent.css?v={build_asset_version}"
+    expected_js = f"/assets/hacklogs-consent.js?v={build_asset_version}"
+    for page in pages:
+        source = page.read_text(encoding="utf-8", errors="replace")
+        if re.search(r'<meta\\b[^>]*\\bhttp-equiv=["\\']refresh["\\']', source, re.IGNORECASE):
+            continue
+        if page.name.endswith("-preview.html") or re.fullmatch(r"google[0-9a-f]+\\.html", page.name, re.IGNORECASE):
+            continue
+        css_refs = re.findall(
+            r'<link\\b(?=[^>]*\\bhref=["\\']([^"\\']*hacklogs-consent\\.css(?:\\?[^"\\']*)?)["\\'])[^>]*>',
+            source,
+            re.IGNORECASE,
+        )
+        js_refs = re.findall(
+            r'<script\\b(?=[^>]*\\bsrc=["\\']([^"\\']*hacklogs-consent\\.js(?:\\?[^"\\']*)?)["\\'])[^>]*>\\s*</script>',
+            source,
+            re.IGNORECASE,
+        )
+        if css_refs != [expected_css]:
+            raise SystemExit(
+                f"ERROR: {page.relative_to(ROOT)} must reference exactly one current consent stylesheet ({expected_css}); found {css_refs}"
+            )
+        if js_refs != [expected_js]:
+            raise SystemExit(
+                f"ERROR: {page.relative_to(ROOT)} must reference exactly one current consent script ({expected_js}); found {js_refs}"
+            )
+    print(f"OK: {len(pages)} public pages reference consent assets with build cache key {build_asset_version}.")
+
+
 def main() -> None:
     # Markdown source files and the recovery filename manifest belong in the
     # Git repository/CMS, not in the public Pages artifact. Clean article HTML,
@@ -613,6 +651,7 @@ def main() -> None:
     audit_page_layout_contract()
 
     pages = [p for p in ROOT.rglob("*.html") if "admin" not in p.parts and "partials" not in p.parts]
+    audit_consent_asset_versions(pages)
     parsed: dict[Path, PageAudit] = {}
     for page in pages:
         page_source = page.read_text(encoding="utf-8", errors="replace")
