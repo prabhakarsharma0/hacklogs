@@ -27,7 +27,11 @@ html.lenis,html.lenis body{height:auto}
 .hacklogs-home .hero-copy{z-index:2!important}
 /* Continuous field-notes ticker. Four identical sets make the -50% loop seamless. */
 .hacklogs-home .ticker{overflow:hidden!important}
-.hacklogs-home .ticker-track{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:max-content!important;min-width:100%!important;animation:none!important;transform:none}
+/* Native marquee: independent of GSAP/CDN availability. */
+.hacklogs-home .ticker-track{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:max-content!important;min-width:100%!important;animation:hl-field-notes-marquee 38s linear infinite!important;will-change:transform}
+@keyframes hl-field-notes-marquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
+@media(prefers-reduced-motion:reduce){.hacklogs-home .ticker-track{animation:none!important;transform:none!important}}
 .hacklogs-home .ticker-set,.hacklogs-home .ticker-set:not(:first-child){
  display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;justify-content:flex-start!important;
  align-items:center!important;gap:clamp(22px,3.2vw,52px)!important;white-space:nowrap!important
