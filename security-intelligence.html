@@ -130,6 +130,7 @@ header.shell, main, .wrap, .intel-ad, .intel-ad-slot{min-width:0;max-width:100%}
 </style>
   <link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261216c">
 <script src="/assets/hacklogs-cover-fallbacks.js?v=20261216b" defer></script>
+<link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
 </head><body id="top"><header class="shell">
   <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
   <nav class="nav" id="nav" aria-label="Primary navigation">
@@ -287,4 +288,5 @@ header.shell, main, .wrap, .intel-ad, .intel-ad-slot{min-width:0;max-width:100%}
 </script>
 <script id="hacklogs-intelligence-ad-loader">
 (()=>{const section=document.getElementById('intel-ad'),slot=document.getElementById('intel-ad-slot');if(!section||!slot)return;const mobile=window.matchMedia('(max-width:760px)').matches;const key=mobile?'079de4a3033a22360eed61baedb9ff3c':'31d3cca5fe260d26f77c77d14196fd90';const width=mobile?320:300,height=mobile?50:250;const load=()=>{if(slot.dataset.loaded)return;slot.dataset.loaded='true';const options=document.createElement('script');options.textContent='atOptions={key:"'+key+'",format:"iframe",height:'+height+',width:'+width+',params:{}};';const loader=document.createElement('script');loader.src='https://bauval.org/22/'+key;loader.setAttribute('data-cfasync','false');slot.append(options,loader);};const reveal=()=>{if(slot.querySelector('iframe,img,video,a[href]')){section.classList.add('visible');return true;}return false;};const observer=new MutationObserver(()=>{if(reveal())observer.disconnect();});observer.observe(slot,{childList:true,subtree:true});if('IntersectionObserver'in window){const lazy=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){load();lazy.disconnect();}},{rootMargin:'250px 0px'});lazy.observe(section);}else load();setTimeout(()=>{if(!reveal())section.remove();observer.disconnect();},18000);})();
-</script></body></html>
+</script><script src="/assets/hacklogs-motion.js?v=20261216motion1" defer></script>
+</body></html>
