@@ -729,3 +729,34 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
  .tools-grid .tool-card-content{padding:20px!important}
  #reports{grid-template-columns:1fr!important}
 }
+
+
+/* Mobile keeps the primary Contact action inside the collapsed Figma navigation. */
+.mobile-nav-contact{display:none!important}
+@media(max-width:920px){
+ body>header.shell .nav .mobile-nav-contact,body>header.wrap .nav .mobile-nav-contact{
+   display:flex!important;align-items:center!important;justify-content:flex-start!important;
+   margin-top:7px!important;padding:13px 12px!important;border:1px solid #caff00!important;
+   border-radius:3px!important;background:#caff00!important;color:#111!important;font-weight:700!important;
+ }
+}
+/* Hero typography follows the original compact title scale; retain an uncluttered centre. */
+.hacklogs-home .hero .hero-for{color:#b8b8b8!important;font:11px/1.4 Inter,Arial,sans-serif!important;margin-right:2px!important}
+.hacklogs-home .hero .chips{gap:6px!important}
+.hacklogs-home .hero .chip{padding:7px 10px!important}
+.hacklogs-home .hero .hero-actions{margin-top:22px!important}
+.hacklogs-home .hero .cta,.hacklogs-home .hero .cta-secondary{min-height:39px!important}
+.hl-page-banner{
+ background:
+  radial-gradient(ellipse at 16% 120%,rgba(202,255,0,.09),transparent 57%),
+  repeating-radial-gradient(ellipse at 8% 120%,transparent 0 17px,rgba(202,255,0,.055) 18px,transparent 19px 29px),
+  #121212!important;
+}
+.hl-page-banner .inner{position:relative!important;z-index:1!important}
+.hl-page-banner h1{max-width:920px!important;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:680px){
+ .hl-page-banner{background:
+  radial-gradient(ellipse at 20% 115%,rgba(202,255,0,.08),transparent 60%),
+  repeating-radial-gradient(ellipse at 20% 120%,transparent 0 15px,rgba(202,255,0,.045) 16px,transparent 17px 27px),
+  #121212!important}
+}
