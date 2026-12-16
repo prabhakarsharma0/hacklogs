@@ -4,8 +4,6 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0B1014">
 <!-- Google Analytics 4 -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-S5T1M15MJ4"></script>
-<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag("js",new Date());gtag("config","G-S5T1M15MJ4");</script>
 <link rel="canonical" href="https://hacklogs.com/">
 <link rel="alternate" type="application/rss+xml" title="HackLogs RSS Feed" href="https://hacklogs.com/feed.xml">
 <meta name="description" content="HackLogs publishes evidence-led bug bounty writeups, vulnerability analysis, and practical security research focused on responsible disclosure.">
@@ -1103,6 +1101,7 @@ html.hacklogs-home .step p{
   <!-- HACKLOGS_INTELLIGENCE_DATA -->
 <link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
 <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261216readable2">
+  <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
 </head>
 <body id="top" class="hacklogs-home">
 <header class="shell">
@@ -1256,106 +1255,7 @@ function makeUniqueCover(title,slug,category){
  '<g transform="translate(58 78)"><text x="0" y="0" fill="'+mint+'" font-family="ui-monospace,monospace" font-size="12" font-weight="700" letter-spacing="3">'+label+'</text><path d="M0 18h235" stroke="'+mint+'" stroke-opacity=".45"/><text x="0" y="58" fill="'+white+'" font-family="Arial,Helvetica,sans-serif" font-size="22" font-weight="700">'+esc(titleText)+'</text><text x="0" y="91" fill="#91A9AE" font-family="ui-monospace,monospace" font-size="11" letter-spacing="2">HACKLOGS / FIELD NOTES</text><rect x="0" y="118" width="9" height="9" rx="2" fill="'+accent+'"/><text x="18" y="127" fill="#B6C8C8" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2">'+esc((category||'SECURITY RESEARCH').toUpperCase().slice(0,26))+'</text></g><g>'+bars+'</g><text x="900" y="330" text-anchor="end" fill="#8FA6AA" font-family="ui-monospace,monospace" font-size="10" letter-spacing="2">HL / '+Math.abs(seed).toString(16).slice(0,6).toUpperCase()+'</text></svg>';
 }
 
-  // --------------------------------
-  // AD BANNERS
-  // --------------------------------
-
-  function loadBanner(container, key, width, height) {
-    if (!container || container.dataset.loaded) return;
-
-    container.dataset.loaded = 'true';
-
-    const options = document.createElement('script');
-
-    options.textContent =
-      `atOptions = {
-        'key': '${key}',
-        'format': 'iframe',
-        'height': ${height},
-        'width': ${width},
-        'params': {}
-      };`;
-
-    const script = document.createElement('script');
-    script.src = `https://bauval.org/22/${key}`;
-    script.setAttribute('data-cfasync', 'false');
-
-    container.appendChild(options);
-    container.appendChild(script);
-  }
-
-  // Reveal an ad section only when its provider inserts a real creative.
-  function revealWhenAdExists(container) {
-    if (!container) return;
-    const section = container.closest('.ad-section');
-    if (!section) return;
-
-    const hasCreative = () =>
-      !!container.querySelector('iframe, img, video, a[href]') ||
-      (container.children.length > 0 &&
-       Array.from(container.children).some(node =>
-         node.tagName !== 'SCRIPT' && node.textContent.trim().length > 0
-       ));
-
-    const reveal = () => {
-      if (hasCreative()) {
-        section.classList.add('visible');
-        observer.disconnect();
-      }
-    };
-
-    const observer = new MutationObserver(reveal);
-    observer.observe(container, { childList: true, subtree: true });
-    reveal();
-  }
-
-  revealWhenAdExists(document.getElementById('desktop-banner'));
-  revealWhenAdExists(document.getElementById('mobile-banner'));
-  revealWhenAdExists(document.getElementById('native-ad'));
-
-  // Load the below-comments native ad only as the reader approaches it.
-  const nativeAd = document.getElementById('native-ad');
-  const nativeAdSection = nativeAd && nativeAd.closest('.bottom-ad');
-  const loadNativeAd = () => {
-    if (!nativeAd || nativeAd.dataset.loaded) return;
-    nativeAd.dataset.loaded = 'true';
-    const nativeScript = document.createElement('script');
-    nativeScript.async = true;
-    nativeScript.fetchPriority = 'low';
-    nativeScript.src = 'https://bauval.org/21/c3b599486a806364dfa16421d2339fcf';
-    nativeScript.setAttribute('data-cfasync', 'false');
-    nativeAd.appendChild(nativeScript);
-  };
-  if (nativeAdSection && 'IntersectionObserver' in window) {
-    const nativeAdObserver = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        loadNativeAd();
-        nativeAdObserver.disconnect();
-      }
-    }, { rootMargin: '350px 0px' });
-    nativeAdObserver.observe(nativeAdSection);
-  } else {
-    loadNativeAd();
-  }
-
-  const isMobile = window.matchMedia('(max-width: 760px)').matches;
-
-  if (isMobile) {
-    loadBanner(
-      document.getElementById('mobile-banner'),
-      '079de4a3033a22360eed61baedb9ff3c',
-      320,
-      50
-    );
-  } else {
-    loadBanner(
-      document.getElementById('desktop-banner'),
-      '089a57b15cb49772909e5fa111cbeabf',
-      728,
-      90
-    );
-  }
-
+  // Advertising is consent-gated by HackLogsConsent.
   // --------------------------------
   // SHARE BUTTON
   // --------------------------------
@@ -1717,32 +1617,6 @@ function makeUniqueCover(title,slug,category){
 
 
 
-<script id="hacklogs-homepage-archive-ad-loader">
-(()=> {
-  const section=document.getElementById('archive-ad');
-  const slot=document.getElementById('archive-ad-content');
-  if(!section||!slot||slot.dataset.loaded)return;
-  slot.dataset.loaded='1';
-  const show=()=>{if(slot.querySelector('iframe,ins')){section.classList.add('visible');return true;}return false;};
-  const observer=new MutationObserver(()=>{if(show())observer.disconnect();});
-  observer.observe(slot,{childList:true,subtree:true});
-  const mobile=window.matchMedia('(max-width:760px)').matches;
-  const key=mobile?'079de4a3033a22360eed61baedb9ff3c':'089a57b15cb49772909e5fa111cbeabf';
-  const width=mobile?320:728,height=mobile?50:90;
-  const load=()=>{
-    const options=document.createElement('script');
-    options.textContent='atOptions={"key":"'+key+'","format":"iframe","height":'+height+',"width":'+width+',"params":{}};';
-    const loader=document.createElement('script');
-    loader.src='https://bauval.org/22/'+key;
-    loader.setAttribute('data-cfasync','false');
-    slot.append(options,loader);
-  };
-  if(document.readyState==='complete')setTimeout(load,800);
-  else window.addEventListener('load',()=>setTimeout(load,800),{once:true});
-  setTimeout(()=>{if(!show())section.remove();observer.disconnect();},15000);
-})();
-</script>
-
 <script id="HACKLOGS_HOME_CVE_RENDERER">
 (()=> {
   const grid=document.getElementById('home-cve-grid');
@@ -1794,4 +1668,5 @@ function makeUniqueCover(title,slug,category){
 })();
 </script>
 <script src="/assets/hacklogs-motion.js?v=20261216motion1" defer></script>
+  <script src="/assets/hacklogs-consent.js?v=20261216-consent1" defer></script>
 </body></html>
