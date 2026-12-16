@@ -9,6 +9,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 import html
 import json
 import re
+import subprocess
 import xml.etree.ElementTree as ET
 
 ROOT = Path.cwd()
@@ -203,15 +204,47 @@ def audit_shared_footer(pages: list[Path]) -> int:
         re.IGNORECASE,
     )
     all_footer_pattern = re.compile(r"<footer\b[\s\S]*?</footer>", re.IGNORECASE)
+    try:
+        build_asset_version = subprocess.check_output(
+            ["git", "rev-parse", "HEAD"], text=True
+        ).strip()[:12]
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise SystemExit(f"ERROR: Cannot determine build commit for shared asset audit: {exc}")
+    if not re.fullmatch(r"[0-9a-f]{12}", build_asset_version):
+        raise SystemExit("ERROR: Build commit is not available for shared asset versioning")
+
+    chrome_href = re.escape(f"/assets/hacklogs-chrome.css?v={build_asset_version}")
+    navigation_href = re.escape(f"/assets/hacklogs-navigation.js?v={build_asset_version}")
+    all_chrome_link_pattern = re.compile(
+        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css(?:\?[^"\']*)?["\'])[^>]*>',
+        re.IGNORECASE,
+    )
+    all_chrome_preload_pattern = re.compile(
+        r'<link\b(?=[^>]*\brel=["\']preload["\'])(?=[^>]*\bas=["\']style["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css(?:\?[^"\']*)?["\'])[^>]*>',
+        re.IGNORECASE,
+    )
+    chrome_preload_pattern = re.compile(
+        r'<link\b(?=[^>]*\brel=["\']preload["\'])(?=[^>]*\bas=["\']style["\'])(?=[^>]*\bhref=["\']'
+        + chrome_href + r'["\'])[^>]*>',
+        re.IGNORECASE,
+    )
     chrome_link_pattern = re.compile(
-        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css\?v=20261213-layout-width-restore-1["\'])[^>]*>',
+        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']'
+        + chrome_href + r'["\'])[^>]*>',
+        re.IGNORECASE,
+    )
+    all_nav_loader_pattern = re.compile(
+        r'<script\b(?=[^>]*\bsrc=["\']/assets/hacklogs-navigation\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script>',
         re.IGNORECASE,
     )
 
     canonical_markup: str | None = None
     canonical_header: str | None = None
     header_pattern = re.compile(r'<header\b[^>]*class=["\'][^"\']*\bsite-header\b[^"\']*["\'][^>]*>[\s\S]*?</header>', re.IGNORECASE)
-    nav_loader_pattern = re.compile(r'<script\b(?=[^>]*\bsrc=["\']/assets/hacklogs-navigation\.js\?v=20261213-nav-reflow-1["\'])[^>]*>\s*</script>', re.IGNORECASE)
+    nav_loader_pattern = re.compile(
+        r'<script\b(?=[^>]*\bsrc=["\']' + navigation_href + r'["\'])[^>]*>\s*</script>',
+        re.IGNORECASE,
+    )
     audited = 0
     for page in pages:
         relative = page.relative_to(ROOT).as_posix()
@@ -252,11 +285,29 @@ def audit_shared_footer(pages: list[Path]) -> int:
         elif normalized_markup != canonical_markup:
             raise SystemExit(f"ERROR: Footer markup differs from the canonical footer in {relative}")
 
+        all_chrome_links = all_chrome_link_pattern.findall(source)
         chrome_links = chrome_link_pattern.findall(source)
-        if len(chrome_links) != 1:
+        if len(all_chrome_links) != 1 or len(chrome_links) != 1:
             raise SystemExit(
                 f"ERROR: {relative} must load exactly one current shared chrome stylesheet "
-                f"(found {len(chrome_links)})"
+                f"and no stale/duplicate stylesheet references "
+                f"(found {len(all_chrome_links)} total, {len(chrome_links)} current)"
+            )
+        all_chrome_preloads = all_chrome_preload_pattern.findall(source)
+        chrome_preloads = chrome_preload_pattern.findall(source)
+        if len(all_chrome_preloads) != 1 or len(chrome_preloads) != 1:
+            raise SystemExit(
+                f"ERROR: {relative} must preload exactly one current shared chrome stylesheet "
+                f"and no stale/duplicate preload references "
+                f"(found {len(all_chrome_preloads)} total, {len(chrome_preloads)} current)"
+            )
+        all_nav_loaders = all_nav_loader_pattern.findall(source)
+        nav_loaders = nav_loader_pattern.findall(source)
+        if len(all_nav_loaders) != 1 or len(nav_loaders) != 1:
+            raise SystemExit(
+                f"ERROR: {relative} must load exactly one current navigation controller "
+                f"and no stale/duplicate script references "
+                f"(found {len(all_nav_loaders)} total, {len(nav_loaders)} current)"
             )
         audited += 1
 
@@ -331,8 +382,15 @@ def main() -> None:
     # Markdown source files and the recovery filename manifest belong in the
     # Git repository/CMS, not in the public Pages artifact. Clean article HTML,
     # archive JSON and RSS have already been generated before this audit runs.
-    if (ROOT / "content").exists() or (ROOT / "writeups.json").exists() or (ROOT / ".cloudflare").exists():
-        raise SystemExit("ERROR: CMS or Cloudflare Worker source files leaked into the public Pages artifact")
+    leaked_source_paths = [
+        path for path in ("content", "writeups.json", ".cloudflare", "functions", "workers")
+        if (ROOT / path).exists()
+    ]
+    if leaked_source_paths:
+        raise SystemExit(
+            "ERROR: CMS/server/Worker source files leaked into the public Pages artifact: "
+            + ", ".join(leaked_source_paths)
+        )
     render_homepage_highlights()
 
     normalized = 0
@@ -346,8 +404,17 @@ def main() -> None:
     pages = [p for p in ROOT.rglob("*.html") if "admin" not in p.parts and "partials" not in p.parts]
     parsed: dict[Path, PageAudit] = {}
     for page in pages:
+        page_source = page.read_text(encoding="utf-8", errors="replace")
+        if re.search(
+            r'<style\b[^>]*\bid=["\']hacklogs-shared-header-v2["\']',
+            page_source,
+            re.IGNORECASE,
+        ):
+            raise SystemExit(
+                f"ERROR: Obsolete duplicated legacy header CSS block remains in {page.relative_to(ROOT)}"
+            )
         audit = PageAudit()
-        audit.feed(page.read_text(encoding="utf-8", errors="replace"))
+        audit.feed(page_source)
         parsed[page] = audit
         duplicates = [node_id for node_id, count in audit.ids.items() if count > 1]
         if duplicates:
@@ -362,6 +429,32 @@ def main() -> None:
             raise SystemExit(f"ERROR: Unnamed buttons in {page.relative_to(ROOT)}")
 
     shared_footer_pages = audit_shared_footer(pages)
+
+    article_template = ROOT / "post.html"
+    if article_template.is_file():
+        template_source = article_template.read_text(encoding="utf-8", errors="replace")
+        cover_style_match = re.search(
+            r'<style\b[^>]*\bid=["\']hacklogs-shared-cover-art["\'][^>]*>([\s\S]*?)</style\s*>',
+            template_source,
+            re.IGNORECASE,
+        )
+        wide_layout_match = re.search(
+            r'<style\b[^>]*\bid=["\']hacklogs-wide-article-layout-v1["\'][^>]*>([\s\S]*?)</style\s*>',
+            template_source,
+            re.IGNORECASE,
+        )
+        if (
+            not cover_style_match
+            or "max-width:1120px" not in cover_style_match.group(1)
+            or "max-width:860px" in cover_style_match.group(1)
+            or not wide_layout_match
+            or "1440px" not in wide_layout_match.group(1)
+            or ".article-cover" in wide_layout_match.group(1)
+        ):
+            raise SystemExit(
+                "ERROR: Article cover sizing must have one 1120px rule; "
+                "the wide layout block must only control the page wrapper."
+            )
 
     broken_links: list[tuple[str, str]] = []
     broken_assets: list[tuple[str, str]] = []
