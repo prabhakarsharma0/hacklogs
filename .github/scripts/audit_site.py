@@ -215,9 +215,17 @@ def audit_shared_footer(pages: list[Path]) -> int:
 
     chrome_href = re.escape(f"/assets/hacklogs-chrome.css?v={build_asset_version}")
     navigation_href = re.escape(f"/assets/hacklogs-navigation.js?v={build_asset_version}")
+    all_chrome_link_pattern = re.compile(
+        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome\.css(?:\?[^"\']*)?["\'])[^>]*>',
+        re.IGNORECASE,
+    )
     chrome_link_pattern = re.compile(
         r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']'
         + chrome_href + r'["\'])[^>]*>',
+        re.IGNORECASE,
+    )
+    all_nav_loader_pattern = re.compile(
+        r'<script\b(?=[^>]*\bsrc=["\']/assets/hacklogs-navigation\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script>',
         re.IGNORECASE,
     )
 
@@ -268,11 +276,21 @@ def audit_shared_footer(pages: list[Path]) -> int:
         elif normalized_markup != canonical_markup:
             raise SystemExit(f"ERROR: Footer markup differs from the canonical footer in {relative}")
 
+        all_chrome_links = all_chrome_link_pattern.findall(source)
         chrome_links = chrome_link_pattern.findall(source)
-        if len(chrome_links) != 1:
+        if len(all_chrome_links) != 1 or len(chrome_links) != 1:
             raise SystemExit(
                 f"ERROR: {relative} must load exactly one current shared chrome stylesheet "
-                f"(found {len(chrome_links)})"
+                f"and no stale/duplicate stylesheet references "
+                f"(found {len(all_chrome_links)} total, {len(chrome_links)} current)"
+            )
+        all_nav_loaders = all_nav_loader_pattern.findall(source)
+        nav_loaders = nav_loader_pattern.findall(source)
+        if len(all_nav_loaders) != 1 or len(nav_loaders) != 1:
+            raise SystemExit(
+                f"ERROR: {relative} must load exactly one current navigation controller "
+                f"and no stale/duplicate script references "
+                f"(found {len(all_nav_loaders)} total, {len(nav_loaders)} current)"
             )
         audited += 1
 
@@ -394,6 +412,32 @@ def main() -> None:
             raise SystemExit(f"ERROR: Unnamed buttons in {page.relative_to(ROOT)}")
 
     shared_footer_pages = audit_shared_footer(pages)
+
+    article_template = ROOT / "post.html"
+    if article_template.is_file():
+        template_source = article_template.read_text(encoding="utf-8", errors="replace")
+        cover_style_match = re.search(
+            r'<style\b[^>]*\bid=["\']hacklogs-shared-cover-art["\'][^>]*>([\s\S]*?)</style\s*>',
+            template_source,
+            re.IGNORECASE,
+        )
+        wide_layout_match = re.search(
+            r'<style\b[^>]*\bid=["\']hacklogs-wide-article-layout-v1["\'][^>]*>([\s\S]*?)</style\s*>',
+            template_source,
+            re.IGNORECASE,
+        )
+        if (
+            not cover_style_match
+            or "max-width:1120px" not in cover_style_match.group(1)
+            or "max-width:860px" in cover_style_match.group(1)
+            or not wide_layout_match
+            or "1440px" not in wide_layout_match.group(1)
+            or ".article-cover" in wide_layout_match.group(1)
+        ):
+            raise SystemExit(
+                "ERROR: Article cover sizing must have one 1120px rule; "
+                "the wide layout block must only control the page wrapper."
+            )
 
     broken_links: list[tuple[str, str]] = []
     broken_assets: list[tuple[str, str]] = []
