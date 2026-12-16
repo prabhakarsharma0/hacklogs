@@ -59,6 +59,12 @@
   function armImage(img) {
     if (!img || img.dataset.hacklogsFallbackBound === "true") return;
     img.dataset.hacklogsFallbackBound = "true";
+    // Branch previews do not receive production's generated cover-asset bundle.
+    // Reuse the exact live cover URL while previewing; production keeps its original relative URL.
+    const coverPath = img.getAttribute("data-source-cover") || img.getAttribute("src") || "";
+    if (location.hostname.endsWith(".hacklogs.pages.dev") && coverPath.startsWith("/assets/covers/")) {
+      img.src = "https://hacklogs.com" + coverPath;
+    }
     img.addEventListener("error", () => {
       if (img.dataset.hacklogsFallbackUsed === "true") return;
       img.dataset.hacklogsFallbackUsed = "true";
