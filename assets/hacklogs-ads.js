@@ -34,8 +34,9 @@
 
   function removeEmpty() {
     if (showCreative()) return;
-    if (section && section.isConnected) section.remove();
+    if (section && section.isConnected) section.classList.add("is-failed");
     cleanup();
+    providerStarted = false;
   }
 
   function cleanup() {
@@ -81,13 +82,16 @@
     enabled = nextEnabled === true;
     if (!enabled) {
       cleanup();
-      if (section && section.isConnected) section.remove();
-      section = null;
-      slot = null;
+      if (section && section.isConnected) {
+        section.classList.remove("is-visible");
+        slot?.replaceChildren();
+      }
       providerStarted = false;
       return;
     }
     if (!findSlot()) return;
+    section.classList.remove("is-failed");
+    if (providerStarted) return;
     if ("IntersectionObserver" in window) {
       observer = new IntersectionObserver(entries => {
         if (entries.some(entry => entry.isIntersecting)) {
