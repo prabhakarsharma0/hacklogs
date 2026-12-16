@@ -7,6 +7,7 @@ on:
       - "**/*.html"
       - "assets/**"
       - ".github/scripts/validate_consent.py"
+      - ".github/tests/consent-manager.test.cjs"
       - ".github/scripts/audit_site.py"
       - ".github/workflows/static.yml"
       - ".github/workflows/pr-validation.yml"
@@ -27,6 +28,9 @@ jobs:
           node --check assets/hacklogs-consent.js
           node --check assets/hacklogs-ads.js
           node --check assets/hacklogs-motion.js
+
+      - name: Test consent decisions and delayed script loading
+        run: node --test .github/tests/consent-manager.test.cjs
 
       - name: Validate site audit Python syntax
         run: python -m py_compile .github/scripts/audit_site.py
