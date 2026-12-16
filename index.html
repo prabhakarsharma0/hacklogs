@@ -2289,4 +2289,54 @@ function makeUniqueCover(title,slug,category){
   setTimeout(()=>{if(!show())section.remove();observer.disconnect();},15000);
 })();
 </script>
+
+<script id="HACKLOGS_HOME_CVE_RENDERER">
+(()=> {
+  const grid=document.getElementById('home-cve-grid');
+  const dataNode=document.getElementById('hacklogs-intelligence-data');
+  if(!grid||!dataNode||grid.dataset.rendered==='true')return;
+  try{
+    const reports=JSON.parse(dataNode.textContent||'[]');
+    if(!Array.isArray(reports))throw new Error('Invalid intelligence data');
+    const latest=reports.filter(item=>item&&item.title&&item.url).slice(0,3);
+    const make=(tag,className,text)=>{
+      const node=document.createElement(tag);
+      if(className)node.className=className;
+      if(text!==undefined)node.textContent=String(text);
+      return node;
+    };
+    const cards=latest.map(item=>{
+      const link=make('a','home-cve-card');
+      link.href=item.url;
+      const cover=make('div','home-cve-cover');
+      const image=make('img');
+      image.src=item.cover_image||'/favicon.svg';
+      image.alt=(item.title||'CVE Explained')+' — HackLogs vulnerability cover';
+      image.loading='lazy';
+      image.decoding='async';
+      cover.append(image);
+      const body=make('div','home-cve-card-body');
+      const meta=make('div','home-cve-meta');
+      const severity=make('span','severity',item.severity||'Analysis');
+      const score=make('span','',item.cvss?'CVSS '+item.cvss:(item.id||'VULNERABILITY ANALYSIS'));
+      meta.append(severity,score);
+      const title=make('h3','',item.title);
+      const description=make('p','',item.description||'A vulnerability explanation from the HackLogs research desk.');
+      const read=make('span','home-cve-read','READ EXPLANATION ↗');
+      body.append(meta,title,description,read);
+      link.append(cover,body);
+      return link;
+    });
+    if(cards.length){
+      grid.replaceChildren(...cards);
+      grid.dataset.rendered='true';
+    }else{
+      grid.replaceChildren(make('p','empty','CVE explainers will appear here when published.'));
+    }
+  }catch(error){
+    console.error('HackLogs home CVE cards could not render:',error);
+    grid.replaceChildren();
+  }
+})();
+</script>
 </body></html>
