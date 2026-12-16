@@ -30,7 +30,7 @@ jobs:
         uses: actions/configure-pages@v5
 
       - name: Install static article renderer
-        run: python -m pip install --disable-pip-version-check --no-input Markdown==3.7 bleach==6.2.0 CairoSVG==2.7.1
+        run: python -m pip install --disable-pip-version-check --no-input Markdown==3.7 bleach==6.2.0 CairoSVG==2.7.1 Pillow
 
       - name: Test AccountLineage local analysis engine
         run: node --test .github/tests/account-lineage.test.cjs
@@ -342,7 +342,9 @@ jobs:
                   "slug": make_slug(file.name),
                   "content_type": "writeup",
                   "cve_id": meta.get("cve_id", ""),
-                  "severity": meta.get("severity", "")
+                  "severity": meta.get("severity", ""),
+                  "source_file": file.name,
+                  "cover_image": meta.get("cover_image", "")
               })
           archive_items.sort(key=lambda item: item.get("date", ""), reverse=True)
           Path("archive.json").write_text(json.dumps(archive_items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -576,7 +578,9 @@ jobs:
                   "content_type": "intelligence",
                   "cve_id": meta.get("cve_id", ""),
                   "severity": meta.get("severity", ""),
-                  "url": intelligence_short_urls[report_file.name]
+                  "url": intelligence_short_urls[report_file.name],
+                  "source_file": report_file.name,
+                  "cover_image": meta.get("cover_image", "")
               })
           archive_items.sort(key=lambda item: item.get("date", ""), reverse=True)
           Path("archive.json").write_text(

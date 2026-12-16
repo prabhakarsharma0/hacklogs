@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Generate a distinct, topic-specific cover asset for each HackLogs article and CVE."""
 from __future__ import annotations
-import hashlib, html, json, random, re
+import hashlib, html, io, json, random, re
+from PIL import Image, ImageOps
 import cairocffi as cairo
 import cairosvg
 from pathlib import Path
@@ -9,7 +10,39 @@ from urllib.parse import urlsplit
 
 ROOT = Path.cwd()
 BASE = "https://hacklogs.com"
-COVER_ASSET_VERSION = "20261216-topic-specific-cover-art-2"
+# These 28 pre-existing reports keep their already-published generated SVG covers.
+# Every new CMS report must provide its own uploaded, article-specific raster artwork.
+LEGACY_GENERATED_COVER_FILES = {
+    "cve-2026-118148-the-ad-bug-that-gives-system-access.md",
+    "cve-2026-1357-unauthenticated-arbitrary-file-upload-remote-code-execution.md",
+    "cve-2026-142748-nemesiis-—-critical-microsoft-iis-vulnerability-explained.md",
+    "cve-2026-147577-fortinets-fortimanager-auth-bypass.md",
+    "cve-2026-20961-syncjacking-the-entra-bug-that-turns-small-write-access-into-admin.md",
+    "django4shell-the-geodjango-bug-that-writes-files-and-runs-code.md",
+    "instagram-whatsapp-facebook-went-down-—-what-happened.md",
+    "nemesiis-the-three-gadget-chain-behind-the-9-8-iis-rce.md",
+    "the-day-the-internet-thought-rsa-2048-was-broken-and-what-actually-happened.md",
+    "ai-hulud-the-hidden-risk-in-ai-agent-configs.md",
+    "client-side-path-traversal-cspt-the-bug-that-turns-your-browser-into-the-attacker.md",
+    "dirty-stream-the-android-bug-that-lets-any-app-overwrite-your-file.md",
+    "double-take-oauth-one-parameter-two-callbacks.md",
+    "how-hackers-abuse-team-invitations.md",
+    "how-ssrf-attacks-steal-cloud-credentials.md",
+    "how-to-find-real-bugs-in-android-apps-without-a-decompiler.md",
+    "how-to-hack-forgot-password-pages.md",
+    "how-to-hack-jwt-tokens-and-cookies-how-login-really-works-and-where-it-breaks.md",
+    "http-like-a-bug-hunter-—-hand-written-requests-hidden-headers-and-a-bug-i-built-myself.md",
+    "i-hacked-an-application…-and-what-i-found-was-worse-than-expected.md",
+    "mcp-oauth-token-theft-the-hidden-trust-gap.md",
+    "owasp-mastg-v2-the-mobile-bug-hunters-still-miss.md",
+    "server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters.md",
+    "the-dotless-i-that-stole-accounts-unicode-normalization-ato-explained.md",
+    "the-open-url-bug-how-a-simple-prefix-check-leaks-your-entire-cloud-infrastructure.md",
+    "the-two-keys-that-broke-the-cloud-polymorphic-api-key-confusion.md",
+    "the-xss-that-waited-how-customer-data-executed-inside-the-admin-panel.md",
+    "why-account-merging-breaks-security.md",
+}
+COVER_ASSET_VERSION = "20261216-uploaded-original-covers-3"
 
 def topic(item):
     value = " ".join(str(item.get(k) or "") for k in ("title", "description", "category", "id", "cve_id")).lower()
@@ -172,6 +205,65 @@ def validate_topic_assignments():
         if actual != expected:
             raise SystemExit("ERROR: Cover topic regression: expected " + expected + ", received " + actual)
 
+def image_difference_hash(image):
+    """64-bit dHash focused on the artwork, so text and colour changes do not mask reuse."""
+    width, height = image.size
+    artwork = image.crop((
+        int(width * 0.30),
+        int(height * 0.05),
+        width,
+        int(height * 0.95),
+    ))
+    artwork = ImageOps.autocontrast(artwork.convert("L"))
+    sample = ImageOps.fit(
+        artwork,
+        (9, 8),
+        method=Image.Resampling.LANCZOS,
+        centering=(0.5, 0.5),
+    )
+    pixels = list(sample.getdata())
+    value = 0
+    for y in range(8):
+        row = y * 9
+        for x in range(8):
+            value = (value << 1) | int(pixels[row + x] > pixels[row + x + 1])
+    return value
+
+
+def resolve_uploaded_cover(item):
+    """Resolve a CMS-uploaded original cover and reject unsafe or missing files."""
+    source_file = str(item.get("source_file") or "").strip()
+    raw = str(item.get("cover_image") or "").strip()
+    if not raw:
+        if source_file in LEGACY_GENERATED_COVER_FILES:
+            return None, None
+        raise SystemExit(
+            f"ERROR: New report '{item.get('title')}' has no Original Cover Artwork. "
+            "Upload a fresh topic-specific PNG/JPG/WebP in the CMS; reusing or recolouring "
+            "an older report cover is not an allowed fallback."
+        )
+
+    relative = raw.lstrip("/")
+    if not relative.startswith("images/uploads/"):
+        raise SystemExit(
+            f"ERROR: Cover for '{item.get('title')}' must be a CMS upload under "
+            "'images/uploads/', not an external URL or a generated legacy asset."
+        )
+    suffix = Path(relative).suffix.lower()
+    if suffix not in {".png", ".jpg", ".jpeg", ".webp"}:
+        raise SystemExit(
+            f"ERROR: Unsupported cover format for '{item.get('title')}': {suffix}. "
+            "Use PNG, JPG or WebP."
+        )
+    image_path = (ROOT / relative).resolve()
+    uploads_root = (ROOT / "images" / "uploads").resolve()
+    if uploads_root not in image_path.parents or not image_path.is_file():
+        raise SystemExit(
+            f"ERROR: Uploaded cover file is missing or outside images/uploads: {raw}"
+        )
+    return image_path, "/" + relative
+
+
 def main():
     validate_topic_assignments()
     archive_file, intel_file = ROOT/"archive.json", ROOT/"intelligence.json"
@@ -180,18 +272,66 @@ def main():
     if not archive:
         raise SystemExit("ERROR: No archive records found for cover generation")
     cover_map, cover_topic_map, seen = {}, {}, set()
-    topic_owners = {}
+    topic_owners, uploaded_path_owners, uploaded_hash_owners = {}, {}, {}
+    resolved_uploads = {}
+    existing_visual_signatures = []
+    pending_uploaded_signatures = []
     for candidate in archive:
-        candidate_kind = topic(candidate)
-        candidate_title = str(candidate.get("title") or "Untitled report")
-        previous_title = topic_owners.get(candidate_kind)
-        if previous_title:
+        source_file = str(candidate.get("source_file") or "").strip()
+        if not source_file:
             raise SystemExit(
-                f"ERROR: Cover concept '{candidate_kind}' is reused by "
-                f"'{previous_title}' and '{candidate_title}'. Add a dedicated "
-                "topic rule and a different illustration; color changes are not enough."
+                f"ERROR: Source filename is missing for report '{candidate.get('title')}'."
             )
-        topic_owners[candidate_kind] = candidate_title
+        uploaded_path, uploaded_url = resolve_uploaded_cover(candidate)
+        candidate_title = str(candidate.get("title") or source_file)
+        if uploaded_path:
+            digest = hashlib.sha256(uploaded_path.read_bytes()).hexdigest()
+            prior_path = uploaded_path_owners.get(uploaded_url)
+            if prior_path:
+                raise SystemExit(
+                    f"ERROR: Cover image '{uploaded_url}' is reused by "
+                    f"'{prior_path}' and '{candidate_title}'. Every report needs its own artwork."
+                )
+            prior_hash = uploaded_hash_owners.get(digest)
+            if prior_hash:
+                raise SystemExit(
+                    f"ERROR: Cover artwork for '{candidate_title}' is byte-for-byte identical "
+                    f"to '{prior_hash}'. Upload a genuinely new, topic-specific image."
+                )
+            try:
+                with Image.open(uploaded_path) as uploaded_image:
+                    signature = image_difference_hash(uploaded_image)
+            except Exception as exc:
+                raise SystemExit(f"ERROR: Cover image for '{candidate_title}' is not a readable image: {exc}")
+            pending_uploaded_signatures.append((signature, candidate_title))
+            uploaded_path_owners[uploaded_url] = candidate_title
+            uploaded_hash_owners[digest] = candidate_title
+            resolved_uploads[source_file] = (uploaded_path, uploaded_url, digest)
+        else:
+            candidate_kind = topic(candidate)
+            previous_title = topic_owners.get(candidate_kind)
+            if previous_title:
+                raise SystemExit(
+                    f"ERROR: Legacy cover concept '{candidate_kind}' is reused by "
+                    f"'{previous_title}' and '{candidate_title}'."
+                )
+            topic_owners[candidate_kind] = candidate_title
+            legacy_slug = route_slug(candidate.get("url"))
+            legacy_svg = create_svg(candidate, legacy_slug)
+            legacy_png = cairosvg.svg2png(bytestring=legacy_svg.encode("utf-8"), output_width=256, output_height=134)
+            with Image.open(io.BytesIO(legacy_png)) as legacy_image:
+                existing_visual_signatures.append((image_difference_hash(legacy_image), candidate_title))
+
+    # Compare new uploads against every existing cover (regardless of archive order)
+    # and against earlier uploads. This rejects same-composition colour swaps.
+    for signature, candidate_title in pending_uploaded_signatures:
+        for previous_signature, previous_title in existing_visual_signatures:
+            if (signature ^ previous_signature).bit_count() <= 4:
+                raise SystemExit(
+                    f"ERROR: Cover artwork for '{candidate_title}' is visually too similar to "
+                    f"'{previous_title}'. Recolouring or lightly editing an older composition is not enough."
+                )
+        existing_visual_signatures.append((signature, candidate_title))
 
     cover_dir = ROOT/"assets"/"covers"
     cover_dir.mkdir(parents=True, exist_ok=True)
@@ -201,18 +341,42 @@ def main():
         if not slug or slug in seen:
             raise SystemExit(f"ERROR: Missing or duplicate clean article slug: {slug}")
         seen.add(slug)
-        kind = topic(item)
+        source_file = str(item.get("source_file") or "").strip()
+        uploaded = resolved_uploads.get(source_file)
         title_raw = re.sub(r"\s+", " ", str(item.get("title") or "Security research")).strip()
-        visual_identity = "|".join((slug, title_raw, str(item.get("description") or ""), kind))
-        fingerprint = hashlib.sha256((COVER_ASSET_VERSION + "|" + visual_identity).encode("utf-8")).hexdigest()[:10]
-        image_path = f"/assets/covers/{slug}-{fingerprint}.svg"
-        svg_content = create_svg(item, slug)
-        (cover_dir/f"{slug}-{fingerprint}.svg").write_text(svg_content, encoding="utf-8")
         social_dir = ROOT/"assets"/"social-covers"
         social_dir.mkdir(parents=True, exist_ok=True)
-        social_path = social_dir/f"{slug}-{fingerprint}.png"
-        png_bytes = cairosvg.svg2png(bytestring=svg_content.encode("utf-8"), output_width=1200, output_height=630)
-        social_path.write_bytes(png_bytes)
+
+        if uploaded:
+            uploaded_path, image_path, image_digest = uploaded
+            kind = "uploaded-" + slug
+            visual_identity = "|".join((slug, title_raw, str(item.get("description") or ""), kind, image_digest))
+            fingerprint = hashlib.sha256((COVER_ASSET_VERSION + "|" + visual_identity).encode("utf-8")).hexdigest()[:10]
+            social_path = social_dir/f"{slug}-{fingerprint}.png"
+            try:
+                with Image.open(uploaded_path) as original:
+                    normalized = ImageOps.fit(
+                        original.convert("RGB"),
+                        (1200, 630),
+                        method=Image.Resampling.LANCZOS,
+                        centering=(0.5, 0.5),
+                    )
+                    normalized.save(social_path, format="PNG", optimize=True)
+            except Exception as exc:
+                raise SystemExit(
+                    f"ERROR: Could not process cover image for '{title_raw}': {exc}"
+                )
+        else:
+            kind = topic(item)
+            visual_identity = "|".join((slug, title_raw, str(item.get("description") or ""), kind))
+            fingerprint = hashlib.sha256((COVER_ASSET_VERSION + "|" + visual_identity).encode("utf-8")).hexdigest()[:10]
+            image_path = f"/assets/covers/{slug}-{fingerprint}.svg"
+            svg_content = create_svg(item, slug)
+            (cover_dir/f"{slug}-{fingerprint}.svg").write_text(svg_content, encoding="utf-8")
+            social_path = social_dir/f"{slug}-{fingerprint}.png"
+            png_bytes = cairosvg.svg2png(bytestring=svg_content.encode("utf-8"), output_width=1200, output_height=630)
+            social_path.write_bytes(png_bytes)
+
         item["cover_image"] = image_path
         item["cover_topic"] = kind
         cover_map[str(item.get("url") or "")] = image_path
@@ -333,7 +497,7 @@ def main():
         raise SystemExit("ERROR: Report cover assets are not unique")
     topics = sorted({item["cover_topic"] for item in archive})
     topic_list = ", ".join(topics)
-    print(f"SUCCESS: Generated {len(archive)} cache-busted, topic-specific SVG covers and PNG social previews across {len(topics)} concepts: {topic_list}.")
+    print(f"SUCCESS: Generated {len(archive)} unique report covers ({len(resolved_uploads)} original CMS uploads and {len(archive) - len(resolved_uploads)} preserved legacy covers) with separate 1200x630 social previews.")
 
 if __name__ == "__main__":
     main()
