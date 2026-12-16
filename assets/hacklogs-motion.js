@@ -91,11 +91,7 @@
          clearProps:'opacity,visibility,transform'
        });
      });
-     // The four repeated ticker strips loop without a visible reset.
-     const ticker=document.querySelector('.hacklogs-home .ticker-track');
-     if(ticker&&ticker.children.length>=4){
-       gsap.to(ticker,{xPercent:-50,duration:34,ease:'none',repeat:-1});
-     }
+     // Homepage ticker is animated by native CSS, not by an optional CDN script.
      // A short two-line hero entrance; content remains visible if GSAP is unavailable.
      const hero=document.querySelector('.hacklogs-home .hero h1');
      if(hero){
