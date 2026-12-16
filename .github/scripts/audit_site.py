@@ -519,7 +519,7 @@ def render_homepage_highlights() -> None:
 
     intelligence_ids = [str(item.get("id") or "").upper() for item in intelligence]
     if any(not re.fullmatch(r"CVE-\d{4}-\d{4,}", cve_id) for cve_id in intelligence_ids):
-        raise SystemExit("ERROR: CVE Explained data contains an entry without a valid CVE identifier")
+        raise SystemExit("ERROR: CVE Explained data contains an entry without a well-formed CVE ID")
     if len(intelligence_ids) != len(set(intelligence_ids)):
         raise SystemExit("ERROR: CVE Explained data contains duplicate CVE identifiers")
 
@@ -534,7 +534,7 @@ def render_homepage_highlights() -> None:
         or len(archive_cve_ids) != len(set(archive_cve_ids))
         or set(archive_cve_ids) != set(intelligence_ids)
     ):
-        raise SystemExit("ERROR: Homepage CVE Explained category is not aligned to unique, valid CVE reports")
+        raise SystemExit("ERROR: Homepage CVE Explained category is not aligned to unique, well-formed CVE reports")
 
     latest_writeup = max(
         (item for item in archive if item.get("content_type") != "intelligence"),
