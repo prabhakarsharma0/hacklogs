@@ -103,9 +103,36 @@
      window.__HACKLOGS_GSAP__=gsap;
    }catch(error){console.warn('[HackLogs motion] GSAP unavailable; content remains visible.',error);}
  };
+ const initNativeReveals=()=>{
+   if(reduced||!("IntersectionObserver"in window))return;
+   const selector="main .reveal,main .hl-section-head,main .step,main .report,main .hl-work-card,main .hl-service-tile,main .home-cve-card,main .tool-card,main #reports>.card,.article-header,.comments-section";
+   const targets=[...document.querySelectorAll(selector)].filter(el=>!el.dataset.hlMotionSeen);
+   if(!targets.length)return;
+   const observer=new IntersectionObserver(entries=>{
+     entries.forEach(entry=>{
+       if(!entry.isIntersecting)return;
+       entry.target.dataset.hlMotionState="visible";
+       entry.target.dataset.hlMotionSeen="true";
+       observer.unobserve(entry.target);
+     });
+   },{threshold:.08,rootMargin:"0px 0px -4% 0px"});
+   targets.forEach((el,index)=>{
+     const rect=el.getBoundingClientRect();
+     if(rect.top<window.innerHeight*.92){
+       el.dataset.hlMotionState="visible";
+       el.dataset.hlMotionSeen="true";
+     }else{
+       el.dataset.hlMotionState="pending";
+       el.style.setProperty("--hl-motion-delay",Math.min(index%6,5)*65+"ms");
+       observer.observe(el);
+     }
+   });
+ };
  const start=()=>{
    markMotionCards();
+   initNativeReveals();
    if(!canAnimate)return;
+   document.documentElement.classList.add("hl-native-motion");
    initVanta();
    initGsap();
  };
