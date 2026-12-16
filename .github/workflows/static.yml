@@ -1256,7 +1256,7 @@ jobs:
                   generated_article = (
                       html_page.name == "index.html"
                       and len(html_page.parts) == 2
-                      and bool(re.search(r'<article\b[^>]*\bid=["']content["']', updated_html, re.IGNORECASE))
+                      and bool(re.search(r"""<article\b[^>]*\bid=["']content["']""", updated_html, re.IGNORECASE))
                   )
                   wants_ad = page_name in content_ad_pages or generated_article
                   if wants_ad and 'data-hl-ad-slot' not in updated_html:
@@ -1271,7 +1271,7 @@ jobs:
                   # Fail the build if a legacy tracker or direct third-party
                   # advertising loader survives the cleanup pass.
                   script_blocks = re.findall(r"<script\b[^>]*>[\s\S]*?</script>", updated_html, flags=re.IGNORECASE)
-                  if any("googletagmanager.com/gtag/js" in block for block in script_blocks):
+                  if "googletagmanager.com/gtag/js" in updated_html or any("googletagmanager.com/gtag/js" in block for block in script_blocks):
                       raise SystemExit(f"ERROR: Direct Google Analytics loader survived in {html_page}")
                   if any("bauval.org" in block for block in script_blocks):
                       raise SystemExit(f"ERROR: Direct ad-provider script survived in {html_page}")
