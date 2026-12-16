@@ -652,6 +652,41 @@ jobs:
           for key in ("web", "mobile", "cloud", "intel"):
               counts[key] = sum(1 for item in archive_items if archive_category(item.get("category")) == key)
           homepage_html = homepage.read_text(encoding="utf-8")
+
+          # Put a real, published writeup in the homepage hero instead of a simulated terminal.
+          hero_marker = "<!-- HACKLOGS_HERO_RESEARCH -->"
+          if hero_marker not in homepage_html:
+              raise SystemExit("ERROR: Homepage latest-research placeholder is missing")
+          hero_item = next(
+              (item for item in archive_items if item.get("content_type") == "writeup"),
+              None
+          )
+          if hero_item is None:
+              raise SystemExit("ERROR: No published writeup is available for the homepage hero")
+          hero_title = html_escape.escape(str(hero_item.get("title") or "Latest research"))
+          hero_description = html_escape.escape(
+              re.sub(r"\\s+", " ", str(hero_item.get("description") or "Open the latest published HackLogs research."))[:220]
+          )
+          hero_category = html_escape.escape(str(hero_item.get("category") or "Research").upper())
+          hero_date = html_escape.escape(archive_date(hero_item.get("date")))
+          hero_href = html_escape.escape(str(hero_item.get("url") or "/#research"), quote=True)
+          hero_cover = html_escape.escape(str(hero_item.get("cover_image") or ""), quote=True)
+          if not hero_cover.startswith("/"):
+              raise SystemExit("ERROR: Homepage hero cover must use a same-origin path")
+          hero_markup = (
+              '<article class="hero-research-card">'
+              '<div class="hero-research-cover">'
+              f'<img src="{hero_cover}" alt="Cover artwork for {hero_title}" loading="eager" decoding="async">'
+              '</div><div class="hero-research-body">'
+              f'<div class="hero-research-meta"><span>LATEST PUBLISHED WRITEUP</span><time>{hero_date}</time></div>'
+              f'<span class="hero-research-category">{hero_category}</span>'
+              f'<h2><a href="{hero_href}">{hero_title}</a></h2>'
+              f'<p>{hero_description}</p>'
+              f'<a class="hero-research-link" href="{hero_href}">READ THE WRITEUP <b>↗</b></a>'
+              '</div></article>'
+          )
+          homepage_html = homepage_html.replace(hero_marker, hero_markup, 1)
+
           for key in ("all", "web", "mobile", "cloud", "intel"):
               label = ("CVE EXPLAINED" if key == "intel" else key.upper()) if key != "all" else "ALL"
               pattern = re.compile(r'(<button[^>]*data-filter="' + key + r'"[^>]*>)[^<]*(</button>)', re.I)
@@ -714,6 +749,43 @@ jobs:
               encoding="utf-8"
           )
           print(f"SUCCESS: Embedded {len(intelligence_items)} intelligence records into homepage HTML.")
+
+          # Render actual CVE-ID reports into the homepage; exclude general security news/analysis.
+          cve_marker = "<!-- HACKLOGS_HOME_CVE_CARDS -->"
+          homepage_html = homepage.read_text(encoding="utf-8")
+          if cve_marker not in homepage_html:
+              raise SystemExit("ERROR: Homepage CVE preview placeholder is missing")
+          cve_items = [
+              item for item in archive_items
+              if re.match(r"^CVE-\\d{4}-", str(item.get("cve_id") or ""), re.IGNORECASE)
+          ][:3]
+          if not cve_items:
+              raise SystemExit("ERROR: No CVE-ID reports are available for the homepage preview")
+          cve_markup = []
+          for item in cve_items:
+              title = html_escape.escape(str(item.get("title") or "CVE report"))
+              description = html_escape.escape(
+                  re.sub(r"\\s+", " ", str(item.get("description") or "Read the technical analysis and mitigation guidance."))[:190]
+              )
+              cve_id = html_escape.escape(str(item.get("cve_id") or "CVE report"))
+              severity = html_escape.escape(str(item.get("severity") or "Analysis").upper())
+              date_label = html_escape.escape(archive_date(item.get("date")))
+              href = html_escape.escape(str(item.get("url") or "/security-intelligence.html"), quote=True)
+              cover = html_escape.escape(str(item.get("cover_image") or ""), quote=True)
+              if not cover.startswith("/"):
+                  raise SystemExit(f"ERROR: Homepage CVE cover must use a same-origin path: {title}")
+              cve_markup.append(
+                  f'<a class="home-cve-card" href="{href}">'
+                  f'<div class="home-cve-cover"><img src="{cover}" alt="Cover artwork for {cve_id}" loading="lazy" decoding="async"></div>'
+                  '<div class="home-cve-card-body">'
+                  f'<div class="home-cve-meta"><span>{cve_id}</span><span class="severity">{severity}</span></div>'
+                  f'<h3>{title}</h3><p>{description}</p>'
+                  '<span class="home-cve-read">READ THE REPORT ↗</span>'
+                  '</div></a>'
+              )
+          homepage_html = homepage_html.replace(cve_marker, "".join(cve_markup), 1)
+          homepage.write_text(homepage_html, encoding="utf-8")
+          print(f"SUCCESS: Server-rendered {len(cve_markup)} real CVE-ID cards on the homepage.")
 
           intelligence_page = Path("security-intelligence.html")
           intelligence_html = intelligence_page.read_text(encoding="utf-8")
