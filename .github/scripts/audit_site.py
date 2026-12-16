@@ -999,6 +999,33 @@ def main() -> None:
         if policy_links != 4:
             raise SystemExit(f"ERROR: Shared footer should expose exactly four primary policy links; found {len(policy_links)}")
 
+    header_template = ROOT / "partials" / "site-header.html"
+    if header_template.exists():
+        header_source = header_template.read_text(encoding="utf-8")
+        primary_nav = re.search(
+            r'<nav class="site-nav"[^>]*>([\s\S]*?)</nav>',
+            header_source,
+            re.IGNORECASE,
+        )
+        primary_links = re.findall(
+            r'<a class="site-nav-link(?:\s[^"]*)?"',
+            primary_nav.group(1),
+            re.IGNORECASE,
+        ) if primary_nav else []
+        if len(primary_links) != 5:
+            raise SystemExit(f"ERROR: Primary navigation should expose five top-level links; found {len(primary_links)}")
+        if 'href="/contact.html"' not in footer_source or 'linkedin.com/in/prabhakar-sharmaps/' not in footer_source:
+            raise SystemExit("ERROR: Contact and LinkedIn must remain accessible in the shared footer")
+
+    for retired_selector in (".hunt-console", ".hunt-target", ".signal-row", ".field-signal", ".intel-panel"):
+        if retired_selector in homepage_html or retired_selector in shared_chrome:
+            raise SystemExit(f"ERROR: Retired homepage template selector remains: {retired_selector}")
+
+    article_template = (ROOT / "post.html").read_text(encoding="utf-8")
+    for required_article_rule in ("minmax(0, 72ch)", "max-width:72ch", "overflow-x:auto!important"):
+        if required_article_rule not in article_template:
+            raise SystemExit(f"ERROR: Article reading/table layout is missing {required_article_rule}")
+
     print(
         "SITE AUDIT PASSED: "
         f"{len(pages)} public HTML pages, {shared_footer_pages} pages with identical shared footers, {len(archive)} short article routes, "
