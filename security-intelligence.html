@@ -300,7 +300,7 @@ header.shell, main, .wrap, .intel-ad, .intel-ad-slot{min-width:0;max-width:100%}
     return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
   };
   function cardMarkup(report,index){
-    const href=(location.hostname.endsWith('.hacklogs.pages.dev')&&report.file)?('/post.html?slug='+encodeURIComponent(report.file)+'&folder=content/intelligence'):(report.url||'#');
+    const href=(location.hostname.endsWith('.hacklogs.pages.dev'))?(report.url?('https://hacklogs.com'+report.url):('/post.html?slug='+encodeURIComponent(report.file||report.id)+'&folder=content/intelligence')):(report.url||'#');
     return '<a class="card" href="'+esc(href)+'"><div class="intel-card-cover"><img src="'+coverSvg(report.title,report.id||report.severity,index||0)+'" data-source-cover="'+esc(report.cover_image||'')+'" alt="'+esc(report.title||report.id||'CVE report')+' — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>'+esc(report.id)+'</span><span class="severity">'+esc(report.severity)+'</span>'+(report.cvss?'<span>CVSS '+esc(report.cvss)+'</span>':'')+'</div><h3>'+esc(report.title)+'</h3><p>'+esc(report.description)+'</p><div class="foot"><span>'+esc(report.date||'Date not listed')+'</span><span>Read explanation →</span></div></a>';
   }
   function renderPagination(pageCount){
