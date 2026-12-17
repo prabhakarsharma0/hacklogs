@@ -210,3 +210,8 @@ Mobile security has a reputation for needing heavy tools, and that reputation is
 - `android:exported="true"` is not inherently a flaw. Launchability, required permissions, authentication, and the component's actual behaviour determine the risk.
 - The examples use synthetic names and demo credentials. No live secret, real application, or real-world impact is demonstrated here.
 - Never test credentials against third-party services or launch components on apps outside your authorization. Redact secrets and user data from evidence.
+
+## Related HackLogs Research
+
+- [Dirty Stream: The Android Bug That Lets Any App Overwrite Your File](https://hacklogs.com/dirty-stream/) — A concrete example of unsafe Android component and file-handling behaviour.
+- [OWASP MASTG v2: The Mobile Bug Hunters Still Miss](https://hacklogs.com/owasp-mastg/) — A structured framework for validating mobile weaknesses.
