@@ -1522,7 +1522,7 @@ jobs:
 
           shell_css="$tmpdir/hacklogs-shell.css"
           curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs-shell.css?v=${GITHUB_SHA:0:12}" -o "$shell_css"
-          for expected in "header#site-header .site-header-inner{" "grid-template-columns:max-content minmax(0,1fr)!important" "header#site-header .site-nav a.site-mega-cta" "justify-self:start!important" ".site-footer .footer-inner{" "text-align:left!important" "main a.hl-btn:not(.secondary)" "main button:not(.search-clear)" "main .hl-page-banner p{"; do
+          for expected in "header#site-header .site-header-inner{" "display:flex!important" "justify-content:space-between!important" "header#site-header .site-nav .site-nav-cta{" "-webkit-text-fill-color:#10170b!important" ".site-footer .footer-inner{" "grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))!important" "background:transparent!important" "main a.hl-btn:not(.secondary)" "main button:not(.search-clear)" "main .hl-page-banner p{"; do
             grep -Fq "$expected" "$shell_css" || {
               echo "ERROR: Shared shell stylesheet is missing contract: $expected"
               exit 1
@@ -1547,7 +1547,19 @@ jobs:
               echo "ERROR: $route is missing the final shared shell stylesheet"
               exit 1
             }
-            echo "Verified shared header, footer and final shell stylesheet: $route"
+            local header_fragment="$tmpdir/header-${slug//\//_}.html"
+            sed -n '/<header class="site-header"/,/<\/header>/p' "$output" > "$header_fragment"
+            local nav_link_count
+            nav_link_count="$(grep -o 'class="site-nav-link"' "$header_fragment" | wc -l | tr -d '[:space:]')"
+            if [[ "$nav_link_count" -ne 5 ]] || ! grep -Fq 'class="site-nav-cta"' "$header_fragment"; then
+              echo "ERROR: $route is missing the five readable nav links or the green Contact CTA"
+              exit 1
+            fi
+            if grep -Eq 'data-menu-group=|site-mega' "$header_fragment"; then
+              echo "ERROR: $route still contains legacy mega-menu markup"
+              exit 1
+            fi
+            echo "Verified standard left-logo/right-navigation header, Contact CTA, full-width footer and final shell stylesheet: $route"
           }
 
           for route in "/" "about.html" "services.html" "contact.html" "writeups.html" "security-intelligence.html" "double-take/" "tools/" "tools/jwt-decoder/"; do
