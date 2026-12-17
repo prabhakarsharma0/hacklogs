@@ -708,6 +708,20 @@ jobs:
               except Exception:
                   return "FIELD REPORT"
 
+          def archive_excerpt(value, limit):
+              """Keep summaries readable: prefer a complete sentence, else a clean word boundary."""
+              clean = re.sub(r"\s+", " ", str(value or "")).strip()
+              if len(clean) <= limit:
+                  return clean
+              head = clean[:limit].rstrip()
+              sentence_ends = list(re.finditer(r"[.!?](?=\s|$)", head))
+              if sentence_ends and sentence_ends[-1].end() >= int(limit * 0.55):
+                  return head[:sentence_ends[-1].end()].strip()
+              words = head.split()
+              if len(words) > 1:
+                  head = " ".join(words[:-1])
+              return head.rstrip(" ,;:-—") + "…"
+
           counts = {"all": len(archive_items)}
           for key in ("web", "mobile", "cloud", "intel"):
               counts[key] = sum(1 for item in archive_items if archive_category(item.get("category")) == key)
@@ -728,7 +742,7 @@ jobs:
               title = html_escape.escape(str(item.get("title") or "Untitled report"))
               category = str(item.get("category") or "Research")
               category_html = html_escape.escape(category.upper())
-              description = html_escape.escape(re.sub(r"\s+", " ", str(item.get("description") or "A field report from the HackLogs hunting archive."))[:180])
+              description = html_escape.escape(archive_excerpt(item.get("description") or "A field report from the HackLogs hunting archive.", 180))
               status = html_escape.escape(str(item.get("research_status") or "Research Note").upper())
               slug = make_slug(str(item.get("slug") or ""))
               if not slug:
@@ -781,7 +795,7 @@ jobs:
           card_markup = []
           for item in intelligence_items:
               title = html_escape.escape(str(item.get("title") or "Untitled report"))
-              description = html_escape.escape(re.sub(r"\s+", " ", str(item.get("description") or "Security intelligence and vulnerability analysis from HackLogs."))[:220])
+              description = html_escape.escape(archive_excerpt(item.get("description") or "Security intelligence and vulnerability analysis from HackLogs.", 220))
               report_id = html_escape.escape(str(item.get("id") or "Security Analysis"))
               severity = html_escape.escape(str(item.get("severity") or "Analysis"))
               cvss = html_escape.escape(str(item.get("cvss") or ""))
@@ -792,7 +806,7 @@ jobs:
                   f'<a class="card" href="{href}">'
                   f'<div class="meta"><span>{report_id}</span><span class="severity">{severity}</span>{cvss_markup}</div>'
                   f'<h3>{title}</h3><p>{description}</p>'
-                  f'<div class="foot"><span>{date_label}</span><span>Read analysis →</span></div></a>'
+                  f'<div class="foot"><span>{date_label}</span><span>OPEN REPORT ↗</span></div></a>'
               )
           grid_placeholder = '<div class="grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>'
           if grid_placeholder not in intelligence_html:
@@ -1154,6 +1168,12 @@ jobs:
                   chrome_css_href = f"/{chrome_css_path.as_posix()}?v={build_asset_version}"
                   navigation_js_href = f"/{navigation_js_path.as_posix()}?v={build_asset_version}"
                   layout_css_href = f"/assets/hacklogs-squareup-layout.css?v={build_asset_version}"
+                  updated_html = re.sub(
+                      r"""(?P<attr>(?:href|src)=["'])/assets/hacklogs-motion\.(?P<ext>css|js)(?:\?[^"']*)?(?P<end>["'])""",
+                      lambda match: match.group("attr") + f"/assets/hacklogs-motion.{match.group('ext')}?v={build_asset_version}" + match.group("end"),
+                      updated_html,
+                      flags=re.IGNORECASE,
+                  )
                   updated_html = re.sub(
                       r"""(<link\b[^>]*href=["'])/assets/hacklogs-squareup-layout\.css(?:\?[^"']*)?(["'][^>]*>)""",
                       lambda match: match.group(1) + layout_css_href + match.group(2),

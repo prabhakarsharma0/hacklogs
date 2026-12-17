@@ -782,6 +782,33 @@ def main() -> None:
         raise SystemExit("ERROR: Every report must have its own unique cover image")
 
     homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    # Editorial and motion contracts: menu dates stay human-readable, the ticker
+    # contains two distinct alternating sets, and reduced-motion users get a static line.
+    navigation_js = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
+    motion_css = (ROOT / "assets" / "hacklogs-motion.css").read_text(encoding="utf-8")
+    if "formatNavDate" not in navigation_js or 'count===0?"Coming soon"' not in navigation_js:
+        raise SystemExit("ERROR: Mega-menu must format frontmatter dates and avoid empty zero-count severity labels")
+    ticker_sets = re.findall(
+        r'<div class="ticker-set" aria-hidden="true">([\s\S]*?)</div>',
+        homepage_html,
+        re.IGNORECASE,
+    )
+    if len(ticker_sets) != 4 or ticker_sets[0] != ticker_sets[2] or ticker_sets[1] != ticker_sets[3] or ticker_sets[0] == ticker_sets[1]:
+        raise SystemExit("ERROR: Homepage field-notes ticker must loop two distinct message sets twice")
+    if "animation:none!important;transform:none!important" not in motion_css or ".hacklogs-home .ticker-set:not(:first-child){display:none!important}" not in motion_css:
+        raise SystemExit("ERROR: Reduced-motion ticker must render as a static, non-repeating line")
+    if 'alt="" loading="lazy" decoding="async"' not in homepage_html:
+        raise SystemExit("ERROR: Homepage archive cover images must not expose decorative cover alt text")
+    intel_page_source = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
+    writeups_page_source = (ROOT / "writeups.html").read_text(encoding="utf-8")
+    if "function cardMarkup" not in intel_page_source or "formatReportDate" not in intel_page_source or "OPEN REPORT ↗" not in intel_page_source:
+        raise SystemExit("ERROR: CVE Explained cards must use clean dates and the standard Open report action")
+    if 'alt=""' not in intel_page_source or "formatReportDate" not in writeups_page_source or 'alt=""' not in writeups_page_source:
+        raise SystemExit("ERROR: Archive cover art must use decorative alt text and human-readable publish dates")
+    if "OPEN REPORT ↗" not in writeups_page_source:
+        raise SystemExit("ERROR: Writeup archive cards must use the standard Open report action")
+    if "archive_excerpt" not in (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8"):
+        raise SystemExit("ERROR: Build must use sentence-safe excerpts for no-JavaScript archive cards")
     if '.report .report-art > img.report-cover-image' not in homepage_html or 'object-fit:contain' not in homepage_html:
         raise SystemExit("ERROR: Homepage archive cards do not preserve the full cover image")
 
