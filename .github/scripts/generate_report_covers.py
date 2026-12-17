@@ -618,27 +618,73 @@ def main():
     home_path.write_text(home, encoding="utf-8")
     print(f"SUCCESS: Rendered latest writeup hero and {len(cve_markup)} real CVE-ID homepage cards with generated cover assets.")
 
-    intel_path = ROOT/"security-intelligence.html"
+    intel_path = ROOT / "security-intelligence.html"
     intel_html = intel_path.read_text(encoding="utf-8")
     cards = []
+
+    def cve_excerpt(value, limit=180):
+        text_value = re.sub(r"\\s+", " ", str(value or "CVE impact and mitigation analysis")).strip()
+        if len(text_value) <= limit:
+            return text_value
+        head = text_value[:limit].strip()
+        sentence_end = max(head.rfind(". "), head.rfind("! "), head.rfind("? "))
+        if sentence_end >= int(limit * 0.55):
+            return head[:sentence_end + 1]
+        return (re.sub(r"\\s+\\S*$", "", head).rstrip(" ,;:—-") or head) + "…"
+
     for item in intelligence:
-        title = html.escape(str(item.get("title") or "CVE report"))
-        desc = html.escape(re.sub(r"\s+"," ",str(item.get("description") or "CVE impact and mitigation analysis"))[:220])
-        report_id = html.escape(str(item.get("id") or "CVE Explained"))
-        severity = html.escape(str(item.get("severity") or "Analysis"))
-        cvss = html.escape(str(item.get("cvss") or ""))
-        date = html.escape(str(item.get("date") or "Date not listed"))
-        url = html.escape(str(item.get("url") or "#"), quote=True)
-        image = html.escape(item["cover_image"], quote=True)
-        score = f'<span>CVSS {cvss}</span>' if cvss else ""
-        cards.append(f'<a class="card" href="{url}"><div class="intel-card-cover"><img src="{image}" alt="{title} — CVE Explained cover artwork" loading="lazy" decoding="async"></div><div class="meta"><span>{report_id}</span><span class="severity">{severity}</span>{score}</div><h3>{title}</h3><p>{desc}</p><div class="foot"><span>{date}</span><span>Read explanation →</span></div></a>')
-    intel_html, n = re.subn(r'(<div class="grid" id="reports">)[\s\S]*?(</div>\s*<nav class="intel-pagination" id="intel-pagination"[^>]*></nav>)', lambda m:m.group(1)+"".join(cards)+m.group(2), intel_html, count=1, flags=re.I)
-    if n != 1:
-        raise SystemExit("ERROR: CVE Explained card container could not be updated")
-    intel_json = json.dumps(intelligence, ensure_ascii=False, separators=(",",":")).replace("</","<\\/")
-    intel_html, n = re.subn(r'(<script\s+id="hacklogs-intelligence-data"\s+type="application/json">)[\s\S]*?(</script>)', lambda m:m.group(1)+intel_json+m.group(2), intel_html, count=1, flags=re.I)
-    if n != 1:
+        title_raw = str(item.get("title") or "CVE report")
+        title = html.escape(title_raw)
+        description = html.escape(cve_excerpt(item.get("description")))
+        report_id_raw = str(item.get("id") or "SECURITY ANALYSIS")
+        report_id = html.escape(report_id_raw)
+        severity_raw = str(item.get("severity") or "Analysis")
+        cvss_raw = str(item.get("cvss") or "").strip()
+        date_raw = str(item.get("date") or "")
+        try:
+            date_label = datetime.fromisoformat(date_raw.replace("Z", "+00:00")).strftime("%d %b %Y").upper()
+        except (ValueError, TypeError):
+            date_label = "DATE NOT LISTED"
+        date_label = html.escape(date_label)
+        url_raw = str(item.get("url") or "")
+        if not url_raw.startswith("/") or url_raw.startswith("//"):
+            raise SystemExit(f"ERROR: CVE report must use a same-origin canonical article route: {report_id_raw}")
+        url = html.escape(url_raw, quote=True)
+        image_raw = str(item.get("cover_image") or "")
+        image = safe_local_asset(image_raw, f"CVE Explained cover for {report_id_raw}")
+        severity_label = html.escape(severity_raw.upper() + (f" · CVSS {cvss_raw}" if cvss_raw else ""))
+        footer_label = report_id if re.fullmatch(r"CVE-\\d{4}-\\d{4,}", report_id_raw, re.IGNORECASE) else "SECURITY ANALYSIS"
+        cards.append(
+            f'<a class="hl-work-card" href="{url}">'
+            f'<div class="hl-work-art"><img src="{image}" alt="" loading="lazy" decoding="async"></div>'
+            f'<div class="hl-work-copy">'
+            f'<div class="hl-work-meta"><span>{date_label}</span><b>{severity_label}</b></div>'
+            f'<h3>{title}</h3><p>{description}</p>'
+            f'<div class="hl-work-foot"><span>{footer_label}</span><span>OPEN REPORT ↗</span></div>'
+            f'</div></a>'
+        )
+
+    grid_placeholder = '<div class="hl-work-grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>'
+    if grid_placeholder not in intel_html:
+        raise SystemExit("ERROR: CVE Explained shared archive-card placeholder is missing")
+    intel_html = intel_html.replace(
+        grid_placeholder,
+        '<div class="hl-work-grid" id="reports">' + "".join(cards) + '</div>',
+        1,
+    )
+
+    intel_json = json.dumps(intelligence, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")
+    intel_html, data_count = re.subn(
+        r'(<script\\s+id="hacklogs-intelligence-data"\\s+type="application/json">)[\\s\\S]*?(</script>)',
+        lambda match: match.group(1) + intel_json + match.group(2),
+        intel_html,
+        count=1,
+        flags=re.I,
+    )
+    if data_count != 1:
         raise SystemExit("ERROR: CVE Explained embedded report data was not found")
+    if len(cards) != len(intelligence):
+        raise SystemExit("ERROR: CVE Explained card count does not match the report manifest")
     intel_path.write_text(intel_html, encoding="utf-8")
 
     if len({item["cover_image"] for item in archive}) != len(archive):
