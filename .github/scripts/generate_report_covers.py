@@ -450,7 +450,7 @@ def main():
             re.I,
         )
         page_description = html.unescape(description_match.group(1)).strip() if description_match else str(item.get("description") or "").strip()
-        article_url = BASE + str(item.get("url") or "").lstrip("/")
+        article_url = BASE.rstrip("/") + "/" + str(item.get("url") or "").lstrip("/")
         article_schema = {
             "@context": "https://schema.org",
             "@type": "TechArticle",
@@ -471,7 +471,7 @@ def main():
 
         schema_script = (
             '<script type="application/ld+json">'
-            + json.dumps(article_schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\/")
+            + json.dumps(article_schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")
             + "</script>"
         )
         source = re.sub(
