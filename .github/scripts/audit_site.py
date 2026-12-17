@@ -1045,7 +1045,13 @@ def main() -> None:
         match = pattern.search(source)
         return html.unescape(match.group(1)).strip() if match else None
 
-    def audit_social_metadata(source: str, label: str, expected_url: str, expected_type: str) -> None:
+    def audit_social_metadata(
+        source: str,
+        label: str,
+        expected_url: str,
+        expected_type: str,
+        expected_image: str | None = "https://hacklogs.com/assets/hacklogs-og-new.jpg",
+    ) -> None:
         canonical_match = re.search(
             r"""<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>""",
             source,
@@ -1069,16 +1075,38 @@ def main() -> None:
             ("property", "og:title", title),
             ("property", "og:description", description),
             ("property", "og:url", expected_url),
-            ("property", "og:image", "https://hacklogs.com/assets/hacklogs-og-new.jpg"),
             ("name", "twitter:card", "summary_large_image"),
             ("name", "twitter:title", title),
             ("name", "twitter:description", description),
-            ("name", "twitter:image", "https://hacklogs.com/assets/hacklogs-og-new.jpg"),
         )
         for attribute, key, expected_value in required:
             actual_value = meta_content_value(source, attribute, key)
             if actual_value != expected_value:
                 raise SystemExit(f"ERROR: {label} has missing or inconsistent {key}: {actual_value!r}")
+
+        social_image = meta_content_value(source, "property", "og:image")
+        if not social_image:
+            raise SystemExit(f"ERROR: {label} is missing its Open Graph image")
+        if expected_image is not None:
+            if social_image != expected_image:
+                raise SystemExit(f"ERROR: {label} has an unexpected social image: {social_image!r}")
+        else:
+            parsed_image = urlsplit(social_image)
+            if (
+                parsed_image.scheme != "https"
+                or parsed_image.netloc.lower() != "hacklogs.com"
+                or not parsed_image.path.startswith("/assets/social-covers/")
+                or parsed_image.query
+                or parsed_image.fragment
+            ):
+                raise SystemExit(f"ERROR: {label} social cover must be a clean, same-origin HTTPS social-covers asset")
+            local_image = ROOT / parsed_image.path.lstrip("/")
+            if not local_image.is_file():
+                raise SystemExit(f"ERROR: {label} social cover asset is missing: {parsed_image.path}")
+
+        twitter_image = meta_content_value(source, "name", "twitter:image")
+        if twitter_image != social_image:
+            raise SystemExit(f"ERROR: {label} Twitter image does not match its Open Graph image: {twitter_image!r}")
 
     # Main landing pages and both research archives must have complete, self-canonical share cards.
     static_social_pages = {
@@ -1106,6 +1134,7 @@ def main() -> None:
             str(page.relative_to(ROOT)),
             f"https://hacklogs.com/{page.parent.name}/",
             "article",
+            expected_image=None,
         )
         seo_titles_checked += 1
         if "window.HACKLOGS_STATIC_ARTICLE =" not in source:
