@@ -147,6 +147,11 @@ The fix is not just a patch. It is a change in how the field behaves by default.
 
 ---
 
+## Related HackLogs Research
+
+- [CVE-2026-1357: Unauthenticated Arbitrary File Upload to Remote Code Execution](https://hacklogs.com/cve-2026-1357/) — Compare a separate file-upload flaw and its patching implications.
+- [SSRF Attacks: How Cloud Metadata Can Expose Credentials](https://hacklogs.com/ssrf-attacks/) — Review another risk created when server-side features process attacker-controlled input.
+
 ## Responsible Testing
 
 Follow the program's scope and rules. Do not test systems without authorization. Remove sensitive information before publishing.
