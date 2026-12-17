@@ -471,7 +471,7 @@ def main():
 
         schema_script = (
             '<script type="application/ld+json">'
-            + json.dumps(article_schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\/")
+            + json.dumps(article_schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")
             + "</script>"
         )
         source = re.sub(
