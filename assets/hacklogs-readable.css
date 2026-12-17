@@ -23,3 +23,111 @@ small,.caption,.quiet,.muted{font-size:13px}
  .hl-service-tile p,.tool-card p,.home-cve-card p,.step p,.report-body p,.hl-work-copy p{font-size:16px!important}
  .article,.article p,.article li{font-size:17px!important}
 }
+
+/* Homepage CVE previews and the full CVE archive share one card scale.
+   Keep the artwork, box geometry, type scale and hover behaviour identical. */
+.hacklogs-home .home-cve-section .home-cve-card,
+.hl-work-card{
+  min-width:0!important;
+  border:1px solid #3a3a3a!important;
+  border-radius:0!important;
+  background:#202020!important;
+  box-shadow:none!important;
+  transform:none!important;
+  transition:border-color .18s,background .18s!important;
+}
+.hacklogs-home .home-cve-section .home-cve-card:hover,
+.hl-work-card:hover{
+  border-color:#858585!important;
+  background:#242424!important;
+  box-shadow:none!important;
+  transform:none!important;
+}
+.hacklogs-home .home-cve-section .home-cve-cover,
+.hl-work-art{
+  width:100%!important;
+  aspect-ratio:16/9!important;
+  min-height:0!important;
+  margin:0!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-bottom:1px solid #393939!important;
+  border-radius:0!important;
+  background:#141414!important;
+}
+.hacklogs-home .home-cve-section .home-cve-cover img,
+.hl-work-art img{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  aspect-ratio:16/9!important;
+  object-fit:cover!important;
+  object-position:center!important;
+  transition:none!important;
+}
+.hacklogs-home .home-cve-section .home-cve-card-body,
+.hl-work-copy{
+  display:flex!important;
+  flex:1!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  padding:16px 18px!important;
+}
+.hacklogs-home .home-cve-section .home-cve-meta,
+.hl-work-meta{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  flex-wrap:wrap!important;
+  gap:7px 10px!important;
+  color:#a2a2a2!important;
+  font:600 11px/1.55 Inter,Arial,sans-serif!important;
+  letter-spacing:.035em!important;
+}
+.hacklogs-home .home-cve-section .home-cve-card h3,
+.hl-work-card .hl-work-copy h3{
+  margin:11px 0 8px!important;
+  padding:0!important;
+  color:#f2f2f2!important;
+  font:700 22px/1.3 Inter,Arial,sans-serif!important;
+  letter-spacing:-.025em!important;
+}
+.hacklogs-home .home-cve-section .home-cve-card p,
+.hl-work-card .hl-work-copy p{
+  margin:0!important;
+  padding:0!important;
+  color:#C2D0D3!important;
+  font:400 16px/1.75 Inter,Arial,sans-serif!important;
+}
+.hacklogs-home .home-cve-section .home-cve-read,
+.hl-work-foot{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:10px!important;
+  margin-top:auto!important;
+  padding-top:14px!important;
+  color:#a2a2a2!important;
+  font:600 11px/1.5 Inter,Arial,sans-serif!important;
+  letter-spacing:.035em!important;
+  border-top:1px solid #393939!important;
+}
+.hacklogs-home .home-cve-section .home-cve-read{
+  color:#caff00!important;
+  border:0!important;
+}
+.hl-work-foot span:last-child{color:#caff00!important}
+.hacklogs-home .home-cve-grid,.hl-work-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:18px!important;
+}
+@media(max-width:680px){
+  .hacklogs-home .home-cve-grid,.hl-work-grid{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:14px!important;
+  }
+  .hacklogs-home .home-cve-section .home-cve-card h3,
+  .hl-work-card .hl-work-copy h3{font-size:21px!important}
+}
