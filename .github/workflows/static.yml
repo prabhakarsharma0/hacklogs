@@ -679,6 +679,7 @@ jobs:
               if re.search(r"security intelligence|\bintel\b", value): return "intel"
               if re.search(r"mobile|android|apk", value): return "mobile"
               if re.search(r"cloud|aws|azure|gcp", value): return "cloud"
+              if re.search(r"security analysis", value): return "analysis"
               if re.search(r"web|api|identity|authentication", value): return "web"
               return "other"
 
@@ -723,11 +724,11 @@ jobs:
               return head.rstrip(" ,;:-—") + "…"
 
           counts = {"all": len(archive_items)}
-          for key in ("web", "mobile", "cloud", "intel"):
+          for key in ("web", "mobile", "cloud", "analysis", "intel"):
               counts[key] = sum(1 for item in archive_items if archive_category(item.get("category")) == key)
           homepage_html = homepage.read_text(encoding="utf-8")
 
-          for key in ("all", "web", "mobile", "cloud", "intel"):
+          for key in ("all", "web", "mobile", "cloud", "analysis", "intel"):
               label = ("CVE EXPLAINED" if key == "intel" else key.upper()) if key != "all" else "ALL"
               pattern = re.compile(r'(<button[^>]*data-filter="' + key + r'"[^>]*>)[^<]*(</button>)', re.I)
               homepage_html, changed = pattern.subn(

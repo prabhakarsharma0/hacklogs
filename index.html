@@ -1123,7 +1123,7 @@ html.hacklogs-home .step p{
   <!-- HACKLOGS_HERO_RESEARCH -->
 </div></section>
 <div class="ticker" role="region" aria-label="HackLogs focus areas"><div class="ticker-track"><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON &amp; ASSET MAPPING</span><span>AUTHORIZATION &amp; IDENTITY TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div><div class="ticker-set" aria-hidden="true"><span>SESSION &amp; ACCOUNT FLOWS</span><span>MOBILE APP SECURITY</span><span>CLOUD TRUST BOUNDARIES</span><span>EVIDENCE-LED REPORTING</span><span>RECON · VALIDATE · DISCLOSE</span></div><div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON &amp; ASSET MAPPING</span><span>AUTHORIZATION &amp; IDENTITY TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div><div class="ticker-set" aria-hidden="true"><span>SESSION &amp; ACCOUNT FLOWS</span><span>MOBILE APP SECURITY</span><span>CLOUD TRUST BOUNDARIES</span><span>EVIDENCE-LED REPORTING</span><span>RECON · VALIDATE · DISCLOSE</span></div></div></div>
-<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">OUR WORK / FIELD REPORTS</div><h2>Writeups from the field.</h2></div><p>Explore the research archive: field findings, controlled validation, and practical security lessons.</p></div><div class="archive-tools"><div class="filters"><button type="button" class="active" data-filter="all" aria-pressed="true">ALL / ...</button><button type="button" data-filter="web" aria-pressed="false">WEB / ...</button><button type="button" data-filter="mobile" aria-pressed="false">MOBILE / ...</button><button type="button" data-filter="cloud" aria-pressed="false">CLOUD / ...</button><button type="button" data-filter="intel" aria-pressed="false">CVE EXPLAINED / ...</button></div><div class="archive-search"><span class="search-icon" aria-hidden="true">⌕</span><input class="search" id="search" type="search" placeholder="Search writeups, CVEs and vulnerabilities…" aria-label="Search writeups, CVEs and vulnerabilities"><button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>×</button></div></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="#research">FULL ARCHIVE ↗</a></div></section>
+<section class="shell archive reveal" id="research"><div class="archive-head"><div><div class="eyebrow">OUR WORK / FIELD REPORTS</div><h2>Writeups from the field.</h2></div><p>Explore the research archive: field findings, controlled validation, and practical security lessons.</p></div><div class="archive-tools"><div class="filters"><button type="button" class="active" data-filter="all" aria-pressed="true">ALL / ...</button><button type="button" data-filter="web" aria-pressed="false">WEB / ...</button><button type="button" data-filter="mobile" aria-pressed="false">MOBILE / ...</button><button type="button" data-filter="cloud" aria-pressed="false">CLOUD / ...</button><button type="button" data-filter="analysis" aria-pressed="false">ANALYSIS / ...</button><button type="button" data-filter="intel" aria-pressed="false">CVE EXPLAINED / ...</button></div><div class="archive-search"><span class="search-icon" aria-hidden="true">⌕</span><input class="search" id="search" type="search" placeholder="Search writeups, CVEs and vulnerabilities…" aria-label="Search writeups, CVEs and vulnerabilities"><button class="search-clear" id="search-clear" type="button" aria-label="Clear search" hidden>×</button></div></div><div class="cards" id="cards"><div class="empty" id="empty">Loading field reports…</div></div><div class="archive-pagination" id="archive-pagination"><button class="pager-edge" type="button" id="prev-page" disabled>← PREV</button><nav class="page-numbers" id="page-numbers" aria-label="Archive pages"></nav><span id="page-status">PAGE 01</span><button class="pager-edge" type="button" id="next-page" disabled>NEXT →</button><a class="archive-all" href="#research">FULL ARCHIVE ↗</a></div></section>
 <section class="shell home-cve-section reveal" id="intelligence">
   <div class="home-cve-heading">
     <div>
@@ -1185,14 +1185,14 @@ html.hacklogs-home .step p{
   const filters=[...document.querySelectorAll('[data-filter]')];
   const search=document.querySelector('#search');
   const grid=document.querySelector('#cards');
-  let cards=[],allItems=[],filter='all',page=0; const pageSize=6; const requestedFilter=new URLSearchParams(location.search).get('filter'); if(['all','web','mobile','cloud','intel'].includes(requestedFilter))filter=requestedFilter; const clearSearch=document.getElementById('search-clear'); const prevPage=document.querySelector('#prev-page'),nextPage=document.querySelector('#next-page'),pageStatus=document.querySelector('#page-status'),pageNumbers=document.querySelector('#page-numbers');
+  let cards=[],allItems=[],filter='all',page=0; const pageSize=6; const requestedFilter=new URLSearchParams(location.search).get('filter'); if(['all','web','mobile','cloud','analysis','intel'].includes(requestedFilter))filter=requestedFilter; const clearSearch=document.getElementById('search-clear'); const prevPage=document.querySelector('#prev-page'),nextPage=document.querySelector('#next-page'),pageStatus=document.querySelector('#page-status'),pageNumbers=document.querySelector('#page-numbers');
   const escapeHTML=s=>String(s||'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
   const getField=(fm,key)=>{
     const re=new RegExp('^'+key+':\\s*(.*)$','mi');
     const m=fm.match(re);
     return m?m[1].trim().replace(/^['"]|['"]$/g,''):'';
   };
-  const category=s=>{const value=String(s||'').toLowerCase();if(/security intelligence|\bintel\b/.test(value))return 'intel';if(/mobile|android|apk/.test(value))return 'mobile';if(/cloud|aws|azure|gcp/.test(value))return 'cloud';if(/web|api|identity|authentication/.test(value))return 'web';return 'other';};
+  const category=s=>{const value=String(s||'').toLowerCase();if(/security intelligence|\bintel\b/.test(value))return 'intel';if(/security analysis/.test(value))return 'analysis';if(/mobile|android|apk/.test(value))return 'mobile';if(/cloud|aws|azure|gcp/.test(value))return 'cloud';if(/web|api|identity|authentication/.test(value))return 'web';return 'other';};
   const artFor=(title,cat)=>{
     const t=String(title||'').toLowerCase(),c=String(cat||'').toLowerCase();
     if(/parameter pollution|sspp|duplicate parameter/.test(t))return {key:'sspp',label:'DUPLICATE PARAMETERS'};
@@ -1529,8 +1529,10 @@ function makeUniqueCover(title,slug,category){
   const artMarkup=item=>'<img class="report-cover-image" src="'+escapeHTML(item.coverImage||'')+'" alt="" loading="lazy" decoding="async">';
 
   const formatDate=s=>{
-    const d=new Date(s);
-    return Number.isNaN(+d)?'FIELD REPORT':d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'}).toUpperCase();
+    const match=String(s||'').match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if(!match)return 'FIELD REPORT';
+    const months=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+    return match[3]+' '+(months[Number(match[2])-1]||'')+' '+match[1];
   };
   function apply(){
     const q=search?search.value.trim().toLowerCase():'';
@@ -1579,7 +1581,7 @@ function makeUniqueCover(title,slug,category){
         return {title:item.title,catLabel,date:item.date||'',description:formatExcerpt(item.description||'',180),slug:item.slug,sourceFile:item.source_file||item.slug+'.md',url:item.url||'',coverImage:item.cover_image||'',researchStatus:item.research_status||'Research Note',cat,contentType:item.content_type||'writeup',cveId:item.cve_id||'',severity:item.severity||'',art:artFor(item.title,cat)};
       }).filter(item=>item.title&&item.slug);
       if(!allItems.length)throw new Error('No valid reports');
-      const counts={all:allItems.length,web:allItems.filter(x=>x.cat==='web').length,mobile:allItems.filter(x=>x.cat==='mobile').length,cloud:allItems.filter(x=>x.cat==='cloud').length,intel:allItems.filter(x=>x.cat==='intel').length};
+      const counts={all:allItems.length,web:allItems.filter(x=>x.cat==='web').length,mobile:allItems.filter(x=>x.cat==='mobile').length,cloud:allItems.filter(x=>x.cat==='cloud').length,analysis:allItems.filter(x=>x.cat==='analysis').length,intel:allItems.filter(x=>x.cat==='intel').length};
       filters.forEach(button=>{const key=button.dataset.filter;button.textContent=(key==='all'?'ALL':key==='intel'?'CVE EXPLAINED':key.toUpperCase())+' / '+String(counts[key]||0).padStart(2,'0');});
       filters.forEach(button=>{const active=button.dataset.filter===filter;button.classList.toggle('active',active);button.setAttribute('aria-pressed',String(active));});
       page=0;apply();
