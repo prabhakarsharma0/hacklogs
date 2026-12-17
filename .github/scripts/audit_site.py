@@ -1039,8 +1039,7 @@ def main() -> None:
 
     def meta_content_value(source: str, attribute: str, key: str) -> str | None:
         pattern = re.compile(
-            r'<meta\\b(?=[^>]*\\b' + re.escape(attribute) + r'=["\\']' + re.escape(key) + r'["\\'])'
-            r'(?=[^>]*\\bcontent=["\\']([^"\\']*)["\\'])[^>]*>',
+            rf"""<meta\b(?=[^>]*\b{re.escape(attribute)}=["']{re.escape(key)}["'])(?=[^>]*\bcontent=["']([^"']*)["'])[^>]*>""",
             re.IGNORECASE,
         )
         match = pattern.search(source)
@@ -1048,7 +1047,7 @@ def main() -> None:
 
     def audit_social_metadata(source: str, label: str, expected_url: str, expected_type: str) -> None:
         canonical_match = re.search(
-            r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']([^"\\']+)["\\'])[^>]*>',
+            r"""<link\b(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>""",
             source,
             re.IGNORECASE,
         )
@@ -1060,7 +1059,7 @@ def main() -> None:
         if not description or not 25 <= len(description) <= 160:
             raise SystemExit(f"ERROR: {label} meta description must contain 25–160 characters")
 
-        title_match = re.search(r"<title\\b[^>]*>([\\s\\S]*?)</title>", source, re.IGNORECASE)
+        title_match = re.search(r"""<title\b[^>]*>([\s\S]*?)</title>""", source, re.IGNORECASE)
         title = html.unescape(re.sub(r"<[^>]+>", "", title_match.group(1))).strip() if title_match else None
         if not title:
             raise SystemExit(f"ERROR: {label} is missing its HTML title")
