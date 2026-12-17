@@ -1645,3 +1645,19 @@ body.hacklogs-cve-page .site-footer .footer-bottom{
   }
 }
 
+/* Homepage footer scale follows the same final readable type system. */
+body.hacklogs-home .site-footer .footer-main p{
+  font-size:17px!important;line-height:1.75!important;
+}
+body.hacklogs-home .site-footer .footer-column a{
+  font-size:17px!important;line-height:1.7!important;
+}
+body.hacklogs-home .site-footer .footer-legal{
+  font-size:15px!important;line-height:1.75!important;
+}
+body.hacklogs-home .site-footer .footer-bottom{
+  font-size:14px!important;line-height:1.7!important;
+}
+body.hacklogs-home .site-footer .footer-cookie-settings button{font-size:14px!important}
+
+
