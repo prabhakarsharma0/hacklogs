@@ -272,3 +272,8 @@ A timing difference alone is only a lead. Do not access real cloud metadata or c
 ## Takeaway
 
 SSRF isn't about breaking into a server from the outside, it's about tricking a server into making a request **for you**, to somewhere it was never meant to reach. The most ordinary-looking feature, a box that just takes a URL, is often the exact feature that has never been tested this way.
+
+## Related HackLogs Research
+
+- [The Two Keys That Broke the Cloud: Polymorphic API Key Confusion](https://hacklogs.com/two-keys/) — Examine cloud API authentication and conflicting credential signals.
+- [Kestra Webhook Enumeration: How Error Messages Exposed Internal Workflows](https://hacklogs.com/open-url/) — Explore how exposed application behaviour can reveal internal information.
