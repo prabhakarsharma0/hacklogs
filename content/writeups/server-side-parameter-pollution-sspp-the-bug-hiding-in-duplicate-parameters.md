@@ -180,7 +180,7 @@ SSPP isn't about clever payloads—it's about **parser differentials** between p
 
 ## Related HackLogs Research
 
-SSPP is one example of authorization logic becoming inconsistent across application layers. For another access-control failure involving identity verification and account ownership, read [Account Merging Vulnerabilities: How They Can Break Security](https://hacklogs.com/why-account-merging-breaks-security/).
+SSPP is one example of authorization logic becoming inconsistent across application layers. For another access-control failure involving identity verification and account ownership, read [Account Merging Vulnerabilities: How They Can Break Security](https://hacklogs.com/account-merging/).
 
 ## Responsible Testing
 
