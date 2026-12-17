@@ -782,6 +782,42 @@ def main() -> None:
         raise SystemExit("ERROR: Every report must have its own unique cover image")
 
     homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    # Category totals must partition the complete archive; no published report may
+    # disappear between navigation counts and the homepage filter bar.
+    def homepage_category(label: str) -> str:
+        value = str(label or "").casefold()
+        if "security intelligence" in value or re.search(r"\\bintel\\b", value): return "intel"
+        if "security analysis" in value: return "analysis"
+        if re.search(r"mobile|android|apk", value): return "mobile"
+        if re.search(r"cloud|aws|azure|gcp", value): return "cloud"
+        if re.search(r"web|api|identity|authentication", value): return "web"
+        return "other"
+    category_counts = {key: sum(1 for item in archive if homepage_category(item.get("category")) == key)
+                       for key in ("web", "mobile", "cloud", "analysis", "intel")}
+    if sum(category_counts.values()) != len(archive):
+        raise SystemExit(f"ERROR: Homepage filters cover {sum(category_counts.values())} of {len(archive)} archive reports")
+    expected_labels = {
+        "all": f"ALL / {len(archive):02d}",
+        "web": f"WEB / {category_counts['web']:02d}",
+        "mobile": f"MOBILE / {category_counts['mobile']:02d}",
+        "cloud": f"CLOUD / {category_counts['cloud']:02d}",
+        "analysis": f"ANALYSIS / {category_counts['analysis']:02d}",
+        "intel": f"CVE EXPLAINED / {category_counts['intel']:02d}",
+    }
+    for label in expected_labels.values():
+        if label not in homepage_html:
+            raise SystemExit(f"ERROR: Homepage archive count is missing or out of sync: {label}")
+    navigation_js = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
+    static_workflow = (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8")
+    shared_header = (ROOT / "partials" / "site-header.html").read_text(encoding="utf-8")
+    if "analysis:0" not in navigation_js or 'data-category-count="analysis"' not in shared_header:
+        raise SystemExit("ERROR: Security Analysis must appear in the mega-menu and its dynamic count logic")
+    if "analysis" not in static_workflow or "analysis" not in homepage_html:
+        raise SystemExit("ERROR: Static and client archive pipelines must both include Analysis")
+    if "new Date(s)" in homepage_html or "formatDate=s=>" not in homepage_html:
+        raise SystemExit("ERROR: Homepage card dates must use timezone-independent frontmatter date labels")
+    if "formatNavDate" not in navigation_js:
+        raise SystemExit("ERROR: Mega-menu dates must use the frontmatter date prefix")
     # Editorial and motion contracts: menu dates stay human-readable, the ticker
     # contains two distinct alternating sets, and reduced-motion users get a static line.
     navigation_js = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
