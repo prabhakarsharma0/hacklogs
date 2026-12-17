@@ -1232,7 +1232,7 @@ jobs:
           consent_js_tag = f'<script src="/assets/hacklogs-consent.js?v={build_asset_version}" defer></script>'
           shell_css_tag = f'<link rel="stylesheet" href="/assets/hacklogs-shell.css?v={build_asset_version}">'
           shell_css_pattern = re.compile(
-              r"""<link\\b(?=[^>]*\\brel=["']stylesheet["'])(?=[^>]*\\bhref=["']/assets/hacklogs-shell(?:-[0-9a-f]{12})?\\.css(?:\\?[^"']*)?["'])[^>]*>""",
+              r"""<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']/assets/hacklogs-shell(?:-[0-9a-f]{12})?\.css(?:\?[^"']*)?["'])[^>]*>""",
               re.IGNORECASE,
           )
 
@@ -1355,7 +1355,7 @@ jobs:
                   updated_html = shell_css_pattern.sub("", updated_html)
                   updated_html, shell_inserted = re.subn(
                       r"</head>",
-                      "  " + shell_css_tag + "\\n</head>",
+                      "  " + shell_css_tag + "\n</head>",
                       updated_html,
                       count=1,
                       flags=re.IGNORECASE,
