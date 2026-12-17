@@ -332,6 +332,92 @@ def audit_page_layout_contract() -> None:
     print("OK: Page layouts remain distinct while every page uses one shared header, footer, button palette and readable text scale.")
 
 
+def audit_shared_shell_output(pages: list[Path]) -> int:
+    """Verify the shared shell is present, canonical and the final stylesheet on every published page."""
+    build_version = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], text=True
+    ).strip()[:12]
+    expected_shell_href = f"/assets/hacklogs-shell.css?v={build_version}"
+    checked = 0
+
+    for page in pages:
+        source = page.read_text(encoding="utf-8", errors="replace")
+        if re.search(r'<meta\\b[^>]*\\bhttp-equiv=["\\']refresh["\\']', source, re.IGNORECASE):
+            continue
+        if re.fullmatch(r"google[0-9a-f]+\\.html", page.name, re.IGNORECASE):
+            continue
+
+        header_matches = list(re.finditer(
+            r'<header\\b[^>]*class=["\\'][^"\\']*\\bsite-header\\b[^"\\']*["\\'][^>]*>[\\s\\S]*?</header\\s*>',
+            source,
+            re.IGNORECASE,
+        ))
+        footer_matches = list(re.finditer(
+            r'<footer\\b[^>]*class=["\\'][^"\\']*\\bsite-footer\\b[^"\\']*["\\'][^>]*>[\\s\\S]*?</footer\\s*>',
+            source,
+            re.IGNORECASE,
+        ))
+        if len(header_matches) != 1 or len(footer_matches) != 1:
+            raise SystemExit(
+                f"ERROR: {page.relative_to(ROOT)} must contain one shared header and footer "
+                f"(header={len(header_matches)}, footer={len(footer_matches)})"
+            )
+
+        header = header_matches[0].group(0)
+        footer = footer_matches[0].group(0)
+        nav_match = re.search(
+            r'<nav\\b[^>]*class=["\\'][^"\\']*\\bsite-nav\\b[^"\\']*["\\'][^>]*>([\\s\\S]*?)</nav\\s*>',
+            header,
+            re.IGNORECASE,
+        )
+        if not nav_match:
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has no canonical primary navigation")
+        nav_links = re.findall(
+            r'<a\\b[^>]*class=["\\'][^"\\']*\\bsite-nav-link\\b[^"\\']*["\\']',
+            nav_match.group(1),
+            re.IGNORECASE,
+        )
+        if len(nav_links) != 6:
+            raise SystemExit(
+                f"ERROR: {page.relative_to(ROOT)} primary navigation must contain six links; found {len(nav_links)}"
+            )
+        if 'href="/contact.html"' not in header or 'class="site-nav-cta"' not in header:
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} is missing the Contact CTA inside the header")
+        if "linkedin.com/in/prabhakar-sharmaps/" in header:
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has an unwanted LinkedIn link inside the header")
+        if "linkedin.com/in/prabhakar-sharmaps/" not in footer:
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} is missing the LinkedIn link from the footer")
+
+        head_match = re.search(r'<head\\b[^>]*>([\\s\\S]*?)</head\\s*>', source, re.IGNORECASE)
+        if not head_match:
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has no document head")
+        stylesheet_hrefs = []
+        for link_tag in re.findall(r'<link\\b[^>]*>', head_match.group(1), re.IGNORECASE):
+            if not re.search(r'\\brel=["\\']stylesheet["\\']', link_tag, re.IGNORECASE):
+                continue
+            href_match = re.search(r'\\bhref=["\\']([^"\\']+)["\\']', link_tag, re.IGNORECASE)
+            if href_match:
+                stylesheet_hrefs.append(html.unescape(href_match.group(1)))
+        if stylesheet_hrefs.count(expected_shell_href) != 1:
+            raise SystemExit(
+                f"ERROR: {page.relative_to(ROOT)} must load exactly one versioned shared shell stylesheet "
+                f"({expected_shell_href})"
+            )
+        if not stylesheet_hrefs or stylesheet_hrefs[-1] != expected_shell_href:
+            raise SystemExit(
+                f"ERROR: {page.relative_to(ROOT)} must load hacklogs-shell.css after every other stylesheet"
+            )
+        checked += 1
+
+    if checked == 0:
+        raise SystemExit("ERROR: No published shared-shell pages were verified")
+    print(
+        f"OK: Shared header/footer, six-link navigation and final shared shell stylesheet verified "
+        f"on {checked} published pages."
+    )
+    return checked
+
+
 class PageAudit(HTMLParser):
     VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
 
@@ -988,6 +1074,7 @@ def main() -> None:
 
     pages = [p for p in ROOT.rglob("*.html") if "admin" not in p.parts and "partials" not in p.parts]
     audit_consent_asset_versions(pages)
+    audit_shared_shell_output(pages)
     parsed: dict[Path, PageAudit] = {}
     for page in pages:
         page_source = page.read_text(encoding="utf-8", errors="replace")
@@ -1734,12 +1821,12 @@ def main() -> None:
             primary_nav.group(1),
             re.IGNORECASE,
         ) if primary_nav else []
-        if len(primary_links) != 7:
-            raise SystemExit(f"ERROR: Primary navigation should expose seven top-level links; found {len(primary_links)}")
+        if len(primary_links) != 6:
+            raise SystemExit(f"ERROR: Primary navigation should expose six top-level links; found {len(primary_links)}")
         if 'class="site-nav-cta"' not in header_source or 'href="/contact.html"' not in header_source:
             raise SystemExit("ERROR: Shared header must expose the high-contrast Contact CTA")
-        if 'class="site-nav-external"' not in header_source or 'linkedin.com/in/prabhakar-sharmaps/' not in header_source:
-            raise SystemExit("ERROR: Shared header must expose the LinkedIn destination")
+        if 'linkedin.com/in/prabhakar-sharmaps/' in header_source:
+            raise SystemExit("ERROR: LinkedIn must not appear as an extra top-level header button")
         if 'href="/contact.html"' not in footer_source or 'linkedin.com/in/prabhakar-sharmaps/' not in footer_source:
             raise SystemExit("ERROR: Contact and LinkedIn must remain accessible in the shared footer")
 
