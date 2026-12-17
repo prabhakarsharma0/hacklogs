@@ -756,16 +756,18 @@ def main() -> None:
 
         # Require a contextual link inside the report body, not just shared navigation.
         article_html = target.read_text(encoding="utf-8")
-        article_body_match = re.search(
-            r'<article\b(?=[^>]*\bid=["\']article["\'])[^>]*>([\s\S]*?)</article>',
+        body_start = re.search(
+            r'<div\b(?=[^>]*\bid=["\']body["\'])[^>]*>',
             article_html,
             re.IGNORECASE,
         )
-        if not article_body_match:
-            raise SystemExit(f"ERROR: Could not locate the article body for {destination}")
+        body_end = article_html.find("<!-- Desktop TOC -->", body_start.end()) if body_start else -1
+        if not body_start or body_end < 0:
+            raise SystemExit(f"ERROR: Could not locate the rendered article body for {destination}")
+        article_body_html = article_html[body_start.end():body_end]
         body_hrefs = re.findall(
             r'\bhref=["\']([^"\']+)["\']',
-            article_body_match.group(1),
+            article_body_html,
             re.IGNORECASE,
         )
         related_routes = set()
