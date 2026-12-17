@@ -806,7 +806,7 @@ jobs:
                   f'<a class="card" href="{href}">'
                   f'<div class="meta"><span>{report_id}</span><span class="severity">{severity}</span>{cvss_markup}</div>'
                   f'<h3>{title}</h3><p>{description}</p>'
-                  f'<div class="foot"><span>{date_label}</span><span>Read analysis →</span></div></a>'
+                  f'<div class="foot"><span>{date_label}</span><span>OPEN REPORT ↗</span></div></a>'
               )
           grid_placeholder = '<div class="grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>'
           if grid_placeholder not in intelligence_html:
