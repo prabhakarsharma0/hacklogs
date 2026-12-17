@@ -668,6 +668,31 @@ def audit_homepage_typography() -> None:
     if 'class="hl-tools-all-link" href="/tools/"' not in homepage:
         raise SystemExit("ERROR: View all security tools link is missing from the workbench")
 
+    # The public Tools hub must remain legible: every card has a clear diagram,
+    # supporting copy and a high-contrast OPEN TOOL action.
+    tools_hub = (ROOT / "tools" / "index.html").read_text(encoding="utf-8")
+    if 'class="hacklogs-tools-page"' not in tools_hub:
+        raise SystemExit("ERROR: Tools hub page scope class is missing")
+    if len(re.findall(r'<a\\b(?=[^>]*\\bclass=["\\'][^"\\']*\\btool-card\\b)', tools_hub, re.IGNORECASE)) != 4:
+        raise SystemExit("ERROR: Tools hub must render exactly four utility cards")
+    if tools_hub.count('class="tool-card-diagram"') != 4 or tools_hub.count('class="tool-card-action"') != 4:
+        raise SystemExit("ERROR: Each utility needs one explanatory diagram and one visible action label")
+    for label in ("HTTP RESPONSE HEADER REVIEW", "JSON WEB TOKEN / LOCAL DECODE", "OBJECT-LEVEL AUTHORIZATION CHECK", "ACCOUNT IDENTITY LIFECYCLE"):
+        if label not in tools_hub:
+            raise SystemExit(f"ERROR: Tools hub diagram is missing its purpose label: {label}")
+    for required in (
+        "body.hacklogs-tools-page .tool-card-content p",
+        "font:400 18px/1.72 Inter,Arial,sans-serif!important",
+        "body.hacklogs-tools-page .tool-card-action{",
+        "background:#caff00!important",
+        "color:#101710!important",
+        "font:850 14px/1.25 Inter,Arial,sans-serif!important",
+        "body.hacklogs-tools-page .diagram-label",
+        "@media(max-width:760px)",
+    ):
+        if required not in shared_chrome:
+            raise SystemExit(f"ERROR: Tools hub readability/CTA styling is missing: {required}")
+
     print("OK: Homepage selectors, final desktop/mobile typography and canonical footer rules are present.")
 
 
