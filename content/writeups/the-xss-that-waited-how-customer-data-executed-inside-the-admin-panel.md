@@ -1,7 +1,7 @@
 ---
 title: "The XSS That Waited: How Customer Data Executed Inside the Admin Panel"
 seo_title: Blind Stored XSS in Admin Console Explained
-description: A blind-ish stored XSS let customer data execute in an internal
+description: A blind stored XSS let customer data execute in an internal
   admin console. Here is the exact injection point, the execution path, and how
   to fix it.
 focus_keyword: Blind Stored XSS
@@ -20,7 +20,7 @@ But what if the input doesn't execute on your screen? What if it executes on som
 
 That is **Blind Stored XSS**. And it is one of the most dangerous bug classes in bug bounty.
 
-In December 2026, a researcher found a blind-ish stored XSS in an internal admin console. Customer-controlled data was stored through normal product features, then rendered without encoding in staff pages.
+In December 2026, a researcher found a blind stored XSS in an internal admin console. Customer-controlled data was stored through normal product features, then rendered without encoding in staff pages.
 
 Here is how it worked, and how you can find the same thing.
 
