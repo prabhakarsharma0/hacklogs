@@ -9,7 +9,7 @@
   const STORAGE_KEY = "hacklogs-consent-v1";
   const CONSENT_VERSION = 1;
   const GA_ID = "G-S5T1M15MJ4";
-  const ADS_SCRIPT = "/assets/hacklogs-ads.js?v=20261216-consent1";
+  const ADS_SCRIPT = "/assets/hacklogs-ads.js?v=20261217-smart-placement1";
   const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 
   let consent = readSavedConsent();
@@ -301,27 +301,53 @@
 
   function ensureAdSlot() {
     if (document.querySelector("[data-hl-ad-slot]")) return;
-    const path = window.location.pathname.replace(/\/+$/, "") || "/";
-    const contentPage =
-      path === "/" || path === "/index.html" ||
-      path === "/writeups.html" ||
-      path === "/security-intelligence.html" ||
-      path === "/post.html" ||
-      path.startsWith("/tools/");
+
+    const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+    const homepage = path === "/" || path === "/index.html";
+    const writeupArchive = path === "/writeups.html";
+    const cveArchive = path === "/security-intelligence.html";
+    const toolPage = path.startsWith("/tools/");
     const articlePage = !!document.querySelector("#content");
-    if (!contentPage && !articlePage) return;
+    const eligible = homepage || writeupArchive || cveArchive || toolPage || articlePage;
+    if (!eligible) return;
 
     const footer = document.querySelector(".site-footer");
     if (!footer || !footer.parentNode) return;
+
     const section = document.createElement("section");
-    section.className = "site-bottom-ad";
+    section.className = "site-bottom-ad site-inline-ad";
     section.id = "site-bottom-ad";
     section.dataset.hlAdSlot = "";
     section.setAttribute("aria-label", "Advertisement");
     section.innerHTML =
       '<span class="site-bottom-ad-label">ADVERTISEMENT</span>' +
       '<div class="site-bottom-ad-slot"></div>';
-    footer.parentNode.insertBefore(section, footer);
+
+    // Keep one restrained banner on each research destination and place it
+    // after a natural content break rather than burying it at the footer.
+    let anchor = null;
+    if (homepage) {
+      anchor = document.querySelector("#research");
+    } else if (writeupArchive) {
+      anchor = document.querySelector("#writeup-pagination")?.closest(".hl-section") ||
+        document.querySelector("#writeup-grid")?.closest(".hl-section");
+    } else if (cveArchive) {
+      anchor = document.querySelector(".hl-shared-archive") ||
+        document.querySelector("#reports")?.closest("section");
+    } else if (articlePage) {
+      // The article includes its discussion section; the banner follows the
+      // complete report so it never interrupts technical instructions.
+      anchor = document.querySelector("#content");
+    } else if (toolPage) {
+      anchor = document.querySelector(".tools-grid") ||
+        document.querySelector(".tools-section-head");
+    }
+
+    if (anchor && anchor.parentNode) {
+      anchor.parentNode.insertBefore(section, anchor.nextSibling);
+    } else {
+      footer.parentNode.insertBefore(section, footer);
+    }
   }
 
   function init() {
