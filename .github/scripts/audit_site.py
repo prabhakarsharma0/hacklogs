@@ -593,16 +593,17 @@ def audit_homepage_typography() -> None:
         raise SystemExit("ERROR: Homepage page-width rules must use the body-scoped page identity")
     required_rules = (
         "body.hacklogs-home .hl-shared-hero .hero-copy>p",
-        "font-size:22px!important",
+        "font-size:20px!important",
         "body.hacklogs-home .archive .report h3",
-        "font:780 28px/1.26 Inter,Arial,sans-serif!important",
+        "font:760 26px/1.28 Inter,Arial,sans-serif!important",
         "body.hacklogs-home .archive .report p",
-        "font:400 20px/1.72 Inter,Arial,sans-serif!important",
-        "body.hacklogs-home .hl-service-tile p",
-        "body.hacklogs-home .hl-service-tile p{font-size:18px!important",
-        "body.hacklogs-home .hl-faq-grid details p{font-size:18px!important",
+        "font:400 18px/1.75 Inter,Arial,sans-serif!important",
+        "body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile p",
+        "font:400 18px/1.72 Inter,Arial,sans-serif!important",
+        "body.hacklogs-home .hl-faq-grid details p",
+        "font:400 17px/1.75 Inter,Arial,sans-serif!important",
         "body.hacklogs-home .site-header .site-nav-link",
-        "font-size:16.5px!important",
+        "font:750 16px/1.35 Inter,Arial,sans-serif!important",
     )
     for rule in required_rules:
         if rule not in readable:
