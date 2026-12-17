@@ -1222,3 +1222,53 @@ body.hacklogs-home .hl-shared-ticker .ticker-track{
   transform:translate3d(0,0,0)!important;
   will-change:transform;
 }
+
+
+/* DEC 17 — CVE, ABOUT AND CONTACT PAGE ALIGNMENT */
+body.hacklogs-about-page,body.hacklogs-contact-page{overflow-x:clip!important;background:radial-gradient(ellipse at 72% 0%,rgba(200,255,98,.045),transparent 38rem),#0b1014!important}
+body.hacklogs-about-page .hl-page,body.hacklogs-contact-page .hl-page{width:calc(100% - 64px)!important;max-width:1440px!important;margin:0 auto!important}
+body.hacklogs-about-page main,body.hacklogs-contact-page main{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+body.hacklogs-about-page .hl-two-col{width:calc(100% - 64px)!important;max-width:1440px!important;margin:0 auto!important;padding:76px 0!important;grid-template-columns:minmax(0,1.1fr) minmax(320px,.9fr)!important;gap:clamp(32px,5vw,76px)!important}
+body.hacklogs-about-page .hl-two-col>div:first-child>h1{font-size:clamp(42px,5vw,66px)!important;line-height:1.06!important;letter-spacing:-.055em!important;margin:14px 0 22px!important}
+body.hacklogs-about-page .hl-two-col>div:first-child>p,body.hacklogs-contact-page .hl-contact-layout p{color:#d0dcde!important;font-size:18px!important;line-height:1.78!important}
+body.hacklogs-about-page .hl-visual{min-height:340px!important;border-radius:8px!important}
+body.hacklogs-about-page .hl-page .hl-section,body.hacklogs-contact-page .hl-page .hl-section{padding:64px 0!important}
+body.hacklogs-contact-page .hl-page-banner{min-height:245px!important;padding:48px 24px!important}
+body.hacklogs-contact-page .hl-page-banner h1{font-size:clamp(38px,5vw,60px)!important;line-height:1.08!important}
+body.hacklogs-contact-page .hl-page-banner p{font-size:18px!important;line-height:1.7!important}
+body.hacklogs-contact-page .hl-section-head p,body.hacklogs-contact-page .hl-contact-note p,body.hacklogs-contact-page .hl-contact-link p{font-size:17px!important;line-height:1.75!important}
+body.hacklogs-contact-page .hl-contact-note{border-radius:8px!important;padding:26px!important;background:linear-gradient(145deg,#172126,#11191e)!important;border-color:#34434a!important}
+body.hacklogs-contact-page .hl-contact-link{padding:22px 0!important;border-color:#34434a!important}
+body.hacklogs-about-page .site-footer,body.hacklogs-contact-page .site-footer,body.hacklogs-cve-page .site-footer{margin-top:0!important;border-top:1px solid #34434a!important}
+body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .site-footer .footer-inner,body.hacklogs-cve-page .site-footer .footer-inner{width:calc(100% - 64px)!important;max-width:1440px!important;margin:0 auto!important;padding:48px 0 20px!important}
+body.hacklogs-about-page .site-footer .footer-main p,body.hacklogs-contact-page .site-footer .footer-main p,body.hacklogs-cve-page .site-footer .footer-main p{color:#c6d1d3!important;font-size:16px!important;line-height:1.7!important}
+body.hacklogs-about-page .site-footer .footer-column a,body.hacklogs-contact-page .site-footer .footer-column a,body.hacklogs-cve-page .site-footer .footer-column a{color:#c6d1d3!important;font-size:15px!important;line-height:1.75!important}
+body.hacklogs-about-page .site-footer .footer-bottom,body.hacklogs-contact-page .site-footer .footer-bottom,body.hacklogs-cve-page .site-footer .footer-bottom{color:#aebdc1!important;font-size:12px!important}
+@media(max-width:800px){
+ body.hacklogs-about-page .hl-page,body.hacklogs-contact-page .hl-page{width:calc(100% - 36px)!important}
+ body.hacklogs-about-page .hl-two-col{width:calc(100% - 36px)!important;padding:42px 0 34px!important;grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
+ body.hacklogs-about-page .hl-two-col>div:first-child>h1{font-size:clamp(38px,9vw,48px)!important}
+ body.hacklogs-about-page .hl-two-col>div:first-child>p,body.hacklogs-contact-page .hl-contact-layout p{font-size:17px!important;line-height:1.72!important}
+ body.hacklogs-about-page .hl-visual{min-height:190px!important}
+ body.hacklogs-about-page .hl-page .hl-section,body.hacklogs-contact-page .hl-page .hl-section{padding:40px 0!important}
+ body.hacklogs-contact-page .hl-page-banner{min-height:0!important;padding:42px 18px 38px!important}
+ body.hacklogs-contact-page .hl-page-banner h1{font-size:clamp(36px,9vw,48px)!important}
+ body.hacklogs-contact-page .hl-page-banner p{font-size:16px!important}
+ body.hacklogs-contact-page .hl-contact-layout{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
+ body.hacklogs-contact-page .hl-contact-note{padding:20px!important}
+ body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .site-footer .footer-inner,body.hacklogs-cve-page .site-footer .footer-inner{width:calc(100% - 36px)!important;padding:34px 0 18px!important}
+ body.hacklogs-cve-page .hl-shared-hero{min-height:0!important;padding:46px 18px 38px!important}
+ body.hacklogs-cve-page .hl-shared-hero h1{font-size:clamp(36px,8.8vw,48px)!important;line-height:1.12!important;margin:15px auto 13px!important}
+ body.hacklogs-cve-page .hl-shared-hero .hero-copy>p{font-size:16.5px!important;line-height:1.7!important}
+ body.hacklogs-cve-page .hl-shared-hero .chips{margin-top:15px!important;gap:6px!important}
+ body.hacklogs-cve-page .hl-shared-hero .chip{font-size:11px!important;padding:6px 8px!important}
+ body.hacklogs-cve-page .hl-shared-hero .hero-actions{margin-top:19px!important;gap:9px!important}
+ body.hacklogs-cve-page .hl-shared-hero .cta,body.hacklogs-cve-page .hl-shared-hero .cta-secondary{min-height:46px!important;padding:11px 13px!important;font-size:12px!important}
+ body.hacklogs-cve-page .hl-shared-archive{width:calc(100% - 36px)!important;padding:38px 0 44px!important}
+}
+@media(max-width:430px){
+ body.hacklogs-about-page .hl-page,body.hacklogs-contact-page .hl-page,body.hacklogs-about-page .hl-two-col{width:calc(100% - 30px)!important}
+ body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .site-footer .footer-inner,body.hacklogs-cve-page .site-footer .footer-inner{width:calc(100% - 30px)!important}
+ body.hacklogs-cve-page .hl-shared-hero .hero-actions{align-items:stretch!important;flex-direction:column!important}
+ body.hacklogs-cve-page .hl-shared-hero .cta,body.hacklogs-cve-page .hl-shared-hero .cta-secondary{width:100%!important}
+}
