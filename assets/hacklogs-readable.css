@@ -1359,34 +1359,3 @@ body.hacklogs-home #home-contact .hl-research-cta-action>small{
   body.hacklogs-home #home-contact .hl-research-cta-action{gap:14px!important}
   body.hacklogs-home #home-contact .hl-research-cta-signal{font-size:10px!important}
 }
-
-/* Ad slot dimensions must match the actual 728x90 desktop / 320x50 mobile request. */
-.site-bottom-ad{
-  width:min(calc(100% - 48px),1040px)!important;
-  margin:30px auto 34px!important;
-  padding:15px 0 0!important;
-}
-.site-bottom-ad-slot{
-  width:100%!important;
-  max-width:728px!important;
-  min-height:90px!important;
-}
-.site-bottom-ad-slot iframe,
-.site-bottom-ad-slot ins,
-.site-bottom-ad-slot img{
-  width:728px!important;
-  max-width:100%!important;
-  height:90px!important;
-  max-height:90px!important;
-  object-fit:contain!important;
-}
-.site-bottom-ad.is-failed{display:none!important}
-@media(max-width:760px){
-  .site-bottom-ad{width:calc(100% - 30px)!important;margin:24px auto 26px!important;padding-top:12px!important}
-  .site-bottom-ad-slot{max-width:320px!important;min-height:50px!important}
-  .site-bottom-ad-slot iframe,
-  .site-bottom-ad-slot ins,
-  .site-bottom-ad-slot img{
-    width:320px!important;max-width:100%!important;height:50px!important;max-height:50px!important;
-  }
-}
