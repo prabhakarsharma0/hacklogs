@@ -969,8 +969,14 @@ def main() -> None:
         raise SystemExit(f"ERROR: {intel_audit.report_cards} server-rendered CVE Explained cards for {len(intelligence)} reports")
     if any(not item.get("cover_image") or not item.get("cover_topic") for item in intelligence):
         raise SystemExit("ERROR: One or more CVE Explained records are missing their topic-specific cover metadata")
-    cve_grid_match = re.search(r'<div class="hl-work-grid" id="reports">([\s\S]*?)</div>', intel_html, re.IGNORECASE)
-    cve_img_paths = re.findall(r'<img\b[^>]*\bsrc=["\']([^"\']+)["\'][^>]*>', cve_grid_match.group(1) if cve_grid_match else "", re.IGNORECASE)
+    cve_img_paths = [
+        path for path in re.findall(
+            r'<img\\b[^>]*\\bsrc=["\\']([^"\\']+)["\\'][^>]*>',
+            intel_html,
+            re.IGNORECASE,
+        )
+        if path.startswith("/assets/covers/")
+    ]
     expected_covers = [str(item.get("cover_image") or "") for item in intelligence]
     if len(cve_img_paths) != len(intelligence) or set(cve_img_paths) != set(expected_covers):
         raise SystemExit("ERROR: CVE archive cards must server-render each report's own generated cover image")
