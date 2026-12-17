@@ -1371,9 +1371,9 @@ def main() -> None:
     motion_contracts = {
         "tools/index.html": (
             'class="tools-console"',
-            'class="tools-orbit-spin"',
-            "@keyframes toolsOrbitSpin",
-            "@keyframes toolsSweep",
+            'class="tools-workflow-diagram"',
+            'class="tool-card-diagram"',
+            'class="tool-card-action"',
             "prefers-reduced-motion",
         ),
         "tools/jwt-decoder/index.html": (
