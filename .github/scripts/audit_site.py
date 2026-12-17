@@ -231,6 +231,33 @@ def audit_page_layout_contract() -> None:
     ):
         raise SystemExit("ERROR: Homepage and CVE Explained must use the same hero, ticker and archive component system with production cascade protection")
 
+    # The build must place the shared readability pass after chrome.css on both pages.
+    for page_name, page_source in (("index.html", homepage), ("security-intelligence.html", cve)):
+        stylesheet_hrefs = []
+        for link_tag in re.findall(r"<link[^>]*>", page_source, re.IGNORECASE):
+            if not re.search(r"""rel=["']stylesheet["']""", link_tag, re.IGNORECASE):
+                continue
+            href_match = re.search(r"""href=["']([^"']+)["']""", link_tag, re.IGNORECASE)
+            if href_match:
+                stylesheet_hrefs.append(href_match.group(1))
+        chrome_positions = [i for i, href in enumerate(stylesheet_hrefs) if "hacklogs-chrome.css" in href]
+        readability_positions = [i for i, href in enumerate(stylesheet_hrefs) if "hacklogs-readable.css" in href]
+        if not chrome_positions or not readability_positions or max(readability_positions) <= max(chrome_positions):
+            raise SystemExit(
+                f"ERROR: {page_name} must load hacklogs-readable.css after hacklogs-chrome.css so readable component sizes win the cascade"
+            )
+
+    for readable_token in (
+        "font-size:19px!important",
+        "font-size:16px!important",
+        "min-height:52px!important",
+        "font:700 15.5px/1.35 Inter,Arial,sans-serif!important",
+        "font:400 18px/1.72 Inter,Arial,sans-serif!important",
+        "font-size:15.5px!important",
+    ):
+        if readable_token not in shared_visual_css:
+            raise SystemExit(f"ERROR: Shared page readability rule is missing: {readable_token}")
+
     if not re.search(r'<main\b[^>]*\bclass=["\'][^"\']*\bshell\b[^"\']*\btools-main\b', tools_page, re.IGNORECASE):
         raise SystemExit("ERROR: Tools hub must retain its own .tools-main shell")
     if "--hl-tools-max:1600px" not in chrome or ".tools-main,.jwt-main,.bola-main" not in chrome:
