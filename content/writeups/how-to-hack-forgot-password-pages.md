@@ -307,3 +307,8 @@ Do not request resets for other people's accounts or attempt to use tokens that 
 ## Takeaway
 
 You don't need fancy tools to find this class of bug. You need to send the same kind of request twice, change one small thing, and read the answer carefully, the message, the status code, and even the time it took. That one habit is the foundation of almost all bug bounty hunting.
+
+## Related HackLogs Research
+
+- [The Dotless “i” That Stole Accounts: Unicode Normalization ATO Explained](https://hacklogs.com/dotless-stole/) — See how inconsistent identity normalization can affect account recovery.
+- [JWT and Cookie Security Testing: How Authentication Breaks](https://hacklogs.com/hack-jwt/) — Continue into session, token validation and logout behaviour.
