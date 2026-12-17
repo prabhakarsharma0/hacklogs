@@ -1642,12 +1642,13 @@ function makeUniqueCover(title,slug,category){
     apply();
   });
     const targets=[...document.querySelectorAll('.reveal,.step,.case-strip')];
-  if('IntersectionObserver'in window){
+  const disableScrollEntrance=window.matchMedia('(max-width: 800px)').matches||window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!disableScrollEntrance&&'IntersectionObserver'in window){
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
       if(entry.isIntersecting){entry.target.classList.add('motion-in');observer.unobserve(entry.target);}
     }),{threshold:.12,rootMargin:'0px 0px -7% 0px'});
     targets.forEach(target=>observer.observe(target));
-  }else targets.forEach(target=>target.classList.add('motion-in'));
+  }else if(!disableScrollEntrance)targets.forEach(target=>target.classList.add('motion-in'));
   loadArchive();
 })();
 </script>
