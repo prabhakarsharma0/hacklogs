@@ -318,6 +318,10 @@
     section.className = "site-bottom-ad site-inline-ad";
     section.id = "site-bottom-ad";
     section.dataset.hlAdSlot = "";
+    section.dataset.hlPlacement = homepage ? "after-research-archive" :
+      writeupArchive ? "after-writeup-archive" :
+      cveArchive ? "after-cve-archive" :
+      articlePage ? "after-article" : "after-tool-grid";
     section.setAttribute("aria-label", "Advertisement");
     section.innerHTML =
       '<span class="site-bottom-ad-label">ADVERTISEMENT</span>' +
