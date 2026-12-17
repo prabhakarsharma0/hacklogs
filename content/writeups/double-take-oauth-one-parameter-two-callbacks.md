@@ -484,9 +484,9 @@ If the meaning changes between those points, investigate the trust boundary.
 
 Explore these related HackLogs writeups:
 
-- [Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters](https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/)
-- [How Hackers Abuse Team Invitations](https://hacklogs.com/how-hackers-abuse-team-invitations/)
-- [Why Account Merging Breaks Security](https://hacklogs.com/why-account-merging-breaks-security/)
-- [JWT and Cookie Security Testing: How Authentication Breaks](https://hacklogs.com/how-to-hack-jwt-tokens-and-cookies-how-login-really-works-and-where-it-breaks/)
+- [Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters](https://hacklogs.com/server-side/)
+- [How Hackers Abuse Team Invitations](https://hacklogs.com/hackers-abuse/)
+- [Why Account Merging Breaks Security](https://hacklogs.com/account-merging/)
+- [JWT and Cookie Security Testing: How Authentication Breaks](https://hacklogs.com/hack-jwt/)
 
 *HackLogs · Independent Bug Bounty Research · Controlled Lab Demonstration · Responsible Disclosure Only.*
