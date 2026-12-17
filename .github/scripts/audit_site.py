@@ -382,7 +382,11 @@ def audit_shared_shell_output(pages: list[Path]) -> int:
                 f"ERROR: {page.relative_to(ROOT)} primary navigation must contain six links; found {len(nav_links)}"
             )
         if 'href="/contact.html"' not in header or 'class="site-nav-cta"' not in header:
-            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} is missing the Contact CTA inside the header")
+            excerpt = re.sub(r"\\s+", " ", header[:1200])
+            raise SystemExit(
+                f"ERROR: {page.relative_to(ROOT)} is missing the Contact CTA inside the header. "
+                f"Generated header excerpt: {excerpt!r}"
+            )
         if "linkedin.com/in/prabhakar-sharmaps/" in header:
             raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has an unwanted LinkedIn link inside the header")
         if "linkedin.com/in/prabhakar-sharmaps/" not in footer:
