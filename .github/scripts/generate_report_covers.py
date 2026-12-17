@@ -444,12 +444,18 @@ def main():
                 published = datetime.fromisoformat(published.replace("Z", "+00:00")).isoformat()
             except ValueError:
                 published = ""
+        description_match = re.search(
+            r'<meta\b(?=[^>]*\bname=["\']description["\'])(?=[^>]*\bcontent=["\']([^"\']*)["\'])[^>]*>',
+            source,
+            re.I,
+        )
+        page_description = html.unescape(description_match.group(1)).strip() if description_match else str(item.get("description") or "").strip()
         article_url = BASE + str(item.get("url") or "").lstrip("/")
         article_schema = {
             "@context": "https://schema.org",
             "@type": "TechArticle",
             "headline": title_raw,
-            "description": str(item.get("description") or "").strip(),
+            "description": page_description,
             "url": article_url,
             "mainEntityOfPage": {"@type": "WebPage", "@id": article_url},
             "image": social_image,

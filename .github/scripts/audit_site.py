@@ -1160,7 +1160,11 @@ def main() -> None:
             or (article_schema.get("author") or {}).get("name") != "HackLogs"
             or (article_schema.get("publisher") or {}).get("name") != "HackLogs"
         ):
-            raise SystemExit(f"ERROR: TechArticle JSON-LD is incomplete or inconsistent in {page.relative_to(ROOT)}")
+            raise SystemExit(
+                f"ERROR: TechArticle JSON-LD is incomplete or inconsistent in {page.relative_to(ROOT)} "
+                f"(schema description={article_schema.get('description')!r}; "
+                f"page description={meta_content_value(source, 'name', 'description')!r})"
+            )
         seo_titles_checked += 1
         if "window.HACKLOGS_STATIC_ARTICLE =" not in source:
             raise SystemExit(f"ERROR: Static article metadata missing from {page.relative_to(ROOT)}")
