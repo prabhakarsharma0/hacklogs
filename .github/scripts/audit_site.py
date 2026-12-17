@@ -1143,7 +1143,7 @@ def main() -> None:
     if "formatNavDate" not in navigation_js or 'count===0?"Coming soon"' not in navigation_js:
         raise SystemExit("ERROR: Mega-menu must format frontmatter dates and avoid empty zero-count severity labels")
     ticker_sets = re.findall(
-        r'<div class="ticker-set" aria-hidden="true">([\\s\\S]*?)</div>',
+        r'<div class="ticker-set" aria-hidden="true">([\s\S]*?)</div>',
         homepage_html,
         re.IGNORECASE,
     )
