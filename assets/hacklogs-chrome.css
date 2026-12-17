@@ -1721,12 +1721,16 @@ body.hacklogs-cve-page .hl-shared-ticker:hover .ticker-track{
   from{transform:translate3d(-50%,0,0)}
   to{transform:translate3d(0,0,0)}
 }
-/* Keep it animated even when the OS requests reduced motion. */
+/* Respect explicit OS reduced-motion preference: show one static row. */
 @media(prefers-reduced-motion:reduce){
   body.hacklogs-home .hl-shared-ticker .ticker-track,
   body.hacklogs-cve-page .hl-shared-ticker .ticker-track{
-    animation-duration:44s!important;
-    animation-iteration-count:infinite!important;
-    animation-play-state:running!important;
+    animation:none!important;
+    transform:none;
+    will-change:auto!important;
+  }
+  body.hacklogs-home .hl-shared-ticker .ticker-set:not(:first-child),
+  body.hacklogs-cve-page .hl-shared-ticker .ticker-set:not(:first-child){
+    display:none!important;
   }
 }
