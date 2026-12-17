@@ -178,6 +178,9 @@ def audit_page_layout_contract() -> None:
         ".site-header-inner{",
         "header#site-header .site-header-inner{",
         "grid-template-columns:max-content minmax(0,1fr)!important",
+        "FINAL CANONICAL CHROME",
+        "header#site-header .site-nav>a.site-nav-cta",
+        "-webkit-text-fill-color:#10170b!important",
         "header#site-header .site-brand{",
         "justify-self:start!important",
         "justify-self:end!important",
@@ -1731,8 +1734,12 @@ def main() -> None:
             primary_nav.group(1),
             re.IGNORECASE,
         ) if primary_nav else []
-        if len(primary_links) != 5:
-            raise SystemExit(f"ERROR: Primary navigation should expose five top-level links; found {len(primary_links)}")
+        if len(primary_links) != 7:
+            raise SystemExit(f"ERROR: Primary navigation should expose seven top-level links; found {len(primary_links)}")
+        if 'class="site-nav-cta"' not in header_source or 'href="/contact.html"' not in header_source:
+            raise SystemExit("ERROR: Shared header must expose the high-contrast Contact CTA")
+        if 'class="site-nav-external"' not in header_source or 'linkedin.com/in/prabhakar-sharmaps/' not in header_source:
+            raise SystemExit("ERROR: Shared header must expose the LinkedIn destination")
         if 'href="/contact.html"' not in footer_source or 'linkedin.com/in/prabhakar-sharmaps/' not in footer_source:
             raise SystemExit("ERROR: Contact and LinkedIn must remain accessible in the shared footer")
 
