@@ -1687,3 +1687,321 @@ body.hacklogs-about-page .site-footer .footer-bottom,body.hacklogs-contact-page 
 /* Responsive inner width for the shared footer on the editorial pages. */
  body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .site-footer .footer-inner,body.hacklogs-cve-page .site-footer .footer-inner{width:calc(100% - 36px)!important;padding:34px 0 18px!important}
  body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .site-footer .footer-inner,body.hacklogs-cve-page .site-footer .footer-inner{width:calc(100% - 30px)!important}
+
+
+/* TOOLS HUB — readable copy, clear purpose-built diagrams and visible actions. */
+body.hacklogs-tools-page .tools-hero{
+  grid-template-columns:minmax(0,1fr) minmax(390px,.95fr)!important;
+  gap:clamp(30px,4.3vw,58px)!important;
+  padding:64px 0 38px!important;
+}
+body.hacklogs-tools-page .tools-eyebrow{
+  color:#caff00!important;
+  font:750 13px/1.5 Inter,Arial,sans-serif!important;
+  letter-spacing:.14em!important;
+}
+body.hacklogs-tools-page .tools-hero h1{
+  max-width:720px!important;
+  margin:18px 0 20px!important;
+  font-size:clamp(54px,5.6vw,78px)!important;
+  line-height:1.02!important;
+  letter-spacing:-.065em!important;
+}
+body.hacklogs-tools-page .tools-hero p{
+  max-width:650px!important;
+  color:#d0dcde!important;
+  font:400 20px/1.78 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-tools-page .tools-status{
+  min-height:46px!important;
+  padding:11px 15px!important;
+  color:#d8e7dd!important;
+  font:700 13px/1.5 Inter,Arial,sans-serif!important;
+  letter-spacing:.065em!important;
+}
+body.hacklogs-tools-page .tools-console{
+  min-height:322px!important;
+  padding:18px!important;
+  border-color:#415950!important;
+  border-radius:12px!important;
+  background:radial-gradient(ellipse at 50% 45%,rgba(200,255,98,.08),transparent 54%),linear-gradient(145deg,#14232a,#0b1419 68%,#121d1c)!important;
+}
+body.hacklogs-tools-page .tools-console-top,
+body.hacklogs-tools-page .tools-console-bottom{
+  font-size:11px!important;
+  line-height:1.6!important;
+}
+body.hacklogs-tools-page .tools-console-stage{
+  display:flex!important;
+  align-items:center!important;
+  min-height:245px!important;
+  margin:10px 0!important;
+}
+body.hacklogs-tools-page .tools-workflow-diagram{
+  display:block!important;
+  width:100%!important;
+  height:auto!important;
+  max-height:260px!important;
+}
+body.hacklogs-tools-page .workflow-kicker{
+  fill:#caff00!important;
+  font:750 14px Inter,Arial,sans-serif!important;
+  letter-spacing:1.5px!important;
+}
+body.hacklogs-tools-page .workflow-title{
+  fill:#f0f6f2!important;
+  font:800 16px Inter,Arial,sans-serif!important;
+  letter-spacing:.2px!important;
+}
+body.hacklogs-tools-page .workflow-copy{
+  fill:#aebfba!important;
+  font:600 12px Inter,Arial,sans-serif!important;
+}
+body.hacklogs-tools-page .workflow-footer{
+  fill:#b8c9c1!important;
+  font:700 12px Inter,Arial,sans-serif!important;
+  letter-spacing:1.6px!important;
+}
+body.hacklogs-tools-page .tools-section-head{
+  align-items:center!important;
+  margin:18px 0 25px!important;
+  padding-bottom:18px!important;
+}
+body.hacklogs-tools-page .tools-section-head h2{
+  color:#f0f5f3!important;
+  font:760 clamp(28px,3vw,36px)/1.15 Inter,Arial,sans-serif!important;
+  letter-spacing:-.045em!important;
+}
+body.hacklogs-tools-page .tools-section-head span{
+  color:#bac8c3!important;
+  font:700 12px/1.5 Inter,Arial,sans-serif!important;
+  letter-spacing:.1em!important;
+}
+body.hacklogs-tools-page .tools-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;
+  gap:22px!important;
+  margin:0 0 54px!important;
+}
+body.hacklogs-tools-page .tool-card,
+body.hacklogs-tools-page .tool-card:visited{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0!important;
+  min-height:0!important;
+  overflow:hidden!important;
+  border:1px solid #3a4d4b!important;
+  border-radius:13px!important;
+  background:linear-gradient(150deg,#142027 0%,#10191d 58%,#0c1418 100%)!important;
+  color:#edf5f5!important;
+  text-decoration:none!important;
+}
+body.hacklogs-tools-page .tool-card:nth-child(1){background:linear-gradient(145deg,#152b2a,#10191d 72%)!important}
+body.hacklogs-tools-page .tool-card:nth-child(2){background:linear-gradient(145deg,#29231f,#11191d 72%)!important}
+body.hacklogs-tools-page .tool-card:nth-child(3){background:linear-gradient(145deg,#14272d,#10191d 72%)!important}
+body.hacklogs-tools-page .tool-card:nth-child(4){background:linear-gradient(145deg,#1b2a2a,#10191d 72%)!important}
+body.hacklogs-tools-page .tool-card:hover{
+  transform:translateY(-4px)!important;
+  border-color:#9dbd66!important;
+  box-shadow:0 20px 46px rgba(0,0,0,.3)!important;
+}
+body.hacklogs-tools-page .tool-card-art{
+  display:flex!important;
+  align-items:center!important;
+  flex:0 0 218px!important;
+  width:100%!important;
+  height:218px!important;
+  min-height:218px!important;
+  padding:12px 15px!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-bottom:1px solid #34474a!important;
+  border-radius:12px 12px 0 0!important;
+  background:radial-gradient(ellipse at 50% 50%,rgba(200,255,98,.075),transparent 68%),linear-gradient(120deg,#152a2c,#0b151a)!important;
+}
+body.hacklogs-tools-page .tool-card:nth-child(2) .tool-card-art{background:radial-gradient(ellipse at 50% 50%,rgba(255,155,84,.09),transparent 68%),linear-gradient(120deg,#1c2526,#10191e)!important}
+body.hacklogs-tools-page .tool-card:nth-child(3) .tool-card-art{background:radial-gradient(ellipse at 50% 50%,rgba(143,227,192,.10),transparent 68%),linear-gradient(120deg,#14252b,#10181d)!important}
+body.hacklogs-tools-page .tool-card-diagram{
+  display:block!important;
+  width:100%!important;
+  height:100%!important;
+  max-width:100%!important;
+  max-height:210px!important;
+  overflow:visible!important;
+}
+body.hacklogs-tools-page .diagram-kicker{
+  fill:#caff00!important;
+  font:750 14px Inter,Arial,sans-serif!important;
+  letter-spacing:1.1px!important;
+}
+body.hacklogs-tools-page .diagram-surface{
+  fill:#14252b!important;
+  stroke:#526b63!important;
+  stroke-width:1.5!important;
+}
+body.hacklogs-tools-page .diagram-primary{
+  fill:#f0f6f2!important;
+  font:800 23px Inter,Arial,sans-serif!important;
+}
+body.hacklogs-tools-page .diagram-secondary{
+  fill:#b6c8c3!important;
+  font:650 12px Inter,Arial,sans-serif!important;
+  letter-spacing:.3px!important;
+}
+body.hacklogs-tools-page .diagram-row{
+  fill:#0e1b20!important;
+  stroke:#344b4a!important;
+  stroke-width:1!important;
+}
+body.hacklogs-tools-page .diagram-label{
+  fill:#e2ece7!important;
+  font:700 15px Inter,Arial,sans-serif!important;
+}
+body.hacklogs-tools-page .diagram-state{
+  fill:#caff00!important;
+  font:800 12px Inter,Arial,sans-serif!important;
+  letter-spacing:1px!important;
+}
+body.hacklogs-tools-page .diagram-state-warn{
+  fill:#ffb18f!important;
+  font:800 12px Inter,Arial,sans-serif!important;
+  letter-spacing:1px!important;
+}
+body.hacklogs-tools-page .diagram-good{fill:#8fe3c0!important}
+body.hacklogs-tools-page .diagram-warn{fill:#ff9b54!important}
+body.hacklogs-tools-page .diagram-segment-title{
+  fill:#f1f6f2!important;
+  font:800 15px Inter,Arial,sans-serif!important;
+  letter-spacing:.7px!important;
+}
+body.hacklogs-tools-page .diagram-segment-copy{
+  fill:#bdcec7!important;
+  font:650 12px Inter,Arial,sans-serif!important;
+}
+body.hacklogs-tools-page .diagram-dot{
+  fill:#caff00!important;
+  font:850 28px Inter,Arial,sans-serif!important;
+}
+body.hacklogs-tools-page .diagram-object-id{
+  fill:#caff00!important;
+  font:850 21px Inter,Arial,sans-serif!important;
+}
+body.hacklogs-tools-page .tool-card-content{
+  display:flex!important;
+  flex:1 1 auto!important;
+  flex-direction:column!important;
+  align-items:stretch!important;
+  min-width:0!important;
+  min-height:245px!important;
+  padding:26px 27px 25px!important;
+}
+body.hacklogs-tools-page .tool-card-content small{
+  display:block!important;
+  margin:0!important;
+  color:#caff00!important;
+  font:750 12px/1.55 Inter,Arial,sans-serif!important;
+  letter-spacing:.09em!important;
+}
+body.hacklogs-tools-page .tool-card-content h3{
+  margin:13px 0 11px!important;
+  color:#f3f7f5!important;
+  font:780 27px/1.2 Inter,Arial,sans-serif!important;
+  letter-spacing:-.04em!important;
+}
+body.hacklogs-tools-page .tool-card-content p{
+  margin:0 0 24px!important;
+  color:#d0dcde!important;
+  font:400 18px/1.72 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-tools-page .tool-card-action{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:12px!important;
+  width:100%!important;
+  min-height:48px!important;
+  margin-top:auto!important;
+  padding:12px 15px!important;
+  border:1px solid #caff00!important;
+  border-radius:6px!important;
+  background:#caff00!important;
+  color:#101710!important;
+  font:850 14px/1.25 Inter,Arial,sans-serif!important;
+  letter-spacing:.08em!important;
+  opacity:1!important;
+  visibility:visible!important;
+  text-shadow:none!important;
+}
+body.hacklogs-tools-page .tool-card-action>span{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  width:25px!important;
+  height:25px!important;
+  border-radius:50%!important;
+  background:rgba(16,23,16,.1)!important;
+  color:#101710!important;
+  font:800 18px/1 Inter,Arial,sans-serif!important;
+  transition:transform .18s ease!important;
+}
+body.hacklogs-tools-page .tool-card:hover .tool-card-action{
+  background:#ddff8d!important;
+  border-color:#ddff8d!important;
+  color:#101710!important;
+}
+body.hacklogs-tools-page .tool-card:hover .tool-card-action>span{transform:translate(2px,-2px)!important}
+body.hacklogs-tools-page .tool-card:focus-visible{
+  outline:3px solid #caff00!important;
+  outline-offset:4px!important;
+}
+body.hacklogs-tools-page .tools-note{
+  padding:18px 0 48px!important;
+  color:#b7c8c2!important;
+  font:650 13px/1.7 Inter,Arial,sans-serif!important;
+  letter-spacing:.04em!important;
+}
+@media(max-width:1050px){
+  body.hacklogs-tools-page .tools-hero{grid-template-columns:minmax(0,1fr) minmax(320px,.9fr)!important;gap:26px!important}
+  body.hacklogs-tools-page .tools-hero h1{font-size:clamp(48px,5.6vw,64px)!important}
+  body.hacklogs-tools-page .tools-hero p{font-size:18px!important}
+  body.hacklogs-tools-page .tool-card-content{padding:23px!important}
+  body.hacklogs-tools-page .tool-card-content h3{font-size:24px!important}
+  body.hacklogs-tools-page .tool-card-content p{font-size:17px!important}
+}
+@media(max-width:760px){
+  body.hacklogs-tools-page .tools-hero{grid-template-columns:minmax(0,1fr)!important;gap:24px!important;padding:44px 0 28px!important}
+  body.hacklogs-tools-page .tools-hero h1{font-size:clamp(46px,9vw,62px)!important}
+  body.hacklogs-tools-page .tools-hero p{font-size:18px!important;line-height:1.75!important}
+  body.hacklogs-tools-page .tools-console{min-height:0!important;padding:15px!important}
+  body.hacklogs-tools-page .tools-console-stage{min-height:205px!important}
+  body.hacklogs-tools-page .workflow-title{font-size:19px!important}
+  body.hacklogs-tools-page .workflow-copy{font-size:15px!important}
+  body.hacklogs-tools-page .workflow-kicker{font-size:17px!important}
+  body.hacklogs-tools-page .workflow-footer{font-size:14px!important}
+  body.hacklogs-tools-page .tools-grid{grid-template-columns:minmax(0,1fr)!important;gap:17px!important}
+  body.hacklogs-tools-page .tool-card-art{flex-basis:218px!important;height:218px!important;min-height:218px!important}
+  body.hacklogs-tools-page .diagram-kicker{font-size:17px!important}
+  body.hacklogs-tools-page .diagram-label{font-size:18px!important}
+  body.hacklogs-tools-page .diagram-secondary{font-size:15px!important}
+  body.hacklogs-tools-page .diagram-state,
+  body.hacklogs-tools-page .diagram-state-warn{font-size:14px!important}
+  body.hacklogs-tools-page .diagram-segment-title{font-size:18px!important}
+  body.hacklogs-tools-page .diagram-segment-copy{font-size:14px!important}
+  body.hacklogs-tools-page .tool-card-content{min-height:0!important;padding:24px 22px!important}
+  body.hacklogs-tools-page .tool-card-content h3{font-size:25px!important}
+  body.hacklogs-tools-page .tool-card-content p{font-size:17.5px!important;line-height:1.75!important}
+  body.hacklogs-tools-page .tool-card-action{min-height:50px!important;font-size:14px!important}
+  body.hacklogs-tools-page .tools-note{font-size:12.5px!important}
+}
+@media(max-width:430px){
+  body.hacklogs-tools-page .tools-main{width:calc(100% - 32px)!important}
+  body.hacklogs-tools-page .tools-console-top,
+  body.hacklogs-tools-page .tools-console-bottom{font-size:9px!important;letter-spacing:.05em!important}
+  body.hacklogs-tools-page .tools-status{font-size:11px!important;letter-spacing:.035em!important}
+  body.hacklogs-tools-page .tool-card-art{padding:10px 9px!important}
+  body.hacklogs-tools-page .tool-card-content{padding:22px 19px!important}
+  body.hacklogs-tools-page .tool-card-content small{font-size:11.5px!important}
+  body.hacklogs-tools-page .tool-card-content h3{font-size:23px!important}
+  body.hacklogs-tools-page .tool-card-content p{font-size:17px!important}
+}
