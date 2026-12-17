@@ -220,7 +220,6 @@ small,.caption,.quiet,.muted{font-size:13px}
   letter-spacing:.09em!important;white-space:nowrap!important;
 }
 .hl-shared-ticker .ticker-set b{color:#caff00!important;font-weight:750!important}
-}
 
 /* Shared archive canvas/head/control geometry for homepage research and CVE reports. */
 .hl-shared-archive{
