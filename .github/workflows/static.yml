@@ -35,6 +35,11 @@ jobs:
       - name: Test AccountLineage local analysis engine
         run: node --test .github/tests/account-lineage.test.cjs
 
+      - name: Check consent and advertising scripts
+        run: |
+          node --check assets/hacklogs-consent.js
+          node --check assets/hacklogs-ads.js
+
       - name: Generate clean article pages and sitemap
         shell: bash
         run: |
@@ -1376,7 +1381,7 @@ jobs:
                   html_page.write_text(updated_html, encoding="utf-8")
 
           print(f"SUCCESS: Consent manager injected into {consent_pages} public HTML pages.")
-          print(f"SUCCESS: One optional ad slot prepared on {ad_pages} research/article/tool pages.")
+          print(f"SUCCESS: One optional in-content ad slot prepared on {ad_pages} research/article/tool pages.")
           print(f"SUCCESS: Removed legacy direct GA snippets from {stripped_ga} pages and legacy ad loaders from {stripped_ad_loaders} pages.")
 
           # Preview pages are internal design/test artifacts, not public website content.
