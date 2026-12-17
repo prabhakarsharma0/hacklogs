@@ -385,3 +385,8 @@ A decoded JWT is not proof of a vulnerability. The important evidence is what th
 JWT security is not about the token format, it's about whether the server actually does the three boring checks: verify the signature with a fixed algorithm, enforce a strong secret, and compare `exp` against the clock. Every attack above is really the same habit from basic HTTP testing: **change one thing, send it, read the response carefully.**
 
 **Next:** IDOR hunting with Burp Suite, finding the bugs that live in a URL, one number at a time.
+
+## Related HackLogs Research
+
+- [Double-Take OAuth: One Parameter, Two Callbacks](https://hacklogs.com/double-take/) — Explore how inconsistent parameter handling can undermine an authentication flow.
+- [Password Reset Vulnerabilities: How Forgot Password Flows Fail](https://hacklogs.com/hack-forgot/) — Follow the account-recovery path beyond login and token validation.
