@@ -1137,7 +1137,7 @@ def main() -> None:
             expected_image=None,
         )
         schema_blocks = re.findall(
-            r'<script\\b(?=[^>]*type=["\\']application/ld\\+json["\\'])[^>]*>([\\s\\S]*?)</script>',
+            r'<script\b(?=[^>]*type=["\']application/ld\+json["\'])[^>]*>([\s\S]*?)</script>',
             source,
             re.IGNORECASE,
         )
