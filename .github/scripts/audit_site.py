@@ -1136,6 +1136,31 @@ def main() -> None:
             "article",
             expected_image=None,
         )
+        schema_blocks = re.findall(
+            r'<script\\b(?=[^>]*type=["\\']application/ld\\+json["\\'])[^>]*>([\\s\\S]*?)</script>',
+            source,
+            re.IGNORECASE,
+        )
+        if len(schema_blocks) != 1:
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must contain exactly one JSON-LD block")
+        try:
+            article_schema = json.loads(schema_blocks[0])
+        except json.JSONDecodeError as exc:
+            raise SystemExit(f"ERROR: Invalid JSON-LD in {page.relative_to(ROOT)}: {exc}")
+        expected_article_url = f"https://hacklogs.com/{page.parent.name}/"
+        expected_image = meta_content_value(source, "property", "og:image")
+        if (
+            article_schema.get("@context") != "https://schema.org"
+            or article_schema.get("@type") != "TechArticle"
+            or not article_schema.get("headline")
+            or article_schema.get("description") != meta_content_value(source, "name", "description")
+            or article_schema.get("url") != expected_article_url
+            or (article_schema.get("mainEntityOfPage") or {}).get("@id") != expected_article_url
+            or article_schema.get("image") != expected_image
+            or (article_schema.get("author") or {}).get("name") != "HackLogs"
+            or (article_schema.get("publisher") or {}).get("name") != "HackLogs"
+        ):
+            raise SystemExit(f"ERROR: TechArticle JSON-LD is incomplete or inconsistent in {page.relative_to(ROOT)}")
         seo_titles_checked += 1
         if "window.HACKLOGS_STATIC_ARTICLE =" not in source:
             raise SystemExit(f"ERROR: Static article metadata missing from {page.relative_to(ROOT)}")
