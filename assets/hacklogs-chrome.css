@@ -1750,16 +1750,16 @@ body.hacklogs-tools-page .workflow-kicker{
 }
 body.hacklogs-tools-page .workflow-title{
   fill:#f0f6f2!important;
-  font:800 16px Inter,Arial,sans-serif!important;
+  font:800 17px Inter,Arial,sans-serif!important;
   letter-spacing:.2px!important;
 }
 body.hacklogs-tools-page .workflow-copy{
   fill:#aebfba!important;
-  font:600 12px Inter,Arial,sans-serif!important;
+  font:600 13px Inter,Arial,sans-serif!important;
 }
 body.hacklogs-tools-page .workflow-footer{
   fill:#b8c9c1!important;
-  font:700 12px Inter,Arial,sans-serif!important;
+  font:700 13px Inter,Arial,sans-serif!important;
   letter-spacing:1.6px!important;
 }
 body.hacklogs-tools-page .tools-section-head{
@@ -1975,19 +1975,19 @@ body.hacklogs-tools-page .tools-note{
   body.hacklogs-tools-page .tools-hero p{font-size:18px!important;line-height:1.75!important}
   body.hacklogs-tools-page .tools-console{min-height:0!important;padding:15px!important}
   body.hacklogs-tools-page .tools-console-stage{min-height:205px!important}
-  body.hacklogs-tools-page .workflow-title{font-size:19px!important}
-  body.hacklogs-tools-page .workflow-copy{font-size:15px!important}
-  body.hacklogs-tools-page .workflow-kicker{font-size:17px!important}
-  body.hacklogs-tools-page .workflow-footer{font-size:14px!important}
+  body.hacklogs-tools-page .workflow-title{font-size:23px!important}
+  body.hacklogs-tools-page .workflow-copy{font-size:18px!important}
+  body.hacklogs-tools-page .workflow-kicker{font-size:20px!important}
+  body.hacklogs-tools-page .workflow-footer{font-size:17px!important}
   body.hacklogs-tools-page .tools-grid{grid-template-columns:minmax(0,1fr)!important;gap:17px!important}
-  body.hacklogs-tools-page .tool-card-art{flex-basis:218px!important;height:218px!important;min-height:218px!important}
-  body.hacklogs-tools-page .diagram-kicker{font-size:17px!important}
-  body.hacklogs-tools-page .diagram-label{font-size:18px!important}
-  body.hacklogs-tools-page .diagram-secondary{font-size:15px!important}
+  body.hacklogs-tools-page .tool-card-art{flex-basis:170px!important;height:170px!important;min-height:170px!important}
+  body.hacklogs-tools-page .diagram-kicker{font-size:22px!important}
+  body.hacklogs-tools-page .diagram-label{font-size:22px!important}
+  body.hacklogs-tools-page .diagram-secondary{font-size:18px!important}
   body.hacklogs-tools-page .diagram-state,
-  body.hacklogs-tools-page .diagram-state-warn{font-size:14px!important}
-  body.hacklogs-tools-page .diagram-segment-title{font-size:18px!important}
-  body.hacklogs-tools-page .diagram-segment-copy{font-size:14px!important}
+  body.hacklogs-tools-page .diagram-state-warn{font-size:16px!important}
+  body.hacklogs-tools-page .diagram-segment-title{font-size:20px!important}
+  body.hacklogs-tools-page .diagram-segment-copy{font-size:17px!important}
   body.hacklogs-tools-page .tool-card-content{min-height:0!important;padding:24px 22px!important}
   body.hacklogs-tools-page .tool-card-content h3{font-size:25px!important}
   body.hacklogs-tools-page .tool-card-content p{font-size:17.5px!important;line-height:1.75!important}
