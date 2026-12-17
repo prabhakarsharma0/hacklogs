@@ -1669,3 +1669,7 @@ body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .
 body.hacklogs-about-page .site-footer .footer-main p,body.hacklogs-contact-page .site-footer .footer-main p,body.hacklogs-cve-page .site-footer .footer-main p{color:#c6d1d3!important;font-size:16px!important;line-height:1.7!important}
 body.hacklogs-about-page .site-footer .footer-column a,body.hacklogs-contact-page .site-footer .footer-column a,body.hacklogs-cve-page .site-footer .footer-column a{color:#c6d1d3!important;font-size:15px!important;line-height:1.75!important}
 body.hacklogs-about-page .site-footer .footer-bottom,body.hacklogs-contact-page .site-footer .footer-bottom,body.hacklogs-cve-page .site-footer .footer-bottom{color:#aebdc1!important;font-size:12px!important}
+
+/* Responsive inner width for the shared footer on the editorial pages. */
+ body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .site-footer .footer-inner,body.hacklogs-cve-page .site-footer .footer-inner{width:calc(100% - 36px)!important;padding:34px 0 18px!important}
+ body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .site-footer .footer-inner,body.hacklogs-cve-page .site-footer .footer-inner{width:calc(100% - 30px)!important}
