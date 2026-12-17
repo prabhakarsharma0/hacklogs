@@ -41,7 +41,7 @@ jobs:
               source = pathlib.Path(page).read_text(encoding="utf-8")
               for number, match in enumerate(re.finditer(r"<script\b([^>]*)>([\s\S]*?)</script\s*>", source, re.IGNORECASE), 1):
                   attributes, script = match.groups()
-                  if re.search(r"\\bsrc\\s*=", attributes, re.IGNORECASE) or re.search(r"application/json", attributes, re.IGNORECASE):
+                  if re.search(r"\bsrc\s*=", attributes, re.IGNORECASE) or re.search(r"application/json", attributes, re.IGNORECASE):
                       continue
                   if not script.strip():
                       continue
