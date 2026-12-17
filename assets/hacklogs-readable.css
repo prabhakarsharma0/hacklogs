@@ -744,8 +744,8 @@ body.hacklogs-cve-page .site-header .site-menu-toggle{
   body.hacklogs-cve-page .hl-cta p{font-size:16.5px!important}
 }
 
-/* HOMEPAGE FINAL TYPE SCALE — homepage class is on <body>, never <html>.
-   This file is injected after chrome.css so these sizes are the final cascade. */
+/* HOMEPAGE FINAL TYPE SCALE — use body.hacklogs-home consistently for section sizing.
+   Root viewport behaviour stays on html:has(body.hacklogs-home). This file loads after chrome.css. */
 body.hacklogs-home .hl-shared-hero{
   min-height:590px!important;padding:76px 28px 62px!important;
 }
