@@ -1081,6 +1081,10 @@ jobs:
               r"""<link\b(?=[^>]*\bhref=["']/assets/hacklogs-chrome\.css(?:\?[^"']*)?["'])[^>]*>\s*""",
               re.IGNORECASE,
           )
+          readability_link_pattern = re.compile(
+              r"""<link\b(?=[^>]*\bhref=["']/assets/hacklogs-readable\.css(?:\?[^"']*)?["'])[^>]*>\s*""",
+              re.IGNORECASE,
+          )
           chrome_preload_pattern = re.compile(
               r"""<link\b(?=[^>]*\brel=["']preload["'])(?=[^>]*\bas=["']style["'])(?=[^>]*\bhref=["']/assets/hacklogs-chrome\.css(?:\?[^"']*)?["'])[^>]*>\s*""",
               re.IGNORECASE,
@@ -1146,6 +1150,10 @@ jobs:
                   updated_html = brand_link_pattern.sub(r'\1"/"', updated_html, count=1)
                   updated_html = chrome_link_pattern.sub("", updated_html)
                   updated_html = chrome_preload_pattern.sub("", updated_html)
+                  shared_readability_page = html_page.as_posix() in {"index.html", "security-intelligence.html"}
+                  if shared_readability_page:
+                      # The final readability pass must come after chrome.css in the cascade.
+                      updated_html = readability_link_pattern.sub("", updated_html)
                   navigation_script_pattern = re.compile(r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-navigation\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""", re.IGNORECASE)
                   updated_html = navigation_script_pattern.sub("", updated_html)
                   if not re.search(r"</head>", updated_html, re.IGNORECASE):
@@ -1163,6 +1171,7 @@ jobs:
                   chrome_css_href = f"/{chrome_css_path.as_posix()}?v={build_asset_version}"
                   navigation_js_href = f"/{navigation_js_path.as_posix()}?v={build_asset_version}"
                   layout_css_href = f"/assets/hacklogs-squareup-layout.css?v={build_asset_version}"
+                  readability_css_href = f"/assets/hacklogs-readable.css?v={build_asset_version}"
                   updated_html = re.sub(
                       r"""(?P<attr>(?:href|src)=["'])/assets/hacklogs-motion\.(?P<ext>css|js)(?:\?[^"']*)?(?P<end>["'])""",
                       lambda match: match.group("attr") + f"/assets/hacklogs-motion.{match.group('ext')}?v={build_asset_version}" + match.group("end"),
@@ -1183,9 +1192,13 @@ jobs:
                       count=1,
                       flags=re.IGNORECASE,
                   )
+                  final_stylesheet_link = f'  <link rel="stylesheet" href="{chrome_css_href}">\n'
+                  if shared_readability_page:
+                      final_stylesheet_link += f'  <link rel="stylesheet" href="{readability_css_href}">\n'
+                  final_stylesheet_link += f'  <script src="{navigation_js_href}" defer></script>\n</head>'
                   updated_html = re.sub(
                       r"</head>",
-                      f'  <link rel="stylesheet" href="{chrome_css_href}">\n  <script src="{navigation_js_href}" defer></script>\n</head>',
+                      lambda _match: final_stylesheet_link,
                       updated_html,
                       count=1,
                       flags=re.IGNORECASE,
