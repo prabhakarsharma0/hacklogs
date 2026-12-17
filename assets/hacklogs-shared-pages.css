@@ -119,3 +119,10 @@ input, textarea, select{font-size:16px!important}
 .hl-work-copy h3{font-size:21px!important;line-height:1.35!important}
 .hl-work-copy p{font-size:14px!important;line-height:1.75!important}
 
+
+/* Shared archive count, focus and pagination states. */
+.hl-archive-summary{display:flex;justify-content:flex-end;align-items:center;margin:-5px 0 14px}
+.hl-archive-summary .count{color:#a2b3ba;font:11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase}
+.hl-archive-filters button:focus-visible,.hl-archive-search input:focus-visible,.hl-archive-pagination button:focus-visible{outline:2px solid #C8FF62;outline-offset:3px}
+.hl-archive-pagination button:disabled{opacity:.38;cursor:not-allowed}
+@media(prefers-reduced-motion:reduce){.hl-work-card,.hl-work-art img{transition:none!important}.hl-work-card:hover{transform:none!important;box-shadow:none!important}.hl-work-card:hover .hl-work-art img{transform:none!important}}
