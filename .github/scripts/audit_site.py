@@ -571,14 +571,14 @@ def audit_cta_contrast(pages: list[Path]) -> int:
     css = css_path.read_text(encoding="utf-8")
 
     primary = re.search(
-        r"main\\s+a\\.hl-btn:not\\(\\.secondary\\)\\s*,\\s*"
-        r"main\\s+a\\.cta:not\\(\\.cta-secondary\\)\\s*\\{([^}]*)\\}",
+        r"main\s+a\.hl-btn:not\(\.secondary\)\s*,\s*"
+        r"main\s+a\.cta:not\(\.cta-secondary\)\s*\{([^}]*)\}",
         css,
         re.IGNORECASE | re.DOTALL,
     )
     secondary = re.search(
-        r"main\\s+a\\.hl-btn\\.secondary\\s*,\\s*"
-        r"main\\s+a\\.cta-secondary\\s*\\{([^}]*)\\}",
+        r"main\s+a\.hl-btn\.secondary\s*,\s*"
+        r"main\s+a\.cta-secondary\s*\{([^}]*)\}",
         css,
         re.IGNORECASE | re.DOTALL,
     )
@@ -586,7 +586,7 @@ def audit_cta_contrast(pages: list[Path]) -> int:
         raise SystemExit("ERROR: Primary and secondary CTA contrast rules are missing")
 
     def declaration(block: str, name: str) -> str | None:
-        match = re.search(r"\\b" + re.escape(name) + r"\\s*:\\s*(#[0-9a-f]{3,8})\\b", block, re.IGNORECASE)
+        match = re.search(r"\b" + re.escape(name) + r"\s*:\s*(#[0-9a-f]{3,8})\b", block, re.IGNORECASE)
         return match.group(1) if match else None
 
     def luminance(value: str) -> float:
@@ -622,8 +622,8 @@ def audit_cta_contrast(pages: list[Path]) -> int:
             raise SystemExit(f"ERROR: CTA visibility/touch-target rule is missing: {required}")
 
     cta_pattern = re.compile(
-        r"<a\\b(?=[^>]*\\bclass=[\"'][^\"']*\\b(?:hl-btn|cta|cta-secondary)\\b[^\"']*[\"'])"
-        r"([^>]*)>([\\s\\S]*?)</a\\s*>",
+        r"<a\b(?=[^>]*\bclass=[\"'][^\"']*\b(?:hl-btn|cta|cta-secondary)\b[^\"']*[\"'])"
+        r"([^>]*)>([\s\S]*?)</a\s*>",
         re.IGNORECASE,
     )
     audited = 0
@@ -631,10 +631,10 @@ def audit_cta_contrast(pages: list[Path]) -> int:
         source = page.read_text(encoding="utf-8", errors="replace")
         for match in cta_pattern.finditer(source):
             attributes, body = match.groups()
-            href = re.search(r"\\bhref=[\"']([^\"']*)[\"']", attributes, re.IGNORECASE)
-            label = re.search(r"\\baria-label=[\"']([^\"']+)[\"']", attributes, re.IGNORECASE)
+            href = re.search(r"\bhref=[\"']([^\"']*)[\"']", attributes, re.IGNORECASE)
+            label = re.search(r"\baria-label=[\"']([^\"']+)[\"']", attributes, re.IGNORECASE)
             visible_text = html.unescape(re.sub(r"<[^>]+>", " ", body))
-            visible_text = re.sub(r"\\s+", " ", visible_text).strip()
+            visible_text = re.sub(r"\s+", " ", visible_text).strip()
             if not href or not href.group(1).strip() or href.group(1).strip() == "#":
                 raise SystemExit(f"ERROR: CTA has no real destination in {page.relative_to(ROOT)}")
             if not visible_text and not label:
