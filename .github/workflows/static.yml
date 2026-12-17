@@ -1478,6 +1478,27 @@ jobs:
           verify_article "thought-rsa" "No AI lab publicly announced that it had broken RSA-2048."
           verify_article "cve-2026-118148" "correlate computer-account creation or modification events"
 
+          tools_url="${PAGES_URL%/}/tools/?deploy=${GITHUB_SHA}"
+          tools_html="$tmpdir/tools.html"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$tools_url" --output "$tools_html"
+          for expected in "A PRACTICAL RESEARCH FLOW" "HTTP RESPONSE HEADER REVIEW" "JSON WEB TOKEN / LOCAL DECODE" "OBJECT-LEVEL AUTHORIZATION CHECK" "ACCOUNT IDENTITY LIFECYCLE"; do
+            grep -Fq "$expected" "$tools_html" || {
+              echo "ERROR: Published Tools hub is missing the updated visual label: $expected"
+              exit 1
+            }
+          done
+          action_count="$(grep -o 'class="tool-card-action"' "$tools_html" | wc -l | tr -d '[:space:]')"
+          if [[ "$action_count" -ne 4 ]]; then
+            echo "ERROR: Published Tools hub should have four visible OPEN TOOL actions; found $action_count"
+            exit 1
+          fi
+          curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs-chrome.css?v=${GITHUB_SHA:0:12}" -o "$tmpdir/chrome.css"
+          grep -Fq 'body.hacklogs-tools-page .tool-card-action{' "$tmpdir/chrome.css" || {
+            echo "ERROR: Published Tools hub action styling is missing from the shared stylesheet"
+            exit 1
+          }
+          echo "Verified published Tools hub diagrams, four OPEN TOOL actions and scoped readability CSS."
+
           verify_not_published() {
             local path="$1"
             local url="${PAGES_URL%/}/${path}?deploy=${GITHUB_SHA}"
