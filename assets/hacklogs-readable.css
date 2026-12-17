@@ -973,3 +973,97 @@ body.hacklogs-home .site-footer .footer-cookie-settings button{font-size:14px!im
   body.hacklogs-home .hl-shared-hero .cta-secondary{font-size:15px!important}
 }
 
+/* HOMEPAGE HIGH-READABILITY FINAL CALIBRATION — larger editorial type. */
+body.hacklogs-home .hl-shared-hero .kicker{font-size:15px!important}
+body.hacklogs-home .hl-shared-hero h1{font-size:clamp(66px,7.4vw,104px)!important}
+body.hacklogs-home .hl-shared-hero .hero-copy>p{font-size:22px!important;line-height:1.72!important}
+body.hacklogs-home .hl-shared-hero .hero-for,
+body.hacklogs-home .hl-shared-hero .chip{font-size:16px!important}
+body.hacklogs-home .hl-shared-hero .cta,
+body.hacklogs-home .hl-shared-hero .cta-secondary{font-size:17px!important;min-height:56px!important}
+body.hacklogs-home .hl-shared-ticker .ticker-set span{font-size:15.5px!important}
+body.hacklogs-home .hl-shared-archive .archive-head>div>.eyebrow,
+body.hacklogs-home .home-cve-heading .eyebrow,
+body.hacklogs-home #research-tools .eyebrow,
+body.hacklogs-home #home-faq .eyebrow,
+body.hacklogs-home #home-contact .eyebrow{font-size:14.5px!important}
+body.hacklogs-home .hl-shared-archive .archive-head h2,
+body.hacklogs-home .hl-section-head h2,
+body.hacklogs-home .home-cve-heading h2{font-size:clamp(50px,5.3vw,72px)!important}
+body.hacklogs-home .hl-shared-archive .archive-head>p,
+body.hacklogs-home .hl-section-head>p,
+body.hacklogs-home .home-cve-intro p{font-size:20px!important;line-height:1.72!important}
+body.hacklogs-home .hl-shared-archive .filters button{
+  min-height:50px!important;padding:13px 18px!important;
+  font:750 17px/1.35 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-home .hl-shared-archive .archive-search input{
+  min-height:54px!important;padding:14px 17px!important;
+  font:550 18px/1.45 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-home .hl-shared-archive .count{font-size:15px!important}
+body.hacklogs-home .archive .report .report-top{
+  font:700 15px/1.55 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-home .archive .report .research-status{
+  font:750 14px/1.3 Inter,Arial,sans-serif!important;min-height:29px!important;
+}
+body.hacklogs-home .archive .report h3{
+  font:780 28px/1.26 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-home .archive .report p{
+  font:400 20px/1.72 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-home .archive .report .report-foot{
+  font:750 15px/1.5 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-home .archive-pagination button,
+body.hacklogs-home .page-numbers button{font-size:16px!important;min-height:48px!important}
+body.hacklogs-home .archive-all{font-size:16px!important}
+body.hacklogs-home .home-cve-meta{font-size:15px!important}
+body.hacklogs-home .home-cve-card h3{font-size:27px!important}
+body.hacklogs-home .home-cve-card p{font-size:19px!important;line-height:1.7!important}
+body.hacklogs-home .home-cve-read{font-size:15px!important}
+body.hacklogs-home .hl-service-tile h4{font-size:22px!important}
+body.hacklogs-home .hl-service-tile p{font-size:18px!important;line-height:1.7!important}
+body.hacklogs-home #research-tools>p>a{font-size:15px!important;min-height:48px!important}
+body.hacklogs-home .hl-faq-grid summary{font-size:19px!important}
+body.hacklogs-home .hl-faq-grid details p{font-size:18px!important;line-height:1.72!important}
+body.hacklogs-home #home-contact .hl-cta h2{font-size:clamp(50px,5.2vw,68px)!important}
+body.hacklogs-home #home-contact .hl-cta p{font-size:20px!important;line-height:1.72!important}
+body.hacklogs-home .site-header .site-nav-link,
+body.hacklogs-home .site-header .site-nav-group-link{font-size:17px!important}
+body.hacklogs-home .site-footer .footer-main p,
+body.hacklogs-home .site-footer .footer-column a{font-size:17px!important}
+body.hacklogs-home .site-footer .footer-legal{font-size:15px!important}
+body.hacklogs-home .site-footer .footer-bottom{font-size:14px!important}
+
+@media(max-width:800px){
+  body.hacklogs-home .hl-shared-hero h1{font-size:clamp(44px,9.8vw,60px)!important}
+  body.hacklogs-home .hl-shared-hero .hero-copy>p{font-size:18px!important}
+  body.hacklogs-home .hl-shared-ticker .ticker-set span{font-size:13.5px!important}
+  body.hacklogs-home .hl-shared-archive .archive-head h2,
+  body.hacklogs-home .hl-section-head h2{font-size:clamp(42px,8.8vw,56px)!important}
+  body.hacklogs-home .hl-shared-archive .archive-head>p,
+  body.hacklogs-home .hl-section-head>p,
+  body.hacklogs-home .home-cve-intro p{font-size:18px!important}
+  body.hacklogs-home .hl-shared-archive .filters button{font-size:16px!important;min-height:48px!important}
+  body.hacklogs-home .hl-shared-archive .archive-search input{font-size:17px!important;min-height:52px!important}
+  body.hacklogs-home .archive .report .report-top{font-size:14px!important}
+  body.hacklogs-home .archive .report .research-status{font-size:13px!important}
+  body.hacklogs-home .archive .report h3{font-size:25px!important}
+  body.hacklogs-home .archive .report p{font-size:18px!important;line-height:1.7!important}
+  body.hacklogs-home .archive .report .report-foot{font-size:14px!important}
+  body.hacklogs-home .home-cve-card h3{font-size:25px!important}
+  body.hacklogs-home .home-cve-card p{font-size:18px!important}
+  body.hacklogs-home .hl-service-tile p{font-size:17px!important}
+  body.hacklogs-home .hl-faq-grid summary{font-size:18px!important}
+  body.hacklogs-home .hl-faq-grid details p{font-size:17px!important}
+  body.hacklogs-home #home-contact .hl-cta h2{font-size:clamp(40px,8.5vw,54px)!important}
+  body.hacklogs-home #home-contact .hl-cta p{font-size:18px!important}
+}
+@media(max-width:430px){
+  body.hacklogs-home .archive .report h3{font-size:23px!important}
+  body.hacklogs-home .archive .report p{font-size:17.5px!important}
+}
+
