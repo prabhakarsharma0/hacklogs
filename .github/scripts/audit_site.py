@@ -177,15 +177,15 @@ def audit_page_layout_contract() -> None:
     for required in (
         ".site-header-inner{",
         "header#site-header .site-header-inner{",
-        "grid-template-columns:max-content minmax(0,1fr)!important",
+        "display:flex!important",
+        "justify-content:space-between!important",
         "header#site-header .site-brand{",
-        "justify-self:start!important",
-        "justify-self:end!important",
-        "header#site-header .site-nav a.site-mega-cta",
+        "margin:0 auto 0 0!important",
+        "header#site-header .site-nav .site-nav-cta{",
         "-webkit-text-fill-color:#10170b!important",
         ".site-footer .footer-inner{",
-        "grid-template-columns:minmax(0,1.4fr) minmax(150px,1fr)",
-        "text-align:left!important",
+        "grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))!important",
+        "background:transparent!important",
         ".site-footer .footer-main:before{display:none!important;content:none!important}",
         "main a.hl-btn:not(.secondary)",
         "main button:not(.search-clear)",
@@ -195,6 +195,10 @@ def audit_page_layout_contract() -> None:
             raise SystemExit(f"ERROR: Global shell stylesheet is missing {required!r}")
     if 'class="site-header"' not in shared_header or 'class="site-menu-toggle"' not in shared_header:
         raise SystemExit("ERROR: Canonical shared header partial is incomplete")
+    if 'class="site-nav-cta"' not in shared_header:
+        raise SystemExit("ERROR: Shared navbar must contain the visible green Contact action")
+    if "data-menu-group=" in shared_header or "site-mega" in shared_header:
+        raise SystemExit("ERROR: Shared navbar must use the simple horizontal navigation, not mega-menu panels")
     if 'class="site-footer"' not in shared_footer or "footer-connect" not in shared_footer:
         raise SystemExit("ERROR: Canonical shared footer partial is incomplete")
     if "shell_css_href" not in workflow_source or "global shell last" not in workflow_source:
@@ -1733,6 +1737,10 @@ def main() -> None:
         ) if primary_nav else []
         if len(primary_links) != 5:
             raise SystemExit(f"ERROR: Primary navigation should expose five top-level links; found {len(primary_links)}")
+        if 'class="site-nav-cta"' not in primary_nav.group(1):
+            raise SystemExit("ERROR: Primary navigation must include the clearly labelled Contact CTA")
+        if "site-mega" in primary_nav.group(1) or "data-menu-group=" in primary_nav.group(1):
+            raise SystemExit("ERROR: Mega-menu markup must not return to the standard navbar")
         if 'href="/contact.html"' not in footer_source or 'linkedin.com/in/prabhakar-sharmaps/' not in footer_source:
             raise SystemExit("ERROR: Contact and LinkedIn must remain accessible in the shared footer")
 
