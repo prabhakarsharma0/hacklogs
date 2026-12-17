@@ -1155,6 +1155,12 @@ jobs:
                   navigation_js_href = f"/{navigation_js_path.as_posix()}?v={build_asset_version}"
                   layout_css_href = f"/assets/hacklogs-squareup-layout.css?v={build_asset_version}"
                   updated_html = re.sub(
+                      r"""(?P<attr>(?:href|src)=["'])/assets/hacklogs-motion\.(?P<ext>css|js)(?:\?[^"']*)?(?P<end>["'])""",
+                      lambda match: match.group("attr") + f"/assets/hacklogs-motion.{match.group('ext')}?v={build_asset_version}" + match.group("end"),
+                      updated_html,
+                      flags=re.IGNORECASE,
+                  )
+                  updated_html = re.sub(
                       r"""(<link\b[^>]*href=["'])/assets/hacklogs-squareup-layout\.css(?:\?[^"']*)?(["'][^>]*>)""",
                       lambda match: match.group(1) + layout_css_href + match.group(2),
                       updated_html,
