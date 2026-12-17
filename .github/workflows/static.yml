@@ -853,7 +853,7 @@ jobs:
               raise SystemExit("ERROR: Security Intelligence count placeholder is missing")
           intelligence_html = intelligence_html.replace(
               count_placeholder,
-              f'<span class="count" id="count">{len(intelligence_items)} reports</span>',
+              f'<span class="count" id="count" role="status" aria-live="polite">{len(intelligence_items)} reports</span>',
               1
           )
           intelligence_page.write_text(intelligence_html, encoding="utf-8")
