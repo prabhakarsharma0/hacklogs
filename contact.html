@@ -43,40 +43,17 @@
 
 
 
-<style>
-:root{--bg:#0B1014;--panel:#121B21;--line:#293A43;--text:#EDF5F5;--muted:#C2D0D3;--accent:#C8FF62;--link:#A2B3BA}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at top,#121B21,#0B1014 65%);color:var(--text);font:16px/1.8 Arial,sans-serif}
-a{color:var(--link);text-decoration:none}a:hover{color:var(--accent)}
-header{border-bottom:1px solid var(--line)}
-.nav{max-width:1050px;margin:auto;padding:18px 22px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap}
-.brand{font-size:22px;font-weight:800;color:var(--text)}.brand span{color:var(--accent)}
-nav{display:flex;gap:17px;flex-wrap:wrap;font-size:14px}
-main{max-width:900px;margin:55px auto;padding:0 22px 50px}
-article{background:linear-gradient(145deg,#121B21,#10181D);border:1px solid var(--line);border-radius:16px;padding:clamp(24px,5vw,48px)}
-.eyebrow{color:var(--accent);font-size:12px;font-weight:bold;letter-spacing:3px}
-h1{font-size:clamp(32px,5vw,48px);margin:12px 0 25px}
-h2{font-size:21px;margin-top:30px}
-p, li{color:var(--muted)}
-.contact-link{display:block;background:#142238;border:1px solid var(--line);padding:15px 18px;border-radius:10px;margin:12px 0}
-
-.footlinks{display:flex;justify-content:center;gap:17px;flex-wrap:wrap;margin-bottom:12px}
-@media(max-width:600px){main{margin:25px auto}.nav{padding:15px}nav{gap:11px}}
-
-
-
-</style>
 <link rel="stylesheet" href="assets/hacklogs-shared-pages.css">
 
 
 
-<link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261211">
-  <link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261216c">
+<link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261217-pageunify1">
+  <link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261217-pageunify1">
 <link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
-<link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261216readable2">
+<link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261217-pageunify1">
   <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
 </head>
-<body id="top">
+<body id="top" class="hacklogs-contact-page">
 <header class="shell">
   <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
   <nav class="nav" id="nav" aria-label="Primary navigation">
@@ -137,7 +114,8 @@ p, li{color:var(--muted)}
   const unique=[...new Set(targets)];
   unique.forEach(node=>node.classList.add('reveal'));
   const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(reduced){unique.forEach(node=>node.classList.add('seen','motion-in'));return;}
+  const mobile=window.matchMedia&&window.matchMedia('(max-width: 800px)').matches;
+  if(reduced||mobile){unique.forEach(node=>node.classList.add('seen','motion-in'));return;}
   if('IntersectionObserver'in window){
     const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
       if(entry.isIntersecting){entry.target.classList.add('seen','motion-in');observer.unobserve(entry.target);}
