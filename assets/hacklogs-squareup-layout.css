@@ -690,56 +690,56 @@ main p,main li,article p,article li{
 .hl-work-copy p{font-size:14px!important;line-height:1.75!important}
 
 /* Centre the complete homepage hero, rather than only centring its headline. */
-html.hacklogs-home main>.hero{
+body.hacklogs-home main>.hero{
   width:100%!important;max-width:none!important;min-height:590px!important;
   margin:0!important;padding:76px 24px 62px!important;
   display:flex!important;flex-direction:column!important;align-items:center!important;
   justify-content:center!important;text-align:center!important;
 }
-html.hacklogs-home main>.hero .hero-copy{
+body.hacklogs-home main>.hero .hero-copy{
   width:min(900px,100%)!important;max-width:900px!important;
   margin:0 auto!important;text-align:center!important;
 }
-html.hacklogs-home main>.hero .hero-copy>p{
+body.hacklogs-home main>.hero .hero-copy>p{
   width:min(760px,100%)!important;max-width:760px!important;margin:0 auto!important;
   font-size:17px!important;line-height:1.75!important;
 }
-html.hacklogs-home main>.hero .hero-actions,
-html.hacklogs-home main>.hero .chips{
+body.hacklogs-home main>.hero .hero-actions,
+body.hacklogs-home main>.hero .chips{
   justify-content:center!important;align-items:center!important;
 }
-html.hacklogs-home main>.hero .hero-art{display:none!important}
-html.hacklogs-home main>.hero .hero h1{margin-left:auto!important;margin-right:auto!important}
+body.hacklogs-home main>.hero .hero-art{display:none!important}
+body.hacklogs-home main>.hero .hero h1{margin-left:auto!important;margin-right:auto!important}
 @media(max-width:920px){
-  html.hacklogs-home main>.hero{min-height:510px!important;padding:60px 18px 46px!important}
-  html.hacklogs-home main>.hero .hero-copy>p{font-size:16px!important}
+  body.hacklogs-home main>.hero{min-height:510px!important;padding:60px 18px 46px!important}
+  body.hacklogs-home main>.hero .hero-copy>p{font-size:16px!important}
 }
 
 /* The field-notes ticker is a real continuous marquee; duplicate row makes the loop seamless. */
-html.hacklogs-home .ticker{
+body.hacklogs-home .ticker{
   display:block!important;overflow:hidden!important;white-space:nowrap!important;
 }
-html.hacklogs-home .ticker-track{
+body.hacklogs-home .ticker-track{
   display:flex!important;width:max-content!important;min-width:max-content!important;
   animation:fieldNotesMarquee 30s linear infinite!important;
   transform:translate3d(0,0,0)!important;will-change:transform!important;
 }
-html.hacklogs-home .ticker-set,
-html.hacklogs-home .ticker-set:not(:first-child){
+body.hacklogs-home .ticker-set,
+body.hacklogs-home .ticker-set:not(:first-child){
   display:flex!important;flex:none!important;align-items:center!important;
   gap:0!important;flex-wrap:nowrap!important;
 }
-html.hacklogs-home .ticker-set span{
+body.hacklogs-home .ticker-set span{
   display:inline-flex!important;flex:none!important;white-space:nowrap!important;
   padding:0 28px!important;font-size:12px!important;letter-spacing:.12em!important;
 }
-html.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
+body.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
 @keyframes fieldNotesMarquee{
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(-50%,0,0)}
 }
 @media(prefers-reduced-motion:reduce){
-  html.hacklogs-home .ticker-track{animation-duration:90s!important}
+  body.hacklogs-home .ticker-track{animation-duration:90s!important}
 }
 
 /* Richer service/research tiles: layered light, atmospheric texture and tactile hover. */
@@ -930,19 +930,19 @@ body#article-top #content .article-cover img{
 }
 
 /* Ensure the homepage marquee wins over legacy inline ticker rules. */
-html.hacklogs-home body.hacklogs-home .ticker-track{
+body.hacklogs-home .ticker-track{
   display:flex!important;width:max-content!important;
   animation:hl-ticker-marquee 38s linear infinite!important;
   transform:translate3d(0,0,0);will-change:transform!important;
 }
-html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
+body.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
 @keyframes hl-ticker-marquee{
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(-25%,0,0)}
 }
 @media(prefers-reduced-motion:reduce){
-  html.hacklogs-home body.hacklogs-home .ticker-track{animation:none!important;transform:none!important}
-  html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child){display:none!important}
+  body.hacklogs-home .ticker-track{animation:none!important;transform:none!important}
+  body.hacklogs-home .ticker-set:not(:first-child){display:none!important}
 }
 
 
@@ -980,7 +980,7 @@ html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child){display:flex
 
 /* FINAL HOMEPAGE CARD + TICKER CONSISTENCY FIX (2026-12-16) */
 /* Writeup cards now use the same premium surface, radius, depth and hover as CVE cards. */
-html.hacklogs-home .archive .report{
+body.hacklogs-home .archive .report{
   min-width:0!important;min-height:0!important;overflow:hidden!important;
   border:1px solid #34443d!important;border-radius:12px!important;
   background:linear-gradient(150deg,#17221f,#11191c)!important;
@@ -988,57 +988,57 @@ html.hacklogs-home .archive .report{
   transform:translateY(0)!important;
   transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease!important;
 }
-html.hacklogs-home .archive .report:hover{
+body.hacklogs-home .archive .report:hover{
   transform:translateY(-5px)!important;border-color:#829f50!important;
   background:linear-gradient(150deg,#1b2924,#121c1f)!important;
   box-shadow:0 18px 38px rgba(0,0,0,.24)!important;
 }
-html.hacklogs-home .archive .report:before,
-html.hacklogs-home .archive .report:after{display:none!important}
-html.hacklogs-home .archive .report-art{
+body.hacklogs-home .archive .report:before,
+body.hacklogs-home .archive .report:after{display:none!important}
+body.hacklogs-home .archive .report-art{
   aspect-ratio:16/9!important;height:auto!important;min-height:0!important;
   overflow:hidden!important;border:0!important;border-bottom:1px solid #34443d!important;
   border-radius:11px 11px 0 0!important;
 }
-html.hacklogs-home .archive .report-art img,
-html.hacklogs-home .archive .report-art .report-cover-image{
+body.hacklogs-home .archive .report-art img,
+body.hacklogs-home .archive .report-art .report-cover-image{
   display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
   transition:transform .22s ease!important;
 }
-html.hacklogs-home .archive .report:hover .report-art img{transform:scale(1.025)!important}
-html.hacklogs-home .archive .report-body{padding:20px!important;min-height:0!important}
-html.hacklogs-home .archive .report-top{font-size:10px!important;line-height:1.5!important}
-html.hacklogs-home .archive .report h3{font-size:19px!important;line-height:1.32!important;margin:13px 0 8px!important}
-html.hacklogs-home .archive .report p{font-size:14px!important;line-height:1.7!important;margin:0!important}
-html.hacklogs-home .archive .report-foot{padding-top:16px!important;margin-top:18px!important;font-size:10px!important}
-html.hacklogs-home .archive .report .research-status{border-radius:5px!important;padding:5px 8px!important;font-size:9px!important}
+body.hacklogs-home .archive .report:hover .report-art img{transform:scale(1.025)!important}
+body.hacklogs-home .archive .report-body{padding:20px!important;min-height:0!important}
+body.hacklogs-home .archive .report-top{font-size:10px!important;line-height:1.5!important}
+body.hacklogs-home .archive .report h3{font-size:19px!important;line-height:1.32!important;margin:13px 0 8px!important}
+body.hacklogs-home .archive .report p{font-size:14px!important;line-height:1.7!important;margin:0!important}
+body.hacklogs-home .archive .report-foot{padding-top:16px!important;margin-top:18px!important;font-size:10px!important}
+body.hacklogs-home .archive .report .research-status{border-radius:5px!important;padding:5px 8px!important;font-size:9px!important}
 @media(max-width:680px){
-  html.hacklogs-home .archive .report-art{aspect-ratio:16/9!important;min-height:0!important}
-  html.hacklogs-home .archive .report-body{padding:17px!important}
-  html.hacklogs-home .archive .report h3{font-size:18px!important}
+  body.hacklogs-home .archive .report-art{aspect-ratio:16/9!important;min-height:0!important}
+  body.hacklogs-home .archive .report-body{padding:17px!important}
+  body.hacklogs-home .archive .report h3{font-size:18px!important}
 }
 /* One authoritative marquee rule. Four identical sets move by exactly one set width. */
-html.hacklogs-home .ticker{display:block!important;overflow:hidden!important;white-space:nowrap!important}
-html.hacklogs-home .ticker-track{
+body.hacklogs-home .ticker{display:block!important;overflow:hidden!important;white-space:nowrap!important}
+body.hacklogs-home .ticker-track{
   display:flex!important;align-items:center!important;width:max-content!important;min-width:max-content!important;
   animation:hl-ticker-marquee 38s linear infinite!important;
   transform:translate3d(0,0,0)!important;will-change:transform!important;
 }
-html.hacklogs-home .ticker-set,
-html.hacklogs-home .ticker-set:not(:first-child){
+body.hacklogs-home .ticker-set,
+body.hacklogs-home .ticker-set:not(:first-child){
   display:flex!important;flex:0 0 auto!important;flex-wrap:nowrap!important;
   align-items:center!important;justify-content:flex-start!important;width:max-content!important;
 }
-html.hacklogs-home .ticker-set span{display:inline-flex!important;flex:0 0 auto!important;white-space:nowrap!important}
-html.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
+body.hacklogs-home .ticker-set span{display:inline-flex!important;flex:0 0 auto!important;white-space:nowrap!important}
+body.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!important}
 @keyframes hl-ticker-marquee{
   from{transform:translate3d(0,0,0)}
   to{transform:translate3d(-25%,0,0)}
 }
 /* Keep the ticker alive even when the OS requests reduced motion; slow it down instead. */
 @media(prefers-reduced-motion:reduce){
-  html.hacklogs-home .ticker-track{animation:hl-ticker-marquee 90s linear infinite!important;transform:translate3d(0,0,0)!important}
-  html.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
+  body.hacklogs-home .ticker-track{animation:hl-ticker-marquee 90s linear infinite!important;transform:translate3d(0,0,0)!important}
+  body.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
 }
 
 
@@ -1046,14 +1046,14 @@ html.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!impor
    This intentionally outranks the older identical high-specificity rule
    that disabled the ticker with animation:none!important. */
 @media (prefers-reduced-motion: reduce) {
-  html.hacklogs-home body.hacklogs-home .ticker-track {
+  body.hacklogs-home .ticker-track {
     animation: hl-ticker-marquee 90s linear infinite!important;
     animation-play-state: running!important;
     animation-iteration-count: infinite!important;
     transform: translate3d(0,0,0)!important;
     will-change: transform!important;
   }
-  html.hacklogs-home body.hacklogs-home .ticker-set:not(:first-child) {
+  body.hacklogs-home .ticker-set:not(:first-child) {
     display: flex!important;
   }
 }
@@ -1122,8 +1122,8 @@ main .hl-group h3{
   font-size:20px!important;line-height:1.32!important;
 }
 main .hl-faq-grid summary{font-size:16px!important;line-height:1.5!important}
-html.hacklogs-home main .step p,
-html.hacklogs-home main .report p,
+body.hacklogs-home main .step p,
+body.hacklogs-home main .report p,
 main .hl-work-copy p{
   font-size:16px!important;line-height:1.72!important;
 }
@@ -1145,8 +1145,8 @@ main .hl-work-copy p{
   main .hl-story p,
   main .hl-faq-grid details p,
   main .hl-contact-link p,
-  html.hacklogs-home main .step p,
-  html.hacklogs-home main .report p,
+  body.hacklogs-home main .step p,
+  body.hacklogs-home main .report p,
   main .hl-work-copy p{font-size:16px!important;line-height:1.7!important}
   #content #body.article p,
   #content #body.article li{font-size:16px!important;line-height:1.78!important}
