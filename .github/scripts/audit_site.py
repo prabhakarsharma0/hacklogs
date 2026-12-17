@@ -782,6 +782,32 @@ def main() -> None:
         raise SystemExit("ERROR: Every report must have its own unique cover image")
 
     homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
+    # The hero is intentionally full-bleed on desktop. On narrow screens it must
+    # stop at the layout viewport instead of extending past the body's scroll area.
+    chrome_css = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
+    full_bleed_hero = re.search(
+        r"html\.hacklogs-home main>section\.hero\.shell\s*\{([^}]*)\}",
+        chrome_css,
+        re.IGNORECASE,
+    )
+    mobile_hero = re.search(
+        r"@media\s*\(\s*max-width\s*:\s*800px\s*\)\s*\{\s*html\.hacklogs-home main>section\.hero\.shell\s*\{([^}]*)\}",
+        chrome_css,
+        re.IGNORECASE,
+    )
+    if not full_bleed_hero or not re.search(r"width\s*:\s*100vw\s*!important", full_bleed_hero.group(1), re.IGNORECASE):
+        raise SystemExit("ERROR: Desktop homepage hero must retain its full-bleed viewport layout")
+    if not mobile_hero or mobile_hero.start() < full_bleed_hero.start():
+        raise SystemExit("ERROR: Mobile hero overflow override must follow the desktop full-bleed rule")
+    mobile_hero_rules = mobile_hero.group(1)
+    for required_rule in (
+        r"width\s*:\s*100%\s*!important",
+        r"max-width\s*:\s*100%\s*!important",
+        r"margin-left\s*:\s*0\s*!important",
+        r"margin-right\s*:\s*0\s*!important",
+    ):
+        if not re.search(required_rule, mobile_hero_rules, re.IGNORECASE):
+            raise SystemExit("ERROR: Mobile hero must stay within the parent width with zero horizontal margins")
     # Category totals must partition the complete archive; no published report may
     # disappear between navigation counts and the homepage filter bar.
     def homepage_category(label: str) -> str:
