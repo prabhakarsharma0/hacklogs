@@ -21,6 +21,7 @@
    document.head.appendChild(script);
  });
  const markMotionCards=()=>{
+   if(!finePointer)return;
    document.querySelectorAll('.hl-service-tile,.tool-card,.home-cve-card,#reports>.card,.cards>.card,.hl-feature-card').forEach(card=>{
      card.setAttribute('data-motion-card','');
      if(card.dataset.motionPointerBound)return;
