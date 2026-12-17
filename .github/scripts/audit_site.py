@@ -602,14 +602,21 @@ def audit_homepage_typography() -> None:
         "body.hacklogs-home .hl-service-tile p{font-size:18px!important",
         "body.hacklogs-home .hl-faq-grid details p{font-size:18px!important",
         "body.hacklogs-home .site-header .site-nav-link",
-        "body.hacklogs-home .site-footer .footer-column a",
         "font-size:16.5px!important",
     )
     for rule in required_rules:
         if rule not in readable:
             raise SystemExit(f"ERROR: Final homepage readable type rule is missing: {rule}")
+    for footer_rule in (
+        "body.hacklogs-home .site-footer .footer-main p",
+        "body.hacklogs-home .site-footer .footer-column a",
+        "body.hacklogs-home .site-footer .footer-legal",
+        "body.hacklogs-home .site-footer .footer-bottom",
+    ):
+        if footer_rule not in chrome:
+            raise SystemExit(f"ERROR: Homepage footer typography must remain in canonical chrome.css: {footer_rule}")
 
-    print("OK: Homepage selectors target the real body class and final desktop/mobile typography rules are present.")
+    print("OK: Homepage selectors, final desktop/mobile typography and canonical footer rules are present.")
 
 
 def audit_cta_contrast(pages: list[Path]) -> int:
