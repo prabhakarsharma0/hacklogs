@@ -228,8 +228,10 @@ def audit_page_layout_contract() -> None:
         raise SystemExit("ERROR: Editorial/legal pages lost their reading-page structure")
 
     shared_pages_css = (ROOT / "assets" / "hacklogs-shared-pages.css").read_text(encoding="utf-8")
-    if len(shared_pages_css) > 5000:
-        raise SystemExit("ERROR: Shared editorial stylesheet contains copied/unused page CSS")
+    if len(shared_pages_css) > 10000:
+        raise SystemExit("ERROR: Shared editorial/archive component stylesheet exceeds its focused 10 KB budget")
+    if ".hl-work-grid" not in shared_pages_css or ".hl-work-card" not in shared_pages_css:
+        raise SystemExit("ERROR: Shared Writeups/CVE archive card components are missing from the common stylesheet")
     for copied_selector in (".hero{", ".archive{", ".ticker-track", ".hunt-console", "header.shell"):
         if copied_selector in shared_pages_css:
             raise SystemExit(f"ERROR: Shared editorial stylesheet contains non-editorial selector {copied_selector}")
