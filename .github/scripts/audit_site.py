@@ -673,7 +673,7 @@ def audit_homepage_typography() -> None:
     tools_hub = (ROOT / "tools" / "index.html").read_text(encoding="utf-8")
     if 'class="hacklogs-tools-page"' not in tools_hub:
         raise SystemExit("ERROR: Tools hub page scope class is missing")
-    if len(re.findall(r'<a\\b(?=[^>]*\\bclass=["\\'][^"\\']*\\btool-card\\b)', tools_hub, re.IGNORECASE)) != 4:
+    if tools_hub.count('class="tool-card"') != 4:
         raise SystemExit("ERROR: Tools hub must render exactly four utility cards")
     if tools_hub.count('class="tool-card-diagram"') != 4 or tools_hub.count('class="tool-card-action"') != 4:
         raise SystemExit("ERROR: Each utility needs one explanatory diagram and one visible action label")
@@ -690,7 +690,7 @@ def audit_homepage_typography() -> None:
         "body.hacklogs-tools-page .diagram-label",
         "@media(max-width:760px)",
     ):
-        if required not in shared_chrome:
+        if required not in chrome:
             raise SystemExit(f"ERROR: Tools hub readability/CTA styling is missing: {required}")
 
     print("OK: Homepage selectors, final desktop/mobile typography and canonical footer rules are present.")
