@@ -140,6 +140,11 @@ Follow customer-controlled data across application boundaries. That is where the
 
 ---
 
+## Related HackLogs Research
+
+- [Client-Side Path Traversal (CSPT)](https://hacklogs.com/client-side/) — Follow untrusted input across browser-side trust boundaries.
+- [Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters](https://hacklogs.com/server-side/) — Compare how different application layers interpret the same input.
+
 ## Responsible Testing
 
 Follow the program's scope and rules. Do not test systems without authorization. Remove sensitive information before publishing.
