@@ -1202,3 +1202,191 @@ body.hacklogs-contact-page .hl-contact-link{padding:22px 0!important;border-colo
  body.hacklogs-cve-page .hl-shared-hero .hero-actions{align-items:stretch!important;flex-direction:column!important}
  body.hacklogs-cve-page .hl-shared-hero .cta,body.hacklogs-cve-page .hl-shared-hero .cta-secondary{width:100%!important}
 }
+
+
+/* HOMEPAGE RESEARCH INVITATION — editorial panel, not a generic boxed CTA. */
+body.hacklogs-home #home-contact{
+  padding-top:clamp(48px,6vw,82px)!important;
+  padding-bottom:clamp(58px,7vw,92px)!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta{
+  position:relative!important;
+  isolation:isolate!important;
+  display:grid!important;
+  grid-template-columns:minmax(0,1.25fr) minmax(280px,.75fr)!important;
+  align-items:stretch!important;
+  gap:clamp(30px,5vw,68px)!important;
+  width:100%!important;
+  max-width:none!important;
+  margin:0!important;
+  padding:clamp(32px,5vw,66px)!important;
+  overflow:hidden!important;
+  border:1px solid #42564b!important;
+  border-radius:14px!important;
+  background:
+    radial-gradient(ellipse at 12% 0%,rgba(200,255,98,.12),transparent 42%),
+    linear-gradient(125deg,#18231f 0%,#111b1d 58%,#10171b 100%)!important;
+  box-shadow:0 24px 70px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  text-align:left!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta:before{
+  content:""!important;
+  position:absolute!important;
+  z-index:-1!important;
+  top:-150px!important;
+  right:-90px!important;
+  width:390px!important;
+  height:390px!important;
+  border:1px solid rgba(200,255,98,.13)!important;
+  border-radius:50%!important;
+  box-shadow:0 0 0 34px rgba(200,255,98,.025),0 0 0 72px rgba(200,255,98,.018)!important;
+  pointer-events:none!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta-copy,
+body.hacklogs-home #home-contact .hl-research-cta-action{
+  position:relative!important;
+  z-index:1!important;
+  min-width:0!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta .eyebrow{
+  display:flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  margin:0 0 20px!important;
+  color:#caff00!important;
+  font:750 12px/1.45 Inter,Arial,sans-serif!important;
+  letter-spacing:.16em!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta .eyebrow:before{
+  content:""!important;
+  width:25px!important;
+  height:1px!important;
+  background:#caff00!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta h2{
+  max-width:760px!important;
+  margin:0 0 19px!important;
+  color:#f3f7f5!important;
+  font:760 clamp(42px,4.8vw,66px)/1.04 Inter,Arial,sans-serif!important;
+  letter-spacing:-.058em!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta h2 em{
+  color:#caff00!important;
+  font-style:normal!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta-copy>p{
+  max-width:620px!important;
+  margin:0!important;
+  color:#c7d4d0!important;
+  font:400 18px/1.78 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta-action{
+  display:flex!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  align-items:flex-start!important;
+  gap:17px!important;
+  padding:8px 0 8px clamp(25px,3.2vw,46px)!important;
+  border-left:1px solid rgba(171,198,179,.22)!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta-index{
+  color:#95aaa0!important;
+  font:700 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.14em!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta-signal{
+  display:flex!important;
+  align-items:center!important;
+  gap:9px!important;
+  color:#d5e0da!important;
+  font:700 11px/1.6 Inter,Arial,sans-serif!important;
+  letter-spacing:.065em!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta-signal i{
+  width:7px!important;height:7px!important;flex:0 0 7px!important;
+  border-radius:50%!important;background:#caff00!important;
+  box-shadow:0 0 12px rgba(200,255,98,.65)!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta .hl-btn{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:space-between!important;
+  gap:24px!important;
+  width:min(100%,330px)!important;
+  min-height:58px!important;
+  margin:3px 0 0!important;
+  padding:15px 18px!important;
+  border:1px solid #caff00!important;
+  border-radius:5px!important;
+  background:#caff00!important;
+  color:#101710!important;
+  font:800 15px/1.35 Inter,Arial,sans-serif!important;
+  text-decoration:none!important;
+  box-shadow:0 8px 28px rgba(200,255,98,.1)!important;
+  transition:background .18s ease,border-color .18s ease,transform .18s ease!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta .hl-btn span{
+  font-size:19px!important;line-height:1!important;transition:transform .18s ease!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta .hl-btn:hover{
+  transform:translateY(-2px)!important;
+  background:#ddff8d!important;border-color:#ddff8d!important;
+}
+body.hacklogs-home #home-contact .hl-research-cta .hl-btn:hover span{transform:translate(2px,-2px)!important}
+body.hacklogs-home #home-contact .hl-research-cta-action>small{
+  display:block!important;
+  max-width:320px!important;
+  color:#91a39c!important;
+  font:400 13px/1.65 Inter,Arial,sans-serif!important;
+}
+@media(max-width:800px){
+  body.hacklogs-home #home-contact .hl-research-cta{
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:25px!important;
+    padding:30px 26px!important;
+  }
+  body.hacklogs-home #home-contact .hl-research-cta-action{
+    padding:23px 0 0!important;
+    border-left:0!important;
+    border-top:1px solid rgba(171,198,179,.22)!important;
+  }
+  body.hacklogs-home #home-contact .hl-research-cta h2{font-size:clamp(40px,8.5vw,56px)!important}
+  body.hacklogs-home #home-contact .hl-research-cta-copy>p{font-size:17px!important}
+}
+@media(max-width:430px){
+  body.hacklogs-home #home-contact .hl-research-cta{padding:26px 21px!important;border-radius:10px!important}
+  body.hacklogs-home #home-contact .hl-research-cta h2{font-size:clamp(37px,9.3vw,45px)!important}
+  body.hacklogs-home #home-contact .hl-research-cta-action{gap:14px!important}
+  body.hacklogs-home #home-contact .hl-research-cta-signal{font-size:10px!important}
+}
+
+/* Ad slot dimensions must match the actual 728x90 desktop / 320x50 mobile request. */
+.site-bottom-ad{
+  width:min(calc(100% - 48px),1040px)!important;
+  margin:30px auto 34px!important;
+  padding:15px 0 0!important;
+}
+.site-bottom-ad-slot{
+  width:100%!important;
+  max-width:728px!important;
+  min-height:90px!important;
+}
+.site-bottom-ad-slot iframe,
+.site-bottom-ad-slot ins,
+.site-bottom-ad-slot img{
+  width:728px!important;
+  max-width:100%!important;
+  height:90px!important;
+  max-height:90px!important;
+  object-fit:contain!important;
+}
+.site-bottom-ad.is-failed{display:none!important}
+@media(max-width:760px){
+  .site-bottom-ad{width:calc(100% - 30px)!important;margin:24px auto 26px!important;padding-top:12px!important}
+  .site-bottom-ad-slot{max-width:320px!important;min-height:50px!important}
+  .site-bottom-ad-slot iframe,
+  .site-bottom-ad-slot ins,
+  .site-bottom-ad-slot img{
+    width:320px!important;max-width:100%!important;height:50px!important;max-height:50px!important;
+  }
+}
