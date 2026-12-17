@@ -424,7 +424,7 @@ img,svg,video,iframe{max-width:100%}
 <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261216readable2">
   <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
 </head>
-<body id="top">
+<body id="top" class="hacklogs-tools-page">
 <header class="shell">
   <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark"><img src="/favicon.svg" width="42" height="42" alt=""></span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
   <nav class="nav" id="nav" aria-label="Primary navigation">
@@ -449,35 +449,18 @@ img,svg,video,iframe{max-width:100%}
   <div class="tools-console" aria-label="Animated illustration of a security analysis console">
    <div class="tools-console-top"><span>FIELD CONSOLE / 002</span><span class="tools-live"><i></i> SYSTEM READY</span></div>
    <div class="tools-console-stage">
-    <svg viewBox="0 0 480 250" role="img" aria-label="Security scan visualization showing connected request nodes and inspection paths">
-     <defs>
-      <linearGradient id="toolsTrace" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8FE3C0"/><stop offset="1" stop-color="#C8FF62"/></linearGradient>
-      <radialGradient id="toolsCore"><stop offset="0" stop-color="#C8FF62" stop-opacity=".24"/><stop offset="1" stop-color="#C8FF62" stop-opacity="0"/></radialGradient>
-     </defs>
-     <g class="tools-grid-lines">
-      <path d="M20 25H460M20 75H460M20 125H460M20 175H460M20 225H460M50 10V240M110 10V240M170 10V240M230 10V240M290 10V240M350 10V240M410 10V240"/>
-     </g>
-     <circle cx="242" cy="126" r="100" fill="none" stroke="#8FE3C0" stroke-opacity=".14" stroke-dasharray="3 8"/>
-     <circle class="tools-orbit-spin" cx="242" cy="126" r="87" fill="none" stroke="#C8FF62" stroke-opacity=".72" stroke-width="1.8" stroke-dasharray="24 13 4 13"/>
-     <circle class="tools-satellite" cx="329" cy="126" r="4.5" fill="#FF9B54" stroke="#FF9B54" stroke-width="5" stroke-opacity=".2"/>
-     <circle cx="242" cy="126" r="72" fill="none" stroke="#C8FF62" stroke-opacity=".24"/>
-     <circle class="tools-ring-pulse" cx="242" cy="126" r="48" fill="url(#toolsCore)" stroke="#C8FF62" stroke-opacity=".42"/>
-     <path class="tools-trace" d="M72 60L161 60L205 103L242 103L290 57L396 57M82 190L155 190L198 151L242 151L293 198L390 198" fill="none" stroke="url(#toolsTrace)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-     <path d="M242 26V226M122 126H362" fill="none" stroke="#8FE3C0" stroke-opacity=".2" stroke-dasharray="4 7"/>
-     <circle class="tools-node" cx="72" cy="60" r="5"/><circle class="tools-node" cx="396" cy="57" r="5"/>
-     <circle class="tools-node" cx="82" cy="190" r="5"/><circle class="tools-node" cx="390" cy="198" r="5"/>
-     <circle cx="242" cy="126" r="18" fill="#C8FF62" fill-opacity=".1" stroke="#C8FF62" stroke-width="1.5"/>
-     <circle cx="242" cy="126" r="5" fill="#C8FF62"/>
-     <text x="28" y="42" class="tools-svg-label">REQUEST</text>
-     <text x="372" y="39" class="tools-svg-label">HEADERS</text>
-     <text x="28" y="215" class="tools-svg-label">TOKEN</text>
-     <text x="365" y="220" class="tools-svg-label">CLAIMS</text>
-     <text x="242" y="160" text-anchor="middle" class="tools-svg-center">INSPECT</text>
-     <path class="tools-sweep" d="M30 86H450" />
+    <svg class="tools-workflow-diagram" viewBox="0 0 640 230" role="img" aria-label="A four-step security research workflow: request, identity, object and evidence">
+      <defs><linearGradient id="workflow-line" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#8FE3C0"/><stop offset="1" stop-color="#C8FF62"/></linearGradient></defs>
+      <text x="22" y="27" class="workflow-kicker">A PRACTICAL RESEARCH FLOW</text>
+      <path d="M145 112H178M300 112H333M455 112H488" stroke="url(#workflow-line)" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="m170 105 8 7-8 7m155-14 8 7-8 7m155-14 8 7-8 7" fill="none" stroke="#C8FF62" stroke-width="2"/>
+      <g transform="translate(20 54)"><rect width="126" height="116" rx="10" fill="#14262D" stroke="#526B63"/><rect x="16" y="17" width="34" height="28" rx="5" fill="#8FE3C0" fill-opacity=".12" stroke="#8FE3C0"/><path d="M24 26h18M24 33h13" stroke="#8FE3C0" stroke-width="2" stroke-linecap="round"/><text x="16" y="70" class="workflow-title">REQUEST</text><text x="16" y="91" class="workflow-copy">HTTP / API</text></g>
+      <g transform="translate(175 54)"><rect width="126" height="116" rx="10" fill="#14262D" stroke="#526B63"/><circle cx="34" cy="31" r="13" fill="#C8FF62" fill-opacity=".12" stroke="#C8FF62"/><path d="M13 52c2-10 10-15 21-15s19 5 21 15" fill="none" stroke="#C8FF62" stroke-width="2"/><text x="16" y="70" class="workflow-title">IDENTITY</text><text x="16" y="91" class="workflow-copy">USER / SESSION</text></g>
+      <g transform="translate(330 54)"><rect width="126" height="116" rx="10" fill="#14262D" stroke="#526B63"/><rect x="17" y="17" width="35" height="30" rx="5" fill="#FF9B54" fill-opacity=".12" stroke="#FFB18F"/><path d="M24 27h21M24 35h14" stroke="#FFB18F" stroke-width="2" stroke-linecap="round"/><text x="16" y="70" class="workflow-title">OBJECT</text><text x="16" y="91" class="workflow-copy">ID / OWNER</text></g>
+      <g transform="translate(485 54)"><rect width="126" height="116" rx="10" fill="#19291F" stroke="#8AA35D"/><path d="M18 19h28l9 9v20H18z" fill="#C8FF62" fill-opacity=".1" stroke="#C8FF62" stroke-width="1.5"/><path d="M25 33h20M25 40h15" stroke="#C8FF62" stroke-width="1.7" stroke-linecap="round"/><text x="16" y="70" class="workflow-title">EVIDENCE</text><text x="16" y="91" class="workflow-copy">VALIDATE / NOTE</text></g>
+      <text x="320" y="205" text-anchor="middle" class="workflow-footer">COMPARE  ·  VALIDATE  ·  DOCUMENT</text>
     </svg>
-    <div class="tools-float-tag tools-float-one"><i></i> CSP / HSTS</div>
-    <div class="tools-float-tag tools-float-two"><i></i> JWT / CLAIMS</div>
-   </div>
+  </div>
    <div class="tools-console-bottom"><span>01 / RECON</span><span>02 / VALIDATE</span><span>03 / UNDERSTAND</span></div>
   </div>
  </section>
@@ -485,49 +468,60 @@ img,svg,video,iframe{max-width:100%}
  <section class="tools-grid" aria-label="Available cybersecurity tools">
   <a class="tool-card" href="/tools/security-headers-checker/">
    <div class="tool-card-art headers-art" aria-hidden="true">
-    <div class="tool-art-top"><span>HTTP RESPONSE / 01</span><b>200 OK</b></div>
-    <div class="header-lines"><span><i></i> content-security-policy <b>FOUND</b></span><span><i></i> strict-transport-security <b>FOUND</b></span><span><i></i> x-frame-options <b>REVIEW</b></span></div>
-    <div class="headers-data-stream" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="headers-art-caption"><span>HEADER AUDIT</span><b><i></i> LIVE REVIEW</b></div>
-   </div>
-   <div class="tool-card-content"><small>WEB SECURITY · RESPONSE ANALYSIS</small><h3>Security Headers Checker</h3><p>Inspect public HTTP response headers, review CSP, HSTS and browser protections, and spot common hardening gaps.</p><b>OPEN TOOL <span>↗</span></b></div>
+      <svg class="tool-card-diagram" viewBox="0 0 640 220">
+        <text x="28" y="31" class="diagram-kicker">HTTP RESPONSE HEADER REVIEW</text>
+        <rect x="28" y="47" width="584" height="42" rx="8" class="diagram-surface"/>
+        <text x="48" y="75" class="diagram-primary">200 OK</text><text x="585" y="73" text-anchor="end" class="diagram-secondary">RESPONSE RECEIVED</text>
+        <rect x="28" y="101" width="584" height="31" rx="6" class="diagram-row"/><circle cx="48" cy="116.5" r="5" class="diagram-good"/><text x="66" y="122" class="diagram-label">Content-Security-Policy</text><text x="586" y="122" text-anchor="end" class="diagram-state">FOUND</text>
+        <rect x="28" y="140" width="584" height="31" rx="6" class="diagram-row"/><circle cx="48" cy="155.5" r="5" class="diagram-good"/><text x="66" y="161" class="diagram-label">Strict-Transport-Security</text><text x="586" y="161" text-anchor="end" class="diagram-state">FOUND</text>
+        <rect x="28" y="179" width="584" height="31" rx="6" class="diagram-row"/><circle cx="48" cy="194.5" r="5" class="diagram-warn"/><text x="66" y="200" class="diagram-label">X-Frame-Options</text><text x="586" y="200" text-anchor="end" class="diagram-state-warn">REVIEW</text>
+      </svg>
+    </div>
+   <div class="tool-card-content"><small>WEB SECURITY · RESPONSE ANALYSIS</small><h3>Security Headers Checker</h3><p>Inspect public HTTP response headers, review CSP, HSTS and browser protections, and spot common hardening gaps.</p><span class="tool-card-action">OPEN TOOL <span aria-hidden="true">↗</span></span></div>
   </a>
   <a class="tool-card" href="/tools/jwt-decoder/">
    <div class="tool-card-art jwt-art" aria-hidden="true">
-    <div class="tool-art-top"><span>TOKEN STRUCTURE / 02</span><b>LOCAL</b></div>
-    <div class="jwt-visual">
-     <div class="jwt-segments"><span>HEADER</span><i></i><span>PAYLOAD</span><i></i><span>SIGNATURE</span></div>
-     <div class="jwt-connect"><span></span><span></span><span></span></div>
-     <div class="jwt-claim-row"><b>iss</b><span>example.local</span><b>exp</b><span>timestamp</span></div>
-     <div class="jwt-flow-beam" aria-hidden="true"><i></i></div>
+      <svg class="tool-card-diagram" viewBox="0 0 640 220">
+        <text x="28" y="31" class="diagram-kicker">JSON WEB TOKEN / LOCAL DECODE</text>
+        <g transform="translate(28 60)">
+          <rect width="174" height="64" rx="8" fill="#19362E" stroke="#78CDAA"/><text x="87" y="26" text-anchor="middle" class="diagram-segment-title">HEADER</text><text x="87" y="47" text-anchor="middle" class="diagram-segment-copy">alg · typ</text>
+          <text x="220" y="39" text-anchor="middle" class="diagram-dot">.</text>
+          <rect x="245" width="174" height="64" rx="8" fill="#352A20" stroke="#E7A66A"/><text x="332" y="26" text-anchor="middle" class="diagram-segment-title">PAYLOAD</text><text x="332" y="47" text-anchor="middle" class="diagram-segment-copy">iss · sub · exp</text>
+          <text x="465" y="39" text-anchor="middle" class="diagram-dot">.</text>
+          <rect x="490" width="94" height="64" rx="8" fill="#1D3037" stroke="#7EAEB8"/><text x="537" y="26" text-anchor="middle" class="diagram-segment-title">SIGNATURE</text><text x="537" y="47" text-anchor="middle" class="diagram-segment-copy">PART</text>
+        </g>
+        <path d="M115 147H525" stroke="#718D83" stroke-width="2" stroke-linecap="round"/><path d="m518 140 8 7-8 7" fill="none" stroke="#C8FF62" stroke-width="2"/>
+        <text x="28" y="183" class="diagram-label">DECODE CLAIMS IN YOUR BROWSER</text><text x="612" y="183" text-anchor="end" class="diagram-secondary">SIGNATURE NOT VERIFIED</text>
+      </svg>
     </div>
-    <div class="jwt-art-foot"><span>BASE64URL</span><span>DECODE IN BROWSER</span></div>
-   </div>
-   <div class="tool-card-content"><small>WEB SECURITY · TOKEN ANALYSIS</small><h3>JWT Decoder</h3><p>Decode JSON Web Token headers and payloads, inspect standard claims, and understand token expiry — entirely in your browser.</p><b>OPEN TOOL <span>↗</span></b></div>
+   <div class="tool-card-content"><small>WEB SECURITY · TOKEN ANALYSIS</small><h3>JWT Decoder</h3><p>Decode JSON Web Token headers and payloads, inspect standard claims, and understand token expiry — entirely in your browser.</p><span class="tool-card-action">OPEN TOOL <span aria-hidden="true">↗</span></span></div>
   </a>
   <a class="tool-card" href="/tools/idor-bola-mapper/">
    <div class="tool-card-art bola-art" aria-hidden="true">
-    <div class="tool-art-top"><span>API OBJECT MAP / 03</span><b>LOCAL HAR</b></div>
-    <div class="bola-mini-flow">
-     <div class="bola-mini-source"><i></i><span>CAPTURE A</span><b>USER A</b></div>
-     <div class="bola-mini-links"><i></i><i></i><i></i></div>
-     <div class="bola-mini-target"><i></i><span>OBJECT ID</span><b>{ID}</b></div>
-     <div class="bola-mini-result"><span>AUTHORIZATION</span><b>CHECK</b></div>
+      <svg class="tool-card-diagram" viewBox="0 0 640 220">
+        <text x="28" y="31" class="diagram-kicker">OBJECT-LEVEL AUTHORIZATION CHECK</text>
+        <g transform="translate(28 58)"><rect width="166" height="93" rx="8" class="diagram-surface"/><circle cx="27" cy="28" r="11" fill="#8FE3C0" fill-opacity=".16" stroke="#8FE3C0"/><text x="49" y="33" class="diagram-label">USER A</text><text x="18" y="62" class="diagram-secondary">REQUEST</text><text x="18" y="81" class="diagram-segment-copy">object_id=104</text></g>
+        <g transform="translate(446 58)"><rect width="166" height="93" rx="8" class="diagram-surface"/><circle cx="27" cy="28" r="11" fill="#FF9B54" fill-opacity=".13" stroke="#FFB18F"/><text x="49" y="33" class="diagram-label">USER B</text><text x="18" y="62" class="diagram-secondary">REQUEST</text><text x="18" y="81" class="diagram-segment-copy">object_id=104</text></g>
+        <path d="M195 103H260M380 103H445" stroke="#8FE3C0" stroke-width="2" stroke-linecap="round"/><path d="m252 96 8 7-8 7m120-14 8 7-8 7" fill="none" stroke="#C8FF62" stroke-width="2"/>
+        <g transform="translate(260 67)"><rect width="120" height="72" rx="8" fill="#1A2923" stroke="#91B45A"/><text x="60" y="27" text-anchor="middle" class="diagram-secondary">OBJECT</text><text x="60" y="51" text-anchor="middle" class="diagram-object-id">ID 104</text></g>
+        <text x="320" y="188" text-anchor="middle" class="diagram-label">COMPARE OWNERSHIP AND ACCESS RULES</text>
+      </svg>
     </div>
-    <div class="tool-art-foot"><span>OWNERSHIP</span><span>TENANT BOUNDARY</span></div>
-   </div>
-   <div class="tool-card-content"><small>API SECURITY · AUTHORIZATION</small><h3>IDOR / BOLA Test-Case Mapper</h3><p>Analyze HAR exports locally, map API object identifiers and build a manual cross-account authorization checklist.</p><b>OPEN TOOL <span>↗</span></b></div>
+   <div class="tool-card-content"><small>API SECURITY · AUTHORIZATION</small><h3>IDOR / BOLA Test-Case Mapper</h3><p>Analyze HAR exports locally, map API object identifiers and build a manual cross-account authorization checklist.</p><span class="tool-card-action">OPEN TOOL <span aria-hidden="true">↗</span></span></div>
   </a>
   <a class="tool-card" href="/tools/account-lineage/">
    <div class="tool-card-art lineage-art" aria-hidden="true">
-    <div class="tool-art-top"><span>IDENTITY FLOW / 04</span><b>LOCAL ONLY</b></div>
-    <div class="lineage-mini">
-     <div><i></i><span>REGISTER</span></div><b>→</b><div><i></i><span>VERIFY</span></div><b>→</b><div><i></i><span>LOGIN</span></div>
-     <strong>ACCOUNT MAP</strong>
+      <svg class="tool-card-diagram" viewBox="0 0 640 220">
+        <text x="28" y="31" class="diagram-kicker">ACCOUNT IDENTITY LIFECYCLE</text>
+        <path d="M149 105H185M294 105H330M439 105H475" stroke="#8FE3C0" stroke-width="2" stroke-linecap="round"/><path d="m177 98 8 7-8 7m145-14 8 7-8 7m145-14 8 7-8 7" fill="none" stroke="#C8FF62" stroke-width="2"/>
+        <g transform="translate(28 61)"><rect width="121" height="88" rx="8" class="diagram-surface"/><circle cx="60" cy="26" r="11" fill="#C8FF62" fill-opacity=".12" stroke="#C8FF62"/><text x="60" y="61" text-anchor="middle" class="diagram-label">REGISTER</text></g>
+        <g transform="translate(185 61)"><rect width="109" height="88" rx="8" class="diagram-surface"/><path d="M42 26l12 12 21-24" fill="none" stroke="#8FE3C0" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><text x="54" y="61" text-anchor="middle" class="diagram-label">VERIFY</text></g>
+        <g transform="translate(330 61)"><rect width="109" height="88" rx="8" class="diagram-surface"/><rect x="42" y="12" width="27" height="28" rx="6" fill="none" stroke="#FFB18F" stroke-width="2"/><path d="M48 24h15M48 31h15" stroke="#FFB18F" stroke-width="2"/><text x="54" y="61" text-anchor="middle" class="diagram-label">LOGIN</text></g>
+        <g transform="translate(475 61)"><rect width="137" height="88" rx="8" class="diagram-surface"/><path d="M47 21h38M47 29h25M47 37h31" stroke="#C8FF62" stroke-width="2" stroke-linecap="round"/><text x="68" y="61" text-anchor="middle" class="diagram-label">RECOVERY</text></g>
+        <text x="320" y="188" text-anchor="middle" class="diagram-label">MAP ACCOUNT RESOLUTION ACROSS FLOWS</text>
+      </svg>
     </div>
-    <div class="tool-art-foot"><span>AUTH LIFECYCLE</span><span>IDENTITY CONSISTENCY</span></div>
-   </div>
-   <div class="tool-card-content"><small>AUTHENTICATION · IDENTITY LIFECYCLE</small><h3>AccountLineage</h3><p>Compare account resolution, verification state and recovery destinations across HAR captures and manual authentication-flow evidence.</p><b>OPEN TOOL <span>↗</span></b></div>
+   <div class="tool-card-content"><small>AUTHENTICATION · IDENTITY LIFECYCLE</small><h3>AccountLineage</h3><p>Compare account resolution, verification state and recovery destinations across HAR captures and manual authentication-flow evidence.</p><span class="tool-card-action">OPEN TOOL <span aria-hidden="true">↗</span></span></div>
   </a>
  </section>
  <div class="tools-note">JWT DECODING STAYS LOCAL / HAR ANALYSIS STAYS LOCAL / IDENTITY COMPARISON STAYS LOCAL / TEST ONLY WITH AUTHORIZATION.</div>
