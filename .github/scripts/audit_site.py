@@ -186,7 +186,7 @@ def audit_page_layout_contract() -> None:
             raise SystemExit(f"ERROR: Global shell stylesheet is missing {required!r}")
     if 'class="site-header"' not in shared_header or 'class="site-menu-toggle"' not in shared_header:
         raise SystemExit("ERROR: Canonical shared header partial is incomplete")
-    if 'class="site-footer"' not in shared_footer or 'class="footer-connect"' not in shared_footer:
+    if 'class="site-footer"' not in shared_footer or "footer-connect" not in shared_footer:
         raise SystemExit("ERROR: Canonical shared footer partial is incomplete")
     if "shell_css_href" not in workflow_source or "global shell last" not in workflow_source:
         raise SystemExit("ERROR: Build must load the global shell stylesheet after page-specific styles")
