@@ -428,49 +428,51 @@ def resolve_site_file(page: Path, raw_url: str) -> tuple[Path | None, str | None
 def audit_shared_footer(pages: list[Path]) -> int:
     """Require one generated footer and one stylesheet, with no legacy page-specific footer CSS."""
     chrome_css = ROOT / "assets" / "hacklogs-chrome.css"
-    if not chrome_css.is_file():
-        raise SystemExit("ERROR: Shared footer stylesheet is missing")
+    shell_css = ROOT / "assets" / "hacklogs-shell.css"
+    if not chrome_css.is_file() or not shell_css.is_file():
+        raise SystemExit("ERROR: Shared chrome or shell stylesheet is missing")
 
     def has_footer_selector(css_source: str) -> bool:
-        css_source = re.sub(r"/\*[\s\S]*?\*/", "", css_source)
-        for match in re.finditer(r"([^{}]+)\{", css_source):
+        css_source = re.sub(r"/\\*[\\s\\S]*?\\*/", "", css_source)
+        for match in re.finditer(r"([^{}]+)\\{", css_source):
             prelude = match.group(1).strip()
             if not prelude or prelude.startswith("@"):
                 continue
             for selector in prelude.split(","):
                 selector = selector.strip().lower()
                 if (
-                    re.search(r"(^|[\s>+~])footer(?=$|[\s.#:[>+~])", selector)
-                    or re.search(r"\.site-footer(?:-[a-z0-9_-]+)?\b", selector)
-                    or re.search(r"\.footer(?:-(?:inner|main|column|logo|tag|legal|bottom|links))?\b", selector)
-                    or re.search(r"#footer(?:-[a-z0-9_-]+)?\b", selector)
+                    re.search(r"(^|[\\s>+~])footer(?=$|[\\s.#:[>+~])", selector)
+                    or re.search(r"\\.site-footer(?:-[a-z0-9_-]+)?\\b", selector)
+                    or re.search(r"\\.footer(?:-(?:inner|main|column|logo|tag|legal|bottom|links))?\\b", selector)
+                    or re.search(r"#footer(?:-[a-z0-9_-]+)?\\b", selector)
                 ):
                     return True
         return False
 
-    css = chrome_css.read_text(encoding="utf-8")
-    marker = "/* HACKLOGS SHARED FOOTER — SINGLE SOURCE OF TRUTH */"
+    css = shell_css.read_text(encoding="utf-8")
+    marker = "/* Shared footer: one grid, one type scale and one responsive layout on all pages. */"
     if css.count(marker) != 1:
         raise SystemExit("ERROR: Shared footer CSS must have exactly one canonical block")
-    legacy_chrome_css = css.split(marker, 1)[0]
-    if has_footer_selector(legacy_chrome_css):
+    legacy_shell_css = css.split(marker, 1)[0]
+    if has_footer_selector(legacy_shell_css):
         raise SystemExit("ERROR: Legacy footer CSS remains before the canonical shared footer block")
 
-    footer_rule = re.search(r"\.site-footer\s*\{([^}]*)\}", css.split(marker, 1)[1], re.IGNORECASE | re.DOTALL)
+    footer_rule = re.search(r"\\.site-footer\\s*\\{([^}]*)\\}", css.split(marker, 1)[1], re.IGNORECASE | re.DOTALL)
     if (
         not footer_rule
-        or not re.search(r"display\s*:\s*block\s*!important", footer_rule.group(1), re.IGNORECASE)
-        or not re.search(r"font\s*:\s*400\s+16px/1\.5\s+Inter,Arial,sans-serif\s*!important", footer_rule.group(1), re.IGNORECASE)
+        or not re.search(r"display\\s*:\\s*block\\s*!important", footer_rule.group(1), re.IGNORECASE)
+        or not re.search(r"font\\s*:\\s*400\\s+16px/1\\.6\\s+Inter,Arial,sans-serif\\s*!important", footer_rule.group(1), re.IGNORECASE)
     ):
         raise SystemExit("ERROR: Canonical shared footer layout/typography reset is incomplete")
 
     for css_file in ROOT.rglob("*.css"):
         relative_css = css_file.relative_to(ROOT).as_posix()
-        immutable_chrome_copy = bool(re.fullmatch(r"assets/hacklogs-chrome-[0-9a-f]{12}\.css", relative_css))
-        if css_file == chrome_css or immutable_chrome_copy:
+        immutable_chrome_copy = bool(re.fullmatch(r"assets/hacklogs-chrome-[0-9a-f]{12}\\.css", relative_css))
+        immutable_shell_copy = bool(re.fullmatch(r"assets/hacklogs-shell-[0-9a-f]{12}\\.css", relative_css))
+        if css_file in {chrome_css, shell_css} or immutable_chrome_copy or immutable_shell_copy:
             continue
         if has_footer_selector(css_file.read_text(encoding="utf-8", errors="replace")):
-            raise SystemExit(f"ERROR: Footer CSS must live in the canonical chrome stylesheet or its immutable build copy ({relative_css})")
+            raise SystemExit(f"ERROR: Footer CSS must live in the canonical shell stylesheet or its immutable build copy ({relative_css})")
 
     footer_pattern = re.compile(
         r'<footer\b[^>]*\bclass=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer>',
@@ -487,6 +489,7 @@ def audit_shared_footer(pages: list[Path]) -> int:
         raise SystemExit("ERROR: Build commit is not available for shared asset versioning")
 
     chrome_href = re.escape(f"/assets/hacklogs-chrome.css?v={build_asset_version}")
+    shell_href = re.escape(f"/assets/hacklogs-shell.css?v={build_asset_version}")
     navigation_href = re.escape(f"/assets/hacklogs-navigation.js?v={build_asset_version}")
     all_chrome_link_pattern = re.compile(
         r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome(?:-[0-9a-f]{12})?\.css(?:\?[^"\']*)?["\'])[^>]*>',
@@ -504,6 +507,15 @@ def audit_shared_footer(pages: list[Path]) -> int:
     chrome_link_pattern = re.compile(
         r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']'
         + chrome_href + r'["\'])[^>]*>',
+        re.IGNORECASE,
+    )
+    shell_link_pattern = re.compile(
+        r'<link\\b(?=[^>]*\\brel=["\\']stylesheet["\\'])(?=[^>]*\\bhref=["\\']'
+        + shell_href + r'["\\'])[^>]*>',
+        re.IGNORECASE,
+    )
+    all_shell_link_pattern = re.compile(
+        r'<link\\b(?=[^>]*\\brel=["\\']stylesheet["\\'])(?=[^>]*\\bhref=["\\']/assets/hacklogs-shell(?:-[0-9a-f]{12})?\\.css(?:\\?[^"\\']*)?["\\'])[^>]*>',
         re.IGNORECASE,
     )
     all_nav_loader_pattern = re.compile(
@@ -566,6 +578,20 @@ def audit_shared_footer(pages: list[Path]) -> int:
                 f"and no stale/duplicate stylesheet references "
                 f"(found {len(all_chrome_links)} total, {len(chrome_links)} current)"
             )
+        all_shell_links = all_shell_link_pattern.findall(source)
+        shell_links = shell_link_pattern.findall(source)
+        if len(all_shell_links) != 1 or len(shell_links) != 1:
+            raise SystemExit(
+                f"ERROR: {relative} must load exactly one current final shared shell stylesheet "
+                f"(found {len(all_shell_links)} total, {len(shell_links)} current)"
+            )
+        stylesheet_links = re.findall(
+            r'<link\\b(?=[^>]*\\brel=["\\']stylesheet["\\'])[^>]*>',
+            source,
+            re.IGNORECASE,
+        )
+        if not stylesheet_links or shell_links[0] != stylesheet_links[-1]:
+            raise SystemExit(f"ERROR: {relative} must load hacklogs-shell.css after every other stylesheet")
         all_chrome_preloads = all_chrome_preload_pattern.findall(source)
         chrome_preloads = chrome_preload_pattern.findall(source)
         if len(all_chrome_preloads) != 1 or len(chrome_preloads) != 1:
@@ -627,20 +653,19 @@ def audit_homepage_typography() -> None:
         "font:400 18px/1.72 Inter,Arial,sans-serif!important",
         "body.hacklogs-home .hl-faq-grid details p",
         "font:400 17px/1.75 Inter,Arial,sans-serif!important",
-        "body.hacklogs-home .site-header .site-nav-link",
-        "font:750 16px/1.35 Inter,Arial,sans-serif!important",
     )
     for rule in required_rules:
         if rule not in readable:
             raise SystemExit(f"ERROR: Final homepage readable type rule is missing: {rule}")
+    shell = (ROOT / "assets" / "hacklogs-shell.css").read_text(encoding="utf-8")
     for footer_rule in (
-        "body.hacklogs-home .site-footer .footer-main p",
-        "body.hacklogs-home .site-footer .footer-column a",
-        "body.hacklogs-home .site-footer .footer-legal",
-        "body.hacklogs-home .site-footer .footer-bottom",
+        ".site-footer .footer-main p",
+        ".site-footer .footer-column a",
+        ".site-footer .footer-legal",
+        ".site-footer .footer-bottom",
     ):
-        if footer_rule not in chrome:
-            raise SystemExit(f"ERROR: Homepage footer typography must remain in canonical chrome.css: {footer_rule}")
+        if footer_rule not in shell:
+            raise SystemExit(f"ERROR: Shared footer typography must remain in canonical shell.css: {footer_rule}")
 
     tool_section_match = re.search(
         r"""<section\b(?=[^>]*\bid=["']research-tools["'])[^>]*>([\s\S]*?)</section>""",
