@@ -1213,24 +1213,21 @@ def main() -> None:
             raise SystemExit(f"ERROR: Homepage archive count is missing or out of sync: {label}")
     navigation_js = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
     static_workflow = (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8")
-    if "analysis:0" not in navigation_js or 'data-category-count="analysis"' not in homepage_html:
-        raise SystemExit("ERROR: Security Analysis must appear in the mega-menu and its dynamic count logic")
-    if 'archive.filter(item=>item.content_type!=="intelligence").forEach' in navigation_js:
-        raise SystemExit("ERROR: Mega-menu writeup category counts must include every archive category")
     if "analysis" not in static_workflow or "analysis" not in homepage_html:
         raise SystemExit("ERROR: Static and client archive pipelines must both include Analysis")
+    header_template = (ROOT / "partials" / "site-header.html").read_text(encoding="utf-8")
+    if "site-mega" in header_template or "data-menu-group=" in header_template:
+        raise SystemExit("ERROR: Legacy mega-menu markup must stay out of the standard navbar")
+    if 'class="site-nav-cta"' not in header_template:
+        raise SystemExit("ERROR: Standard navbar must retain its visible Contact action")
     if "new Date(s)" in homepage_html or "formatDate=s=>" not in homepage_html:
         raise SystemExit("ERROR: Homepage card dates must use timezone-independent frontmatter date labels")
-    if "formatNavDate" not in navigation_js:
-        raise SystemExit("ERROR: Mega-menu dates must use the frontmatter date prefix")
-    # Editorial and motion contracts: menu dates stay human-readable, and the ticker
-    # has one canonical, left-to-right CSS implementation shared by both archive pages.
+    # The header is intentionally a plain link row now; homepage category filters
+    # still partition every report and the ticker retains its shared motion contract.
     navigation_js = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
     motion_css = (ROOT / "assets" / "hacklogs-motion.css").read_text(encoding="utf-8")
     layout_css = (ROOT / "assets" / "hacklogs-squareup-layout.css").read_text(encoding="utf-8")
     readability_css = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
-    if "formatNavDate" not in navigation_js or 'count===0?"Coming soon"' not in navigation_js:
-        raise SystemExit("ERROR: Mega-menu must format frontmatter dates and avoid empty zero-count severity labels")
     ticker_sets = re.findall(
         r'<div class="ticker-set" aria-hidden="true">([\s\S]*?)</div>',
         homepage_html,
