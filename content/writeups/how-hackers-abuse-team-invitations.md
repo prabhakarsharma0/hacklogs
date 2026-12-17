@@ -251,3 +251,8 @@ Do not include live invite tokens, other users' email addresses, workspace data 
 ## Takeaway
 
 The best bugs aren't always about clever payloads. Often they're about a form field that simply shouldn't exist, like a `role` the client gets to pick for itself. Every time you see a feature that moves someone from "outsider" to "insider" (invites, join links, account merges), ask one question: **what is actually stopping anyone else from doing the same thing?**
+
+## Related HackLogs Research
+
+- [Account Merging Vulnerabilities: How They Can Break Security](https://hacklogs.com/account-merging/) — Compare invitation acceptance with the identity checks required for account ownership changes.
+- [Double-Take OAuth: One Parameter, Two Callbacks](https://hacklogs.com/double-take/) — Review another authentication boundary where request interpretation matters.

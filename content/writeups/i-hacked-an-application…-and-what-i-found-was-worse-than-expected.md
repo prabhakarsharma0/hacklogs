@@ -223,3 +223,8 @@ The impact described is the potential consequence of the reported weaknesses; it
 This assessment was performed **only on an authorized target** with proper permission. All identifying information, screenshots, and sensitive data have been intentionally blurred to protect the organization’s confidentiality.
 
 Press enter or click to view image in full size![](https://miro.medium.com/v2/1*j-Hb9dwe8c_RrU3GcBDnZQ.jpeg)
+
+## Related HackLogs Research
+
+- [The XSS That Waited: How Customer Data Executed Inside the Admin Panel](https://hacklogs.com/blind-xss/) — Review how user-controlled data can cross into privileged internal interfaces.
+- [Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters](https://hacklogs.com/server-side/) — Explore request-handling mistakes that can affect backend operations.

@@ -737,6 +737,15 @@ def main() -> None:
     short_pages = []
     cover_paths = []
     cover_topics = []
+    article_routes = {
+        str(item.get("url") or "")
+        for item in archive
+        if re.fullmatch(r"/[a-z0-9-]+/", str(item.get("url") or ""))
+    }
+    # The RSA analysis has no directly related second report yet; its curated
+    # CVE Explained archive link is an acceptable discovery destination.
+    article_routes.add("/security-intelligence.html")
+    related_link_pages = 0
     for item in archive:
         destination = str(item.get("url") or "")
         if not re.fullmatch(r"/[a-z0-9-]+/", destination):
@@ -744,6 +753,34 @@ def main() -> None:
         target, _ = resolve_site_file(ROOT / "index.html", destination)
         if target is None or not target.is_file():
             raise SystemExit(f"ERROR: Missing clean article route: {destination}")
+
+        # Require a contextual link inside the report body, not just shared navigation.
+        article_html = target.read_text(encoding="utf-8")
+        article_body_match = re.search(
+            r'<article\b(?=[^>]*\bid=["\']article["\'])[^>]*>([\s\S]*?)</article>',
+            article_html,
+            re.IGNORECASE,
+        )
+        if not article_body_match:
+            raise SystemExit(f"ERROR: Could not locate the article body for {destination}")
+        body_hrefs = re.findall(
+            r'\bhref=["\']([^"\']+)["\']',
+            article_body_match.group(1),
+            re.IGNORECASE,
+        )
+        related_routes = set()
+        for href in body_hrefs:
+            parsed_href = urlsplit(href)
+            if parsed_href.netloc and parsed_href.netloc.lower() not in {"hacklogs.com", "www.hacklogs.com"}:
+                continue
+            route = unquote(parsed_href.path or "/")
+            if route in article_routes and route != destination:
+                related_routes.add(route)
+        if not related_routes:
+            raise SystemExit(
+                f"ERROR: Article {destination} must link contextually to another HackLogs report or the CVE Explained archive"
+            )
+        related_link_pages += 1
         short_pages.append(target)
         cover = str(item.get("cover_image") or "")
         cover_file = ROOT / cover.lstrip("/")
@@ -1301,6 +1338,7 @@ def main() -> None:
     print(
         "SITE AUDIT PASSED: "
         f"{len(pages)} public HTML pages, {shared_footer_pages} pages with identical shared footers, {len(archive)} short article routes, "
+        f"{related_link_pages} reports with contextual internal links, "
         f"{seo_titles_checked} SEO titles checked (maximum 59 characters), "
         f"{len(intelligence)} CVE Explained reports, {len(tools)} tool ad slots, "
         f"{len(sitemap_urls)} sitemap URLs, {len(feed_items)} RSS items, and {len(set(cover_paths))} unique report covers across {len(set(cover_topics))} dedicated visual topics. "

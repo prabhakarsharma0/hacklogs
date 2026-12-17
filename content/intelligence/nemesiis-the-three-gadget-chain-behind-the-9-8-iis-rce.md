@@ -149,6 +149,11 @@ Separately, none of these is critical. Together, they give unauthenticated RCE.
 
 The lesson: **modern vulnerabilities are chains, not single bugs**. Patch management is necessary, but understanding the chain is what helps you detect exploitation when it happens.
 
+## Related HackLogs Research
+
+- [CVE-2026-142748: NemesIIS — Critical Microsoft IIS Vulnerability Explained](https://hacklogs.com/cve-2026-142748/) — Read the companion vulnerability overview and remediation context.
+- [Django4Shell: The GeoDjango Bug That Writes Files and Runs Code](https://hacklogs.com/cve-2026-124827/) — Compare a separate server-side file-processing issue.
+
 ## Responsible Testing
 
 Follow the program's scope and rules. Do not test systems without authorization. Remove sensitive information before publishing.

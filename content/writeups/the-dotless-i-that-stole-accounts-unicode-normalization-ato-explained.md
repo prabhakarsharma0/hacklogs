@@ -166,6 +166,11 @@ Next time you test an authentication flow, try email variants. One dotless i cou
 
 ---
 
+## Related HackLogs Research
+
+- [Password Reset Vulnerabilities: How Forgot Password Flows Fail](https://hacklogs.com/hack-forgot/) — Check how identity matching and reset delivery interact.
+- [Account Merging Vulnerabilities: How They Can Break Security](https://hacklogs.com/account-merging/) — Explore another identity-verification boundary with account-level impact.
+
 ## Responsible Testing
 
 Follow the program's scope and rules. Do not test systems without authorization. Remove sensitive information before publishing.

@@ -137,6 +137,11 @@ Next time you test a mobile app, open MASTG v2. Look at the weakness list. Run t
 
 ---
 
+## Related HackLogs Research
+
+- [Android App Security Testing: Find Bugs Without a Decompiler](https://hacklogs.com/find-real/) — A practical starting point for manifest, component and configuration review.
+- [Dirty Stream: The Android Bug That Lets Any App Overwrite Your File](https://hacklogs.com/dirty-stream/) — See how an Android component trust boundary can become a file-write issue.
+
 ## Responsible Testing
 
 Follow the program's scope and rules. Do not test systems without authorization. Remove sensitive information before publishing.

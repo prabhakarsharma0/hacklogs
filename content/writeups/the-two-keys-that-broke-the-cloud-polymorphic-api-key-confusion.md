@@ -211,6 +211,11 @@ Next time you test a cloud API, send two auth headers at once. Use the tricks ab
 
 ---
 
+## Related HackLogs Research
+
+- [MCP OAuth Token Theft: The Hidden Trust Gap](https://hacklogs.com/mcp-oauth/) — Review issuer validation and credential binding in connected integrations.
+- [SSRF Attacks: How Cloud Metadata Can Expose Credentials](https://hacklogs.com/ssrf-attacks/) — Explore a separate cloud trust-boundary risk involving outbound requests.
+
 ## Responsible Testing
 
 Follow the program's scope and rules. Do not test systems without authorization. Remove sensitive information before publishing.

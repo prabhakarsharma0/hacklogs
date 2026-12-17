@@ -100,6 +100,10 @@ The right response is neither panic nor complacency: verify claims, protect curr
 
 ---
 
+## Explore More CVE Explained Research
+
+For other evidence-led vulnerability explainers and defensive analysis, browse the [HackLogs CVE Explained archive](https://hacklogs.com/security-intelligence.html).
+
 ## Responsible Testing
 
 Follow the program's scope and rules. Do not test systems without authorization. Remove sensitive information before publishing.

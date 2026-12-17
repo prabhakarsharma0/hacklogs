@@ -356,3 +356,8 @@ HTTP is just text that the **client controls**: path, parameters, headers, cooki
 - The `httpbin.org` examples echo requests and illustrate HTTP behaviour; they do not prove a vulnerability in httpbin or another service.
 - Timing and response-size differences are investigation clues, not proof of account enumeration or data leakage. Repeat tests carefully and account for network noise, caching, and rate limits.
 - Test only your own lab, approved training services, or explicitly in-scope targets. Do not send real reset tokens or sensitive data to an attacker-controlled destination.
+
+## Related HackLogs Research
+
+- [Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters](https://hacklogs.com/server-side/) — Practice comparing how proxies and application code parse request parameters.
+- [Double-Take OAuth: One Parameter, Two Callbacks](https://hacklogs.com/double-take/) — Follow a request value through validation and its final use.
