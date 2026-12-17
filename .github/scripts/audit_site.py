@@ -927,6 +927,21 @@ def main() -> None:
         raise SystemExit("ERROR: Archive cover art must use decorative alt text and human-readable publish dates")
     if 'class="hl-work-grid" id="reports"' not in intel_page_source or 'class="hl-work-card"' not in intel_page_source:
         raise SystemExit("ERROR: CVE Explained must use the same image-first card component as Writeups")
+    homepage_cve_css = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
+    for shared_card_rule in (
+        ".hacklogs-home .home-cve-section .home-cve-card,",
+        ".hl-work-card{",
+        ".home-cve-cover img,",
+        ".hl-work-art img{",
+        "font:700 22px/1.3 Inter,Arial,sans-serif!important",
+        "font:400 16px/1.75 Inter,Arial,sans-serif!important",
+        "grid-template-columns:repeat(2,minmax(0,1fr))!important",
+    ):
+        if shared_card_rule not in homepage_cve_css:
+            raise SystemExit(f"ERROR: Homepage and CVE archive card design token is missing: {shared_card_rule}")
+    for archive_page_source in (homepage_html, intel_page_source):
+        if "hacklogs-readable.css" not in archive_page_source:
+            raise SystemExit("ERROR: Homepage and CVE archive must load the same archive typography stylesheet")
     if "OPEN REPORT ↗" not in writeups_page_source:
         raise SystemExit("ERROR: Writeup archive cards must use the standard Open report action")
     if "x.cover_image||coverSvg(" not in writeups_page_source:
