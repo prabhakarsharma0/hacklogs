@@ -25,7 +25,7 @@ html.lenis,html.lenis body{height:auto}
 .hacklogs-home .hero-copy,.hacklogs-home .hero-art{position:relative;z-index:2}
 .hacklogs-home .hero:after{z-index:1!important;pointer-events:none}
 .hacklogs-home .hero-copy{z-index:2!important}
-/* Continuous field-notes ticker. Four identical sets make the -50% loop seamless. */
+/* Continuous field-notes ticker. Two distinct sets are repeated A/B/A/B for a seamless -50% loop. */
 .hacklogs-home .ticker{overflow:hidden!important}
 /* Native marquee: independent of GSAP/CDN availability. */
 .hacklogs-home .ticker-track{display:flex!important;flex-wrap:nowrap!important;align-items:center!important;width:max-content!important;min-width:100%!important;animation:hl-field-notes-marquee 38s linear infinite!important;will-change:transform}
