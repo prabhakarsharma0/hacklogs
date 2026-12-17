@@ -148,6 +148,9 @@
     else url.searchParams.set("severity", activeFilter);
     if (activePage > 1) url.searchParams.set("page", String(activePage));
     else url.searchParams.delete("page");
+    const query = searchInput.value.trim();
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
     window.history.replaceState(null, "", url.pathname + url.search + url.hash);
   }
 
