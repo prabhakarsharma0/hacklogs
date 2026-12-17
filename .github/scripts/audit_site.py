@@ -234,10 +234,10 @@ def audit_page_layout_contract() -> None:
     # The build must place the shared readability pass after chrome.css on both pages.
     for page_name, page_source in (("index.html", homepage), ("security-intelligence.html", cve)):
         stylesheet_hrefs = []
-        for link_tag in re.findall(r"<link\\b[^>]*>", page_source, re.IGNORECASE):
-            if not re.search(r"""\\brel=["']stylesheet["']""", link_tag, re.IGNORECASE):
+        for link_tag in re.findall(r"<link[^>]*>", page_source, re.IGNORECASE):
+            if not re.search(r"""rel=["']stylesheet["']""", link_tag, re.IGNORECASE):
                 continue
-            href_match = re.search(r"""\\bhref=["']([^"']+)["']""", link_tag, re.IGNORECASE)
+            href_match = re.search(r"""href=["']([^"']+)["']""", link_tag, re.IGNORECASE)
             if href_match:
                 stylesheet_hrefs.append(href_match.group(1))
         chrome_positions = [i for i, href in enumerate(stylesheet_hrefs) if "hacklogs-chrome.css" in href]
