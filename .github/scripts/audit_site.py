@@ -786,7 +786,7 @@ def main() -> None:
     # disappear between navigation counts and the homepage filter bar.
     def homepage_category(label: str) -> str:
         value = str(label or "").casefold()
-        if "security intelligence" in value or re.search(r"\\bintel\\b", value): return "intel"
+        if "security intelligence" in value or re.search(r"\bintel\b", value): return "intel"
         if "security analysis" in value: return "analysis"
         if re.search(r"mobile|android|apk", value): return "mobile"
         if re.search(r"cloud|aws|azure|gcp", value): return "cloud"
@@ -812,6 +812,8 @@ def main() -> None:
     shared_header = (ROOT / "partials" / "site-header.html").read_text(encoding="utf-8")
     if "analysis:0" not in navigation_js or 'data-category-count="analysis"' not in shared_header:
         raise SystemExit("ERROR: Security Analysis must appear in the mega-menu and its dynamic count logic")
+    if 'archive.filter(item=>item.content_type!=="intelligence").forEach' in navigation_js:
+        raise SystemExit("ERROR: Mega-menu writeup category counts must include every archive category")
     if "analysis" not in static_workflow or "analysis" not in homepage_html:
         raise SystemExit("ERROR: Static and client archive pipelines must both include Analysis")
     if "new Date(s)" in homepage_html or "formatDate=s=>" not in homepage_html:
