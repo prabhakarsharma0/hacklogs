@@ -1574,7 +1574,11 @@ jobs:
             )
             if len(links) != 6:
                 raise SystemExit(f"ERROR: {route} must have six top-level nav links; found {len(links)}")
-            if 'href="/contact.html"' not in header or 'class="site-nav-cta"' not in header:
+            has_contact_cta = (
+                'href="/contact.html"' in header
+                and re.search(r'class=["\'][^"\']*\bsite-nav-cta\b[^"\']*["\']', header, re.IGNORECASE)
+            )
+            if not has_contact_cta:
                 raise SystemExit(f"ERROR: {route} is missing Contact inside the header")
             if "linkedin.com/in/prabhakar-sharmaps/" in header:
                 raise SystemExit(f"ERROR: {route} has the unwanted LinkedIn header button")
