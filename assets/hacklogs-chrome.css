@@ -1616,3 +1616,32 @@ html.hacklogs-home main>section.hero.shell h1{text-align:center!important;margin
 @media(max-width:420px){
   .shell,.wrap,.site-header-inner,.site-footer .footer-inner,.tools-main{width:calc(100% - 32px)!important}
 }
+
+/* Shared footer readability overrides belong in the canonical footer stylesheet. */
+html.hacklogs-home .site-footer .footer-main p,
+body.hacklogs-cve-page .site-footer .footer-main p{
+  font-size:16px!important;
+  line-height:1.75!important;
+}
+html.hacklogs-home .site-footer .footer-column a,
+body.hacklogs-cve-page .site-footer .footer-column a{
+  font-size:15.5px!important;
+  line-height:1.7!important;
+}
+html.hacklogs-home .site-footer .footer-legal,
+body.hacklogs-cve-page .site-footer .footer-legal{
+  font-size:14px!important;
+  line-height:1.7!important;
+}
+html.hacklogs-home .site-footer .footer-bottom,
+body.hacklogs-cve-page .site-footer .footer-bottom{
+  font-size:12px!important;
+  line-height:1.65!important;
+}
+@media(max-width:680px){
+  html.hacklogs-home .site-footer .footer-column a,
+  body.hacklogs-cve-page .site-footer .footer-column a{
+    font-size:15px!important;
+  }
+}
+

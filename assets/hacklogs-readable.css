@@ -669,27 +669,6 @@ body.hacklogs-cve-page .site-header .site-menu-toggle{
   padding:10px 15px!important;
   font-size:13px!important;
 }
-html.hacklogs-home .site-footer .footer-main p,
-body.hacklogs-cve-page .site-footer .footer-main p{
-  font-size:16px!important;
-  line-height:1.75!important;
-}
-html.hacklogs-home .site-footer .footer-column a,
-body.hacklogs-cve-page .site-footer .footer-column a{
-  font-size:15.5px!important;
-  line-height:1.7!important;
-}
-html.hacklogs-home .site-footer .footer-legal,
-body.hacklogs-cve-page .site-footer .footer-legal{
-  font-size:14px!important;
-  line-height:1.7!important;
-}
-html.hacklogs-home .site-footer .footer-bottom,
-body.hacklogs-cve-page .site-footer .footer-bottom{
-  font-size:12px!important;
-  line-height:1.65!important;
-}
-
 @media(max-width:920px){
   html.hacklogs-home .hl-shared-hero h1,
   body.hacklogs-cve-page .hl-shared-hero h1{
@@ -763,9 +742,5 @@ body.hacklogs-cve-page .site-footer .footer-bottom{
     line-height:1.7!important;
   }
   body.hacklogs-cve-page .hl-cta p{font-size:16.5px!important}
-  html.hacklogs-home .site-footer .footer-column a,
-  body.hacklogs-cve-page .site-footer .footer-column a{
-    font-size:15px!important;
-  }
 }
 
