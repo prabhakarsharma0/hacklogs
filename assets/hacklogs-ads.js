@@ -76,7 +76,7 @@
     });
     creativeObserver.observe(slot, { childList: true, subtree: true });
     slot.append(options, provider);
-    timeoutId = window.setTimeout(removeEmpty, 18000);
+    timeoutId = window.setTimeout(removeEmpty, 25000);
   }
 
   function setConsent(nextEnabled) {
