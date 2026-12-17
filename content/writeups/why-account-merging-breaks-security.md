@@ -232,7 +232,7 @@ This is a minimal in-memory teaching example. It does not implement production-g
 
 ## Related HackLogs Research
 
-Authorization bugs can also appear when different application layers interpret the same request differently. See [Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters](https://hacklogs.com/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/) for a practical example involving duplicate parameters and inconsistent checks.
+Authorization bugs can also appear when different application layers interpret the same request differently. See [Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters](https://hacklogs.com/server-side/) for a practical example involving duplicate parameters and inconsistent checks.
 
 ## The pattern to remember
 
