@@ -1251,7 +1251,6 @@ body.hacklogs-contact-page .hl-contact-link{padding:22px 0!important;border-colo
  body.hacklogs-contact-page .hl-page-banner p{font-size:16px!important}
  body.hacklogs-contact-page .hl-contact-layout{grid-template-columns:minmax(0,1fr)!important;gap:22px!important}
  body.hacklogs-contact-page .hl-contact-note{padding:20px!important}
- body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .site-footer .footer-inner,body.hacklogs-cve-page .site-footer .footer-inner{width:calc(100% - 36px)!important;padding:34px 0 18px!important}
  body.hacklogs-cve-page .hl-shared-hero{min-height:0!important;padding:46px 18px 38px!important}
  body.hacklogs-cve-page .hl-shared-hero h1{font-size:clamp(36px,8.8vw,48px)!important;line-height:1.12!important;margin:15px auto 13px!important}
  body.hacklogs-cve-page .hl-shared-hero .hero-copy>p{font-size:16.5px!important;line-height:1.7!important}
@@ -1263,7 +1262,6 @@ body.hacklogs-contact-page .hl-contact-link{padding:22px 0!important;border-colo
 }
 @media(max-width:430px){
  body.hacklogs-about-page .hl-page,body.hacklogs-contact-page .hl-page,body.hacklogs-about-page .hl-two-col{width:calc(100% - 30px)!important}
- body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .site-footer .footer-inner,body.hacklogs-cve-page .site-footer .footer-inner{width:calc(100% - 30px)!important}
  body.hacklogs-cve-page .hl-shared-hero .hero-actions{align-items:stretch!important;flex-direction:column!important}
  body.hacklogs-cve-page .hl-shared-hero .cta,body.hacklogs-cve-page .hl-shared-hero .cta-secondary{width:100%!important}
 }
