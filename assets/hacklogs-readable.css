@@ -191,7 +191,7 @@ small,.caption,.quiet,.muted{font-size:13px}
 }
 .hl-shared-hero .cta,.hl-shared-hero .cta-secondary{
   display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  gap:14px!important;min-height:48px!important;padding:12px 17px!important;
+  gap:14px!important;min-height:54px!important;padding:15px 19px!important;
   border:1px solid #caff00!important;border-radius:4px!important;
   font:700 11px/1.3 Inter,Arial,sans-serif!important;letter-spacing:.04em!important;
   text-decoration:none!important;transition:background .18s,color .18s,border-color .18s!important;
