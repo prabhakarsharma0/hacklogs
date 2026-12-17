@@ -1134,21 +1134,31 @@ def main() -> None:
         raise SystemExit("ERROR: Homepage card dates must use timezone-independent frontmatter date labels")
     if "formatNavDate" not in navigation_js:
         raise SystemExit("ERROR: Mega-menu dates must use the frontmatter date prefix")
-    # Editorial and motion contracts: menu dates stay human-readable, the ticker
-    # contains two distinct alternating sets, and reduced-motion users get a static line.
+    # Editorial and motion contracts: menu dates stay human-readable, and the ticker
+    # has one canonical, left-to-right CSS implementation shared by both archive pages.
     navigation_js = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
     motion_css = (ROOT / "assets" / "hacklogs-motion.css").read_text(encoding="utf-8")
+    layout_css = (ROOT / "assets" / "hacklogs-squareup-layout.css").read_text(encoding="utf-8")
+    readability_css = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
     if "formatNavDate" not in navigation_js or 'count===0?"Coming soon"' not in navigation_js:
         raise SystemExit("ERROR: Mega-menu must format frontmatter dates and avoid empty zero-count severity labels")
     ticker_sets = re.findall(
-        r'<div class="ticker-set" aria-hidden="true">([\s\S]*?)</div>',
+        r'<div class="ticker-set" aria-hidden="true">([\\s\\S]*?)</div>',
         homepage_html,
         re.IGNORECASE,
     )
     if len(ticker_sets) != 4 or ticker_sets[0] != ticker_sets[2] or ticker_sets[1] != ticker_sets[3] or ticker_sets[0] == ticker_sets[1]:
         raise SystemExit("ERROR: Homepage field-notes ticker must loop two distinct message sets twice")
-    if "animation:none!important;transform:none!important" not in motion_css or ".hacklogs-home .ticker-set:not(:first-child){display:none!important}" not in motion_css:
-        raise SystemExit("ERROR: Reduced-motion ticker must render as a static, non-repeating line")
+    if (
+        readability_css.count("@keyframes hl-field-notes-loop") != 1
+        or "animation:hl-field-notes-loop 32s linear infinite!important" not in readability_css
+        or "animation-duration:60s!important" not in readability_css
+        or "animation-iteration-count:infinite!important" not in readability_css
+        or "hl-shared-ticker-loop" in readability_css
+        or ".ticker-track" in motion_css
+        or ".ticker-track" in layout_css
+    ):
+        raise SystemExit("ERROR: Field-notes ticker must have one canonical loop and no legacy CSS overrides")
     if 'alt="" loading="lazy" decoding="async"' not in homepage_html:
         raise SystemExit("ERROR: Homepage archive cover images must not expose decorative cover alt text")
     if 'item.researchStatus.trim().toLowerCase()!==item.catLabel.trim().toLowerCase()?' not in homepage_html:
