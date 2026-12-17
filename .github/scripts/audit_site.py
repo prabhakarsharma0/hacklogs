@@ -176,8 +176,17 @@ def audit_page_layout_contract() -> None:
 
     for required in (
         ".site-header-inner{",
-        ".site-nav-link,.site-nav-group-link,.site-nav-trigger{",
+        "header#site-header .site-header-inner{",
+        "grid-template-columns:max-content minmax(0,1fr)!important",
+        "header#site-header .site-brand{",
+        "justify-self:start!important",
+        "justify-self:end!important",
+        "header#site-header .site-nav a.site-mega-cta",
+        "-webkit-text-fill-color:#10170b!important",
         ".site-footer .footer-inner{",
+        "grid-template-columns:minmax(0,1.4fr) minmax(150px,1fr)",
+        "text-align:left!important",
+        ".site-footer .footer-main:before{display:none!important;content:none!important}",
         "main a.hl-btn:not(.secondary)",
         "main button:not(.search-clear)",
         "main .hl-page-banner p{",
