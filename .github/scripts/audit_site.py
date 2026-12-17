@@ -809,8 +809,7 @@ def main() -> None:
             raise SystemExit(f"ERROR: Homepage archive count is missing or out of sync: {label}")
     navigation_js = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
     static_workflow = (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8")
-    shared_header = (ROOT / "partials" / "site-header.html").read_text(encoding="utf-8")
-    if "analysis:0" not in navigation_js or 'data-category-count="analysis"' not in shared_header:
+    if "analysis:0" not in navigation_js or 'data-category-count="analysis"' not in homepage_html:
         raise SystemExit("ERROR: Security Analysis must appear in the mega-menu and its dynamic count logic")
     if 'archive.filter(item=>item.content_type!=="intelligence").forEach' in navigation_js:
         raise SystemExit("ERROR: Mega-menu writeup category counts must include every archive category")
