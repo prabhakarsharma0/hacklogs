@@ -158,7 +158,7 @@ def audit_html_style_placement() -> None:
 
 
 def audit_page_layout_contract() -> None:
-    """Guard the deliberately different widths of landing, article, CVE and tools pages."""
+    """Guard the responsive widths and shared chrome of landing, article, archive and tools pages."""
     chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
     if "header.shell" in chrome:
         raise SystemExit("ERROR: Legacy header.shell CSS returned after the shared site-header migration")
@@ -210,6 +210,20 @@ def audit_page_layout_contract() -> None:
         or "body:has(#reports) main.wrap" in chrome
     ):
         raise SystemExit("ERROR: Writeups and CVE Explained must use the same shared archive layout contract")
+
+    cve_page_css = (ROOT / "assets" / "hacklogs-cve-page.css").read_text(encoding="utf-8")
+    if (
+        'class="hacklogs-cve-page"' not in cve
+        or "hacklogs-chrome.css" not in cve
+        or "hacklogs-cve-page.css" not in cve
+        or len(cve_page_css) > 10000
+        or "width: min(1456px, calc(100% - 64px))" not in cve_page_css
+        or "font-size: clamp(42px, 4.6vw, 60px)" not in cve_page_css
+        or "font-size: 18px !important" not in cve_page_css
+        or "grid-template-columns: repeat(2, minmax(0, 1fr))" not in cve_page_css
+        or "background: transparent !important" not in cve_page_css
+    ):
+        raise SystemExit("ERROR: CVE Explained must retain its wide, readable, page-scoped layout and shared header styles")
 
     if not re.search(r'<main\b[^>]*\bclass=["\'][^"\']*\bshell\b[^"\']*\btools-main\b', tools_page, re.IGNORECASE):
         raise SystemExit("ERROR: Tools hub must retain its own .tools-main shell")
