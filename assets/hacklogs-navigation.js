@@ -6,7 +6,7 @@
   if (!header || !nav) return;
 
   const groups = [...nav.querySelectorAll("[data-menu-group]")];
-  const isMobile = () => window.matchMedia("(max-width: 920px)").matches;
+  const isMobile = () => window.matchMedia("(max-width: 1080px)").matches;
   const canHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches && !isMobile();
   const openTimers = new WeakMap();
   const closeTimers = new WeakMap();
