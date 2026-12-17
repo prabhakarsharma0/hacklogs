@@ -131,3 +131,198 @@ small,.caption,.quiet,.muted{font-size:13px}
   .hacklogs-home .home-cve-section .home-cve-card h3,
   .hl-work-card .hl-work-copy h3{font-size:21px!important}
 }
+
+/* ONE SHARED PAGE SYSTEM — homepage and CVE Explained use the same hero,
+   field-notes ticker, archive heading, gutters, controls and responsive rhythm. */
+.hl-shared-hero{
+  width:100%!important;max-width:none!important;min-height:590px!important;
+  margin:0!important;padding:75px 28px 58px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:0!important;text-align:center!important;
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 50% 118%,rgba(202,255,0,.12),transparent 57%),
+    repeating-radial-gradient(ellipse at 50% 118%,transparent 0 17px,rgba(202,255,0,.07) 18px,transparent 19px 29px),
+    #141414!important;
+  border-bottom:1px solid #333!important;
+}
+.hl-shared-hero:before{
+  content:""!important;position:absolute!important;z-index:-1!important;inset:0!important;
+  background-image:radial-gradient(rgba(255,255,255,.06) .6px,transparent .6px)!important;
+  background-size:6px 6px!important;opacity:.2!important;pointer-events:none!important;
+}
+.hl-shared-hero:after{display:none!important}
+.hl-shared-hero .hero-copy{
+  width:min(900px,100%)!important;max-width:900px!important;min-width:0!important;
+  margin:0 auto!important;text-align:center!important;position:relative!important;z-index:1!important;
+}
+.hl-shared-hero .kicker{
+  display:inline-block!important;margin:0!important;
+  color:#caff00!important;font:500 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.14em!important;text-transform:uppercase!important;
+}
+.hl-shared-hero .kicker:before{
+  content:""!important;display:inline-block!important;width:25px!important;height:1px!important;
+  margin:0 10px 3px 0!important;background:#caff00!important;vertical-align:middle!important;
+}
+.hl-shared-hero h1{
+  max-width:900px!important;margin:21px auto 16px!important;padding:0!important;
+  color:#f2f2f2!important;font:650 clamp(42px,4.3vw,62px)/1.09 Inter,Arial,sans-serif!important;
+  letter-spacing:-.055em!important;text-align:center!important;
+}
+.hl-shared-hero h1 span{color:#caff00!important}
+.hl-shared-hero .hero-copy>p{
+  max-width:710px!important;margin:0 auto!important;color:#d2dede!important;
+  font:400 17px/1.75 Inter,Arial,sans-serif!important;letter-spacing:0!important;
+}
+.hl-shared-hero .chips{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:7px!important;margin:19px auto 0!important;
+}
+.hl-shared-hero .chip{
+  display:inline-flex!important;align-items:center!important;
+  padding:7px 10px!important;border:1px solid #3b3b3b!important;border-radius:3px!important;
+  background:#202020!important;color:#d2d2d2!important;
+  font:500 11px/1.4 Inter,Arial,sans-serif!important;letter-spacing:.04em!important;
+}
+.hl-shared-hero .hero-actions{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;flex-wrap:wrap!important;margin:25px auto 0!important;
+}
+.hl-shared-hero .cta,.hl-shared-hero .cta-secondary{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:14px!important;min-height:54px!important;padding:15px 19px!important;
+  border:1px solid #caff00!important;border-radius:4px!important;
+  font:700 11px/1.3 Inter,Arial,sans-serif!important;letter-spacing:.04em!important;
+  text-decoration:none!important;transition:background .18s,color .18s,border-color .18s!important;
+}
+.hl-shared-hero .cta{background:#caff00!important;color:#101010!important}
+.hl-shared-hero .cta-secondary{background:#10191e!important;color:#caff00!important;border-color:#51634d!important}
+.hl-shared-hero .cta:hover{background:#ddff65!important}
+.hl-shared-hero .cta-secondary:hover{background:#1b292b!important;color:#eaffb5!important}
+
+/* The same animated RECON / VALIDATE / DISCLOSE strip sits under both heroes. */
+.hl-shared-ticker{
+  display:block!important;position:relative!important;width:100%!important;
+  min-height:48px!important;padding:12px 0!important;
+  overflow:hidden!important;white-space:nowrap!important;
+  border-top:1px solid #293a43!important;border-bottom:1px solid #293a43!important;
+  background:#151515!important;color:#d0d0d0!important;
+}
+.hl-shared-ticker .ticker-track{
+  display:flex!important;width:max-content!important;min-width:max-content!important;
+  animation:hl-shared-ticker-loop 38s linear infinite!important;
+  transform:translate3d(0,0,0)!important;will-change:transform!important;
+}
+.hl-shared-ticker .ticker-set{
+  display:flex!important;flex:none!important;align-items:center!important;gap:0!important;
+  flex-wrap:nowrap!important;
+}
+.hl-shared-ticker .ticker-set span{
+  display:inline-flex!important;flex:none!important;align-items:center!important;
+  padding:0 23px!important;border-right:1px solid #293a43!important;
+  color:#d0d0d0!important;font:600 12px/1.5 Inter,Arial,sans-serif!important;
+  letter-spacing:.09em!important;white-space:nowrap!important;
+}
+.hl-shared-ticker .ticker-set b{color:#caff00!important;font-weight:750!important}
+.hl-shared-ticker:hover .ticker-track{animation-play-state:paused!important}
+@keyframes hl-shared-ticker-loop{
+  from{transform:translate3d(0,0,0)}
+  to{transform:translate3d(-25%,0,0)}
+}
+
+/* Shared archive canvas/head/control geometry for homepage research and CVE reports. */
+.hl-shared-archive{
+  display:block!important;width:min(1680px,calc(100% - 64px))!important;
+  max-width:1680px!important;margin:0 auto!important;padding:70px 0 76px!important;
+  box-sizing:border-box!important;
+}
+.hl-shared-archive .archive-head{
+  display:flex!important;justify-content:space-between!important;align-items:end!important;
+  gap:30px!important;margin:0 0 25px!important;
+}
+.hl-shared-archive .archive-head>div>.eyebrow{
+  display:block!important;font-size:12px!important;line-height:1.4!important;
+}
+.hl-shared-archive .archive-head h2{
+  max-width:1000px!important;margin:10px 0 0!important;padding:0!important;
+  color:#f2f2f2!important;font:700 clamp(54px,5.4vw,72px)/1 Inter,Arial,sans-serif!important;
+  letter-spacing:-.075em!important;
+}
+.hl-shared-archive .archive-head>p{
+  max-width:390px!important;margin:0!important;color:#c4d1d3!important;
+  font:400 16.5px/1.7 Inter,Arial,sans-serif!important;
+}
+.hl-shared-archive .archive-tools{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:18px!important;margin:0 0 19px!important;padding:13px 0 15px!important;
+  border-top:1px solid #293a43!important;border-bottom:1px solid #293a43!important;
+}
+.hl-shared-archive .filters{
+  display:flex!important;align-items:center!important;gap:7px!important;flex-wrap:wrap!important;
+}
+.hl-shared-archive .filters button{
+  min-height:40px!important;padding:9px 13px!important;border:1px solid #414141!important;
+  border-radius:3px!important;background:#222!important;color:#cacaca!important;
+  font:600 13px/1.35 Inter,Arial,sans-serif!important;letter-spacing:0!important;
+}
+.hl-shared-archive .filters button:hover{
+  border-color:#8aab55!important;color:#f2f2f2!important;
+}
+.hl-shared-archive .filters button.active,
+.hl-shared-archive .filters button[aria-pressed="true"]{
+  border-color:#caff00!important;background:#caff00!important;color:#111!important;
+}
+.hl-shared-archive .archive-search{width:min(340px,100%)!important;min-width:240px!important}
+.hl-shared-archive .search{
+  width:100%!important;min-height:44px!important;padding:10px 12px!important;
+  border:1px solid #414141!important;border-radius:3px!important;
+  background:#202020!important;color:#f2f2f2!important;
+  font:400 15px/1.4 Inter,Arial,sans-serif!important;
+}
+.hl-shared-archive .search::placeholder{color:#8e999a!important;opacity:1!important}
+.hl-shared-archive .hl-archive-summary{
+  display:flex!important;align-items:center!important;justify-content:flex-end!important;
+  margin:-5px 0 14px!important;
+}
+.hl-shared-archive .count{
+  color:#a2b3ba!important;font:600 12px/1.5 ui-monospace,monospace!important;
+  letter-spacing:.09em!important;text-transform:uppercase!important;
+}
+body.hacklogs-cve-page .hl-shared-archive .hl-work-grid{
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  align-items:stretch!important;gap:18px!important;
+}
+body.hacklogs-cve-page .hl-page{
+  width:min(1680px,calc(100% - 64px))!important;max-width:1680px!important;margin:0 auto!important;
+}
+body.hacklogs-cve-page .hl-page .hl-section{padding:70px 0!important}
+
+@media(max-width:920px){
+  .hl-shared-hero{min-height:510px!important;padding:60px 20px 46px!important}
+  .hl-shared-archive{width:calc(100% - 48px)!important;padding:56px 0 60px!important}
+  .hl-shared-archive .archive-head{display:block!important}
+  .hl-shared-archive .archive-head>p{margin-top:12px!important}
+}
+@media(max-width:800px){
+  .hl-shared-hero{min-height:460px!important;padding:48px 17px 38px!important}
+  .hl-shared-hero h1{font-size:clamp(35px,9vw,45px)!important;line-height:1.12!important}
+  .hl-shared-hero .hero-copy>p{font-size:16px!important;line-height:1.75!important}
+  .hl-shared-hero .chip{font-size:10px!important;padding:6px 8px!important}
+  .hl-shared-ticker{min-height:45px!important;padding:10px 0!important}
+  .hl-shared-ticker .ticker-set span{padding-inline:15px!important;font-size:10.5px!important}
+  .hl-shared-archive{width:calc(100% - 36px)!important;padding:44px 0 48px!important}
+  .hl-shared-archive .archive-head{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:10px!important;margin-bottom:18px!important}
+  .hl-shared-archive .archive-head h2{font-size:clamp(42px,10vw,52px)!important}
+  .hl-shared-archive .archive-head>p{font-size:17px!important;line-height:1.8!important}
+  .hl-shared-archive .archive-tools{flex-direction:column!important;align-items:stretch!important;gap:12px!important;padding:13px 0!important;margin-bottom:16px!important}
+  .hl-shared-archive .filters{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .hl-shared-archive .filters button{width:100%!important;min-height:44px!important;padding:10px 8px!important;font-size:13px!important;white-space:normal!important}
+  .hl-shared-archive .archive-search{width:100%!important;min-width:0!important}
+  body.hacklogs-cve-page .hl-shared-archive .hl-work-grid{grid-template-columns:minmax(0,1fr)!important;gap:15px!important}
+  body.hacklogs-cve-page .hl-page{width:calc(100% - 36px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .hl-shared-ticker .ticker-track{animation-duration:90s!important}
+}
+

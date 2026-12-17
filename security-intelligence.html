@@ -23,8 +23,7 @@
   <link rel="stylesheet" href="/assets/hacklogs-shared-pages.css?v=20261217-cvealign1">
   <link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261217-cvealign1">
   <link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
-  <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261217-cvealign1">
-  <link rel="stylesheet" href="/assets/hacklogs-cve-page.css?v=20261217-cvealign1">
+  <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261217-shared-template1">
   <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
   <script src="/assets/hacklogs-cover-fallbacks.js?v=20261216b" defer></script>
 </head>
@@ -44,10 +43,10 @@
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
 </header>
 <main>
-  <section class="hl-page-banner">
-    <div class="inner">
-      <div class="eyebrow">HACKLOGS / CVE EXPLAINED</div>
-      <h1>Understand the vulnerability.<br><span class="lime">Know what to do next.</span></h1>
+  <section class="shell hero hl-shared-hero">
+    <div class="hero-copy">
+      <div class="kicker">HACKLOGS / CVE EXPLAINED</div>
+      <h1>Understand the vulnerability.<br><span>Know what to do next.</span></h1>
       <p>Evidence-led vulnerability explainers covering affected software, root cause, real-world impact and practical mitigation — grounded in vendor advisories and trusted research.</p>
       <div class="chips">
         <span class="chip">VENDOR ADVISORIES</span>
@@ -55,35 +54,48 @@
         <span class="chip">IMPACT</span>
         <span class="chip">MITIGATION</span>
       </div>
+      <div class="hero-actions">
+        <a class="cta" href="#cve-reports">LATEST CVE REPORTS <b>↗</b></a>
+        <a class="cta-secondary" href="/writeups.html">BUG BOUNTY WRITEUPS ↗</a>
+      </div>
     </div>
   </section>
 
+  <div class="ticker hl-shared-ticker" role="region" aria-label="HackLogs focus areas">
+    <div class="ticker-track">
+      <div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON &amp; ASSET MAPPING</span><span>AUTHORIZATION &amp; IDENTITY TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div>
+      <div class="ticker-set" aria-hidden="true"><span>SESSION &amp; ACCOUNT FLOWS</span><span>MOBILE APP SECURITY</span><span>CLOUD TRUST BOUNDARIES</span><span>EVIDENCE-LED REPORTING</span><span>RECON · VALIDATE · DISCLOSE</span></div>
+      <div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON &amp; ASSET MAPPING</span><span>AUTHORIZATION &amp; IDENTITY TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div>
+      <div class="ticker-set" aria-hidden="true"><span>SESSION &amp; ACCOUNT FLOWS</span><span>MOBILE APP SECURITY</span><span>CLOUD TRUST BOUNDARIES</span><span>EVIDENCE-LED REPORTING</span><span>RECON · VALIDATE · DISCLOSE</span></div>
+    </div>
+  </div>
+
+  <section class="shell archive hl-shared-archive" id="cve-reports">
+    <div class="archive-head">
+      <div>
+        <div class="eyebrow">VULNERABILITY RESEARCH / 01</div>
+        <h2>Latest CVE explainers.</h2>
+      </div>
+      <p>Open a report for affected versions, technical context, validation guidance and remediation steps.</p>
+    </div>
+
+    <div class="archive-tools">
+      <div class="filters" id="intelligence-filters" aria-label="Filter CVE reports">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+      </div>
+      <div class="archive-search">
+        <input class="search" type="search" id="intelligence-search" placeholder="Search CVE ID, software or topic…" aria-label="Search CVE explainers">
+      </div>
+    </div>
+    <div class="hl-archive-summary">
+      <span class="count" id="count" role="status" aria-live="polite">Loading reports…</span>
+    </div>
+    <div class="hl-work-grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>
+    <nav class="hl-archive-pagination" id="intel-pagination" aria-label="CVE report pages" hidden></nav>
+    <script id="hacklogs-intelligence-data" type="application/json">[]</script>
+  </section>
+
   <div class="hl-page">
-    <section class="hl-section">
-      <div class="hl-section-head">
-        <div>
-          <div class="eyebrow">VULNERABILITY RESEARCH / 01</div>
-          <h2>Latest CVE explainers</h2>
-        </div>
-        <p>Open a report for affected versions, technical context, validation guidance and remediation steps.</p>
-      </div>
-
-      <div class="hl-archive-controls">
-        <div class="hl-archive-filters" id="intelligence-filters" aria-label="Filter CVE reports">
-          <button type="button" data-filter="all" aria-pressed="true">All</button>
-        </div>
-        <div class="hl-archive-search">
-          <input type="search" id="intelligence-search" placeholder="Search CVE ID, software or topic…" aria-label="Search CVE explainers">
-        </div>
-      </div>
-      <div class="hl-archive-summary">
-        <span class="count" id="count" role="status" aria-live="polite">Loading reports…</span>
-      </div>
-      <div class="hl-work-grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>
-      <nav class="hl-archive-pagination" id="intel-pagination" aria-label="CVE report pages" hidden></nav>
-      <script id="hacklogs-intelligence-data" type="application/json">[]</script>
-    </section>
-
     <section class="hl-section">
       <div class="hl-cta">
         <div class="eyebrow">TURN INFORMATION INTO ACTION</div>

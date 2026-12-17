@@ -211,19 +211,22 @@ def audit_page_layout_contract() -> None:
     ):
         raise SystemExit("ERROR: Writeups and CVE Explained must use the same shared archive layout contract")
 
-    cve_page_css = (ROOT / "assets" / "hacklogs-cve-page.css").read_text(encoding="utf-8")
+    shared_visual_css = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
     if (
-        'class="hacklogs-cve-page"' not in cve
-        or "hacklogs-chrome.css" not in cve
-        or "hacklogs-cve-page.css" not in cve
-        or len(cve_page_css) > 10000
-        or "width: min(1456px, calc(100% - 64px))" not in cve_page_css
-        or "font-size: clamp(42px, 4.6vw, 60px)" not in cve_page_css
-        or "font-size: 18px !important" not in cve_page_css
-        or "grid-template-columns: repeat(2, minmax(0, 1fr))" not in cve_page_css
-        or "background: transparent !important" not in cve_page_css
+        'class="shell hero hl-shared-hero"' not in homepage
+        or 'class="shell hero hl-shared-hero"' not in cve
+        or 'class="ticker hl-shared-ticker"' not in homepage
+        or 'class="ticker hl-shared-ticker"' not in cve
+        or 'class="shell archive hl-shared-archive' not in homepage
+        or 'class="shell archive hl-shared-archive"' not in cve
+        or 'class="hacklogs-cve-page"' not in cve
+        or "hacklogs-cve-page.css" in cve
+        or ".hl-shared-hero{" not in shared_visual_css
+        or ".hl-shared-ticker{" not in shared_visual_css
+        or ".hl-shared-archive{" not in shared_visual_css
+        or ".hl-shared-archive .archive-head h2{" not in shared_visual_css
     ):
-        raise SystemExit("ERROR: CVE Explained must retain its wide, readable, page-scoped layout and shared header styles")
+        raise SystemExit("ERROR: Homepage and CVE Explained must use the same hero, ticker and archive component system")
 
     if not re.search(r'<main\b[^>]*\bclass=["\'][^"\']*\bshell\b[^"\']*\btools-main\b', tools_page, re.IGNORECASE):
         raise SystemExit("ERROR: Tools hub must retain its own .tools-main shell")
