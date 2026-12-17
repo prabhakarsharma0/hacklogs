@@ -616,6 +616,57 @@ def audit_homepage_typography() -> None:
         if footer_rule not in chrome:
             raise SystemExit(f"ERROR: Homepage footer typography must remain in canonical chrome.css: {footer_rule}")
 
+    tool_section_match = re.search(
+        r"""<section\b(?=[^>]*\bid=["']research-tools["'])[^>]*>([\s\S]*?)</section>""",
+        homepage,
+        re.IGNORECASE,
+    )
+    if not tool_section_match:
+        raise SystemExit("ERROR: Homepage research workbench section is missing")
+    tool_cards = re.findall(
+        r"""<a\b(?=[^>]*\bclass=["'][^"']*\bhl-service-tile\b[^"']*["'])\b([^>]*)>([\s\S]*?)</a\s*>""",
+        tool_section_match.group(1),
+        re.IGNORECASE,
+    )
+    expected_tools = {
+        "jwt": "/tools/jwt-decoder/",
+        "headers": "/tools/security-headers-checker/",
+        "idor": "/tools/idor-bola-mapper/",
+        "lineage": "/tools/account-lineage/",
+    }
+    rendered_tools = {}
+    for attributes, card_html in tool_cards:
+        key_match = re.search(r"""\bdata-tool-card=["']([^"']+)["']""", attributes, re.IGNORECASE)
+        href_match = re.search(r"""\bhref=["']([^"']+)["']""", attributes, re.IGNORECASE)
+        if not key_match or not href_match:
+            raise SystemExit("ERROR: Research workbench card is missing its stable key or tool destination")
+        key = key_match.group(1)
+        if key in rendered_tools:
+            raise SystemExit(f"ERROR: Duplicate research workbench card: {key}")
+        if not re.search(r"<h4\b", card_html, re.IGNORECASE) or not re.search(r"<p\b", card_html, re.IGNORECASE):
+            raise SystemExit(f"ERROR: Research workbench card is missing its title or description: {key}")
+        if "hl-service-kicker" not in card_html or "hl-service-link" not in card_html:
+            raise SystemExit(f"ERROR: Research workbench card is missing its category label or OPEN TOOL affordance: {key}")
+        rendered_tools[key] = href_match.group(1)
+    if rendered_tools != expected_tools:
+        raise SystemExit(f"ERROR: Research workbench card destinations changed: {rendered_tools!r}")
+    for style_rule in (
+        "body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile",
+        "body.hacklogs-home #research-tools .hl-service-card-top",
+        "body.hacklogs-home #research-tools .hl-service-kicker",
+        "body.hacklogs-home #research-tools .hl-service-link",
+        "font:760 25px/1.25 Inter,Arial,sans-serif!important",
+        "font:400 18px/1.72 Inter,Arial,sans-serif!important",
+        "min-height:292px!important",
+        "grid-template-columns:repeat(4,minmax(0,1fr))!important",
+        "@media(max-width:1100px)",
+        "@media(max-width:680px)",
+    ):
+        if style_rule not in readable:
+            raise SystemExit(f"ERROR: Premium workbench card styling is missing: {style_rule}")
+    if 'class="hl-tools-all-link" href="/tools/"' not in homepage:
+        raise SystemExit("ERROR: View all security tools link is missing from the workbench")
+
     print("OK: Homepage selectors, final desktop/mobile typography and canonical footer rules are present.")
 
 
