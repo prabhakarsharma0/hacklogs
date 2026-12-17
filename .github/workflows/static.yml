@@ -808,30 +808,9 @@ jobs:
 
           intelligence_page = Path("security-intelligence.html")
           intelligence_html = intelligence_page.read_text(encoding="utf-8")
-          card_markup = []
-          for item in intelligence_items:
-              title = html_escape.escape(str(item.get("title") or "Untitled report"))
-              description = html_escape.escape(archive_excerpt(item.get("description") or "Security intelligence and vulnerability analysis from HackLogs.", 220))
-              report_id = html_escape.escape(str(item.get("id") or "Security Analysis"))
-              severity = html_escape.escape(str(item.get("severity") or "Analysis"))
-              cvss = html_escape.escape(str(item.get("cvss") or ""))
-              date_label = html_escape.escape(archive_date(item.get("date")))
-              href = html_escape.escape(str(item.get("url") or "#"), quote=True)
-              cvss_markup = f'<span>CVSS {cvss}</span>' if cvss else ""
-              card_markup.append(
-                  f'<a class="card" href="{href}">'
-                  f'<div class="meta"><span>{report_id}</span><span class="severity">{severity}</span>{cvss_markup}</div>'
-                  f'<h3>{title}</h3><p>{description}</p>'
-                  f'<div class="foot"><span>{date_label}</span><span>OPEN REPORT ↗</span></div></a>'
-              )
-          grid_placeholder = '<div class="grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>'
+          grid_placeholder = '<div class="hl-work-grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>'
           if grid_placeholder not in intelligence_html:
-              raise SystemExit("ERROR: Security Intelligence card placeholder is missing")
-          intelligence_html = intelligence_html.replace(
-              grid_placeholder,
-              '<div class="grid" id="reports">' + "".join(card_markup) + '</div>',
-              1
-          )
+              raise SystemExit("ERROR: Security Intelligence shared archive-grid placeholder is missing")
           data_placeholder = '<script id="hacklogs-intelligence-data" type="application/json">[]</script>'
           if data_placeholder not in intelligence_html:
               raise SystemExit("ERROR: Security Intelligence data placeholder is missing")
@@ -840,12 +819,12 @@ jobs:
               '<script id="hacklogs-intelligence-data" type="application/json">' + intelligence_json + '</script>',
               1
           )
-          count_placeholder = '<span class="count" id="count">Loading reports...</span>'
+          count_placeholder = '<span class="count" id="count" role="status" aria-live="polite">Loading reports…</span>'
           if count_placeholder not in intelligence_html:
               raise SystemExit("ERROR: Security Intelligence count placeholder is missing")
           intelligence_html = intelligence_html.replace(
               count_placeholder,
-              f'<span class="count" id="count">{len(intelligence_items)} reports</span>',
+              f'<span class="count" id="count" role="status" aria-live="polite">{len(intelligence_items)} reports</span>',
               1
           )
           intelligence_page.write_text(intelligence_html, encoding="utf-8")

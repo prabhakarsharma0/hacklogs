@@ -386,49 +386,6 @@ body>header.shell .menu,body>header.wrap .menu{
 .hacklogs-home .step p{font-size:13px!important;color:#b7b7b7!important;line-height:1.7!important}
 .hacklogs-home .step-icon{border:1px solid #4a4a4a!important;border-radius:3px!important;color:#caff00!important}
 
-/* CVE Explained archive: same image-first 2-column Work layout; keep filters/pagination untouched. */
-#reports{
-  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
-  gap:18px!important;align-items:stretch!important;
-}
-#reports>.card{
-  display:flex!important;flex-direction:column!important;min-width:0!important;padding:0!important;
-  overflow:hidden!important;border:1px solid #3a3a3a!important;border-radius:0!important;
-  background:#202020!important;box-shadow:none!important;transition:border-color .18s,background .18s!important;
-}
-#reports>.card:hover{border-color:#858585!important;background:#242424!important;transform:none!important;box-shadow:none!important}
-#reports .intel-card-cover{
-  width:100%!important;aspect-ratio:16/9!important;margin:0!important;padding:0!important;
-  overflow:hidden!important;border:0!important;border-bottom:1px solid #393939!important;border-radius:0!important;background:#141414!important;
-}
-#reports .intel-card-cover img{
-  display:block!important;width:100%!important;height:100%!important;max-width:none!important;
-  object-fit:cover!important;object-position:center!important;transition:transform .22s ease!important;
-}
-#reports>.card:hover .intel-card-cover img{transform:scale(1.025)!important}
-#reports .meta{display:flex!important;gap:9px!important;flex-wrap:wrap!important;padding:16px 18px 0!important;color:#9f9f9f!important;font:10px/1.4 Inter,Arial,sans-serif!important}
-#reports .meta .severity{color:#caff00!important}
-#reports>.card h3{margin:10px 18px 7px!important;padding:0!important;color:#f2f2f2!important;font:650 18px/1.32 Inter,Arial,sans-serif!important;letter-spacing:-.025em!important}
-#reports>.card p{margin:0!important;padding:0 18px 18px!important;color:#b7b7b7!important;font:13px/1.65 Inter,Arial,sans-serif!important}
-#reports>.card .foot{
-  display:flex!important;justify-content:space-between!important;gap:10px!important;
-  margin-top:auto!important;padding:12px 18px!important;border-top:1px solid #393939!important;
-  color:#929292!important;font:9px/1.4 ui-monospace,monospace!important;
-}
-#reports>.card .foot span:last-child{color:#caff00!important}
-#reports>.empty{grid-column:1/-1!important;padding:30px!important;border:1px dashed #4a4a4a!important;color:#b7b7b7!important}
-.intel-pagination{display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;flex-wrap:wrap!important;margin-top:22px!important}
-.intel-pagination button{
-  border:1px solid #444!important;border-radius:3px!important;background:#202020!important;
-  color:#e7e7e7!important;padding:8px 11px!important;font:10px Inter,Arial,sans-serif!important;
-}
-.intel-pagination button[aria-current="page"]{background:#caff00!important;border-color:#caff00!important;color:#111!important}
-.intel-pagination button:disabled{opacity:.4!important}
-.intel-pagination .page-status{color:#a5a5a5!important;font:10px ui-monospace,monospace!important}
-
-/* Security Tools: Figma service-tile structure; keep native artwork and every tool URL. */
-.tools-main{width:calc(100% - 48px)!important;max-width:none!important}
-
 /* New Figma-derived page building blocks: services, process, about, careers and contact. */
 .hl-page{width:min(1280px,calc(100% - 80px))!important;max-width:1280px!important;margin:0 auto!important}
 .hl-section{padding:70px 0!important;border-bottom:1px solid #343434!important}
@@ -611,14 +568,12 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
   .hacklogs-home .ticker span{font-size:8px!important;padding:0 7px!important}
   .hacklogs-home .archive-head,.hacklogs-home .section-top,.hacklogs-home .method-head,.hacklogs-home .home-cve-heading{display:block!important}
   .hacklogs-home .archive-head p,.hacklogs-home .section-top p,.hacklogs-home .method-head p,.hacklogs-home .home-cve-intro p{margin-top:10px!important}
-  .hacklogs-home .cards,.hacklogs-home .home-cve-section .home-cve-grid,#reports{grid-template-columns:1fr!important}
+  .hacklogs-home .cards,.hacklogs-home .home-cve-section .home-cve-grid{grid-template-columns:1fr!important}
   .hacklogs-home .report{min-height:0!important}
   .hacklogs-home .report-body{padding:16px!important}
   .hacklogs-home .report h3{font-size:17px!important}
   .hacklogs-home .report p{font-size:12px!important}
   .hacklogs-home .steps{grid-template-columns:1fr!important}
-  #reports>.card h3{font-size:17px!important}
-  #reports>.card p{font-size:12px!important}
   #content .article-header h1{font-size:32px!important}
   #content #body.article p,#content #body.article li{font-size:14px!important}
 }
@@ -656,13 +611,6 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
 /* The source template's Services cards are icon + heading + copy in a 4-column divider grid.
    Keep HackLogs' live tool links{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:22px!important;margin:0 0 60px!important;border:0!important}
 
-/* CVE list is an editorial portfolio grid: 16:9 artwork, title, summary and metadata. */
-#reports{grid-template-columns:repeat(2,minmax(0,1fr))!important}
-#reports>.card{min-height:100%!important}
-#reports .intel-card-cover img{object-fit:cover!important}
-#reports>.card h3{font-size:18px!important}
-#reports>.card p{font-size:13px!important}
-
 /* Shared responsive breakpoints follow the supplied desktop/tablet/mobile frame pattern. */
 @media(max-width:1024px){
  .hl-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
@@ -672,7 +620,6 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
  .hl-faq-grid{grid-template-columns:1fr!important}
  .hl-service-grid{grid-template-columns:1fr!important}
  .hl-service-tile{min-height:0!important;padding:18px!important}
- #reports{grid-template-columns:1fr!important}
 }
 
 
@@ -903,13 +850,6 @@ body#article-top #content .article-header h1{font-size:clamp(34px,4.1vw,48px)!im
   body#article-top #content #body h3{font-size:21px!important}
   body#article-top #content .article-header .description{font-size:16px!important}
 }
-
-/* CVE cards share the same image-first scale and readable metadata. */
-#reports .card h3{font-size:20px!important;line-height:1.35!important}
-#reports .card p{font-size:14px!important;line-height:1.75!important}
-#reports .intel-card-cover{aspect-ratio:16/9!important;overflow:hidden!important}
-#reports .intel-card-cover img{width:100%!important;height:100%!important;object-fit:cover!important;display:block!important}
-
 
 /* Keep article covers visibly designed even while the markdown body is loading. */
 body#article-top #content .article-cover{

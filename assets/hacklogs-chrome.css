@@ -55,12 +55,6 @@ p{font-size:17px;line-height:1.85}
 body{font-family:Inter,Arial,sans-serif!important;-webkit-font-smoothing:antialiased!important}
 main h1, main h2, main h3, main h4{font-family:Inter,Arial,sans-serif!important}
 /* Page-width rules stay with each page's own stylesheet; shared chrome must not box page content. */
-/* Security Intelligence shares HackLogs typography while retaining its CVE/report layout. */
-main.wrap h1{font-size:clamp(40px,6vw,68px)!important;font-weight:780!important;line-height:1.05!important;letter-spacing:-.035em!important;color:#EDF5F5!important}
-main.wrap h1 em{font-style:normal!important;color:#C8FF62!important}
-main.wrap h2{font-size:clamp(26px,3vw,34px)!important;font-weight:780!important;line-height:1.2!important;letter-spacing:-.03em!important;color:#EDF5F5!important}
-main.wrap h3{font-size:clamp(19px,2vw,23px)!important;font-weight:750!important;line-height:1.3!important;letter-spacing:-.025em!important;color:#EDF5F5!important}
-@media(max-width:800px){main.wrap{padding-top:38px!important;padding-bottom:58px!important}main.wrap h1{font-size:clamp(38px,9vw,54px)!important}}
 
 /* JWT DECODER READABILITY — match the site text scale; avoid tiny control labels. */
 .jwt-main .jwt-eyebrow{
@@ -301,12 +295,9 @@ main.wrap h3{font-size:clamp(19px,2vw,23px)!important;font-weight:750!important;
 
 /* REPORT-SPECIFIC ARTWORK AND ARCHIVE SEARCH */
 .report-art{overflow:hidden!important}
-.report-art .report-cover-image,.article-cover img,.intel-card-cover img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.report-art .report-cover-image,.article-cover img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
 .report-art .report-cover-image{min-height:100%!important}
 .article-cover{overflow:hidden!important}
-.intel-card-cover{width:100%!important;aspect-ratio:16/8.4!important;margin:0 0 15px!important;overflow:hidden!important;border:1px solid #293A43!important;border-radius:7px!important;background:#10191E!important}
-.intel-card-cover img{transition:transform .35s ease!important}
-.card:hover .intel-card-cover img{transform:scale(1.025)!important}
 .archive-search{position:relative!important;display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;width:min(370px,100%)!important;padding:0 13px!important;border:1px solid #34464B!important;border-radius:7px!important;background:#10191E!important;transition:border-color .18s ease,box-shadow .18s ease!important}
 .archive-search:focus-within{border-color:#C8FF62!important;box-shadow:0 0 0 3px #C8FF6217!important}
 .archive-search .search-icon{color:#C8FF62!important;font:700 21px/1 ui-monospace,monospace!important}
@@ -1313,7 +1304,6 @@ html.hacklogs-home{
    Landing pages stay expansive; reports stay readable; archives/tools use their own grids. */
 :root{
   --hl-landing-max:1680px;
-  --hl-archive-max:1600px;
   --hl-tools-max:1600px;
   --hl-article-max:1600px;
   --hl-reading-max:820px;
@@ -1399,15 +1389,6 @@ main.wrap:has(.article-layout){
 .article pre,.article table{max-width:100%}
 .article pre{overflow-x:auto}
 
-/* CVE archive: its own multi-column listing width, wider than an article. */
-body:has(#reports) main.wrap{
-  width:min(var(--hl-archive-max),calc(100% - 64px))!important;
-  max-width:var(--hl-archive-max)!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
-  padding-left:0!important;
-  padding-right:0!important;
-}
 
 /* Tools hub: wider workspace layout, independent of the writeup reading width. */
 .tools-main,.jwt-main,.bola-main{
@@ -1469,9 +1450,6 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
 .tools-note{font-size:12px!important;line-height:1.7!important}
 .tool-card-content small{font-size:11px!important;line-height:1.6!important}
 .tool-card-content p{font-size:16px!important;line-height:1.7!important}
-#reports .card p{font-size:16px!important;line-height:1.7!important}
-#reports .meta{font-size:12px!important;line-height:1.6!important}
-#reports .foot{font-size:12px!important;line-height:1.5!important}
 
 /* Consistent keyboard focus and touch sizing. Existing motion is preserved. */
 :where(a,button,input,textarea,select,[tabindex]):focus-visible{
@@ -1487,7 +1465,6 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
   html.hacklogs-home main>.shell,
   html.hacklogs-home main .shell,
   main.wrap:has(.article-layout),
-  body:has(#reports) main.wrap,
   .tools-main,.jwt-main,.bola-main,
   body:not(:has(>main.wrap)):has(>main>article) main:not(.shell){
     width:calc(100% - 48px)!important;
@@ -1511,7 +1488,6 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
   html.hacklogs-home main>.shell,
   html.hacklogs-home main .shell,
   main.wrap:has(.article-layout),
-  body:has(#reports) main.wrap,
   .tools-main,.jwt-main,.bola-main,
   body:not(:has(>main.wrap)):has(>main>article) main:not(.shell){
     width:calc(100% - 36px)!important;
@@ -1524,7 +1500,6 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
   html.hacklogs-home main>.shell,
   html.hacklogs-home main .shell,
   main.wrap:has(.article-layout),
-  body:has(#reports) main.wrap,
   .tools-main,.jwt-main,.bola-main,
   body:not(:has(>main.wrap)):has(>main>article) main:not(.shell),
   .site-header-inner,.site-footer .footer-inner{

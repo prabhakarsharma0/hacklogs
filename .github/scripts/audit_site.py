@@ -202,10 +202,14 @@ def audit_page_layout_contract() -> None:
     ):
         raise SystemExit("ERROR: Writeup mobile reading styles are not in the document head")
 
-    if 'id="reports"' not in cve or "body:has(#reports) main.wrap" not in chrome:
-        raise SystemExit("ERROR: CVE Explained archive has lost its independent page layout")
-    if "--hl-archive-max:1600px" not in chrome:
-        raise SystemExit("ERROR: CVE Explained archive width token is missing")
+    if (
+        'id="reports"' not in cve
+        or 'class="hl-work-grid" id="reports"' not in cve
+        or 'class="hl-work-grid" id="writeup-grid"' not in (ROOT / "writeups.html").read_text(encoding="utf-8")
+        or "/* Shared portfolio archive components — used by Writeups and CVE Explained. */" not in (ROOT / "assets" / "hacklogs-shared-pages.css").read_text(encoding="utf-8")
+        or "body:has(#reports) main.wrap" in chrome
+    ):
+        raise SystemExit("ERROR: Writeups and CVE Explained must use the same shared archive layout contract")
 
     if not re.search(r'<main\b[^>]*\bclass=["\'][^"\']*\bshell\b[^"\']*\btools-main\b', tools_page, re.IGNORECASE):
         raise SystemExit("ERROR: Tools hub must retain its own .tools-main shell")
@@ -269,7 +273,7 @@ class PageAudit(HTMLParser):
             self.reports_container_depth = len(self.stack)
         if tag == "a":
             classes = (attrs.get("class") or "").split()
-            if self.reports_container_depth is not None and "card" in classes:
+            if self.reports_container_depth is not None and ({"card", "hl-work-card"} & set(classes)):
                 self.report_cards += 1
             href = (attrs.get("href") or "").strip()
             if not href:
@@ -907,12 +911,24 @@ def main() -> None:
         raise SystemExit("ERROR: Static homepage cards must suppress duplicate category/status labels")
     intel_page_source = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
     writeups_page_source = (ROOT / "writeups.html").read_text(encoding="utf-8")
-    if "function cardMarkup" not in intel_page_source or "formatReportDate" not in intel_page_source or "OPEN REPORT ↗" not in intel_page_source:
-        raise SystemExit("ERROR: CVE Explained cards must use clean dates and the standard Open report action")
+    if (
+        "function cardMarkup" not in intel_page_source
+        or "formatDate" not in intel_page_source
+        or "OPEN REPORT ↗" not in intel_page_source
+        or "report.cover_image" not in intel_page_source
+        or "coverSvg(" in intel_page_source
+        or 'id="intelligence-search"' not in intel_page_source
+        or "buildFilters()" not in intel_page_source
+    ):
+        raise SystemExit("ERROR: CVE Explained cards must use source covers, searchable content and dynamic non-empty severity filters")
     if 'alt=""' not in intel_page_source or "formatReportDate" not in writeups_page_source or 'alt=""' not in writeups_page_source:
         raise SystemExit("ERROR: Archive cover art must use decorative alt text and human-readable publish dates")
+    if ".hl-work-grid" not in intel_page_source or ".hl-work-card" not in intel_page_source:
+        raise SystemExit("ERROR: CVE Explained must use the same image-first card component as Writeups")
     if "OPEN REPORT ↗" not in writeups_page_source:
         raise SystemExit("ERROR: Writeup archive cards must use the standard Open report action")
+    if "x.cover_image||coverSvg(" not in writeups_page_source:
+        raise SystemExit("ERROR: Writeup archive cards must prefer each report's original topic-specific cover asset")
     if "archive_excerpt" not in (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8"):
         raise SystemExit("ERROR: Build must use sentence-safe excerpts for no-JavaScript archive cards")
     if '.report .report-art > img.report-cover-image' not in homepage_html or 'object-fit:contain' not in homepage_html:
@@ -949,14 +965,24 @@ def main() -> None:
     if "REPORTS · PAGE " not in homepage_html:
         raise SystemExit("ERROR: Homepage pagination label must remain dynamically count-based")
     intel_html = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
-    if 'id="intel-cover-fit"' not in intel_html or '#reports .intel-card-cover img' not in intel_html or 'object-fit:contain' not in intel_html:
-        raise SystemExit("ERROR: CVE Explained cards do not preserve the full cover image")
     intel_audit = PageAudit()
     intel_audit.feed(intel_html)
     if intel_audit.report_cards != len(intelligence):
         raise SystemExit(f"ERROR: {intel_audit.report_cards} server-rendered CVE Explained cards for {len(intelligence)} reports")
     if any(not item.get("cover_image") or not item.get("cover_topic") for item in intelligence):
         raise SystemExit("ERROR: One or more CVE Explained records are missing their topic-specific cover metadata")
+    cve_img_paths = []
+    for image_tag in re.findall(r"<img\b[^>]*>", intel_html, re.IGNORECASE):
+        image_src = re.search(r'\bsrc="([^"]+)"', image_tag, re.IGNORECASE)
+        if image_src and image_src.group(1).startswith("/assets/covers/"):
+            cve_img_paths.append(image_src.group(1))
+    expected_covers = [str(item.get("cover_image") or "") for item in intelligence]
+    if len(cve_img_paths) != len(intelligence) or set(cve_img_paths) != set(expected_covers):
+        raise SystemExit("ERROR: CVE archive cards must server-render each report's own generated cover image")
+    if any(not (ROOT / path.lstrip("/")).is_file() for path in cve_img_paths):
+        raise SystemExit("ERROR: One or more CVE archive card cover files are missing")
+    if 'data-filter="Medium"' in intel_html or 'data-filter="Low"' in intel_html:
+        raise SystemExit("ERROR: CVE archive must not expose empty severity filters; options are data-driven")
     data = re.search(r'<script\s+id="hacklogs-intelligence-data"\s+type="application/json">([\s\S]*?)</script>', intel_html, re.IGNORECASE)
     if not data or len(json.loads(data.group(1))) != len(intelligence):
         raise SystemExit("ERROR: Server-rendered Intelligence data is missing or out of sync")
