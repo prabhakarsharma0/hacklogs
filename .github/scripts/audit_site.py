@@ -1278,8 +1278,34 @@ def main() -> None:
         "tools/account-lineage/index.html",
     ]
     consent_script = (ROOT / "assets" / "hacklogs-consent.js").read_text(encoding="utf-8")
+    ads_script = (ROOT / "assets" / "hacklogs-ads.js").read_text(encoding="utf-8")
+    ad_styles = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
     if "function ensureAdSlot()" not in consent_script or 'path.startsWith("/tools/")' not in consent_script:
         raise SystemExit("ERROR: Consent manager must create a single optional ad slot for tool pages")
+    for placement in (
+        'document.querySelector("#research")',
+        'document.querySelector("#writeup-pagination")',
+        'document.querySelector(".hl-shared-archive")',
+        'document.querySelector("#content")',
+        'document.querySelector(".tools-grid")',
+    ):
+        if placement not in consent_script:
+            raise SystemExit(f"ERROR: Consent-gated ad placement is missing a content anchor: {placement}")
+    for required in (
+        "width:728px!important",
+        "height:90px!important",
+        "width:320px!important",
+        "height:50px!important",
+        ".site-bottom-ad.is-visible{display:block!important}",
+    ):
+        if required not in ad_styles:
+            raise SystemExit(f"ERROR: Shared responsive ad sizing is missing: {required}")
+    if "window.setTimeout(removeEmpty, 25000)" not in ads_script:
+        raise SystemExit("ERROR: Ad loader should allow slow responsive creatives to arrive before hiding an empty slot")
+    if 'class="hl-cta hl-research-cta"' not in homepage_html or "hl-research-cta-action" not in homepage_html:
+        raise SystemExit("ERROR: Homepage research invitation CTA must use its structured action panel")
+    if "body.hacklogs-home #home-contact .hl-research-cta" not in (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8"):
+        raise SystemExit("ERROR: Homepage research invitation CTA styling is missing")
     for name in tools:
         source = (ROOT / name).read_text(encoding="utf-8")
         if source.count("assets/hacklogs-consent.js") != 1:
