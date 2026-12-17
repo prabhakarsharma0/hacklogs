@@ -225,8 +225,11 @@ def audit_page_layout_contract() -> None:
         or ".hl-shared-ticker{" not in shared_visual_css
         or ".hl-shared-archive{" not in shared_visual_css
         or ".hl-shared-archive .archive-head h2{" not in shared_visual_css
+        or "body.hacklogs-cve-page .hl-shared-hero{" not in shared_visual_css
+        or "body.hacklogs-cve-page .hl-shared-hero h1{" not in shared_visual_css
+        or "body.hacklogs-cve-page .hl-shared-archive{" not in shared_visual_css
     ):
-        raise SystemExit("ERROR: Homepage and CVE Explained must use the same hero, ticker and archive component system")
+        raise SystemExit("ERROR: Homepage and CVE Explained must use the same hero, ticker and archive component system with production cascade protection")
 
     if not re.search(r'<main\b[^>]*\bclass=["\'][^"\']*\bshell\b[^"\']*\btools-main\b', tools_page, re.IGNORECASE):
         raise SystemExit("ERROR: Tools hub must retain its own .tools-main shell")

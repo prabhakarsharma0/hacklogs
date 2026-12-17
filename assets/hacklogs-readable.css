@@ -326,3 +326,74 @@ body.hacklogs-cve-page .hl-page .hl-section{padding:70px 0!important}
   .hl-shared-ticker .ticker-track{animation-duration:90s!important}
 }
 
+/* Shared component cascade guard:
+   the production build appends the canonical chrome sheet after page styles.
+   Keep the CVE page's shared hero and archive at the exact homepage geometry. */
+body.hacklogs-cve-page .hl-shared-hero{
+  width:100vw!important;max-width:none!important;min-height:590px!important;
+  margin:0 0 0 calc(50% - 50vw)!important;padding:75px 28px 58px!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:0!important;text-align:center!important;
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  background:
+    radial-gradient(ellipse at 50% 118%,rgba(202,255,0,.12),transparent 57%),
+    repeating-radial-gradient(ellipse at 50% 118%,transparent 0 17px,rgba(202,255,0,.07) 18px,transparent 19px 29px),
+    #141414!important;
+  border-bottom:1px solid #333!important;
+}
+body.hacklogs-cve-page .hl-shared-hero .hero-copy{
+  width:min(900px,100%)!important;max-width:900px!important;min-width:0!important;
+  margin:0 auto!important;text-align:center!important;position:relative!important;z-index:1!important;
+}
+body.hacklogs-cve-page .hl-shared-hero .kicker{
+  color:#caff00!important;font:500 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.14em!important;text-transform:uppercase!important;
+}
+body.hacklogs-cve-page .hl-shared-hero h1{
+  max-width:900px!important;margin:21px auto 16px!important;padding:0!important;
+  color:#f2f2f2!important;font:650 clamp(42px,4.3vw,62px)/1.09 Inter,Arial,sans-serif!important;
+  letter-spacing:-.055em!important;text-align:center!important;
+}
+body.hacklogs-cve-page .hl-shared-hero h1 span{color:#caff00!important}
+body.hacklogs-cve-page .hl-shared-hero .hero-copy>p{
+  max-width:710px!important;margin:0 auto!important;color:#d2dede!important;
+  font:400 17px/1.75 Inter,Arial,sans-serif!important;letter-spacing:0!important;
+}
+body.hacklogs-cve-page .hl-shared-hero .chips{
+  display:flex!important;justify-content:center!important;align-items:center!important;
+  flex-wrap:wrap!important;gap:7px!important;margin:19px auto 0!important;
+}
+body.hacklogs-cve-page .hl-shared-hero .hero-actions{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  gap:12px!important;flex-wrap:wrap!important;margin:25px auto 0!important;
+}
+body.hacklogs-cve-page .hl-shared-ticker{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-height:48px!important;padding:12px 0!important;overflow:hidden!important;
+  white-space:nowrap!important;border-top:1px solid #293a43!important;
+  border-bottom:1px solid #293a43!important;background:#151515!important;
+}
+body.hacklogs-cve-page .hl-shared-ticker .ticker-track{
+  display:flex!important;width:max-content!important;min-width:max-content!important;
+  animation:hl-shared-ticker-loop 38s linear infinite!important;
+  transform:translate3d(0,0,0)!important;will-change:transform!important;
+}
+body.hacklogs-cve-page .hl-shared-archive{
+  display:block!important;width:min(1680px,calc(100% - 64px))!important;
+  max-width:1680px!important;margin:0 auto!important;padding:70px 0 76px!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:800px){
+  body.hacklogs-cve-page .hl-shared-hero{
+    width:100%!important;max-width:100%!important;min-height:460px!important;
+    margin:0!important;padding:48px 17px 38px!important;
+  }
+  body.hacklogs-cve-page .hl-shared-hero h1{
+    font-size:clamp(35px,9vw,45px)!important;line-height:1.12!important;
+  }
+  body.hacklogs-cve-page .hl-shared-hero .hero-copy>p{font-size:16px!important;line-height:1.75!important}
+  body.hacklogs-cve-page .hl-shared-archive{
+    width:calc(100% - 36px)!important;max-width:none!important;padding:44px 0 48px!important;
+  }
+}
+
