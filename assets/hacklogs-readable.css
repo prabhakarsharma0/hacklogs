@@ -228,7 +228,7 @@ small,.caption,.quiet,.muted{font-size:13px}
 .hl-shared-ticker:hover .ticker-track{animation-play-state:paused!important}
 @keyframes hl-shared-ticker-loop{
   from{transform:translate3d(0,0,0)}
-  to{transform:translate3d(-25%,0,0)}
+  to{transform:translate3d(-50%,0,0)}
 }
 
 /* Shared archive canvas/head/control geometry for homepage research and CVE reports. */
@@ -1189,3 +1189,36 @@ body.hacklogs-home #research-tools .hl-tools-all-note{
   body.hacklogs-home #research-tools .hl-service-arrow{transition:none!important}
 }
 
+
+
+/* MOBILE PERFORMANCE: keep the field ticker moving, remove scroll-triggered
+   entrance effects and decorative scan animations on small screens. */
+@media(max-width:800px){
+  body.hacklogs-home .motion-ready .reveal.motion-in,
+  body.hacklogs-home .motion-ready .step.motion-in,
+  body.hacklogs-home .motion-ready .report.motion-in,
+  body.hacklogs-home .motion-ready .case-strip.motion-in{
+    animation:none!important;
+    opacity:1!important;
+    transform:none!important;
+  }
+  body.hacklogs-home .motion-ready .ticker:after{
+    animation:none!important;
+    display:none!important;
+  }
+  body.hacklogs-home .feature-visual:after{
+    animation:none!important;
+    display:none!important;
+  }
+  body.hacklogs-home .report-art:before{
+    animation:none!important;
+  }
+}
+
+/* The duplicated ticker content is two identical halves: moving exactly
+   one half creates a seamless continuous loop on desktop and mobile. */
+body.hacklogs-home .hl-shared-ticker .ticker-track{
+  animation:hl-shared-ticker-loop 38s linear infinite!important;
+  transform:translate3d(0,0,0)!important;
+  will-change:transform;
+}
