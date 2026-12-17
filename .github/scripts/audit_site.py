@@ -581,7 +581,7 @@ def audit_homepage_typography() -> None:
         source = css_path.read_text(encoding="utf-8", errors="replace")
         if "html.hacklogs-home" in source:
             raise SystemExit(
-                f"ERROR: {css_path.name} contains dead html.hacklogs-home selectors; "
+                f"ERROR: {css_path.name} contains legacy html.hacklogs-home selectors; "
                 "the homepage typography contract must use body.hacklogs-home selectors"
             )
 
