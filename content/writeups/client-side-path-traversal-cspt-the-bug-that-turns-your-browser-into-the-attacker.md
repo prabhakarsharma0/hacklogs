@@ -445,10 +445,10 @@ If the meaning changes between those points, investigate the trust boundary.
 
 Want to explore more authentication and parameter-handling attack surfaces? Continue with these related HackLogs field reports:
 
-- SSPP → https://hacklogs.com/server-side/
-- Team Invitations → https://hacklogs.com/hackers-abuse/
-- Account Merging → https://hacklogs.com/account-merging/
-- JWT → https://hacklogs.com/hack-jwt/
+- [Server-Side Parameter Pollution (SSPP)](https://hacklogs.com/server-side/)
+- [Team Invitation Vulnerabilities](https://hacklogs.com/hackers-abuse/)
+- [Account Merging Vulnerabilities](https://hacklogs.com/account-merging/)
+- [JWT and Cookie Security Testing](https://hacklogs.com/hack-jwt/)
 
 *More independent security research from HackLogs. Recon. Validate. Disclose.*
 
