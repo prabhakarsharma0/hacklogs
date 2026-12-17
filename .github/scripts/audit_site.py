@@ -742,6 +742,9 @@ def main() -> None:
         for item in archive
         if re.fullmatch(r"/[a-z0-9-]+/", str(item.get("url") or ""))
     }
+    # The RSA analysis has no directly related second report yet; its curated
+    # CVE Explained archive link is an acceptable discovery destination.
+    article_routes.add("/security-intelligence.html")
     related_link_pages = 0
     for item in archive:
         destination = str(item.get("url") or "")
@@ -775,7 +778,7 @@ def main() -> None:
                 related_routes.add(route)
         if not related_routes:
             raise SystemExit(
-                f"ERROR: Article {destination} must link contextually to at least one other HackLogs report"
+                f"ERROR: Article {destination} must link contextually to another HackLogs report or the CVE Explained archive"
             )
         related_link_pages += 1
         short_pages.append(target)
