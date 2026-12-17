@@ -1544,59 +1544,59 @@ jobs:
               exit 1
             fi
             python - "$output" "$GITHUB_SHA" "$route" <<'PY'
-            import re
-            import sys
+          import re
+          import sys
 
-            path, commit, route = sys.argv[1], sys.argv[2], sys.argv[3]
-            source = open(path, encoding="utf-8").read()
-            header_match = re.search(
-                r'<header\b[^>]*class=["\'][^"\']*\bsite-header\b[^"\']*["\'][^>]*>[\s\S]*?</header\s*>',
-                source, re.IGNORECASE
-            )
-            footer_match = re.search(
-                r'<footer\b[^>]*class=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer\s*>',
-                source, re.IGNORECASE
-            )
-            head_match = re.search(r'<head\b[^>]*>([\s\S]*?)</head\s*>', source, re.IGNORECASE)
-            if not header_match or not footer_match or not head_match:
-                raise SystemExit(f"ERROR: {route} is missing its shared header, footer or document head")
+          path, commit, route = sys.argv[1], sys.argv[2], sys.argv[3]
+          source = open(path, encoding="utf-8").read()
+          header_match = re.search(
+              r'<header\b[^>]*class=["\'][^"\']*\bsite-header\b[^"\']*["\'][^>]*>[\s\S]*?</header\s*>',
+              source, re.IGNORECASE
+          )
+          footer_match = re.search(
+              r'<footer\b[^>]*class=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer\s*>',
+              source, re.IGNORECASE
+          )
+          head_match = re.search(r'<head\b[^>]*>([\s\S]*?)</head\s*>', source, re.IGNORECASE)
+          if not header_match or not footer_match or not head_match:
+              raise SystemExit(f"ERROR: {route} is missing its shared header, footer or document head")
 
-            header, footer = header_match.group(0), footer_match.group(0)
-            nav_match = re.search(
-                r'<nav\b[^>]*class=["\'][^"\']*\bsite-nav\b[^"\']*["\'][^>]*>([\s\S]*?)</nav\s*>',
-                header, re.IGNORECASE
-            )
-            if not nav_match:
-                raise SystemExit(f"ERROR: {route} is missing the primary navigation")
-            links = re.findall(
-                r'<a\b[^>]*class=["\'][^"\']*\bsite-nav-link\b[^"\']*["\']',
-                nav_match.group(1), re.IGNORECASE
-            )
-            if len(links) != 6:
-                raise SystemExit(f"ERROR: {route} must have six top-level nav links; found {len(links)}")
-            has_contact_cta = (
-                'href="/contact.html"' in header
-                and re.search(r'class=["\'][^"\']*\bsite-nav-cta\b[^"\']*["\']', header, re.IGNORECASE)
-            )
-            if not has_contact_cta:
-                raise SystemExit(f"ERROR: {route} is missing Contact inside the header")
-            if "linkedin.com/in/prabhakar-sharmaps/" in header:
-                raise SystemExit(f"ERROR: {route} has the unwanted LinkedIn header button")
-            if "linkedin.com/in/prabhakar-sharmaps/" not in footer:
-                raise SystemExit(f"ERROR: {route} has lost the LinkedIn footer link")
+          header, footer = header_match.group(0), footer_match.group(0)
+          nav_match = re.search(
+              r'<nav\b[^>]*class=["\'][^"\']*\bsite-nav\b[^"\']*["\'][^>]*>([\s\S]*?)</nav\s*>',
+              header, re.IGNORECASE
+          )
+          if not nav_match:
+              raise SystemExit(f"ERROR: {route} is missing the primary navigation")
+          links = re.findall(
+              r'<a\b[^>]*class=["\'][^"\']*\bsite-nav-link\b[^"\']*["\']',
+              nav_match.group(1), re.IGNORECASE
+          )
+          if len(links) != 6:
+              raise SystemExit(f"ERROR: {route} must have six top-level nav links; found {len(links)}")
+          has_contact_cta = (
+              'href="/contact.html"' in header
+              and re.search(r'class=["\'][^"\']*\bsite-nav-cta\b[^"\']*["\']', header, re.IGNORECASE)
+          )
+          if not has_contact_cta:
+              raise SystemExit(f"ERROR: {route} is missing Contact inside the header")
+          if "linkedin.com/in/prabhakar-sharmaps/" in header:
+              raise SystemExit(f"ERROR: {route} has the unwanted LinkedIn header button")
+          if "linkedin.com/in/prabhakar-sharmaps/" not in footer:
+              raise SystemExit(f"ERROR: {route} has lost the LinkedIn footer link")
 
-            expected_shell = f"/assets/hacklogs-shell.css?v={commit[:12]}"
-            stylesheet_hrefs = []
-            for tag in re.findall(r'<link\b[^>]*>', head_match.group(1), re.IGNORECASE):
-                if not re.search(r'\brel=["\']stylesheet["\']', tag, re.IGNORECASE):
-                    continue
-                href = re.search(r'\bhref=["\']([^"\']+)["\']', tag, re.IGNORECASE)
-                if href:
-                    stylesheet_hrefs.append(href.group(1))
-            if stylesheet_hrefs.count(expected_shell) != 1 or stylesheet_hrefs[-1] != expected_shell:
-                raise SystemExit(f"ERROR: {route} must load {expected_shell} exactly once as its final stylesheet")
-            print(f"Verified six-link header, LinkedIn footer and final shared shell stylesheet: {route}")
-            PY
+          expected_shell = f"/assets/hacklogs-shell.css?v={commit[:12]}"
+          stylesheet_hrefs = []
+          for tag in re.findall(r'<link\b[^>]*>', head_match.group(1), re.IGNORECASE):
+              if not re.search(r'\brel=["\']stylesheet["\']', tag, re.IGNORECASE):
+                  continue
+              href = re.search(r'\bhref=["\']([^"\']+)["\']', tag, re.IGNORECASE)
+              if href:
+                  stylesheet_hrefs.append(href.group(1))
+          if stylesheet_hrefs.count(expected_shell) != 1 or stylesheet_hrefs[-1] != expected_shell:
+              raise SystemExit(f"ERROR: {route} must load {expected_shell} exactly once as its final stylesheet")
+          print(f"Verified six-link header, LinkedIn footer and final shared shell stylesheet: {route}")
+PY
           }
 
           for route in "/" "about.html" "services.html" "contact.html" "writeups.html" "security-intelligence.html" "double-take/" "tools/" "tools/jwt-decoder/"; do
