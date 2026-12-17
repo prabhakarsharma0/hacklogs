@@ -170,8 +170,8 @@ def audit_page_layout_contract() -> None:
     tools_page = (ROOT / "tools" / "index.html").read_text(encoding="utf-8")
     about = (ROOT / "about.html").read_text(encoding="utf-8")
     shell_css = (ROOT / "assets" / "hacklogs-shell.css").read_text(encoding="utf-8")
-    shared_header = (ROOT / "partials" / "site-header.html").read_text(encoding="utf-8")
-    shared_footer = (ROOT / "partials" / "site-footer.html").read_text(encoding="utf-8")
+    shared_header = subprocess.check_output(["git", "show", "HEAD:partials/site-header.html"], text=True)
+    shared_footer = subprocess.check_output(["git", "show", "HEAD:partials/site-footer.html"], text=True)
     workflow_source = (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8")
 
     for required in (
