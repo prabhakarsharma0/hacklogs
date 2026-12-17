@@ -623,14 +623,14 @@ def main():
     cards = []
 
     def cve_excerpt(value, limit=180):
-        text_value = re.sub(r"\\s+", " ", str(value or "CVE impact and mitigation analysis")).strip()
+        text_value = re.sub(r"\s+", " ", str(value or "CVE impact and mitigation analysis")).strip()
         if len(text_value) <= limit:
             return text_value
         head = text_value[:limit].strip()
         sentence_end = max(head.rfind(". "), head.rfind("! "), head.rfind("? "))
         if sentence_end >= int(limit * 0.55):
             return head[:sentence_end + 1]
-        return (re.sub(r"\\s+\\S*$", "", head).rstrip(" ,;:—-") or head) + "…"
+        return (re.sub(r"\s+\S*$", "", head).rstrip(" ,;:—-") or head) + "…"
 
     for item in intelligence:
         title_raw = str(item.get("title") or "CVE report")
@@ -653,7 +653,7 @@ def main():
         image_raw = str(item.get("cover_image") or "")
         image = safe_local_asset(image_raw, f"CVE Explained cover for {report_id_raw}")
         severity_label = html.escape(severity_raw.upper() + (f" · CVSS {cvss_raw}" if cvss_raw else ""))
-        footer_label = report_id if re.fullmatch(r"CVE-\\d{4}-\\d{4,}", report_id_raw, re.IGNORECASE) else "SECURITY ANALYSIS"
+        footer_label = report_id if re.fullmatch(r"CVE-\d{4}-\d{4,}", report_id_raw, re.IGNORECASE) else "SECURITY ANALYSIS"
         cards.append(
             f'<a class="hl-work-card" href="{url}">'
             f'<div class="hl-work-art"><img src="{image}" alt="" loading="lazy" decoding="async"></div>'
@@ -675,7 +675,7 @@ def main():
 
     intel_json = json.dumps(intelligence, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")
     intel_html, data_count = re.subn(
-        r'(<script\\s+id="hacklogs-intelligence-data"\\s+type="application/json">)[\\s\\S]*?(</script>)',
+        r'(<script\s+id="hacklogs-intelligence-data"\s+type="application/json">)[\s\S]*?(</script>)',
         lambda match: match.group(1) + intel_json + match.group(2),
         intel_html,
         count=1,
