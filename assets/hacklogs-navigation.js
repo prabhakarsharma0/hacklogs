@@ -259,9 +259,15 @@
     if (/web|api|identity|authentication/.test(s)) return "web";
     return "other";
   };
+  const formatNavDate = value => {
+    const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!match) return "";
+    const months = ["JAN","FEB","MAR","APR","MAY","JUN","JUL","AUG","SEP","OCT","NOV","DEC"];
+    return match[3] + " " + (months[Number(match[2]) - 1] || "") + " " + match[1];
+  };
   const latestHtml = (items, fallback, kind) => items.slice(0,4).map(item => {
     const label = esc(item.title || item.id || "Security report");
-    const meta = esc([item.id,item.severity || item.category,item.date].filter(Boolean).join(" · "));
+    const meta = esc([item.id,item.severity || item.category,formatNavDate(item.date)].filter(Boolean).join(" · "));
     return '<a class="site-mega-report" href="' + esc(item.url || fallback) + '"><b>' + label + '</b><small>' + meta + '</small></a>';
   }).join("") || '<a class="site-mega-report" href="' + fallback + '"><b>View all ' + kind + '</b><small>Open the complete archive</small></a>';
 
@@ -284,7 +290,7 @@
       const counts={critical:0,high:0,medium:0,low:0};
       intel.forEach(item=>{const key=String(item.severity||"").toLowerCase();if(Object.prototype.hasOwnProperty.call(counts,key))counts[key]++;});
       Object.entries(counts).forEach(([key,count])=>{
-        document.querySelectorAll('[data-severity-count="'+key+'"]').forEach(node=>node.textContent=String(count).padStart(2,"0"));
+        document.querySelectorAll('[data-severity-count="'+key+'"]').forEach(node=>node.textContent=count===0?"Coming soon":String(count).padStart(2,"0"));
       });
       const latest=document.querySelector('[data-nav-latest="cve"]');
       if(latest)latest.innerHTML=latestHtml(intel,"/security-intelligence.html","CVE reports");
