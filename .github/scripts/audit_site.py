@@ -563,6 +563,53 @@ def audit_shared_footer(pages: list[Path]) -> int:
         raise SystemExit("ERROR: Shared footer audit did not find any public content pages")
     return audited
 
+def audit_homepage_body_selectors() -> None:
+    """Reject dead html.hacklogs-home selectors and require the final readable homepage scale."""
+    homepage = (ROOT / "index.html").read_text(encoding="utf-8", errors="replace")
+    body_open = re.search(r"<body\b[^>]*>", homepage, re.IGNORECASE)
+    if not body_open or not re.search(r"""\bclass=["'][^"']*\bhacklogs-home\b""", body_open.group(0), re.IGNORECASE):
+        raise SystemExit("ERROR: Homepage must keep the hacklogs-home class on its body element")
+
+    css_paths = (
+        ROOT / "assets" / "hacklogs-readable.css",
+        ROOT / "assets" / "hacklogs-squareup-layout.css",
+        ROOT / "assets" / "hacklogs-chrome.css",
+    )
+    for css_path in css_paths:
+        if not css_path.is_file():
+            raise SystemExit(f"ERROR: Homepage stylesheet is missing: {css_path.name}")
+        source = css_path.read_text(encoding="utf-8", errors="replace")
+        if "html.hacklogs-home" in source:
+            raise SystemExit(
+                f"ERROR: {css_path.name} contains dead html.hacklogs-home selectors; "
+                "the homepage class lives on <body>"
+            )
+
+    chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
+    readable = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
+    if "html:has(body.hacklogs-home)" not in chrome:
+        raise SystemExit("ERROR: Homepage root scroll rules must target the root via its body class")
+    required_rules = (
+        "body.hacklogs-home .hl-shared-hero .hero-copy>p",
+        "font-size:20px!important",
+        "body.hacklogs-home .archive .report h3",
+        "font:760 26px/1.28 Inter,Arial,sans-serif!important",
+        "body.hacklogs-home .archive .report p",
+        "font:400 18px/1.75 Inter,Arial,sans-serif!important",
+        "body.hacklogs-home .hl-service-tile p",
+        "font:400 17px/1.72 Inter,Arial,sans-serif!important",
+        "body.hacklogs-home .hl-faq-grid details p",
+        "body.hacklogs-home .site-header .site-nav-link",
+        "body.hacklogs-home .site-footer .footer-column a",
+        "font-size:16.5px!important",
+    )
+    for rule in required_rules:
+        if rule not in readable:
+            raise SystemExit(f"ERROR: Final homepage readable type rule is missing: {rule}")
+
+    print("OK: Homepage selectors target the real body class and final desktop/mobile typography rules are present.")
+
+
 def audit_cta_contrast(pages: list[Path]) -> int:
     """Require every site CTA link to have readable text, a real destination and explicit contrast."""
     css_path = ROOT / "assets" / "hacklogs-squareup-layout.css"
@@ -820,6 +867,7 @@ def main() -> None:
             raise SystemExit(f"ERROR: Unnamed buttons in {page.relative_to(ROOT)}")
 
     shared_footer_pages = audit_shared_footer(pages)
+    audit_homepage_body_selectors()
     audit_cta_contrast(pages)
 
     article_template = ROOT / "post.html"
