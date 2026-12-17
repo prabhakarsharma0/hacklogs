@@ -1215,7 +1215,7 @@ def main() -> None:
     static_workflow = (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8")
     if "analysis" not in static_workflow or "analysis" not in homepage_html:
         raise SystemExit("ERROR: Static and client archive pipelines must both include Analysis")
-    header_template = (ROOT / "partials" / "site-header.html").read_text(encoding="utf-8")
+    header_template = subprocess.check_output(["git", "show", "HEAD:partials/site-header.html"], text=True)
     if "site-mega" in header_template or "data-menu-group=" in header_template:
         raise SystemExit("ERROR: Legacy mega-menu markup must stay out of the standard navbar")
     if 'class="site-nav-cta"' not in header_template:
