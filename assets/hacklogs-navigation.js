@@ -256,6 +256,7 @@
     const s = String(value || "").toLowerCase();
     if (/mobile|android|apk/.test(s)) return "mobile";
     if (/cloud|aws|azure|gcp/.test(s)) return "cloud";
+    if (/security analysis/.test(s)) return "analysis";
     if (/web|api|identity|authentication/.test(s)) return "web";
     return "other";
   };
@@ -276,8 +277,8 @@
     fetch("/intelligence.json",{cache:"no-store"}).then(r=>r.ok?r.json():[])
   ]).then(([archive,intel]) => {
     if (Array.isArray(archive)) {
-      const counts={web:0,mobile:0,cloud:0};
-      archive.filter(item=>item.content_type!=="intelligence").forEach(item=>{
+      const counts={web:0,mobile:0,cloud:0,analysis:0};
+      archive.forEach(item=>{
         const key=cat(item.category); if (Object.prototype.hasOwnProperty.call(counts,key)) counts[key]++;
       });
       Object.entries(counts).forEach(([key,count])=>{
