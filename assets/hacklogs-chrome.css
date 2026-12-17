@@ -295,12 +295,9 @@ main h1, main h2, main h3, main h4{font-family:Inter,Arial,sans-serif!important}
 
 /* REPORT-SPECIFIC ARTWORK AND ARCHIVE SEARCH */
 .report-art{overflow:hidden!important}
-.report-art .report-cover-image,.article-cover img,.intel-card-cover img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.report-art .report-cover-image,.article-cover img{display:block!important;width:100%!important;height:100%!important;object-fit:cover!important}
 .report-art .report-cover-image{min-height:100%!important}
 .article-cover{overflow:hidden!important}
-.intel-card-cover{width:100%!important;aspect-ratio:16/8.4!important;margin:0 0 15px!important;overflow:hidden!important;border:1px solid #293A43!important;border-radius:7px!important;background:#10191E!important}
-.intel-card-cover img{transition:transform .35s ease!important}
-.card:hover .intel-card-cover img{transform:scale(1.025)!important}
 .archive-search{position:relative!important;display:flex!important;align-items:center!important;gap:10px!important;min-width:0!important;width:min(370px,100%)!important;padding:0 13px!important;border:1px solid #34464B!important;border-radius:7px!important;background:#10191E!important;transition:border-color .18s ease,box-shadow .18s ease!important}
 .archive-search:focus-within{border-color:#C8FF62!important;box-shadow:0 0 0 3px #C8FF6217!important}
 .archive-search .search-icon{color:#C8FF62!important;font:700 21px/1 ui-monospace,monospace!important}
@@ -1453,9 +1450,6 @@ body:not(:has(>main.wrap)):has(>main>article) main>article{
 .tools-note{font-size:12px!important;line-height:1.7!important}
 .tool-card-content small{font-size:11px!important;line-height:1.6!important}
 .tool-card-content p{font-size:16px!important;line-height:1.7!important}
-#reports .card p{font-size:16px!important;line-height:1.7!important}
-#reports .meta{font-size:12px!important;line-height:1.6!important}
-#reports .foot{font-size:12px!important;line-height:1.5!important}
 
 /* Consistent keyboard focus and touch sizing. Existing motion is preserved. */
 :where(a,button,input,textarea,select,[tabindex]):focus-visible{
