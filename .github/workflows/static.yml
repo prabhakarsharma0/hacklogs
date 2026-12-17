@@ -811,25 +811,33 @@ jobs:
           card_markup = []
           for item in intelligence_items:
               title = html_escape.escape(str(item.get("title") or "Untitled report"))
-              description = html_escape.escape(archive_excerpt(item.get("description") or "Security intelligence and vulnerability analysis from HackLogs.", 220))
-              report_id = html_escape.escape(str(item.get("id") or "Security Analysis"))
+              description = html_escape.escape(archive_excerpt(item.get("description") or "Security intelligence and vulnerability analysis from HackLogs.", 180))
+              report_id_raw = str(item.get("id") or "SECURITY ANALYSIS")
+              report_id = html_escape.escape(report_id_raw)
               severity = html_escape.escape(str(item.get("severity") or "Analysis"))
               cvss = html_escape.escape(str(item.get("cvss") or ""))
               date_label = html_escape.escape(archive_date(item.get("date")))
               href = html_escape.escape(str(item.get("url") or "#"), quote=True)
-              cvss_markup = f'<span>CVSS {cvss}</span>' if cvss else ""
+              cover_image = html_escape.escape(str(item.get("cover_image") or ""), quote=True)
+              if not cover_image.startswith("/assets/covers/"):
+                  raise SystemExit(f"ERROR: CVE Explained report has no generated cover image: {report_id_raw}")
+              severity_label = severity.upper() + (f" · CVSS {cvss}" if cvss else "")
+              footer_label = report_id if re.fullmatch(r"CVE-\d{4}-\d{4,}", report_id_raw, re.IGNORECASE) else "SECURITY ANALYSIS"
               card_markup.append(
-                  f'<a class="card" href="{href}">'
-                  f'<div class="meta"><span>{report_id}</span><span class="severity">{severity}</span>{cvss_markup}</div>'
+                  f'<a class="hl-work-card" href="{href}">'
+                  f'<div class="hl-work-art"><img src="{cover_image}" alt="" loading="lazy" decoding="async"></div>'
+                  f'<div class="hl-work-copy">'
+                  f'<div class="hl-work-meta"><span>{date_label}</span><b>{html_escape.escape(severity_label)}</b></div>'
                   f'<h3>{title}</h3><p>{description}</p>'
-                  f'<div class="foot"><span>{date_label}</span><span>OPEN REPORT ↗</span></div></a>'
+                  f'<div class="hl-work-foot"><span>{footer_label}</span><span>OPEN REPORT ↗</span></div>'
+                  f'</div></a>'
               )
-          grid_placeholder = '<div class="grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>'
+          grid_placeholder = '<div class="hl-work-grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>'
           if grid_placeholder not in intelligence_html:
-              raise SystemExit("ERROR: Security Intelligence card placeholder is missing")
+              raise SystemExit("ERROR: Security Intelligence shared archive-grid placeholder is missing")
           intelligence_html = intelligence_html.replace(
               grid_placeholder,
-              '<div class="grid" id="reports">' + "".join(card_markup) + '</div>',
+              '<div class="hl-work-grid" id="reports">' + "".join(card_markup) + '</div>',
               1
           )
           data_placeholder = '<script id="hacklogs-intelligence-data" type="application/json">[]</script>'
@@ -840,7 +848,7 @@ jobs:
               '<script id="hacklogs-intelligence-data" type="application/json">' + intelligence_json + '</script>',
               1
           )
-          count_placeholder = '<span class="count" id="count">Loading reports...</span>'
+          count_placeholder = '<span class="count" id="count" role="status" aria-live="polite">Loading reports…</span>'
           if count_placeholder not in intelligence_html:
               raise SystemExit("ERROR: Security Intelligence count placeholder is missing")
           intelligence_html = intelligence_html.replace(
