@@ -169,6 +169,31 @@ def audit_page_layout_contract() -> None:
     cve = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
     tools_page = (ROOT / "tools" / "index.html").read_text(encoding="utf-8")
     about = (ROOT / "about.html").read_text(encoding="utf-8")
+    shell_css = (ROOT / "assets" / "hacklogs-shell.css").read_text(encoding="utf-8")
+    shared_header = (ROOT / "partials" / "site-header.html").read_text(encoding="utf-8")
+    shared_footer = (ROOT / "partials" / "site-footer.html").read_text(encoding="utf-8")
+    workflow_source = (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8")
+
+    for required in (
+        ".site-header-inner{",
+        ".site-nav-link,.site-nav-group-link,.site-nav-trigger{",
+        ".site-footer .footer-inner{",
+        "main a.hl-btn:not(.secondary)",
+        "main button:not(.search-clear)",
+        "main .hl-page-banner p{",
+    ):
+        if required not in shell_css:
+            raise SystemExit(f"ERROR: Global shell stylesheet is missing {required!r}")
+    if 'class="site-header"' not in shared_header or 'class="site-menu-toggle"' not in shared_header:
+        raise SystemExit("ERROR: Canonical shared header partial is incomplete")
+    if 'class="site-footer"' not in shared_footer or 'class="footer-connect"' not in shared_footer:
+        raise SystemExit("ERROR: Canonical shared footer partial is incomplete")
+    if "shell_css_href" not in workflow_source or "global shell last" not in workflow_source:
+        raise SystemExit("ERROR: Build must load the global shell stylesheet after page-specific styles")
+    if 'class="hl-page-banner"' not in about or "class=\"hl-about-intro\"" not in about:
+        raise SystemExit("ERROR: About page must use the shared page banner and intro rhythm")
+    if "hl-two-col" in about or "hl-visual" in about:
+        raise SystemExit("ERROR: About page retains the old split-hero layout")
 
     if not re.search(r'<html\b[^>]*\bclass=["\'][^"\']*\bhacklogs-home\b', homepage, re.IGNORECASE):
         raise SystemExit("ERROR: Homepage must retain its distinct hacklogs-home page identity")
@@ -292,7 +317,7 @@ def audit_page_layout_contract() -> None:
     if "width:min(960px,calc(100% - 64px))" not in chrome or "max-width:820px!important" not in chrome:
         raise SystemExit("ERROR: Static editorial/legal pages are missing their separate reading-width contract")
 
-    print("OK: Homepage, writeup, CVE archive, tools and editorial pages retain separate responsive layout contracts.")
+    print("OK: Page layouts remain distinct while every page uses one shared header, footer, button palette and readable text scale.")
 
 
 class PageAudit(HTMLParser):

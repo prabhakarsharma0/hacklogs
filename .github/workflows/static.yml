@@ -1173,8 +1173,10 @@ jobs:
                   # cannot keep serving an older shared stylesheet after a deployment.
                   chrome_css_path = Path("assets/hacklogs-chrome.css")
                   navigation_js_path = Path("assets/hacklogs-navigation.js")
+                  shell_css_path = Path("assets/hacklogs-shell.css")
                   chrome_css_href = f"/{chrome_css_path.as_posix()}?v={build_asset_version}"
                   navigation_js_href = f"/{navigation_js_path.as_posix()}?v={build_asset_version}"
+                  shell_css_href = f"/{shell_css_path.as_posix()}?v={build_asset_version}"
                   layout_css_href = f"/assets/hacklogs-squareup-layout.css?v={build_asset_version}"
                   readability_css_href = f"/assets/hacklogs-readable.css?v={build_asset_version}"
                   updated_html = re.sub(
@@ -1200,6 +1202,8 @@ jobs:
                   final_stylesheet_link = f'  <link rel="stylesheet" href="{chrome_css_href}">\n'
                   if shared_readability_page:
                       final_stylesheet_link += f'  <link rel="stylesheet" href="{readability_css_href}">\n'
+                  # Load the global shell last so page-specific CSS cannot alter header, footer or action controls.
+                  final_stylesheet_link += f'  <link rel="stylesheet" href="{shell_css_href}">\n'
                   final_stylesheet_link += f'  <script src="{navigation_js_href}" defer></script>\n</head>'
                   updated_html = re.sub(
                       r"</head>",
@@ -1498,6 +1502,40 @@ jobs:
             exit 1
           }
           echo "Verified published Tools hub diagrams, four OPEN TOOL actions and scoped readability CSS."
+
+          shell_css="$tmpdir/hacklogs-shell.css"
+          curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs-shell.css?v=${GITHUB_SHA:0:12}" -o "$shell_css"
+          for expected in ".site-header-inner{" ".site-footer .footer-inner{" "main a.hl-btn:not(.secondary)" "main button:not(.search-clear)" "main .hl-page-banner p{"; do
+            grep -Fq "$expected" "$shell_css" || {
+              echo "ERROR: Shared shell stylesheet is missing contract: $expected"
+              exit 1
+            }
+          done
+
+          verify_shared_shell() {
+            local route="$1"
+            local slug="${route#/}"
+            local output="$tmpdir/shared-${slug//\//_}.html"
+            local url="${PAGES_URL%/}/${slug}?deploy=${GITHUB_SHA}"
+            [ -n "$slug" ] || url="${PAGES_URL%/}/?deploy=${GITHUB_SHA}"
+            curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$url" --output "$output"
+            local header_count footer_count
+            header_count="$(grep -o '<header class="site-header"' "$output" | wc -l | tr -d ' ')"
+            footer_count="$(grep -o '<footer class="site-footer"' "$output" | wc -l | tr -d ' ')"
+            if [[ "$header_count" -ne 1 || "$footer_count" -ne 1 ]]; then
+              echo "ERROR: $route does not contain exactly one canonical shared header and footer (header=$header_count footer=$footer_count)"
+              exit 1
+            fi
+            grep -Fq "/assets/hacklogs-shell.css?v=${GITHUB_SHA:0:12}" "$output" || {
+              echo "ERROR: $route is missing the final shared shell stylesheet"
+              exit 1
+            }
+            echo "Verified shared header, footer and final shell stylesheet: $route"
+          }
+
+          for route in "/" "about.html" "services.html" "contact.html" "writeups.html" "security-intelligence.html" "double-take/" "tools/" "tools/jwt-decoder/"; do
+            verify_shared_shell "$route"
+          done
 
           verify_not_published() {
             local path="$1"
