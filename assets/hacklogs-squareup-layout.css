@@ -225,7 +225,7 @@ body>header.shell .menu,body>header.wrap .menu{
   overflow:hidden!important;display:block!important;white-space:normal!important;
   padding:17px 0!important;background:#202020!important;border-block:1px solid #373737!important;
 }
-.hacklogs-home .ticker-track{display:block!important;width:auto!important;animation:none!important;transform:none!important}
+.hacklogs-home .ticker-track{display:block!important;width:auto!important;animation:none!important;}
 .hacklogs-home .ticker-set{display:flex!important;justify-content:space-around!important;align-items:center!important;gap:16px!important;flex-wrap:wrap!important}
 .hacklogs-home .ticker-set:not(:first-child){display:none!important}
 .hacklogs-home .ticker span{
@@ -514,7 +514,7 @@ main.wrap .card,main.shell .card{border:1px solid #3a3a3a!important;border-radiu
 
 /* Never conceal content behind reveal observers; motion stays minimal and interaction-led. */
 .reveal,.reveal:not(.seen),.reveal.seen,.motion-in{opacity:1!important;transform:none!important;animation:none!important}
-.hacklogs-home .core,.hacklogs-home .core:before,.hacklogs-home .ticker-track{animation:none!important}
+.hacklogs-home .core,.hacklogs-home .core:before{animation:none!important}
 
 /* Responsive: preserve existing menu/filter/pagination handlers and stack columns cleanly. */
 @media(max-width:1120px){
@@ -721,8 +721,7 @@ body.hacklogs-home .ticker{
 }
 body.hacklogs-home .ticker-track{
   display:flex!important;width:max-content!important;min-width:max-content!important;
-  animation:fieldNotesMarquee 30s linear infinite!important;
-  transform:translate3d(0,0,0)!important;will-change:transform!important;
+  animation:fieldNotesMarquee 30s linear infinite!important;will-change:transform!important;
 }
 body.hacklogs-home .ticker-set,
 body.hacklogs-home .ticker-set:not(:first-child){
@@ -925,7 +924,7 @@ body#article-top #content .article-cover img{
   border:1px solid #454545!important;background:#252525!important;color:#d5d5d5!important;
 }
 @media(prefers-reduced-motion:reduce){
-  .hacklogs-home .ticker-track{animation:none!important;transform:none!important}
+  .hacklogs-home .ticker-track{animation:none!important;}
   .hacklogs-home .ticker-set:not(:first-child){display:none!important}
 }
 
@@ -941,7 +940,7 @@ body.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
   to{transform:translate3d(-25%,0,0)}
 }
 @media(prefers-reduced-motion:reduce){
-  body.hacklogs-home .ticker-track{animation:none!important;transform:none!important}
+  body.hacklogs-home .ticker-track{animation:none!important;}
   body.hacklogs-home .ticker-set:not(:first-child){display:none!important}
 }
 
@@ -1021,8 +1020,7 @@ body.hacklogs-home .archive .report .research-status{border-radius:5px!important
 body.hacklogs-home .ticker{display:block!important;overflow:hidden!important;white-space:nowrap!important}
 body.hacklogs-home .ticker-track{
   display:flex!important;align-items:center!important;width:max-content!important;min-width:max-content!important;
-  animation:hl-ticker-marquee 38s linear infinite!important;
-  transform:translate3d(0,0,0)!important;will-change:transform!important;
+  animation:hl-ticker-marquee 38s linear infinite!important;will-change:transform!important;
 }
 body.hacklogs-home .ticker-set,
 body.hacklogs-home .ticker-set:not(:first-child){
@@ -1037,7 +1035,7 @@ body.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!impor
 }
 /* Keep the ticker alive even when the OS requests reduced motion; slow it down instead. */
 @media(prefers-reduced-motion:reduce){
-  body.hacklogs-home .ticker-track{animation:hl-ticker-marquee 90s linear infinite!important;transform:translate3d(0,0,0)!important}
+  body.hacklogs-home .ticker-track{animation:hl-ticker-marquee 90s linear infinite!important;}
   body.hacklogs-home .ticker-set:not(:first-child){display:flex!important}
 }
 
@@ -1050,7 +1048,6 @@ body.hacklogs-home .ticker:hover .ticker-track{animation-play-state:paused!impor
     animation: hl-ticker-marquee 90s linear infinite!important;
     animation-play-state: running!important;
     animation-iteration-count: infinite!important;
-    transform: translate3d(0,0,0)!important;
     will-change: transform!important;
   }
   body.hacklogs-home .ticker-set:not(:first-child) {
