@@ -563,6 +563,94 @@ def audit_shared_footer(pages: list[Path]) -> int:
         raise SystemExit("ERROR: Shared footer audit did not find any public content pages")
     return audited
 
+def audit_cta_contrast(pages: list[Path]) -> int:
+    """Require every site CTA link to have readable text, a real destination and explicit contrast."""
+    css_path = ROOT / "assets" / "hacklogs-squareup-layout.css"
+    if not css_path.is_file():
+        raise SystemExit("ERROR: Shared layout stylesheet is missing for CTA visibility audit")
+    css = css_path.read_text(encoding="utf-8")
+
+    primary = re.search(
+        r"main\s+a\.hl-btn:not\(\.secondary\)\s*,\s*"
+        r"main\s+a\.cta:not\(\.cta-secondary\)\s*\{([^}]*)\}",
+        css,
+        re.IGNORECASE | re.DOTALL,
+    )
+    secondary = re.search(
+        r"main\s+a\.hl-btn\.secondary\s*,\s*"
+        r"main\s+a\.cta-secondary\s*\{([^}]*)\}",
+        css,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if not primary or not secondary:
+        raise SystemExit("ERROR: Primary and secondary CTA contrast rules are missing")
+
+    def declaration(block: str, name: str) -> str | None:
+        match = re.search(r"\b" + re.escape(name) + r"\s*:\s*(#[0-9a-f]{3,8})\b", block, re.IGNORECASE)
+        return match.group(1) if match else None
+
+    def luminance(value: str) -> float:
+        raw = value.lstrip("#")
+        if len(raw) == 3:
+            raw = "".join(char * 2 for char in raw)
+        if len(raw) == 8:
+            raw = raw[:6]
+        if len(raw) != 6:
+            raise SystemExit(f"ERROR: CTA colour is not a six-digit hex value: {value}")
+        channels = [int(raw[index:index + 2], 16) / 255 for index in (0, 2, 4)]
+        linear = [channel / 12.92 if channel <= .04045 else ((channel + .055) / 1.055) ** 2.4 for channel in channels]
+        return .2126 * linear[0] + .7152 * linear[1] + .0722 * linear[2]
+
+    def contrast(foreground: str, background: str) -> float:
+        first, second = sorted((luminance(foreground), luminance(background)), reverse=True)
+        return (first + .05) / (second + .05)
+
+    primary_fg, primary_bg = declaration(primary.group(1), "color"), declaration(primary.group(1), "background")
+    secondary_fg, secondary_bg = declaration(secondary.group(1), "color"), declaration(secondary.group(1), "background")
+    if not primary_fg or not primary_bg or contrast(primary_fg, primary_bg) < 4.5:
+        raise SystemExit("ERROR: Primary CTA text/background contrast must be at least 4.5:1")
+    if not secondary_fg or not secondary_bg or contrast(secondary_fg, secondary_bg) < 4.5:
+        raise SystemExit("ERROR: Secondary CTA text/background contrast must be at least 4.5:1")
+    for required in (
+        "min-height:50px!important",
+        "font:800 16px/1.35 Inter,Arial,sans-serif!important",
+        "min-height:48px!important",
+        "outline:3px solid #ffffff!important",
+        "visibility:visible!important",
+    ):
+        if required not in css:
+            raise SystemExit(f"ERROR: CTA visibility/touch-target rule is missing: {required}")
+
+    cta_pattern = re.compile(
+        r"<a\b(?=[^>]*\bclass=[\"'][^\"']*\b(?:hl-btn|cta|cta-secondary)\b[^\"']*[\"'])"
+        r"([^>]*)>([\s\S]*?)</a\s*>",
+        re.IGNORECASE,
+    )
+    audited = 0
+    for page in pages:
+        source = page.read_text(encoding="utf-8", errors="replace")
+        for match in cta_pattern.finditer(source):
+            attributes, body = match.groups()
+            href = re.search(r"\bhref=[\"']([^\"']*)[\"']", attributes, re.IGNORECASE)
+            label = re.search(r"\baria-label=[\"']([^\"']+)[\"']", attributes, re.IGNORECASE)
+            visible_text = html.unescape(re.sub(r"<[^>]+>", " ", body))
+            visible_text = re.sub(r"\s+", " ", visible_text).strip()
+            if not href or not href.group(1).strip() or href.group(1).strip() == "#":
+                raise SystemExit(f"ERROR: CTA has no real destination in {page.relative_to(ROOT)}")
+            if not visible_text and not label:
+                raise SystemExit(f"ERROR: CTA has no accessible text in {page.relative_to(ROOT)}: {href.group(1)}")
+            audited += 1
+
+    if audited == 0:
+        raise SystemExit("ERROR: No primary/secondary CTA links were found during the site audit")
+    print(
+        f"OK: {audited} site-wide CTA links have visible labels and valid destinations; "
+        f"primary contrast {contrast(primary_fg, primary_bg):.1f}:1, "
+        f"secondary contrast {contrast(secondary_fg, secondary_bg):.1f}:1."
+    )
+    return audited
+
+
 def render_homepage_highlights() -> None:
     """Validate build-time homepage content after topic-specific covers are generated."""
     archive = json.loads((ROOT / "archive.json").read_text(encoding="utf-8"))
@@ -732,6 +820,7 @@ def main() -> None:
             raise SystemExit(f"ERROR: Unnamed buttons in {page.relative_to(ROOT)}")
 
     shared_footer_pages = audit_shared_footer(pages)
+    audit_cta_contrast(pages)
 
     article_template = ROOT / "post.html"
     if article_template.is_file():
