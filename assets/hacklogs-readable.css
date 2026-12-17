@@ -1239,11 +1239,6 @@ body.hacklogs-contact-page .hl-page-banner p{font-size:18px!important;line-heigh
 body.hacklogs-contact-page .hl-section-head p,body.hacklogs-contact-page .hl-contact-note p,body.hacklogs-contact-page .hl-contact-link p{font-size:17px!important;line-height:1.75!important}
 body.hacklogs-contact-page .hl-contact-note{border-radius:8px!important;padding:26px!important;background:linear-gradient(145deg,#172126,#11191e)!important;border-color:#34434a!important}
 body.hacklogs-contact-page .hl-contact-link{padding:22px 0!important;border-color:#34434a!important}
-body.hacklogs-about-page .site-footer,body.hacklogs-contact-page .site-footer,body.hacklogs-cve-page .site-footer{margin-top:0!important;border-top:1px solid #34434a!important}
-body.hacklogs-about-page .site-footer .footer-inner,body.hacklogs-contact-page .site-footer .footer-inner,body.hacklogs-cve-page .site-footer .footer-inner{width:calc(100% - 64px)!important;max-width:1440px!important;margin:0 auto!important;padding:48px 0 20px!important}
-body.hacklogs-about-page .site-footer .footer-main p,body.hacklogs-contact-page .site-footer .footer-main p,body.hacklogs-cve-page .site-footer .footer-main p{color:#c6d1d3!important;font-size:16px!important;line-height:1.7!important}
-body.hacklogs-about-page .site-footer .footer-column a,body.hacklogs-contact-page .site-footer .footer-column a,body.hacklogs-cve-page .site-footer .footer-column a{color:#c6d1d3!important;font-size:15px!important;line-height:1.75!important}
-body.hacklogs-about-page .site-footer .footer-bottom,body.hacklogs-contact-page .site-footer .footer-bottom,body.hacklogs-cve-page .site-footer .footer-bottom{color:#aebdc1!important;font-size:12px!important}
 @media(max-width:800px){
  body.hacklogs-about-page .hl-page,body.hacklogs-contact-page .hl-page{width:calc(100% - 36px)!important}
  body.hacklogs-about-page .hl-two-col{width:calc(100% - 36px)!important;padding:42px 0 34px!important;grid-template-columns:minmax(0,1fr)!important;gap:24px!important}
