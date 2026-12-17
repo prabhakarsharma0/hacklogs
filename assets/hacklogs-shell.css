@@ -701,3 +701,29 @@ header#site-header .site-nav a.site-mega-cta:hover{
     gap:8px!important;
   }
 }
+
+/* Shared horizontal gutters only: keep header and footer edges aligned. */
+header#site-header .site-header-inner,
+.site-footer>.footer-inner,
+.site-footer .footer-inner{
+  width:min(1320px,calc(100% - 48px))!important;
+  max-width:1320px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+@media(max-width:1180px) and (min-width:921px){
+  header#site-header .site-header-inner,
+  .site-footer>.footer-inner,
+  .site-footer .footer-inner{
+    width:calc(100% - 36px)!important;
+    max-width:1320px!important;
+  }
+}
+@media(max-width:920px){
+  header#site-header .site-header-inner,
+  .site-footer>.footer-inner,
+  .site-footer .footer-inner{
+    width:calc(100% - 32px)!important;
+    max-width:1320px!important;
+  }
+}
