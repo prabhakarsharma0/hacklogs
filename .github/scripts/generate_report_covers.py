@@ -465,16 +465,16 @@ def main():
 
         schema_script = (
             '<script type="application/ld+json">'
-            + json.dumps(article_schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+            + json.dumps(article_schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\/")
             + "</script>"
         )
         source = re.sub(
-            r'<script\\b[^>]*type=["\\']application/ld\\+json["\\'][^>]*>[\\s\\S]*?</script>',
+            r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>[\s\S]*?</script>',
             "",
             source,
             flags=re.I,
         )
-        source, schema_count = re.subn(r"</head\\s*>", schema_script + "\\n</head>", source, count=1, flags=re.I)
+        source, schema_count = re.subn(r"</head\s*>", schema_script + "\n</head>", source, count=1, flags=re.I)
         if schema_count != 1:
             raise SystemExit(f"ERROR: Could not inject TechArticle structured data into {slug}")
 
