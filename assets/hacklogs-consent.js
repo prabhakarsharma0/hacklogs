@@ -302,7 +302,7 @@
   function ensureAdSlot() {
     if (document.querySelector("[data-hl-ad-slot]")) return;
 
-    const path = window.location.pathname.replace(/\\/+$/, "") || "/";
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
     const homepage = path === "/" || path === "/index.html";
     const writeupArchive = path === "/writeups.html";
     const cveArchive = path === "/security-intelligence.html";
