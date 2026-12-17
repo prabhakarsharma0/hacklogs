@@ -342,18 +342,18 @@ def audit_shared_shell_output(pages: list[Path]) -> int:
 
     for page in pages:
         source = page.read_text(encoding="utf-8", errors="replace")
-        if re.search(r'<meta\\b[^>]*\\bhttp-equiv=["\\']refresh["\\']', source, re.IGNORECASE):
+        if re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', source, re.IGNORECASE):
             continue
-        if re.fullmatch(r"google[0-9a-f]+\\.html", page.name, re.IGNORECASE):
+        if re.fullmatch(r"google[0-9a-f]+\.html", page.name, re.IGNORECASE):
             continue
 
         header_matches = list(re.finditer(
-            r'<header\\b[^>]*class=["\\'][^"\\']*\\bsite-header\\b[^"\\']*["\\'][^>]*>[\\s\\S]*?</header\\s*>',
+            r'<header\b[^>]*class=["\'][^"\']*\bsite-header\b[^"\']*["\'][^>]*>[\s\S]*?</header\s*>',
             source,
             re.IGNORECASE,
         ))
         footer_matches = list(re.finditer(
-            r'<footer\\b[^>]*class=["\\'][^"\\']*\\bsite-footer\\b[^"\\']*["\\'][^>]*>[\\s\\S]*?</footer\\s*>',
+            r'<footer\b[^>]*class=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer\s*>',
             source,
             re.IGNORECASE,
         ))
@@ -366,14 +366,14 @@ def audit_shared_shell_output(pages: list[Path]) -> int:
         header = header_matches[0].group(0)
         footer = footer_matches[0].group(0)
         nav_match = re.search(
-            r'<nav\\b[^>]*class=["\\'][^"\\']*\\bsite-nav\\b[^"\\']*["\\'][^>]*>([\\s\\S]*?)</nav\\s*>',
+            r'<nav\b[^>]*class=["\'][^"\']*\bsite-nav\b[^"\']*["\'][^>]*>([\s\S]*?)</nav\s*>',
             header,
             re.IGNORECASE,
         )
         if not nav_match:
             raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has no canonical primary navigation")
         nav_links = re.findall(
-            r'<a\\b[^>]*class=["\\'][^"\\']*\\bsite-nav-link\\b[^"\\']*["\\']',
+            r'<a\b[^>]*class=["\'][^"\']*\bsite-nav-link\b[^"\']*["\']',
             nav_match.group(1),
             re.IGNORECASE,
         )
@@ -388,14 +388,14 @@ def audit_shared_shell_output(pages: list[Path]) -> int:
         if "linkedin.com/in/prabhakar-sharmaps/" not in footer:
             raise SystemExit(f"ERROR: {page.relative_to(ROOT)} is missing the LinkedIn link from the footer")
 
-        head_match = re.search(r'<head\\b[^>]*>([\\s\\S]*?)</head\\s*>', source, re.IGNORECASE)
+        head_match = re.search(r'<head\b[^>]*>([\s\S]*?)</head\s*>', source, re.IGNORECASE)
         if not head_match:
             raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has no document head")
         stylesheet_hrefs = []
-        for link_tag in re.findall(r'<link\\b[^>]*>', head_match.group(1), re.IGNORECASE):
-            if not re.search(r'\\brel=["\\']stylesheet["\\']', link_tag, re.IGNORECASE):
+        for link_tag in re.findall(r'<link\b[^>]*>', head_match.group(1), re.IGNORECASE):
+            if not re.search(r'\brel=["\']stylesheet["\']', link_tag, re.IGNORECASE):
                 continue
-            href_match = re.search(r'\\bhref=["\\']([^"\\']+)["\\']', link_tag, re.IGNORECASE)
+            href_match = re.search(r'\bhref=["\']([^"\']+)["\']', link_tag, re.IGNORECASE)
             if href_match:
                 stylesheet_hrefs.append(html.unescape(href_match.group(1)))
         if stylesheet_hrefs.count(expected_shell_href) != 1:
