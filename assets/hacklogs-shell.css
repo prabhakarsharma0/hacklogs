@@ -719,10 +719,10 @@ header#site-header.site-header{
 }
 header#site-header.site-header>.site-header-inner{
   box-sizing:border-box!important;
-  display:flex!important;
-  flex-flow:row nowrap!important;
+  display:grid!important;
+  grid-template-columns:max-content minmax(0,1fr)!important;
   align-items:center!important;
-  justify-content:space-between!important;
+  justify-content:initial!important;
   gap:28px!important;
   width:min(1320px,calc(100% - 48px))!important;
   max-width:1320px!important;
@@ -734,9 +734,10 @@ header#site-header.site-header>.site-header-inner{
 }
 header#site-header .site-brand{
   display:flex!important;
-  flex:0 0 auto!important;
+  grid-column:1!important;
+  grid-row:1!important;
   align-items:center!important;
-  justify-self:auto!important;
+  justify-self:start!important;
   width:max-content!important;
   max-width:100%!important;
   min-width:0!important;
@@ -765,13 +766,15 @@ header#site-header .site-brand-copy{
 header#site-header .site-nav{
   display:flex!important;
   position:static!important;
-  flex:0 1 auto!important;
+  grid-column:2!important;
+  grid-row:1!important;
+  justify-self:end!important;
   flex-flow:row nowrap!important;
   align-items:center!important;
   justify-content:flex-end!important;
   align-content:center!important;
   gap:5px!important;
-  width:auto!important;
+  width:max-content!important;
   max-width:100%!important;
   min-width:0!important;
   height:auto!important;
