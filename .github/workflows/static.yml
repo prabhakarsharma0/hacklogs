@@ -443,7 +443,8 @@ jobs:
               page_title = f"{seo_title} | HackLogs"
               if len(page_title) > 59:
                   raise SystemExit(f"ERROR: Final SEO title (including HackLogs brand) exceeds 59 characters: {file.name}")
-              description = metadata.get("description") or (
+              description = make_meta_description(
+                  metadata.get("description") or
                   "Practical security research and bug bounty writeup on HackLogs."
               )
               # The concise route serves the article directly and is its canonical URL.
@@ -479,6 +480,7 @@ jobs:
           <meta property="og:image:width" content="1200">
           <meta property="og:image:height" content="630">
           <meta property="og:image:alt" content="HackLogs — Learn, Hack, Grow">
+          <meta property="og:site_name" content="HackLogs">
           <meta name="twitter:card" content="summary_large_image">
           <meta name="twitter:title" content="{html.escape(page_title, quote=True)}">
           <meta name="twitter:description" content="{html.escape(description, quote=True)}">
@@ -579,6 +581,17 @@ jobs:
           <meta property="og:title" content="{html.escape(page_title, quote=True)}">
           <meta property="og:description" content="{html.escape(description, quote=True)}">
           <meta property="og:url" content="{url}">
+          <meta property="og:image" content="{BASE}/assets/hacklogs-og-new.jpg">
+          <meta property="og:image:secure_url" content="{BASE}/assets/hacklogs-og-new.jpg">
+          <meta property="og:image:type" content="image/jpeg">
+          <meta property="og:image:width" content="1200">
+          <meta property="og:image:height" content="630">
+          <meta property="og:image:alt" content="HackLogs — Learn, Hack, Grow">
+          <meta property="og:site_name" content="HackLogs">
+          <meta name="twitter:card" content="summary_large_image">
+          <meta name="twitter:title" content="{html.escape(page_title, quote=True)}">
+          <meta name="twitter:description" content="{html.escape(description, quote=True)}">
+          <meta name="twitter:image" content="{BASE}/assets/hacklogs-og-new.jpg">
           <script>
             window.HACKLOGS_WRITEUP_FILE = {json.dumps(report_file.name)};
             window.HACKLOGS_CONTENT_REF = {json.dumps(CONTENT_REF)};
