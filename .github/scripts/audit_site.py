@@ -433,18 +433,18 @@ def audit_shared_footer(pages: list[Path]) -> int:
         raise SystemExit("ERROR: Shared chrome or shell stylesheet is missing")
 
     def has_footer_selector(css_source: str) -> bool:
-        css_source = re.sub(r"/\\*[\\s\\S]*?\\*/", "", css_source)
-        for match in re.finditer(r"([^{}]+)\\{", css_source):
+        css_source = re.sub(r"/\*[\s\S]*?\*/", "", css_source)
+        for match in re.finditer(r"([^{}]+)\{", css_source):
             prelude = match.group(1).strip()
             if not prelude or prelude.startswith("@"):
                 continue
             for selector in prelude.split(","):
                 selector = selector.strip().lower()
                 if (
-                    re.search(r"(^|[\\s>+~])footer(?=$|[\\s.#:[>+~])", selector)
-                    or re.search(r"\\.site-footer(?:-[a-z0-9_-]+)?\\b", selector)
-                    or re.search(r"\\.footer(?:-(?:inner|main|column|logo|tag|legal|bottom|links))?\\b", selector)
-                    or re.search(r"#footer(?:-[a-z0-9_-]+)?\\b", selector)
+                    re.search(r"(^|[\s>+~])footer(?=$|[\s.#:[>+~])", selector)
+                    or re.search(r"\.site-footer(?:-[a-z0-9_-]+)?\b", selector)
+                    or re.search(r"\.footer(?:-(?:inner|main|column|logo|tag|legal|bottom|links))?\b", selector)
+                    or re.search(r"#footer(?:-[a-z0-9_-]+)?\b", selector)
                 ):
                     return True
         return False
@@ -457,18 +457,18 @@ def audit_shared_footer(pages: list[Path]) -> int:
     if has_footer_selector(legacy_shell_css):
         raise SystemExit("ERROR: Legacy footer CSS remains before the canonical shared footer block")
 
-    footer_rule = re.search(r"\\.site-footer\\s*\\{([^}]*)\\}", css.split(marker, 1)[1], re.IGNORECASE | re.DOTALL)
+    footer_rule = re.search(r"\.site-footer\s*\{([^}]*)\}", css.split(marker, 1)[1], re.IGNORECASE | re.DOTALL)
     if (
         not footer_rule
-        or not re.search(r"display\\s*:\\s*block\\s*!important", footer_rule.group(1), re.IGNORECASE)
-        or not re.search(r"font\\s*:\\s*400\\s+16px/1\\.6\\s+Inter,Arial,sans-serif\\s*!important", footer_rule.group(1), re.IGNORECASE)
+        or not re.search(r"display\s*:\s*block\s*!important", footer_rule.group(1), re.IGNORECASE)
+        or not re.search(r"font\s*:\s*400\s+16px/1\.6\s+Inter,Arial,sans-serif\s*!important", footer_rule.group(1), re.IGNORECASE)
     ):
         raise SystemExit("ERROR: Canonical shared footer layout/typography reset is incomplete")
 
     for css_file in ROOT.rglob("*.css"):
         relative_css = css_file.relative_to(ROOT).as_posix()
-        immutable_chrome_copy = bool(re.fullmatch(r"assets/hacklogs-chrome-[0-9a-f]{12}\\.css", relative_css))
-        immutable_shell_copy = bool(re.fullmatch(r"assets/hacklogs-shell-[0-9a-f]{12}\\.css", relative_css))
+        immutable_chrome_copy = bool(re.fullmatch(r"assets/hacklogs-chrome-[0-9a-f]{12}\.css", relative_css))
+        immutable_shell_copy = bool(re.fullmatch(r"assets/hacklogs-shell-[0-9a-f]{12}\.css", relative_css))
         if css_file in {chrome_css, shell_css} or immutable_chrome_copy or immutable_shell_copy:
             continue
         if has_footer_selector(css_file.read_text(encoding="utf-8", errors="replace")):
@@ -510,12 +510,12 @@ def audit_shared_footer(pages: list[Path]) -> int:
         re.IGNORECASE,
     )
     shell_link_pattern = re.compile(
-        r'<link\\b(?=[^>]*\\brel=["\\']stylesheet["\\'])(?=[^>]*\\bhref=["\\']'
-        + shell_href + r'["\\'])[^>]*>',
+        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']'
+        + shell_href + r'["\'])[^>]*>',
         re.IGNORECASE,
     )
     all_shell_link_pattern = re.compile(
-        r'<link\\b(?=[^>]*\\brel=["\\']stylesheet["\\'])(?=[^>]*\\bhref=["\\']/assets/hacklogs-shell(?:-[0-9a-f]{12})?\\.css(?:\\?[^"\\']*)?["\\'])[^>]*>',
+        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-shell(?:-[0-9a-f]{12})?\.css(?:\?[^"\']*)?["\'])[^>]*>',
         re.IGNORECASE,
     )
     all_nav_loader_pattern = re.compile(
@@ -586,7 +586,7 @@ def audit_shared_footer(pages: list[Path]) -> int:
                 f"(found {len(all_shell_links)} total, {len(shell_links)} current)"
             )
         stylesheet_links = re.findall(
-            r'<link\\b(?=[^>]*\\brel=["\\']stylesheet["\\'])[^>]*>',
+            r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])[^>]*>',
             source,
             re.IGNORECASE,
         )
