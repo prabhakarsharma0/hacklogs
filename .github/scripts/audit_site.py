@@ -172,7 +172,7 @@ def audit_page_layout_contract() -> None:
 
     if not re.search(r'<html\b[^>]*\bclass=["\'][^"\']*\bhacklogs-home\b', homepage, re.IGNORECASE):
         raise SystemExit("ERROR: Homepage must retain its distinct hacklogs-home page identity")
-    if "html.hacklogs-home main .shell" not in chrome or "--hl-landing-max:1680px" not in chrome:
+    if "body.hacklogs-home main .shell" not in chrome or "--hl-landing-max:1680px" not in chrome:
         raise SystemExit("ERROR: Homepage is missing its wide landing-page container contract")
     if re.search(r"body\s+\.shell\s*\{[^}]*\bwidth\s*:", homepage, re.IGNORECASE | re.DOTALL):
         raise SystemExit("ERROR: Homepage contains a global body .shell width override")
@@ -563,8 +563,8 @@ def audit_shared_footer(pages: list[Path]) -> int:
         raise SystemExit("ERROR: Shared footer audit did not find any public content pages")
     return audited
 
-def audit_homepage_body_selectors() -> None:
-    """Reject dead html.hacklogs-home selectors and require the final readable homepage scale."""
+def audit_homepage_typography() -> None:
+    """Require homepage selectors to use the body scope and retain the larger readable type scale."""
     homepage = (ROOT / "index.html").read_text(encoding="utf-8", errors="replace")
     body_open = re.search(r"<body\b[^>]*>", homepage, re.IGNORECASE)
     if not body_open or not re.search(r"""\bclass=["'][^"']*\bhacklogs-home\b""", body_open.group(0), re.IGNORECASE):
@@ -582,22 +582,24 @@ def audit_homepage_body_selectors() -> None:
         if "html.hacklogs-home" in source:
             raise SystemExit(
                 f"ERROR: {css_path.name} contains dead html.hacklogs-home selectors; "
-                "the homepage class lives on <body>"
+                "the homepage typography contract must use body.hacklogs-home selectors"
             )
 
     chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
     readable = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
     if "html:has(body.hacklogs-home)" not in chrome:
         raise SystemExit("ERROR: Homepage root scroll rules must target the root via its body class")
+    if "body.hacklogs-home main .shell" not in chrome:
+        raise SystemExit("ERROR: Homepage page-width rules must use the body-scoped page identity")
     required_rules = (
         "body.hacklogs-home .hl-shared-hero .hero-copy>p",
-        "font-size:20px!important",
+        "font-size:22px!important",
         "body.hacklogs-home .archive .report h3",
-        "font:760 26px/1.28 Inter,Arial,sans-serif!important",
+        "font:780 28px/1.26 Inter,Arial,sans-serif!important",
         "body.hacklogs-home .archive .report p",
-        "font:400 18px/1.75 Inter,Arial,sans-serif!important",
+        "font:400 20px/1.72 Inter,Arial,sans-serif!important",
         "body.hacklogs-home .hl-service-tile p",
-        "font:400 17px/1.72 Inter,Arial,sans-serif!important",
+        "font:400 18px/1.7 Inter,Arial,sans-serif!important",
         "body.hacklogs-home .hl-faq-grid details p",
         "body.hacklogs-home .site-header .site-nav-link",
         "body.hacklogs-home .site-footer .footer-column a",
@@ -867,7 +869,7 @@ def main() -> None:
             raise SystemExit(f"ERROR: Unnamed buttons in {page.relative_to(ROOT)}")
 
     shared_footer_pages = audit_shared_footer(pages)
-    audit_homepage_body_selectors()
+    audit_homepage_typography()
     audit_cta_contrast(pages)
 
     article_template = ROOT / "post.html"
@@ -1015,12 +1017,12 @@ def main() -> None:
     # stop at the layout viewport instead of extending past the body's scroll area.
     chrome_css = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
     full_bleed_hero = re.search(
-        r"html\.hacklogs-home main>section\.hero\.shell\s*\{([^}]*)\}",
+        r"body\.hacklogs-home main>section\.hero\.shell\s*\{([^}]*)\}",
         chrome_css,
         re.IGNORECASE,
     )
     mobile_hero = re.search(
-        r"@media\s*\(\s*max-width\s*:\s*800px\s*\)\s*\{\s*html\.hacklogs-home main>section\.hero\.shell\s*\{([^}]*)\}",
+        r"@media\s*\(\s*max-width\s*:\s*800px\s*\)\s*\{\s*body\.hacklogs-home main>section\.hero\.shell\s*\{([^}]*)\}",
         chrome_css,
         re.IGNORECASE,
     )
