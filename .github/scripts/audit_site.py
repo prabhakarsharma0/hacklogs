@@ -927,6 +927,8 @@ def main() -> None:
         raise SystemExit("ERROR: CVE Explained must use the same image-first card component as Writeups")
     if "OPEN REPORT ↗" not in writeups_page_source:
         raise SystemExit("ERROR: Writeup archive cards must use the standard Open report action")
+    if "x.cover_image||coverSvg(" not in writeups_page_source:
+        raise SystemExit("ERROR: Writeup archive cards must prefer each report's original topic-specific cover asset")
     if "archive_excerpt" not in (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8"):
         raise SystemExit("ERROR: Build must use sentence-safe excerpts for no-JavaScript archive cards")
     if '.report .report-art > img.report-cover-image' not in homepage_html or 'object-fit:contain' not in homepage_html:
@@ -970,8 +972,8 @@ def main() -> None:
     if any(not item.get("cover_image") or not item.get("cover_topic") for item in intelligence):
         raise SystemExit("ERROR: One or more CVE Explained records are missing their topic-specific cover metadata")
     cve_img_paths = []
-    for image_tag in re.findall(r"<img\\b[^>]*>", intel_html, re.IGNORECASE):
-        image_src = re.search(r'\\bsrc="([^"]+)"', image_tag, re.IGNORECASE)
+    for image_tag in re.findall(r"<img\b[^>]*>", intel_html, re.IGNORECASE):
+        image_src = re.search(r'\bsrc="([^"]+)"', image_tag, re.IGNORECASE)
         if image_src and image_src.group(1).startswith("/assets/covers/"):
             cve_img_paths.append(image_src.group(1))
     expected_covers = [str(item.get("cover_image") or "") for item in intelligence]
