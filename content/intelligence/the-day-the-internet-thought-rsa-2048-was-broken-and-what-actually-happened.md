@@ -3,7 +3,7 @@ title: The Day the Internet Thought RSA-2048 Was Broken (And What Actually Happe
 seo_title: RSA-2048 Rumour: What the Research Actually Found
 description: An unverified RSA-2048 rumour spread after an AI breakthrough claim. Here is what Reuters, Anthropic and US cybersecurity agencies actually confirmed.
 focus_keyword: RSA-2048 broken rumour
-category: Web Security
+category: Security Analysis
 difficulty: Medium
 date: 2026-12-07T08:55:00.000+05:30
 report_type: Security Analysis
