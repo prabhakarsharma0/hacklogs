@@ -436,6 +436,48 @@ def main():
         source, n = re.subn(r"</head\s*>", variable+"\n</head>", source, count=1, flags=re.I)
         if n != 1:
             raise SystemExit(f"ERROR: Could not inject cover metadata into {slug}")
+        # Emit one evidence-aligned TechArticle entity for every published report.
+        # The social image is the same unique 1200x630 PNG used by Open Graph/Twitter.
+        published = str(item.get("date") or "").strip()
+        if published:
+            try:
+                published = datetime.fromisoformat(published.replace("Z", "+00:00")).isoformat()
+            except ValueError:
+                published = ""
+        article_url = BASE + str(item.get("url") or "").lstrip("/")
+        article_schema = {
+            "@context": "https://schema.org",
+            "@type": "TechArticle",
+            "headline": title_raw,
+            "description": str(item.get("description") or "").strip(),
+            "url": article_url,
+            "mainEntityOfPage": {"@type": "WebPage", "@id": article_url},
+            "image": social_image,
+            "author": {"@type": "Organization", "name": "HackLogs", "url": BASE},
+            "publisher": {"@type": "Organization", "name": "HackLogs", "url": BASE},
+            "inLanguage": "en",
+            "isAccessibleForFree": True,
+        }
+        if published:
+            article_schema["datePublished"] = published
+        if item.get("category"):
+            article_schema["articleSection"] = str(item["category"]).strip()
+
+        schema_script = (
+            '<script type="application/ld+json">'
+            + json.dumps(article_schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+            + "</script>"
+        )
+        source = re.sub(
+            r'<script\\b[^>]*type=["\\']application/ld\\+json["\\'][^>]*>[\\s\\S]*?</script>',
+            "",
+            source,
+            flags=re.I,
+        )
+        source, schema_count = re.subn(r"</head\\s*>", schema_script + "\\n</head>", source, count=1, flags=re.I)
+        if schema_count != 1:
+            raise SystemExit(f"ERROR: Could not inject TechArticle structured data into {slug}")
+
         page.write_text(source, encoding="utf-8")
 
     for item in intelligence:
