@@ -925,7 +925,7 @@ def main() -> None:
         raise SystemExit("ERROR: CVE Explained cards must use source covers, searchable content and dynamic non-empty severity filters")
     if 'alt=""' not in intel_page_source or "formatReportDate" not in writeups_page_source or 'alt=""' not in writeups_page_source:
         raise SystemExit("ERROR: Archive cover art must use decorative alt text and human-readable publish dates")
-    if ".hl-work-grid" not in intel_page_source or ".hl-work-card" not in intel_page_source:
+    if 'class="hl-work-grid" id="reports"' not in intel_page_source or 'class="hl-work-card"' not in intel_page_source:
         raise SystemExit("ERROR: CVE Explained must use the same image-first card component as Writeups")
     if "OPEN REPORT ↗" not in writeups_page_source:
         raise SystemExit("ERROR: Writeup archive cards must use the standard Open report action")
