@@ -211,8 +211,7 @@ small,.caption,.quiet,.muted{font-size:13px}
 }
 .hl-shared-ticker .ticker-track{
   display:flex!important;width:max-content!important;min-width:max-content!important;
-  animation:hl-shared-ticker-loop 38s linear infinite!important;
-  transform:translate3d(0,0,0)!important;will-change:transform!important;
+  animation:hl-shared-ticker-loop 38s linear infinite!important;will-change:transform!important;
 }
 .hl-shared-ticker .ticker-set{
   display:flex!important;flex:none!important;align-items:center!important;gap:0!important;
@@ -375,8 +374,7 @@ body.hacklogs-cve-page .hl-shared-ticker{
 }
 body.hacklogs-cve-page .hl-shared-ticker .ticker-track{
   display:flex!important;width:max-content!important;min-width:max-content!important;
-  animation:hl-shared-ticker-loop 38s linear infinite!important;
-  transform:translate3d(0,0,0)!important;will-change:transform!important;
+  animation:hl-shared-ticker-loop 38s linear infinite!important;will-change:transform!important;
 }
 body.hacklogs-cve-page .hl-shared-archive{
   display:block!important;width:min(1680px,calc(100% - 64px))!important;
@@ -1219,7 +1217,6 @@ body.hacklogs-home #research-tools .hl-tools-all-note{
    one half creates a seamless continuous loop on desktop and mobile. */
 body.hacklogs-home .hl-shared-ticker .ticker-track{
   animation:hl-shared-ticker-loop 38s linear infinite!important;
-  transform:translate3d(0,0,0)!important;
   will-change:transform;
 }
 
