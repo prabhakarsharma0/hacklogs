@@ -177,15 +177,15 @@ def audit_page_layout_contract() -> None:
     for required in (
         ".site-header-inner{",
         "header#site-header .site-header-inner{",
-        "display:flex!important",
-        "justify-content:space-between!important",
+        "grid-template-columns:max-content minmax(0,1fr)!important",
         "header#site-header .site-brand{",
-        "margin:0 auto 0 0!important",
-        "header#site-header .site-nav .site-nav-cta{",
+        "justify-self:start!important",
+        "justify-self:end!important",
+        "header#site-header .site-nav a.site-mega-cta",
         "-webkit-text-fill-color:#10170b!important",
         ".site-footer .footer-inner{",
-        "grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr))!important",
-        "background:transparent!important",
+        "grid-template-columns:minmax(0,1.4fr) minmax(150px,1fr)",
+        "text-align:left!important",
         ".site-footer .footer-main:before{display:none!important;content:none!important}",
         "main a.hl-btn:not(.secondary)",
         "main button:not(.search-clear)",
@@ -195,10 +195,6 @@ def audit_page_layout_contract() -> None:
             raise SystemExit(f"ERROR: Global shell stylesheet is missing {required!r}")
     if 'class="site-header"' not in shared_header or 'class="site-menu-toggle"' not in shared_header:
         raise SystemExit("ERROR: Canonical shared header partial is incomplete")
-    if 'class="site-nav-cta"' not in shared_header:
-        raise SystemExit("ERROR: Shared navbar must contain the visible green Contact action")
-    if "data-menu-group=" in shared_header or "site-mega" in shared_header:
-        raise SystemExit("ERROR: Shared navbar must use the simple horizontal navigation, not mega-menu panels")
     if 'class="site-footer"' not in shared_footer or "footer-connect" not in shared_footer:
         raise SystemExit("ERROR: Canonical shared footer partial is incomplete")
     if "shell_css_href" not in workflow_source or "global shell last" not in workflow_source:
@@ -1213,21 +1209,24 @@ def main() -> None:
             raise SystemExit(f"ERROR: Homepage archive count is missing or out of sync: {label}")
     navigation_js = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
     static_workflow = (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8")
+    if "analysis:0" not in navigation_js or 'data-category-count="analysis"' not in homepage_html:
+        raise SystemExit("ERROR: Security Analysis must appear in the mega-menu and its dynamic count logic")
+    if 'archive.filter(item=>item.content_type!=="intelligence").forEach' in navigation_js:
+        raise SystemExit("ERROR: Mega-menu writeup category counts must include every archive category")
     if "analysis" not in static_workflow or "analysis" not in homepage_html:
         raise SystemExit("ERROR: Static and client archive pipelines must both include Analysis")
-    header_template = subprocess.check_output(["git", "show", "HEAD:partials/site-header.html"], text=True)
-    if "site-mega" in header_template or "data-menu-group=" in header_template:
-        raise SystemExit("ERROR: Legacy mega-menu markup must stay out of the standard navbar")
-    if 'class="site-nav-cta"' not in header_template:
-        raise SystemExit("ERROR: Standard navbar must retain its visible Contact action")
     if "new Date(s)" in homepage_html or "formatDate=s=>" not in homepage_html:
         raise SystemExit("ERROR: Homepage card dates must use timezone-independent frontmatter date labels")
-    # The header is intentionally a plain link row now; homepage category filters
-    # still partition every report and the ticker retains its shared motion contract.
+    if "formatNavDate" not in navigation_js:
+        raise SystemExit("ERROR: Mega-menu dates must use the frontmatter date prefix")
+    # Editorial and motion contracts: menu dates stay human-readable, and the ticker
+    # has one canonical, left-to-right CSS implementation shared by both archive pages.
     navigation_js = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
     motion_css = (ROOT / "assets" / "hacklogs-motion.css").read_text(encoding="utf-8")
     layout_css = (ROOT / "assets" / "hacklogs-squareup-layout.css").read_text(encoding="utf-8")
     readability_css = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
+    if "formatNavDate" not in navigation_js or 'count===0?"Coming soon"' not in navigation_js:
+        raise SystemExit("ERROR: Mega-menu must format frontmatter dates and avoid empty zero-count severity labels")
     ticker_sets = re.findall(
         r'<div class="ticker-set" aria-hidden="true">([\s\S]*?)</div>',
         homepage_html,
@@ -1734,10 +1733,6 @@ def main() -> None:
         ) if primary_nav else []
         if len(primary_links) != 5:
             raise SystemExit(f"ERROR: Primary navigation should expose five top-level links; found {len(primary_links)}")
-        if 'class="site-nav-cta"' not in primary_nav.group(1):
-            raise SystemExit("ERROR: Primary navigation must include the clearly labelled Contact CTA")
-        if "site-mega" in primary_nav.group(1) or "data-menu-group=" in primary_nav.group(1):
-            raise SystemExit("ERROR: Mega-menu markup must not return to the standard navbar")
         if 'href="/contact.html"' not in footer_source or 'linkedin.com/in/prabhakar-sharmaps/' not in footer_source:
             raise SystemExit("ERROR: Contact and LinkedIn must remain accessible in the shared footer")
 
