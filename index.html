@@ -1146,12 +1146,33 @@ html.hacklogs-home .step p{
 </section>
 <section class="shell hl-section reveal" id="research-tools">
 <div class="hl-section-head"><div><div class="eyebrow">THE RESEARCH WORKBENCH</div><h2>Tools for the field.</h2></div><p>Browser-based utilities for authorized testing and evidence organization.</p></div>
-<div class="hl-service-grid">
-<a class="hl-service-tile" href="/tools/jwt-decoder/"><span class="hl-service-icon">01</span><h4>JWT Decoder</h4><p>Inspect token headers and claims locally. Signature is not verified.</p></a>
-<a class="hl-service-tile" href="/tools/security-headers-checker/"><span class="hl-service-icon">02</span><h4>Security Headers</h4><p>Review HTTP response security headers and hardening controls.</p></a>
-<a class="hl-service-tile" href="/tools/idor-bola-mapper/"><span class="hl-service-icon">03</span><h4>IDOR / BOLA Mapper</h4><p>Map request routes from a local HAR export for manual review.</p></a>
-<a class="hl-service-tile" href="/tools/account-lineage/"><span class="hl-service-icon">04</span><h4>AccountLineage</h4><p>Organize identity lifecycle observations without request replay.</p></a>
-</div><p style="margin-top:18px"><a href="/tools/" style="color:#caff00;font:600 10px ui-monospace,monospace">VIEW ALL SECURITY TOOLS ↗</a></p>
+<div class="hl-service-grid" aria-label="HackLogs research tools">
+<a class="hl-service-tile" data-tool-card="jwt" href="/tools/jwt-decoder/">
+  <span class="hl-service-card-top"><span class="hl-service-icon" aria-hidden="true">01</span><span class="hl-service-kicker">TOKEN INSPECTION</span></span>
+  <h4>JWT Decoder</h4>
+  <p>Inspect token headers and claims locally. Signature is not verified.</p>
+  <span class="hl-service-link" aria-hidden="true"><span>OPEN TOOL</span><span class="hl-service-arrow">↗</span></span>
+</a>
+<a class="hl-service-tile" data-tool-card="headers" href="/tools/security-headers-checker/">
+  <span class="hl-service-card-top"><span class="hl-service-icon" aria-hidden="true">02</span><span class="hl-service-kicker">HTTP HARDENING</span></span>
+  <h4>Security Headers</h4>
+  <p>Review HTTP response security headers and hardening controls.</p>
+  <span class="hl-service-link" aria-hidden="true"><span>OPEN TOOL</span><span class="hl-service-arrow">↗</span></span>
+</a>
+<a class="hl-service-tile" data-tool-card="idor" href="/tools/idor-bola-mapper/">
+  <span class="hl-service-card-top"><span class="hl-service-icon" aria-hidden="true">03</span><span class="hl-service-kicker">ACCESS CONTROL</span></span>
+  <h4>IDOR / BOLA Mapper</h4>
+  <p>Map request routes from a local HAR export for manual review.</p>
+  <span class="hl-service-link" aria-hidden="true"><span>OPEN TOOL</span><span class="hl-service-arrow">↗</span></span>
+</a>
+<a class="hl-service-tile" data-tool-card="lineage" href="/tools/account-lineage/">
+  <span class="hl-service-card-top"><span class="hl-service-icon" aria-hidden="true">04</span><span class="hl-service-kicker">IDENTITY LIFECYCLE</span></span>
+  <h4>AccountLineage</h4>
+  <p>Organize identity lifecycle observations without request replay.</p>
+  <span class="hl-service-link" aria-hidden="true"><span>OPEN TOOL</span><span class="hl-service-arrow">↗</span></span>
+</a>
+</div>
+<p class="hl-tools-all-wrap"><a class="hl-tools-all-link" href="/tools/">VIEW ALL SECURITY TOOLS <span aria-hidden="true">↗</span></a><span class="hl-tools-all-note">04 TOOLS / AUTHORIZED TESTING</span></p>
 </section>
 <section class="shell hl-section reveal" id="home-faq">
 <div class="hl-section-head"><div><div class="eyebrow">QUICK ANSWERS</div><h2>Frequently asked questions.</h2></div><p>What HackLogs publishes, how testing is approached and how to read the field reports.</p></div>
