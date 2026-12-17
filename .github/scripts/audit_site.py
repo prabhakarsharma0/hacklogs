@@ -1037,6 +1037,60 @@ def main() -> None:
             if marker not in motion_source:
                 raise SystemExit(f"ERROR: Tool motion contract missing {marker!r} in {relative}")
 
+    def meta_content_value(source: str, attribute: str, key: str) -> str | None:
+        pattern = re.compile(
+            r'<meta\\b(?=[^>]*\\b' + re.escape(attribute) + r'=["\\']' + re.escape(key) + r'["\\'])'
+            r'(?=[^>]*\\bcontent=["\\']([^"\\']*)["\\'])[^>]*>',
+            re.IGNORECASE,
+        )
+        match = pattern.search(source)
+        return html.unescape(match.group(1)).strip() if match else None
+
+    def audit_social_metadata(source: str, label: str, expected_url: str, expected_type: str) -> None:
+        canonical_match = re.search(
+            r'<link\\b(?=[^>]*\\brel=["\\']canonical["\\'])(?=[^>]*\\bhref=["\\']([^"\\']+)["\\'])[^>]*>',
+            source,
+            re.IGNORECASE,
+        )
+        canonical = html.unescape(canonical_match.group(1)).strip() if canonical_match else None
+        if canonical != expected_url:
+            raise SystemExit(f"ERROR: {label} canonical URL is missing or incorrect: {canonical}")
+
+        description = meta_content_value(source, "name", "description")
+        if not description or not 25 <= len(description) <= 160:
+            raise SystemExit(f"ERROR: {label} meta description must contain 25–160 characters")
+
+        title_match = re.search(r"<title\\b[^>]*>([\\s\\S]*?)</title>", source, re.IGNORECASE)
+        title = html.unescape(re.sub(r"<[^>]+>", "", title_match.group(1))).strip() if title_match else None
+        if not title:
+            raise SystemExit(f"ERROR: {label} is missing its HTML title")
+
+        required = (
+            ("property", "og:type", expected_type),
+            ("property", "og:title", title),
+            ("property", "og:description", description),
+            ("property", "og:url", expected_url),
+            ("property", "og:image", "https://hacklogs.com/assets/hacklogs-og-new.jpg"),
+            ("name", "twitter:card", "summary_large_image"),
+            ("name", "twitter:title", title),
+            ("name", "twitter:description", description),
+            ("name", "twitter:image", "https://hacklogs.com/assets/hacklogs-og-new.jpg"),
+        )
+        for attribute, key, expected_value in required:
+            actual_value = meta_content_value(source, attribute, key)
+            if actual_value != expected_value:
+                raise SystemExit(f"ERROR: {label} has missing or inconsistent {key}: {actual_value!r}")
+
+    # Main landing pages and both research archives must have complete, self-canonical share cards.
+    static_social_pages = {
+        "index.html": "https://hacklogs.com/",
+        "writeups.html": "https://hacklogs.com/writeups.html",
+        "security-intelligence.html": "https://hacklogs.com/security-intelligence.html",
+    }
+    for relative, expected_url in static_social_pages.items():
+        source = (ROOT / relative).read_text(encoding="utf-8", errors="replace")
+        audit_social_metadata(source, relative, expected_url, "website")
+
     seo_titles_checked = 0
     for page in short_pages:
         source = page.read_text(encoding="utf-8")
@@ -1048,6 +1102,12 @@ def main() -> None:
             raise SystemExit(f"ERROR: SEO title is {len(page_title)} chars (maximum 59): {page.relative_to(ROOT)} — {page_title}")
         if not page_title.endswith("| HackLogs"):
             raise SystemExit(f"ERROR: SEO title is missing the HackLogs brand suffix: {page.relative_to(ROOT)}")
+        audit_social_metadata(
+            source,
+            str(page.relative_to(ROOT)),
+            f"https://hacklogs.com/{page.parent.name}/",
+            "article",
+        )
         seo_titles_checked += 1
         if "window.HACKLOGS_STATIC_ARTICLE =" not in source:
             raise SystemExit(f"ERROR: Static article metadata missing from {page.relative_to(ROOT)}")
