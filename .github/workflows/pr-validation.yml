@@ -28,6 +28,7 @@ jobs:
           node --check assets/hacklogs-consent.js
           node --check assets/hacklogs-ads.js
           node --check assets/hacklogs-motion.js
+          node --check assets/hacklogs-navigation.js
 
       - name: Test consent decisions and delayed script loading
         run: node --test .github/tests/consent-manager.test.cjs
