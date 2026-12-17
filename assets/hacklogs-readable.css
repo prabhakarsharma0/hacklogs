@@ -1058,3 +1058,134 @@ body.hacklogs-home .site-header .site-nav-group-link{font-size:17px!important}
   body.hacklogs-home .archive .report p{font-size:17.5px!important}
 }
 
+/* RESEARCH WORKBENCH — four premium field-tool cards. */
+body.hacklogs-home #research-tools .hl-service-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:18px!important;margin-top:30px!important;border:0!important;
+  align-items:stretch!important;
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile{
+  --tool-accent:#caff00;
+  --tool-glow:rgba(202,255,0,.15);
+  position:relative!important;isolation:isolate!important;overflow:hidden!important;
+  display:flex!important;flex-direction:column!important;align-items:stretch!important;
+  min-width:0!important;min-height:292px!important;padding:25px 24px 21px!important;
+  border:1px solid #405047!important;border-radius:13px!important;
+  background:linear-gradient(148deg,#1c2924 0%,#141d1c 58%,#11191d 100%)!important;
+  box-shadow:0 12px 28px rgba(0,0,0,.16)!important;
+  text-decoration:none!important;
+  transition:transform .22s ease,border-color .22s ease,box-shadow .22s ease,background .22s ease!important;
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile:nth-child(2){
+  --tool-accent:#a9d7e2;--tool-glow:rgba(122,190,209,.15);
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile:nth-child(3){
+  --tool-accent:#8fe3c0;--tool-glow:rgba(143,227,192,.15);
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile:nth-child(4){
+  --tool-accent:#ffc080;--tool-glow:rgba(255,192,128,.14);
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile:before{
+  content:""!important;position:absolute!important;z-index:0!important;
+  top:0!important;left:24px!important;right:24px!important;height:2px!important;
+  background:linear-gradient(90deg,transparent,var(--tool-accent),transparent)!important;
+  opacity:.78!important;pointer-events:none!important;
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile:after{
+  content:""!important;position:absolute!important;z-index:0!important;
+  top:-94px!important;right:-92px!important;width:245px!important;height:245px!important;
+  border-radius:50%!important;background:radial-gradient(circle,var(--tool-glow),transparent 70%)!important;
+  pointer-events:none!important;opacity:.9!important;
+}
+body.hacklogs-home #research-tools .hl-service-card-top{
+  position:relative!important;z-index:1!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;margin:0 0 30px!important;
+}
+body.hacklogs-home #research-tools .hl-service-icon{
+  display:grid!important;place-items:center!important;flex:0 0 48px!important;
+  width:48px!important;height:48px!important;border:1px solid color-mix(in srgb,var(--tool-accent) 55%,#405047)!important;
+  border-radius:11px!important;background:color-mix(in srgb,var(--tool-accent) 10%,#151f1d)!important;
+  color:var(--tool-accent)!important;font:750 15px/1 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.03em!important;
+}
+body.hacklogs-home #research-tools .hl-service-kicker{
+  display:inline-flex!important;align-items:center!important;gap:8px!important;
+  color:#c0cfca!important;font:700 11.5px/1.4 Inter,Arial,sans-serif!important;
+  letter-spacing:.105em!important;text-align:right!important;text-transform:uppercase!important;
+}
+body.hacklogs-home #research-tools .hl-service-kicker:before{
+  content:""!important;width:6px!important;height:6px!important;flex:0 0 6px!important;
+  border-radius:50%!important;background:var(--tool-accent)!important;
+  box-shadow:0 0 10px color-mix(in srgb,var(--tool-accent) 45%,transparent)!important;
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile h4{
+  position:relative!important;z-index:1!important;
+  margin:0 0 11px!important;color:#f3f7f5!important;
+  font:760 25px/1.25 Inter,Arial,sans-serif!important;letter-spacing:-.035em!important;
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile p{
+  position:relative!important;z-index:1!important;flex:1 1 auto!important;
+  margin:0!important;color:#d0ddda!important;
+  font:400 17px/1.72 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-home #research-tools .hl-service-link{
+  position:relative!important;z-index:1!important;
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:12px!important;margin-top:22px!important;padding-top:16px!important;
+  border-top:1px solid rgba(166,190,178,.2)!important;
+  color:var(--tool-accent)!important;font:800 13px/1.4 Inter,Arial,sans-serif!important;
+  letter-spacing:.09em!important;
+}
+body.hacklogs-home #research-tools .hl-service-arrow{
+  display:grid!important;place-items:center!important;flex:0 0 30px!important;
+  width:30px!important;height:30px!important;border:1px solid color-mix(in srgb,var(--tool-accent) 45%,transparent)!important;
+  border-radius:50%!important;background:color-mix(in srgb,var(--tool-accent) 8%,transparent)!important;
+  font:700 17px/1 Inter,Arial,sans-serif!important;transition:transform .2s ease,background .2s ease!important;
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile:hover{
+  transform:translateY(-5px)!important;border-color:var(--tool-accent)!important;
+  box-shadow:0 20px 42px rgba(0,0,0,.28),0 0 0 1px color-mix(in srgb,var(--tool-accent) 12%,transparent)!important;
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile:hover .hl-service-arrow{
+  transform:translate(2px,-2px)!important;background:color-mix(in srgb,var(--tool-accent) 16%,transparent)!important;
+}
+body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile:focus-visible{
+  outline:3px solid #caff00!important;outline-offset:4px!important;
+}
+body.hacklogs-home #research-tools .hl-tools-all-wrap{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:16px!important;margin:22px 0 0!important;
+}
+body.hacklogs-home #research-tools .hl-tools-all-link{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  gap:13px!important;min-height:48px!important;padding:12px 17px!important;
+  border:1px solid #667a68!important;border-radius:5px!important;
+  background:#18251d!important;color:#d8ff91!important;
+  font:800 14px/1.4 Inter,Arial,sans-serif!important;letter-spacing:.055em!important;
+  text-decoration:none!important;transition:background .18s,border-color .18s,color .18s!important;
+}
+body.hacklogs-home #research-tools .hl-tools-all-link:hover{
+  border-color:#caff00!important;background:#273629!important;color:#fff!important;
+}
+body.hacklogs-home #research-tools .hl-tools-all-note{
+  color:#aab9b2!important;font:650 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.09em!important;
+}
+@media(max-width:1100px){
+  body.hacklogs-home #research-tools .hl-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:16px!important}
+}
+@media(max-width:680px){
+  body.hacklogs-home #research-tools .hl-service-grid{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;margin-top:22px!important}
+  body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile{min-height:255px!important;padding:22px 21px 19px!important}
+  body.hacklogs-home #research-tools .hl-service-card-top{margin-bottom:24px!important}
+  body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile h4{font-size:23px!important}
+  body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile p{font-size:17px!important}
+  body.hacklogs-home #research-tools .hl-tools-all-wrap{align-items:flex-start!important;flex-direction:column!important;gap:11px!important}
+  body.hacklogs-home #research-tools .hl-tools-all-link{min-height:48px!important;font-size:14px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile,
+  body.hacklogs-home #research-tools .hl-service-arrow{transition:none!important}
+}
+
