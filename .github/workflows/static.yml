@@ -744,7 +744,9 @@ jobs:
               category = str(item.get("category") or "Research")
               category_html = html_escape.escape(category.upper())
               description = html_escape.escape(archive_excerpt(item.get("description") or "A field report from the HackLogs hunting archive.", 180))
-              status = html_escape.escape(str(item.get("research_status") or "Research Note").upper())
+              status_raw = str(item.get("research_status") or "Research Note")
+              status = html_escape.escape(status_raw.upper())
+              status_markup = "" if status_raw.strip().casefold() == category.strip().casefold() else f'<span class="research-status">{status}</span>'
               slug = make_slug(str(item.get("slug") or ""))
               if not slug:
                   continue
@@ -756,7 +758,7 @@ jobs:
                   f'<a class="report motion-in" data-cat="{archive_category(category)}" href="{href}">'
                   f'<div class="report-art" data-art="{art_key}"><span class="art-orbit"></span><span class="artword">{art_word_html}</span></div>'
                   f'<div class="report-body"><div class="report-top"><span>{archive_date(item.get("date"))}</span><b>{category_html}</b></div>'
-                  f'<span class="research-status">{status}</span><h3>{title}</h3><p>{description}</p>'
+                  f'{status_markup}<h3>{title}</h3><p>{description}</p>'
                   f'<div class="report-foot"><span>HACKLOGS / FIELD REPORT</span><b>OPEN REPORT ↗</b></div></div></a>'
               )
           if len(static_cards) != min(6, len(archive_items)):

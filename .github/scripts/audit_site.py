@@ -836,6 +836,10 @@ def main() -> None:
         raise SystemExit("ERROR: Reduced-motion ticker must render as a static, non-repeating line")
     if 'alt="" loading="lazy" decoding="async"' not in homepage_html:
         raise SystemExit("ERROR: Homepage archive cover images must not expose decorative cover alt text")
+    if 'item.researchStatus.trim().toLowerCase()!==item.catLabel.trim().toLowerCase()?' not in homepage_html:
+        raise SystemExit("ERROR: Homepage must suppress duplicate category/status labels")
+    if "status_markup = \"\" if status_raw.strip().casefold() == category.strip().casefold()" not in (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8"):
+        raise SystemExit("ERROR: Static homepage cards must suppress duplicate category/status labels")
     intel_page_source = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
     writeups_page_source = (ROOT / "writeups.html").read_text(encoding="utf-8")
     if "function cardMarkup" not in intel_page_source or "formatReportDate" not in intel_page_source or "OPEN REPORT ↗" not in intel_page_source:

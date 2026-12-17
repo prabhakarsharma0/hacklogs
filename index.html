@@ -1546,7 +1546,7 @@ function makeUniqueCover(title,slug,category){
       return '<a class="report motion-in" data-cat="'+item.cat+'" href="'+href+'">'+
         '<div class="report-art" data-art="'+item.art.key+'">'+artMarkup(item)+'</div>'+
         '<div class="report-body"><div class="report-top"><span>'+formatDate(item.date)+'</span><b>'+escapeHTML(item.catLabel.toUpperCase())+'</b></div>'+
-        '<span class="research-status">'+escapeHTML(item.researchStatus.toUpperCase())+'</span>'+
+        (item.researchStatus.trim().toLowerCase()!==item.catLabel.trim().toLowerCase()?'<span class="research-status">'+escapeHTML(item.researchStatus.toUpperCase())+'</span>':'')+
         '<h3>'+escapeHTML(item.title)+'</h3><p>'+escapeHTML(item.description||'A field report from the HackLogs hunting archive.')+'</p>'+
         '<div class="report-foot"><span>HACKLOGS / FIELD REPORT</span><b>OPEN REPORT ↗</b></div></div></a>';
     }).join('')+'<div class="empty" id="empty" '+(matched.length?'hidden':'')+'>No matching investigations found.</div>';
