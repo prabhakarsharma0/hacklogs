@@ -235,6 +235,22 @@ jobs:
                   re.sub(r"^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)", "", raw_markdown, count=1)
               )
               rendered_body = enforce_single_article_h1(rendered_body, article_title)
+              # Put one 300x250 unit inside every generated writeup and CVE report.
+              inline_ad_path = Path("partials/site-inline-ad.html")
+              if not inline_ad_path.is_file():
+                  raise SystemExit("ERROR: Contextual article ad partial is missing")
+              inline_ad_markup = inline_ad_path.read_text(encoding="utf-8").strip()
+              if "data-hl-ad-slot" not in inline_ad_markup or 'data-hl-ad-format="rectangle"' not in inline_ad_markup:
+                  raise SystemExit("ERROR: Article ad partial has an invalid placement contract")
+              headings = list(re.finditer(r"<h2\b", rendered_body, re.IGNORECASE))
+              paragraphs = list(re.finditer(r"</p\s*>", rendered_body, re.IGNORECASE))
+              if len(headings) >= 3:
+                  ad_position = headings[2].start()
+              elif len(paragraphs) >= 3:
+                  ad_position = paragraphs[2].end()
+              else:
+                  ad_position = len(rendered_body)
+              rendered_body = rendered_body[:ad_position] + "\n" + inline_ad_markup + "\n" + rendered_body[ad_position:]
               if body_marker not in page:
                   raise SystemExit("ERROR: Article body placeholder is missing from post.html")
               page = page.replace(
@@ -1155,10 +1171,8 @@ jobs:
                   updated_html = brand_link_pattern.sub(r'\1"/"', updated_html, count=1)
                   updated_html = chrome_link_pattern.sub("", updated_html)
                   updated_html = chrome_preload_pattern.sub("", updated_html)
-                  shared_readability_page = html_page.as_posix() in {"index.html", "security-intelligence.html"}
-                  if shared_readability_page:
-                      # The final readability pass must come after chrome.css in the cascade.
-                      updated_html = readability_link_pattern.sub("", updated_html)
+                  # Apply the same readable content scale to every public route.
+                  updated_html = readability_link_pattern.sub("", updated_html)
                   navigation_script_pattern = re.compile(r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-navigation\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""", re.IGNORECASE)
                   updated_html = navigation_script_pattern.sub("", updated_html)
                   if not re.search(r"</head>", updated_html, re.IGNORECASE):
@@ -1200,8 +1214,7 @@ jobs:
                       flags=re.IGNORECASE,
                   )
                   final_stylesheet_link = f'  <link rel="stylesheet" href="{chrome_css_href}">\n'
-                  if shared_readability_page:
-                      final_stylesheet_link += f'  <link rel="stylesheet" href="{readability_css_href}">\n'
+                  final_stylesheet_link += f'  <link rel="stylesheet" href="{readability_css_href}">\n'
                   # Load the global shell last so page-specific CSS cannot alter header, footer or action controls.
                   final_stylesheet_link += f'  <link rel="stylesheet" href="{shell_css_href}">\n'
                   final_stylesheet_link += f'  <script src="{navigation_js_href}" defer></script>\n</head>'
@@ -1367,27 +1380,39 @@ jobs:
                   )
                   consent_pages += 1
 
-                  # Add one bottom banner to research, article and tool pages only.
-                  # Legal, contact and informational pages remain ad-free.
+                  # Every public page receives one context-appropriate ad placement:
+                  # articles/CVE reports use a 300x250 inline unit; other pages use a
+                  # responsive 728x90 desktop / 320x50 mobile banner before the footer.
                   page_name = html_page.as_posix()
                   generated_article = (
                       html_page.name == "index.html"
                       and len(html_page.parts) == 2
                       and bool(re.search(r"""<article\b[^>]*\bid=["']content["']""", updated_html, re.IGNORECASE))
                   )
-                  wants_ad = page_name in content_ad_pages or generated_article
-                  # Replace any legacy or current bottom slot before injecting
-                  # exactly one canonical slot. Some tool pages already carry
-                  # a previous version of the partial with the same DOM id.
                   existing_ad_slot_pattern = re.compile(
-                      r"""<section\b(?=[^>]*\bid=["']site-bottom-ad["'])[^>]*>[\s\S]*?</section>""",
+                      r"""<(?:section|aside)\b(?=[^>]*\bdata-hl-ad-slot(?:\s|=|>))[^>]*>[\s\S]*?</(?:section|aside)\s*>""",
                       re.IGNORECASE,
                   )
-                  # Slots are created by hacklogs-consent.js only after
-                  # Advertising consent. Do not bake ad containers or provider
-                  # loaders into the HTML artifact.
                   updated_html = existing_ad_slot_pattern.sub("", updated_html)
-                  if wants_ad:
+                  wants_ad = not redirect_only and page_name != "post.html"
+                  if wants_ad and not generated_article:
+                      if not bottom_ad_markup or 'data-hl-ad-format="banner"' not in bottom_ad_markup:
+                          raise SystemExit("ERROR: Responsive banner ad partial is invalid")
+                      if footer_anchor_pattern.search(updated_html):
+                          updated_html = footer_anchor_pattern.sub(
+                              lambda match: bottom_ad_markup + "\n" + match.group(0),
+                              updated_html,
+                              count=1,
+                          )
+                      else:
+                          body_close = re.search(r"</body\s*>", updated_html, re.IGNORECASE)
+                          if not body_close:
+                              raise SystemExit(f"ERROR: Cannot place ad slot on {html_page}")
+                          updated_html = updated_html[:body_close.start()] + bottom_ad_markup + "\n" + updated_html[body_close.start():]
+                      ad_pages += 1
+                  elif wants_ad and generated_article:
+                      if 'data-hl-ad-format="rectangle"' not in updated_html:
+                          raise SystemExit(f"ERROR: Article rectangle ad slot missing from {html_page}")
                       ad_pages += 1
 
                   # Fail the build if a legacy tracker or direct third-party
@@ -1402,7 +1427,7 @@ jobs:
                   html_page.write_text(updated_html, encoding="utf-8")
 
           print(f"SUCCESS: Consent manager injected into {consent_pages} public HTML pages.")
-          print(f"SUCCESS: One optional in-content ad slot prepared on {ad_pages} research/article/tool pages.")
+          print(f"SUCCESS: One consent-gated contextual ad slot prepared on {ad_pages} public pages (including articles, CVEs, about and contact).")
           print(f"SUCCESS: Removed legacy direct GA snippets from {stripped_ga} pages and legacy ad loaders from {stripped_ad_loaders} pages.")
 
           # Preview pages are internal design/test artifacts, not public website content.
