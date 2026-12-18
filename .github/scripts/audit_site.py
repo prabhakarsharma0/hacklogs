@@ -1004,7 +1004,7 @@ def render_homepage_highlights() -> None:
     if "<!-- HACKLOGS_HOME_CVE_CARDS -->" in source:
         raise SystemExit("ERROR: Homepage CVE preview placeholder was not replaced after cover generation")
     archive_renderer = (ROOT / "index.html").read_text(encoding="utf-8")
-    if "const isCveCard=item.content_type==='intelligence'&&/^CVE-" not in archive_renderer:
+    if "const isCveCard=item.content_type==='intelligence'&&/^CVE-\\d{4}-\\d{4,}$/" not in archive_renderer:
         raise SystemExit("ERROR: Dynamic archive cards must map CVE reports to the CVE Explained display label")
     build_workflow = (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8")
     if 'category_label = "CVE Explained" if is_cve_card else category' not in build_workflow:
