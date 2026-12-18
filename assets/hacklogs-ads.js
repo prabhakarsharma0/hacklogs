@@ -107,8 +107,9 @@
       if ("IntersectionObserver" in window) {
         state.observer = new IntersectionObserver(entries => {
           if (entries.some(entry => entry.isIntersecting)) {
+            if (state.observer) state.observer.disconnect();
+            state.observer = null;
             start(state);
-            cleanup(state);
           }
         }, { rootMargin: "350px 0px" });
         state.observer.observe(section);
