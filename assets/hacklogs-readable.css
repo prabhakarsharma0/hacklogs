@@ -1303,3 +1303,15 @@ body.hacklogs-home #home-contact .hl-research-cta-action>small{
   body.hacklogs-home #home-contact .hl-research-cta-action{gap:14px!important}
   body.hacklogs-home #home-contact .hl-research-cta-signal{font-size:10px!important}
 }
+
+/* FINAL SITE-WIDE READING SCALE — increase real content, preserve compact metadata. */
+body{font-size:19px!important;line-height:1.75!important}
+main p,main li,main dd,main dt,.hero-copy>p,.section-top>p,.method-head>p,.archive-head>p,.hl-section-head>p,.hl-page p,.hl-page li,.feature-copy p,.report-body p,.tool-card p,.hl-service-tile p,.home-cve-card p,.step p,.hl-work-copy p{font-size:20px!important;line-height:1.8!important}
+.article,#body,#body p,#body li,#body dd,#body dt{font-size:22px!important;line-height:1.85!important}
+.hl-work-meta,.hl-work-foot,.report-top,.report-foot,.eyebrow,.kicker,.category,.severity,.updated,.meta-label,.micro,.brandtag,.headstatus{font-size:12px!important;line-height:1.55!important}
+button,input,select,textarea{font-size:16px!important}
+@media(max-width:760px){
+ body{font-size:18px!important}
+ main p,main li,main dd,main dt,.hero-copy>p,.section-top>p,.method-head>p,.archive-head>p,.hl-section-head>p,.hl-page p,.hl-page li,.feature-copy p,.report-body p,.tool-card p,.hl-service-tile p,.home-cve-card p,.step p,.hl-work-copy p{font-size:19px!important;line-height:1.8!important}
+ .article,#body,#body p,#body li,#body dd,#body dt{font-size:20px!important;line-height:1.85!important}
+}
