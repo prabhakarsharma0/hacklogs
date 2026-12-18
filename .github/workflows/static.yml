@@ -1522,7 +1522,7 @@ jobs:
 
           shell_css="$tmpdir/hacklogs-shell.css"
           curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs-shell.css?v=${GITHUB_SHA:0:12}" -o "$shell_css"
-          for expected in "FINAL CANONICAL CHROME" "header#site-header .site-header-inner{" "header#site-header .site-nav>a.site-nav-cta" "background:#c8ff62!important" "color:#10170b!important" ".site-footer>.footer-inner," "text-align:left!important" "main a.hl-btn:not(.secondary)" "main button:not(.search-clear)" "main .hl-page-banner p{"; do
+          for expected in "FINAL CANONICAL CHROME" "width:calc(100% - 96px)!important" "scroll-padding-top:96px!important" "mask-image:linear-gradient(90deg,transparent 0,#000 52px" "header#site-header .site-header-inner{" "header#site-header .site-nav>a.site-nav-cta" "background:#c8ff62!important" "color:#10170b!important" ".site-footer>.footer-inner," "text-align:left!important" "main a.hl-btn:not(.secondary)" "main button:not(.search-clear)" "main .hl-page-banner p{"; do
             grep -Fq "$expected" "$shell_css" || {
               echo "ERROR: Shared shell stylesheet is missing contract: $expected"
               exit 1
