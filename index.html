@@ -1616,7 +1616,7 @@ function makeUniqueCover(title,slug,category){
       allItems=docs.map(item=>{
         const rawCatLabel=item.category||'Research';
         const cat=category(rawCatLabel);
-        const isCveCard=item.content_type==='intelligence'&&/^CVE-\\d{4}-\\d{4,}$/i.test(String(item.cve_id||''));
+        const isCveCard=item.content_type==='intelligence'&&/^CVE-\d{4}-\d{4,}$/i.test(String(item.cve_id||''));
         const catLabel=isCveCard?'CVE Explained':rawCatLabel;
         return {title:item.title,catLabel,date:item.date||'',description:formatExcerpt(item.description||'',180),slug:item.slug,sourceFile:item.source_file||item.slug+'.md',url:item.url||'',coverImage:item.cover_image||'',researchStatus:item.research_status||'Research Note',cat,contentType:item.content_type||'writeup',cveId:item.cve_id||'',severity:item.severity||'',art:artFor(item.title,cat)};
       }).filter(item=>item.title&&item.slug);
