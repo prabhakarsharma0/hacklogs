@@ -1464,7 +1464,7 @@ def main() -> None:
     if "function enableAds()" not in consent_script or 'document.querySelector("[data-hl-ad-slot]")' not in consent_script:
         raise SystemExit("ERROR: Consent manager must activate only explicitly marked, consent-gated ad slots")
     for required in (
-        'data-hl-ad-format === "rectangle"',
+        'section.dataset.hlAdFormat === "rectangle"',
         "31d3cca5fe260d26f77c77d14196fd90",
         "079de4a3033a22360eed61baedb9ff3c",
         "089a57b15cb49772909e5fa111cbeabf",
