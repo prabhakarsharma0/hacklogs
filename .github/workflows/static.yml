@@ -776,7 +776,12 @@ jobs:
           for item in archive_items[:6]:
               title = html_escape.escape(str(item.get("title") or "Untitled report"))
               category = str(item.get("category") or "Research")
-              category_html = html_escape.escape(category.upper())
+              is_cve_card = (
+                  item.get("content_type") == "intelligence"
+                  and is_valid_cve_id(item.get("cve_id"))
+              )
+              category_label = "CVE Explained" if is_cve_card else category
+              category_html = html_escape.escape(category_label.upper())
               description = html_escape.escape(archive_excerpt(item.get("description") or "A field report from the HackLogs hunting archive.", 180))
               status_raw = str(item.get("research_status") or "Research Note")
               status = html_escape.escape(status_raw.upper())
