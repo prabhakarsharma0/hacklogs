@@ -724,8 +724,8 @@ header#site-header.site-header>.site-header-inner{
   align-items:center!important;
   justify-content:initial!important;
   gap:28px!important;
-  width:min(1320px,calc(100% - 48px))!important;
-  max-width:1320px!important;
+  width:calc(100% - 96px)!important;
+  max-width:none!important;
   min-height:82px!important;
   height:auto!important;
   margin:0 auto!important;
@@ -929,8 +929,8 @@ header#site-header .site-menu-toggle{display:none!important}
   justify-content:stretch!important;
   column-gap:30px!important;
   row-gap:22px!important;
-  width:min(1320px,calc(100% - 48px))!important;
-  max-width:1320px!important;
+  width:calc(100% - 96px)!important;
+  max-width:none!important;
   margin:0 auto!important;
   padding:36px 0 20px!important;
   text-align:left!important;
@@ -1214,5 +1214,33 @@ header#site-header .site-menu-toggle{display:none!important}
     align-items:flex-start!important;
     justify-content:flex-start!important;
     gap:8px!important;
+  }
+}
+
+/* FINAL EDGE ALIGNMENT + STICKY ANCHOR OFFSET */
+html,
+html:has(body.hacklogs-home){
+  scroll-padding-top:96px!important;
+}
+body.hacklogs-home .hero,
+body.hacklogs-home #research,
+body.hacklogs-home #featured,
+body.hacklogs-home #intelligence,
+body.hacklogs-home #method,
+:target{
+  scroll-margin-top:96px!important;
+}
+
+/* Fade the moving field ticker at both viewport edges instead of showing chopped words. */
+body.hacklogs-home .hl-shared-ticker,
+body.hacklogs-cve-page .hl-shared-ticker{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 52px,#000 calc(100% - 52px),transparent 100%)!important;
+  mask-image:linear-gradient(90deg,transparent 0,#000 52px,#000 calc(100% - 52px),transparent 100%)!important;
+}
+@media(max-width:800px){
+  body.hacklogs-home .hl-shared-ticker,
+  body.hacklogs-cve-page .hl-shared-ticker{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)!important;
+    mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)!important;
   }
 }
