@@ -1254,9 +1254,9 @@ body.hacklogs-cve-page .hl-shared-ticker{
 .site-bottom-ad .site-ad-slot{width:100%!important;max-width:728px!important}
 .site-bottom-ad .site-ad-slot iframe,.site-bottom-ad .site-ad-slot ins,.site-bottom-ad .site-ad-slot img{width:728px!important;max-width:100%!important;height:90px!important;max-height:90px!important}
 .site-bottom-ad.is-failed{display:none!important}
-main p,main li{font-size:20px!important;line-height:1.8!important}
-#body,#body p,#body li{font-size:22px!important;line-height:1.85!important}
+main p,main li{font-size:21px!important;line-height:1.8!important}
+#body,#body p,#body li{font-size:23px!important;line-height:1.85!important}
 .site-footer .footer-column a{font-size:16px!important;line-height:1.7!important}
 .site-footer .footer-main p{font-size:17px!important;line-height:1.75!important}
 .site-footer .footer-legal{font-size:14px!important;line-height:1.75!important}
-@media(max-width:760px){main p,main li{font-size:19px!important;line-height:1.8!important}#body,#body p,#body li{font-size:20px!important;line-height:1.85!important}.site-inline-ad{margin:22px auto!important}.site-footer .footer-column a{font-size:15px!important}}
+@media(max-width:760px){main p,main li{font-size:20px!important;line-height:1.8!important}#body,#body p,#body li{font-size:22px!important;line-height:1.85!important}.site-inline-ad{margin:22px auto!important}.site-footer .footer-column a{font-size:15px!important}}
