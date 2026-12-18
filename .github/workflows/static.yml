@@ -1390,7 +1390,7 @@ jobs:
                       and bool(re.search(r"""<article\b[^>]*\bid=["']content["']""", updated_html, re.IGNORECASE))
                   )
                   existing_ad_slot_pattern = re.compile(
-                      r"""<(?:section|aside)\b(?=[^>]*\bdata-hl-ad-slot(?:\s|=|>))[^>]*>[\s\S]*?</(?:section|aside)\s*>""",
+                      r"""<section\b(?=[^>]*\bid=["']site-bottom-ad["'])[^>]*>[\s\S]*?</section\s*>""",
                       re.IGNORECASE,
                   )
                   updated_html = existing_ad_slot_pattern.sub("", updated_html)
