@@ -1461,17 +1461,16 @@ def main() -> None:
     consent_script = (ROOT / "assets" / "hacklogs-consent.js").read_text(encoding="utf-8")
     ads_script = (ROOT / "assets" / "hacklogs-ads.js").read_text(encoding="utf-8")
     ad_styles = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
-    if "function ensureAdSlot()" not in consent_script or 'path.startsWith("/tools/")' not in consent_script:
-        raise SystemExit("ERROR: Consent manager must create a single optional ad slot for tool pages")
-    for placement in (
-        'document.querySelector("#research")',
-        'document.querySelector("#writeup-pagination")',
-        'document.querySelector(".hl-shared-archive")',
-        'document.querySelector("#content")',
-        'document.querySelector(".tools-grid")',
+    if "function enableAds()" not in consent_script or 'document.querySelector("[data-hl-ad-slot]")' not in consent_script:
+        raise SystemExit("ERROR: Consent manager must activate only explicitly marked, consent-gated ad slots")
+    for required in (
+        'data-hl-ad-format === "rectangle"',
+        "31d3cca5fe260d26f77c77d14196fd90",
+        "079de4a3033a22360eed61baedb9ff3c",
+        "089a57b15cb49772909e5fa111cbeabf",
     ):
-        if placement not in consent_script:
-            raise SystemExit(f"ERROR: Consent-gated ad placement is missing a content anchor: {placement}")
+        if required not in ads_script:
+            raise SystemExit(f"ERROR: Ad loader is missing a supplied creative format/key: {required}")
     for required in (
         "width:728px!important",
         "height:90px!important",
@@ -1481,7 +1480,7 @@ def main() -> None:
     ):
         if required not in ad_styles:
             raise SystemExit(f"ERROR: Shared responsive ad sizing is missing: {required}")
-    if "window.setTimeout(removeEmpty, 25000)" not in ads_script:
+    if "window.setTimeout(() => fail(state), 25000)" not in ads_script:
         raise SystemExit("ERROR: Ad loader should allow slow responsive creatives to arrive before hiding an empty slot")
     if 'class="hl-cta hl-research-cta"' not in homepage_html or "hl-research-cta-action" not in homepage_html:
         raise SystemExit("ERROR: Homepage research invitation CTA must use its structured action panel")
@@ -1491,8 +1490,10 @@ def main() -> None:
         source = (ROOT / name).read_text(encoding="utf-8")
         if source.count("assets/hacklogs-consent.js") != 1:
             raise SystemExit(f"ERROR: Expected one site-wide consent manager on {name}")
-        if 'id="site-bottom-ad"' in source or "assets/hacklogs-ads.js" in source:
-            raise SystemExit(f"ERROR: Legacy static ad slot/loader remains on {name}; ads must be consent-gated")
+        if source.count("data-hl-ad-slot") != 1 or "data-hl-ad-format=\"banner\"" not in source:
+            raise SystemExit(f"ERROR: Tool page must contain exactly one consent-gated responsive banner slot: {name}")
+        if "bauval.org/" in source or "auctionr.org" in source:
+            raise SystemExit(f"ERROR: Third-party ad provider must load only after visitor consent: {name}")
 
     lineage_page = ROOT / "tools" / "account-lineage" / "index.html"
     lineage_source = lineage_page.read_text(encoding="utf-8")
@@ -1725,6 +1726,8 @@ def main() -> None:
             )
         if "assets/hacklogs-consent.js" not in source or 'id="content"' not in source:
             raise SystemExit(f"ERROR: Article is missing the consent-gated ad controller/content anchor in {page.relative_to(ROOT)}")
+        if 'data-hl-ad-format="rectangle"' not in source or source.count("data-hl-ad-slot") != 1:
+            raise SystemExit(f"ERROR: Article must contain exactly one contextual 300x250 ad slot in {page.relative_to(ROOT)}")
         if any(legacy in source for legacy in ('id="desktop-banner"', 'id="mobile-banner"', 'class="native-ad-box"', "bauval.org/")):
             raise SystemExit(f"ERROR: Legacy direct article ad placement remains in {page.relative_to(ROOT)}")
 
