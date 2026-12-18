@@ -9,7 +9,7 @@
   const STORAGE_KEY = "hacklogs-consent-v1";
   const CONSENT_VERSION = 1;
   const GA_ID = "G-S5T1M15MJ4";
-  const ADS_SCRIPT = "/assets/hacklogs-ads.js?v=20261217-smart-placement1";
+  const ADS_SCRIPT = "/assets/hacklogs-ads.js?v=20261218-contextual-ads2";
   const CONSENT_MAX_AGE = 180 * 24 * 60 * 60 * 1000;
 
   let consent = readSavedConsent();
