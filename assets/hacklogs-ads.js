@@ -1,4 +1,4 @@
-/* Consent-gated, single responsive banner placement. Never loaded before ad opt-in. */
+/* Consent-gated ad units. A page gets one context-appropriate placement. */
 (() => {
   "use strict";
   if (window.HackLogsAds) {
@@ -6,103 +6,115 @@
     return;
   }
 
+  const states = new Map();
   let enabled = false;
-  let providerStarted = false;
-  let timeoutId = 0;
-  let observer = null;
-  let creativeObserver = null;
-  let section = null;
-  let slot = null;
 
-  function findSlot() {
-    section = document.querySelector("[data-hl-ad-slot]");
-    slot = section && section.querySelector(".site-bottom-ad-slot");
-    return !!(section && slot);
+  function dimensions(section) {
+    if (section.dataset.hlAdFormat === "rectangle") {
+      return { key: "31d3cca5fe260d26f77c77d14196fd90", width: 300, height: 250 };
+    }
+    if (window.matchMedia("(max-width: 760px)").matches) {
+      return { key: "079de4a3033a22360eed61baedb9ff3c", width: 320, height: 50 };
+    }
+    return { key: "089a57b15cb49772909e5fa111cbeabf", width: 728, height: 90 };
   }
 
-  function hasCreative() {
-    return !!(slot && slot.querySelector("iframe, ins, img, video, a[href]"));
+  function hasCreative(slot) {
+    return !!slot.querySelector("iframe, ins, img, video, a[href]");
   }
 
-  function showCreative() {
-    if (!enabled || !hasCreative()) return false;
-    section.classList.add("is-visible");
-    if (observer) observer.disconnect();
-    if (creativeObserver) creativeObserver.disconnect();
+  function cleanup(state) {
+    if (state.observer) state.observer.disconnect();
+    if (state.creativeObserver) state.creativeObserver.disconnect();
+    if (state.timeoutId) window.clearTimeout(state.timeoutId);
+    state.observer = null;
+    state.creativeObserver = null;
+    state.timeoutId = 0;
+  }
+
+  function show(state) {
+    if (!enabled || !hasCreative(state.slot)) return false;
+    state.section.classList.add("is-visible");
+    cleanup(state);
     return true;
   }
 
-  function removeEmpty() {
-    if (showCreative()) return;
-    if (section && section.isConnected) section.classList.add("is-failed");
-    slot?.replaceChildren();
-    cleanup();
-    providerStarted = false;
+  function fail(state) {
+    if (show(state)) return;
+    state.section.classList.add("is-failed");
+    state.slot.replaceChildren();
+    cleanup(state);
+    state.started = false;
   }
 
-  function cleanup() {
-    if (observer) observer.disconnect();
-    if (creativeObserver) creativeObserver.disconnect();
-    if (timeoutId) window.clearTimeout(timeoutId);
-    observer = null;
-    creativeObserver = null;
-    timeoutId = 0;
-  }
-
-  function startProvider() {
-    if (!enabled || providerStarted || !findSlot()) return;
-    providerStarted = true;
-    const mobile = window.matchMedia("(max-width: 760px)").matches;
-    const key = mobile
-      ? "079de4a3033a22360eed61baedb9ff3c"
-      : "089a57b15cb49772909e5fa111cbeabf";
-    const width = mobile ? 320 : 728;
-    const height = mobile ? 50 : 90;
+  function start(state) {
+    if (!enabled || state.started || !state.section.isConnected) return;
+    state.started = true;
+    const size = dimensions(state.section);
+    window.atOptions = {
+      key: size.key,
+      format: "iframe",
+      height: size.height,
+      width: size.width,
+      params: {}
+    };
 
     const options = document.createElement("script");
-    options.textContent = "window.atOptions = { key: '" + key +
-      "', format: 'iframe', height: " + height +
-      ", width: " + width + ", params: {} };";
+    options.textContent = "window.atOptions = " + JSON.stringify(window.atOptions) + ";";
 
     const provider = document.createElement("script");
     provider.async = true;
-    provider.src = "https://bauval.org/22/" + key;
+    provider.src = "https://bauval.org/22/" + size.key;
     provider.referrerPolicy = "strict-origin-when-cross-origin";
     provider.setAttribute("data-hl-external-ad", "true");
-    provider.addEventListener("error", removeEmpty, { once: true });
+    provider.addEventListener("error", () => fail(state), { once: true });
 
-    creativeObserver = new MutationObserver(() => {
-      if (showCreative()) cleanup();
+    state.creativeObserver = new MutationObserver(() => {
+      if (show(state)) cleanup(state);
     });
-    creativeObserver.observe(slot, { childList: true, subtree: true });
-    slot.append(options, provider);
-    timeoutId = window.setTimeout(removeEmpty, 25000);
+    state.creativeObserver.observe(state.slot, { childList: true, subtree: true });
+    state.slot.append(options, provider);
+    state.timeoutId = window.setTimeout(() => fail(state), 25000);
   }
 
   function setConsent(nextEnabled) {
     enabled = nextEnabled === true;
+    const sections = Array.from(document.querySelectorAll("[data-hl-ad-slot]"));
+
     if (!enabled) {
-      cleanup();
-      if (section && section.isConnected) {
-        section.classList.remove("is-visible");
-        slot?.replaceChildren();
+      for (const section of sections) {
+        const state = states.get(section);
+        if (state) {
+          cleanup(state);
+          state.slot.replaceChildren();
+          state.started = false;
+        }
+        section.classList.remove("is-visible", "is-failed");
       }
-      providerStarted = false;
       return;
     }
-    if (!findSlot()) return;
-    section.classList.remove("is-failed");
-    if (providerStarted) return;
-    if ("IntersectionObserver" in window) {
-      observer = new IntersectionObserver(entries => {
-        if (entries.some(entry => entry.isIntersecting)) {
-          startProvider();
-          if (observer) observer.disconnect();
-        }
-      }, { rootMargin: "350px 0px" });
-      observer.observe(section);
-    } else {
-      startProvider();
+
+    for (const section of sections) {
+      let state = states.get(section);
+      if (!state) {
+        const slot = section.querySelector(".site-ad-slot");
+        if (!slot) continue;
+        state = { section, slot, started: false, observer: null, creativeObserver: null, timeoutId: 0 };
+        states.set(section, state);
+      }
+      section.classList.remove("is-failed");
+      if (state.started) continue;
+      if ("IntersectionObserver" in window) {
+        state.observer = new IntersectionObserver(entries => {
+          if (entries.some(entry => entry.isIntersecting)) {
+            start(state);
+            cleanup(state);
+          }
+        }, { rootMargin: "350px 0px" });
+        state.observer.observe(section);
+      } else {
+        start(state);
+      }
     }
   }
 
