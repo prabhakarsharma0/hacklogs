@@ -1743,3 +1743,29 @@ body.hacklogs-contact-page main .hl-page-banner{
     padding:48px 18px!important;
   }
 }
+
+
+/* One interior-page banner contract shared by About, Contact and Bug Hunting. */
+main .hl-page-banner{
+  min-height:300px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:54px 24px!important;
+}
+main .hl-page-banner h1{
+  font-size:clamp(42px,5vw,62px)!important;
+  line-height:1.06!important;
+  letter-spacing:-.06em!important;
+}
+main .hl-page-banner p{
+  font-size:17px!important;
+  line-height:1.8!important;
+}
+@media(max-width:800px){
+  main .hl-page-banner{
+    min-height:250px!important;
+    padding:48px 18px!important;
+  }
+  main .hl-page-banner h1{font-size:clamp(38px,9vw,52px)!important}
+  main .hl-page-banner p{font-size:16px!important}
+}
