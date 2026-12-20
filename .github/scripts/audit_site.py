@@ -1060,7 +1060,7 @@ def audit_consent_asset_versions(pages: list[Path]) -> None:
 
 
 def audit_mobile_nav_scroll_lock() -> None:
-    """The mobile menu must overlay content without fixing or padding the document body."""
+    """The mobile menu must block background gestures without changing document layout."""
     navigation = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
     chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
 
@@ -1068,29 +1068,39 @@ def audit_mobile_nav_scroll_lock() -> None:
         'body.style.position = "fixed"',
         'body.style.paddingTop =',
         'header.classList.add("site-nav-lock")',
+        'html.style.overflow = "hidden"',
+        'body.style.overflow = "hidden"',
+        'document.documentElement.style.overflow = "hidden"',
     )
     for token in forbidden_navigation:
         if token in navigation:
             raise SystemExit(
-                f"ERROR: Mobile navigation can shift the page because its scroll lock uses {token}"
+                f"ERROR: Mobile navigation can shift the page because it mutates document layout: {token}"
             )
 
     for token in (
-        'html.style.overflow = "hidden"',
-        'body.style.overflow = "hidden"',
+        "let pageScrollLocked = false;",
         'document.addEventListener("touchmove", preventBackgroundScroll',
         'document.addEventListener("wheel", preventBackgroundScroll',
-        'if (nav.contains(event.target)) return;',
+        "if (nav.contains(event.target)) return;",
+        "if (event.cancelable) event.preventDefault();",
     ):
         if token not in navigation:
-            raise SystemExit(f"ERROR: Mobile navigation background-scroll protection is missing: {token}")
+            raise SystemExit(f"ERROR: Mobile navigation gesture protection is missing: {token}")
 
     if ".site-header.site-nav-lock{" in chrome or ".site-header.site-nav-lock {" in chrome:
         raise SystemExit("ERROR: Mobile navigation still switches the shared header to fixed positioning")
-    if ".site-nav-backdrop{" not in chrome or "position:fixed!important" not in chrome:
-        raise SystemExit("ERROR: Mobile navigation backdrop must remain a viewport overlay")
+    backdrop = re.search(
+        r"\.site-nav-backdrop\s*\{([^}]*)\}",
+        chrome,
+        re.IGNORECASE | re.DOTALL,
+    )
+    if not backdrop or "position:fixed!important" not in backdrop.group(1).replace(" ", ""):
+        raise SystemExit("ERROR: Mobile navigation backdrop must remain fixed to the viewport")
 
-    print("OK: Mobile navigation overlays the page without fixed-body padding or document layout shifts.")
+    print("OK: Mobile navigation blocks background gestures without mutating body/header geometry.")
+
+
 
 
 def main() -> None:
