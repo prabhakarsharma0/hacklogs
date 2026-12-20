@@ -1839,7 +1839,7 @@ def main() -> None:
         ) if primary_nav else []
         if len(primary_links) != 6:
             raise SystemExit(f"ERROR: Primary navigation should expose six top-level links; found {len(primary_links)}")
-        if 'class="site-nav-cta"' not in header_source or 'href="/contact.html"' not in header_source:
+        if 'class="site-nav-cta"' not in header_source or 'href="/contact/"' not in header_source:
             raise SystemExit("ERROR: Shared header must expose the high-contrast Contact CTA")
         if 'linkedin.com/in/prabhakar-sharmaps/' in header_source:
             raise SystemExit("ERROR: LinkedIn must not appear as an extra top-level header button")
