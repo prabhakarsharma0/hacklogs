@@ -285,7 +285,7 @@
         document.querySelectorAll('[data-category-count="'+key+'"]').forEach(node=>node.textContent=String(count).padStart(2,"0"));
       });
       const latest=document.querySelector('[data-nav-latest="bug"]');
-      if(latest)latest.innerHTML=latestHtml(archive.filter(item=>item.content_type!=="intelligence"),"/#research","writeups");
+      if(latest)latest.innerHTML=latestHtml(archive.filter(item=>item.content_type!=="intelligence"),"/writeups/","writeups");
     }
     if (Array.isArray(intel)) {
       const counts={critical:0,high:0,medium:0,low:0};
@@ -294,7 +294,7 @@
         document.querySelectorAll('[data-severity-count="'+key+'"]').forEach(node=>node.textContent=count===0?"Coming soon":String(count).padStart(2,"0"));
       });
       const latest=document.querySelector('[data-nav-latest="cve"]');
-      if(latest)latest.innerHTML=latestHtml(intel,"/security-intelligence.html","CVE reports");
+      if(latest)latest.innerHTML=latestHtml(intel,"/cve-explained/","CVE reports");
     }
   }).catch(()=>{});
 })();
