@@ -1235,6 +1235,54 @@ jobs:
                   for old_href, new_href in clean_href_replacements.items():
                       updated_html = updated_html.replace(old_href, new_href)
 
+                  # Also handle single-quoted and relative internal links.
+                  clean_route_targets = {
+                      "/services.html": "/bug-hunting/",
+                      "services.html": "/bug-hunting/",
+                      "/writeups.html": "/writeups/",
+                      "writeups.html": "/writeups/",
+                      "/security-intelligence.html": "/cve-explained/",
+                      "security-intelligence.html": "/cve-explained/",
+                      "/about.html": "/about/",
+                      "about.html": "/about/",
+                      "/contact.html": "/contact/",
+                      "contact.html": "/contact/",
+                      "/process.html": "/research-method/",
+                      "process.html": "/research-method/",
+                      "/contribute.html": "/contribute/",
+                      "contribute.html": "/contribute/",
+                      "/editorial-policy.html": "/editorial-policy/",
+                      "editorial-policy.html": "/editorial-policy/",
+                      "/privacy-policy.html": "/privacy/",
+                      "privacy-policy.html": "/privacy/",
+                      "/terms.html": "/terms/",
+                      "terms.html": "/terms/",
+                      "/non-affiliation.html": "/non-affiliation/",
+                      "non-affiliation.html": "/non-affiliation/",
+                      "/disclaimer.html": "/disclaimer/",
+                      "disclaimer.html": "/disclaimer/",
+                      "/copyright.html": "/copyright/",
+                      "copyright.html": "/copyright/",
+                      "/#research": "/bug-hunting/",
+                      "/?filter=web#research": "/writeups/?filter=web",
+                      "/?filter=mobile#research": "/writeups/?filter=mobile",
+                      "/?filter=cloud#research": "/writeups/?filter=cloud",
+                      "/?filter=analysis#research": "/writeups/",
+                  }
+                  def normalize_clean_href(match):
+                      quote, target = match.group(1), match.group(2)
+                      for legacy_path, clean_path in clean_route_targets.items():
+                          if target == legacy_path or target.startswith(legacy_path + "?") or target.startswith(legacy_path + "#"):
+                              target = clean_path + target[len(legacy_path):]
+                              break
+                      return "href=" + quote + target + quote
+                  updated_html = re.sub(
+                      r"""\\bhref=(["'])([^"']+)\\1""",
+                      normalize_clean_href,
+                      updated_html,
+                      flags=re.IGNORECASE,
+                  )
+
                   if header_pattern.search(updated_html):
                       updated_html = header_pattern.sub(shared_header, updated_html, count=1)
                   else:
