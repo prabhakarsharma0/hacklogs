@@ -435,16 +435,15 @@ jobs:
               if clean_route:
                   clean_url = canonical
                   page_html = page_path.read_text(encoding="utf-8")
-                  def set_link_href(tag):
-                      if re.search(r"""\brel=["']canonical["']""", tag, re.IGNORECASE):
-                          return re.sub(
-                              r"""\bhref=["'][^"']*["']""",
-                              f'href="{clean_url}"',
-                              tag,
-                              count=1,
-                              flags=re.IGNORECASE,
-                          )
-                      return tag
+                  def set_link_href(match):
+                      tag = match.group(0)
+                      return re.sub(
+                          r"""\bhref=["'][^"']*["']""",
+                          f'href="{clean_url}"',
+                          tag,
+                          count=1,
+                          flags=re.IGNORECASE,
+                      )
                   page_html = re.sub(
                       r"""<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>""",
                       set_link_href,
