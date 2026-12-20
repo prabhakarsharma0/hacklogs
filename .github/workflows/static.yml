@@ -1277,7 +1277,7 @@ jobs:
                               break
                       return "href=" + quote + target + quote
                   updated_html = re.sub(
-                      r"""\\bhref=(["'])([^"']+)\\1""",
+                      r"""\bhref=(["'])([^"']+)\1""",
                       normalize_clean_href,
                       updated_html,
                       flags=re.IGNORECASE,
