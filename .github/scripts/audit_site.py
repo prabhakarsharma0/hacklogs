@@ -1059,6 +1059,40 @@ def audit_consent_asset_versions(pages: list[Path]) -> None:
     print(f"OK: {len(pages)} public pages reference consent assets with build cache key {build_asset_version}.")
 
 
+def audit_mobile_nav_scroll_lock() -> None:
+    """The mobile menu must overlay content without fixing or padding the document body."""
+    navigation = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
+    chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
+
+    forbidden_navigation = (
+        'body.style.position = "fixed"',
+        'body.style.paddingTop =',
+        'header.classList.add("site-nav-lock")',
+    )
+    for token in forbidden_navigation:
+        if token in navigation:
+            raise SystemExit(
+                f"ERROR: Mobile navigation can shift the page because its scroll lock uses {token}"
+            )
+
+    for token in (
+        'html.style.overflow = "hidden"',
+        'body.style.overflow = "hidden"',
+        'document.addEventListener("touchmove", preventBackgroundScroll',
+        'document.addEventListener("wheel", preventBackgroundScroll',
+        'if (nav.contains(event.target)) return;',
+    ):
+        if token not in navigation:
+            raise SystemExit(f"ERROR: Mobile navigation background-scroll protection is missing: {token}")
+
+    if ".site-header.site-nav-lock{" in chrome or ".site-header.site-nav-lock {" in chrome:
+        raise SystemExit("ERROR: Mobile navigation still switches the shared header to fixed positioning")
+    if ".site-nav-backdrop{" not in chrome or "position:fixed!important" not in chrome:
+        raise SystemExit("ERROR: Mobile navigation backdrop must remain a viewport overlay")
+
+    print("OK: Mobile navigation overlays the page without fixed-body padding or document layout shifts.")
+
+
 def main() -> None:
     # Markdown source files and the recovery filename manifest belong in the
     # Git repository/CMS, not in the public Pages artifact. Clean article HTML,
@@ -1084,6 +1118,7 @@ def main() -> None:
     audit_css_integrity()
     audit_html_style_placement()
     audit_page_layout_contract()
+    audit_mobile_nav_scroll_lock()
 
     pages = [p for p in ROOT.rglob("*.html") if "admin" not in p.parts and "partials" not in p.parts]
     audit_consent_asset_versions(pages)
