@@ -629,6 +629,17 @@ When comparing multiple agents, keep the test fixture, identity permissions, sta
 
 Change one major variable at a time. Otherwise, the comparison becomes difficult to interpret.
 
+## 12. Continue with related HackLogs research
+
+The local BOLA scenario in this article is one example of a broader authorization problem. For a deeper look at how identity and account boundaries behave in real application workflows, continue with these related investigations:
+
+- [Account Merging Vulnerabilities: How They Can Break Security](/account-merging/) — examine how weak identity verification and account-resolution logic can expose accounts.
+- [Team Invitation Vulnerabilities: Role Escalation and Reusable Links](/hackers-abuse/) — explore role assignment, invitation state, and membership authorization.
+- [Double-Take OAuth: One Parameter, Two Callbacks](/double-take/) — understand how inconsistent validation and parameter consumption can break an authentication flow.
+- [CVE Explained archive](/security-intelligence.html) — review vulnerability analysis, affected systems, impact, and mitigation.
+
+These reports are useful companion reading because they show why authorization and identity testing must consider more than one request or one user session.
+
 ## Conclusion: AI should accelerate the hunt, not decide when it ends
 
 An AI agent reporting "no vulnerabilities found" is not the same as an application passing a complete security assessment.
