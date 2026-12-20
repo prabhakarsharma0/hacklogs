@@ -435,6 +435,14 @@ jobs:
               if clean_route:
                   clean_url = canonical
                   page_html = page_path.read_text(encoding="utf-8")
+                  # Directory-style clean routes resolve relative paths from their folder.
+                  # Normalize page assets to the site root before creating the route copy.
+                  page_html = re.sub(
+                      r"""(\b(?:href|src)=["'])((?:\./)?assets/)""",
+                      lambda match: match.group(1) + "/" + match.group(2).removeprefix("./"),
+                      page_html,
+                      flags=re.IGNORECASE,
+                  )
                   def set_link_href(match):
                       tag = match.group(0)
                       return re.sub(
