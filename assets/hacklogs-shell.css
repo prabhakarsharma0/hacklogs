@@ -1795,140 +1795,377 @@ body.hacklogs-contact-page main>.hl-page-banner{
 }
 
 
-/* BUG HUNTING RESEARCH HUB — scoped to /bug-hunting/ only. */
-body.hacklogs-bug-hunting-page .hl-hub{width:100%;margin:0;color:#edf5f5;background:#0b1014;font-family:Inter,Arial,sans-serif}
-body.hacklogs-bug-hunting-page .hl-hub *{box-sizing:border-box}
-body.hacklogs-bug-hunting-page .hl-hub a{color:inherit;text-decoration:none}
-body.hacklogs-bug-hunting-page .hl-hub-hero{
-  position:relative;isolation:isolate;overflow:hidden;width:100%;padding:78px 0 34px;
-  border-bottom:1px solid #2c3d40;text-align:left;
-  background:radial-gradient(ellipse at 76% 15%,rgba(143,227,192,.10),transparent 35%),
-    radial-gradient(ellipse at 50% 115%,rgba(200,255,98,.12),transparent 57%),
-    repeating-radial-gradient(ellipse at 50% 115%,transparent 0 20px,rgba(200,255,98,.045) 21px,transparent 22px 36px),
-    linear-gradient(180deg,#111b20 0%,#0b1014 100%);
+/* BUG HUNTING RESEARCH HUB — shared interior-page contract, scoped to this route. */
+body.hacklogs-bug-hunting-page main.hl-hub{
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  min-width:0!important;
+  margin:0!important;
+  padding:0!important;
+  border:0!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:#0b1014!important;
+  color:#edf5f5!important;
+  font-family:Inter,Arial,sans-serif!important;
 }
-body.hacklogs-bug-hunting-page .hl-hub-hero-inner,
-body.hacklogs-bug-hunting-page .hl-hub-section,
-body.hacklogs-bug-hunting-page .hl-hub-end{width:min(1240px,calc(100% - 72px));max-width:1240px;margin:0 auto}
-body.hacklogs-bug-hunting-page .hl-hub-hero-inner{position:relative;z-index:1}
-body.hacklogs-bug-hunting-page .hl-hub-eyebrow,
-body.hacklogs-bug-hunting-page .hl-hub-kicker{
-  color:#c8ff62;font:750 11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.16em
+body.hacklogs-bug-hunting-page main.hl-hub *{box-sizing:border-box}
+body.hacklogs-bug-hunting-page main.hl-hub a{text-decoration:none!important}
+
+/* Match About / Contact hero geometry and centered alignment. */
+body.hacklogs-bug-hunting-page main>.hl-hub-hero{
+  position:relative!important;
+  isolation:isolate!important;
+  display:grid!important;
+  place-items:center!important;
+  width:100%!important;
+  max-width:none!important;
+  min-height:590px!important;
+  margin:0!important;
+  padding:54px 24px!important;
+  overflow:hidden!important;
+  border:0!important;
+  border-bottom:1px solid #293a43!important;
+  border-radius:0!important;
+  box-shadow:none!important;
+  background:
+    radial-gradient(ellipse at 50% 16%,rgba(143,227,192,.09),transparent 37%),
+    radial-gradient(ellipse at 50% 105%,rgba(200,255,98,.10),transparent 58%),
+    linear-gradient(180deg,#111b20 0%,#0b1014 100%)!important;
+  text-align:center!important;
+}
+body.hacklogs-bug-hunting-page main>.hl-hub-hero .inner,
+body.hacklogs-bug-hunting-page main>.hl-hub-hero .hl-hub-hero-inner{
+  display:block!important;
+  position:relative!important;
+  z-index:1!important;
+  width:min(920px,100%)!important;
+  max-width:920px!important;
+  margin:0 auto!important;
+  text-align:center!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-eyebrow{
+  margin:0 0 13px!important;
+  color:#c8ff62!important;
+  font:750 11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.16em!important;
+  text-align:center!important;
 }
 body.hacklogs-bug-hunting-page .hl-hub-hero h1{
-  max-width:900px;margin:18px 0 17px;color:#f2f7f5;font-size:clamp(44px,6vw,72px);
-  line-height:1.02;letter-spacing:-.065em;font-weight:760
+  max-width:900px!important;
+  margin:13px auto 17px!important;
+  color:#f2f7f5!important;
+  font-size:clamp(42px,5vw,62px)!important;
+  line-height:1.06!important;
+  letter-spacing:-.06em!important;
+  font-weight:760!important;
+  text-align:center!important;
 }
-body.hacklogs-bug-hunting-page .hl-hub-hero h1 span{color:#c8ff62}
+body.hacklogs-bug-hunting-page .hl-hub-hero h1 span{color:#c8ff62!important}
 body.hacklogs-bug-hunting-page .hl-hub-hero p{
-  max-width:760px;margin:0;color:#c4d1d2;font-size:17px;line-height:1.8
+  max-width:760px!important;
+  margin:0 auto!important;
+  color:#c4d1d2!important;
+  font:400 17px/1.8 Inter,Arial,sans-serif!important;
+  text-align:center!important;
 }
-body.hacklogs-bug-hunting-page .hl-hub-hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:27px}
-body.hacklogs-bug-hunting-page .hl-hub-primary,
-body.hacklogs-bug-hunting-page .hl-hub-secondary{
-  min-height:46px;display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:12px 16px;
-  border:1px solid #c8ff62;border-radius:5px;font-size:12px;font-weight:800;letter-spacing:.035em;
-  transition:background .18s ease,border-color .18s ease,transform .18s ease
+body.hacklogs-bug-hunting-page .hl-hub-hero-actions{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  flex-wrap:wrap!important;
+  margin:25px auto 0!important;
 }
-body.hacklogs-bug-hunting-page .hl-hub-primary{background:#c8ff62;color:#10170b}
-body.hacklogs-bug-hunting-page .hl-hub-primary:hover{background:#dcff9a;transform:translateY(-2px)}
-body.hacklogs-bug-hunting-page .hl-hub-secondary{border-color:#50645d;background:rgba(17,29,29,.7);color:#e8f0ed}
-body.hacklogs-bug-hunting-page .hl-hub-secondary:hover{border-color:#c8ff62;color:#c8ff62}
-body.hacklogs-bug-hunting-page .hl-hub-stats{display:flex;align-items:center;gap:17px;flex-wrap:wrap;margin-top:45px;padding-top:21px;border-top:1px solid #2d403f}
-body.hacklogs-bug-hunting-page .hl-hub-stats span{color:#9fb1b0;font:700 10px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em}
-body.hacklogs-bug-hunting-page .hl-hub-stats b{margin-right:5px;color:#f1f7f4;font-size:17px;letter-spacing:-.03em}
-body.hacklogs-bug-hunting-page .hl-hub-stats i{width:4px;height:4px;border-radius:50%;background:#789b69}
-body.hacklogs-bug-hunting-page .hl-hub-section{padding:63px 0;border-bottom:1px solid #293a3e;scroll-margin-top:110px}
-body.hacklogs-bug-hunting-page .hl-hub-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;margin:0 0 27px}
-body.hacklogs-bug-hunting-page .hl-hub-section-head h2{
-  margin:9px 0 0;color:#f0f6f3;font-size:clamp(30px,3.6vw,43px);line-height:1.1;letter-spacing:-.05em;font-weight:730
+body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-primary,
+body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-secondary{
+  display:inline-flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:12px!important;
+  min-height:48px!important;
+  max-width:100%!important;
+  padding:12px 17px!important;
+  border:1px solid #c8ff62!important;
+  border-radius:6px!important;
+  font:800 13px/1.35 Inter,Arial,sans-serif!important;
+  letter-spacing:.035em!important;
+  text-align:center!important;
+  text-decoration:none!important;
+  text-shadow:none!important;
+  opacity:1!important;
+  visibility:visible!important;
+  transition:background .16s ease,border-color .16s ease,color .16s ease!important;
 }
-body.hacklogs-bug-hunting-page .hl-hub-section-head>p{max-width:525px;margin:0;color:#b9c8c9;font-size:15px;line-height:1.8}
-body.hacklogs-bug-hunting-page .hl-hub-path-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-body.hacklogs-bug-hunting-page .hl-hub-path-card{
-  min-width:0;min-height:205px;display:flex;flex-direction:column;align-items:flex-start;padding:21px 20px;
-  border:1px solid #354940;border-radius:8px;background:linear-gradient(145deg,#172720,#111a1b);
-  transition:transform .2s ease,border-color .2s ease,background .2s ease
+body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-primary,
+body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-primary *,
+body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-primary:visited{
+  background:#c8ff62!important;
+  border-color:#c8ff62!important;
+  color:#10170b!important;
 }
-body.hacklogs-bug-hunting-page .hl-hub-path-card:hover{transform:translateY(-3px);border-color:#88a85c;background:linear-gradient(145deg,#203327,#121e1d)}
-body.hacklogs-bug-hunting-page .hl-hub-path-index,
-body.hacklogs-bug-hunting-page .hl-hub-tool-tag{color:#94ad9c;font:700 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.1em}
-body.hacklogs-bug-hunting-page .hl-hub-path-card strong{margin:23px 0 8px;color:#f0f6f3;font-size:19px;line-height:1.3;letter-spacing:-.02em}
-body.hacklogs-bug-hunting-page .hl-hub-path-card>span:nth-of-type(2){color:#bdccca;font-size:14px;line-height:1.7}
-body.hacklogs-bug-hunting-page .hl-hub-path-card>b{margin-top:auto;padding-top:19px;color:#c8ff62;font:750 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.06em}
-body.hacklogs-bug-hunting-page .hl-hub-research-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-body.hacklogs-bug-hunting-page .hl-hub-research-card{
-  min-width:0;display:flex;flex-direction:column;overflow:hidden;border:1px solid #34464a;border-radius:9px;
-  background:linear-gradient(155deg,#152127,#10181c 75%);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease
+body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-secondary,
+body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-secondary *,
+body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-secondary:visited{
+  background:#17242a!important;
+  border-color:#53666d!important;
+  color:#edf5f5!important;
 }
-body.hacklogs-bug-hunting-page .hl-hub-research-card:hover{transform:translateY(-3px);border-color:#839f59;box-shadow:0 15px 35px rgba(0,0,0,.27)}
-body.hacklogs-bug-hunting-page .hl-hub-art{display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#142126;border-bottom:1px solid #34464a}
-body.hacklogs-bug-hunting-page .hl-hub-art img{display:block;width:100%;height:100%;max-width:100%;object-fit:cover;object-position:center;transition:transform .25s ease}
-body.hacklogs-bug-hunting-page .hl-hub-research-card:hover .hl-hub-art img{transform:scale(1.035)}
-body.hacklogs-bug-hunting-page .hl-hub-card-copy{display:flex;flex:1;flex-direction:column;align-items:flex-start;padding:17px 18px 18px}
-body.hacklogs-bug-hunting-page .hl-hub-card-meta{width:100%;display:flex;align-items:center;justify-content:space-between;gap:10px;color:#96aaa9;font:700 9px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.07em}
-body.hacklogs-bug-hunting-page .hl-hub-card-meta b{color:#c8ff62;font-weight:750}
-body.hacklogs-bug-hunting-page .hl-hub-card-meta time{white-space:nowrap}
-body.hacklogs-bug-hunting-page .hl-hub-card-title{display:block;margin:13px 0 8px;color:#f0f6f3;font-size:19px;line-height:1.35;font-weight:720;letter-spacing:-.025em}
-body.hacklogs-bug-hunting-page .hl-hub-card-description{display:block;color:#bdcaca;font-size:14px;line-height:1.75}
-body.hacklogs-bug-hunting-page .hl-hub-card-link{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:auto;padding-top:17px;color:#c8ff62;font:750 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em}
-body.hacklogs-bug-hunting-page .hl-hub-tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
-body.hacklogs-bug-hunting-page .hl-hub-tool-card{
-  min-width:0;min-height:220px;display:flex;flex-direction:column;align-items:flex-start;padding:21px 20px;
-  border:1px solid #35484a;border-radius:8px;background:linear-gradient(150deg,#18272a,#10191d);
-  transition:transform .2s ease,border-color .2s ease,background .2s ease
+body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-primary:hover{
+  background:#ddff91!important;border-color:#ddff91!important;color:#10170b!important
 }
-body.hacklogs-bug-hunting-page .hl-hub-tool-card:hover{transform:translateY(-3px);border-color:#89a45d;background:linear-gradient(150deg,#20332a,#111b1e)}
-body.hacklogs-bug-hunting-page .hl-hub-tool-no{display:grid;place-items:center;width:37px;height:37px;border:1px solid #607b4d;border-radius:6px;background:#1a2b21;color:#c8ff62;font:750 12px ui-monospace,monospace}
-body.hacklogs-bug-hunting-page .hl-hub-tool-tag{margin-top:19px}
-body.hacklogs-bug-hunting-page .hl-hub-tool-card strong{margin:7px 0 8px;color:#eff6f2;font-size:18px;line-height:1.35}
-body.hacklogs-bug-hunting-page .hl-hub-tool-desc{color:#bdcaca;font-size:14px;line-height:1.7}
-body.hacklogs-bug-hunting-page .hl-hub-tool-link{margin-top:auto;padding-top:18px;color:#c8ff62;font:750 10px/1.5 ui-monospace,monospace;letter-spacing:.08em}
+body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-secondary:hover{
+  background:#1d2c2c!important;border-color:#c8ff62!important;color:#c8ff62!important
+}
+body.hacklogs-bug-hunting-page .hl-hub-stats{
+  display:flex!important;
+  align-items:center!important;
+  justify-content:center!important;
+  gap:17px!important;
+  flex-wrap:wrap!important;
+  margin:31px auto 0!important;
+  padding:16px 0 0!important;
+  border-top:1px solid #2d403f!important;
+  text-align:center!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-stats span{
+  color:#b6c5c2!important;
+  font:700 11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.07em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-stats b{
+  margin-right:5px!important;
+  color:#f1f7f4!important;
+  font-size:17px!important;
+  letter-spacing:-.03em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-stats i{
+  width:4px!important;height:4px!important;flex:0 0 4px!important;
+  border-radius:50%!important;background:#789b69!important;
+}
+
+/* Use the same 1280px content rail as About and Contact; the page itself stays full bleed. */
+body.hacklogs-bug-hunting-page .hl-hub-section,
 body.hacklogs-bug-hunting-page .hl-hub-end{
-  display:flex;align-items:center;justify-content:space-between;gap:28px;margin:46px auto 65px;padding:31px 32px;
-  border:1px solid #3c5144;border-radius:9px;background:radial-gradient(ellipse at 18% 0%,rgba(200,255,98,.1),transparent 52%),linear-gradient(140deg,#17251e,#11191c)
+  width:min(1280px,calc(100% - 80px))!important;
+  max-width:1280px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
 }
-body.hacklogs-bug-hunting-page .hl-hub-end h2{margin:9px 0;color:#f0f6f3;font-size:clamp(25px,3vw,34px);line-height:1.15;letter-spacing:-.04em}
-body.hacklogs-bug-hunting-page .hl-hub-end p{max-width:660px;margin:0;color:#bdcaca;font-size:14px;line-height:1.75}
-body.hacklogs-bug-hunting-page .hl-hub-end-actions{display:flex;flex-direction:column;gap:10px;flex:0 0 auto}
-body.hacklogs-bug-hunting-page .hl-hub-end-actions a{display:inline-flex;align-items:center;justify-content:center;min-height:43px;padding:10px 14px;border:1px solid #6e8850;border-radius:5px;color:#d8efb5;font:750 10px/1.5 ui-monospace,monospace;letter-spacing:.045em;white-space:nowrap}
-body.hacklogs-bug-hunting-page .hl-hub-end-actions a:hover{border-color:#c8ff62;background:rgba(200,255,98,.07);color:#c8ff62}
+body.hacklogs-bug-hunting-page .hl-hub-section{
+  padding:49px 0!important;
+  border-bottom:1px solid #293a3e!important;
+  scroll-margin-top:105px!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-section-head{
+  display:flex!important;
+  align-items:flex-end!important;
+  justify-content:space-between!important;
+  gap:28px!important;
+  margin:0 0 23px!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-kicker{
+  color:#c8ff62!important;
+  font:750 11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.14em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-section-head h2{
+  margin:9px 0 0!important;
+  color:#f0f6f3!important;
+  font:730 clamp(28px,3.2vw,39px)/1.12 Inter,Arial,sans-serif!important;
+  letter-spacing:-.045em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-section-head>p{
+  max-width:520px!important;
+  margin:0!important;
+  color:#c4d1d3!important;
+  font:400 16px/1.75 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-path-grid{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:14px!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-path-card{
+  min-width:0!important;
+  min-height:184px!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  padding:19px 19px!important;
+  border:1px solid #354940!important;
+  border-radius:8px!important;
+  background:linear-gradient(145deg,#172720,#111a1b)!important;
+  transition:border-color .16s ease,background .16s ease!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-path-card:hover{
+  border-color:#88a85c!important;
+  background:linear-gradient(145deg,#203327,#121e1d)!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-path-index,
+body.hacklogs-bug-hunting-page .hl-hub-tool-tag{
+  color:#a8bcb1!important;
+  font:700 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.09em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-path-card strong{
+  margin:20px 0 7px!important;
+  color:#f0f6f3!important;
+  font:720 19px/1.3 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-path-card>span:nth-of-type(2){
+  color:#bdccca!important;font:400 14px/1.65 Inter,Arial,sans-serif!important
+}
+body.hacklogs-bug-hunting-page .hl-hub-path-card>b{
+  margin-top:auto!important;padding-top:15px!important;
+  color:#c8ff62!important;font:750 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.06em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-research-grid{
+  display:grid!important;
+  grid-template-columns:repeat(3,minmax(0,1fr))!important;
+  gap:16px!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-research-card{
+  min-width:0!important;
+  display:flex!important;
+  flex-direction:column!important;
+  overflow:hidden!important;
+  border:1px solid #34464a!important;
+  border-radius:8px!important;
+  background:linear-gradient(155deg,#152127,#10181c 75%)!important;
+  transition:border-color .16s ease,box-shadow .16s ease!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-research-card:hover{
+  border-color:#839f59!important;box-shadow:0 10px 24px rgba(0,0,0,.2)!important
+}
+body.hacklogs-bug-hunting-page .hl-hub-art{
+  display:block!important;width:100%!important;aspect-ratio:16/9!important;
+  overflow:hidden!important;background:#142126!important;border-bottom:1px solid #34464a!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-art img{
+  display:block!important;width:100%!important;height:100%!important;max-width:100%!important;
+  object-fit:cover!important;object-position:center!important;transition:none!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-card-copy{
+  display:flex!important;flex:1 1 auto!important;flex-direction:column!important;align-items:flex-start!important;
+  min-width:0!important;padding:16px 17px 17px!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-card-meta{
+  width:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important;
+  gap:10px!important;color:#a5b5b3!important;
+  font:700 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.06em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-card-meta b{color:#c8ff62!important;font-weight:750!important}
+body.hacklogs-bug-hunting-page .hl-hub-card-meta time{white-space:nowrap!important}
+body.hacklogs-bug-hunting-page .hl-hub-card-title{
+  display:block!important;margin:12px 0 8px!important;color:#f0f6f3!important;
+  font:720 19px/1.34 Inter,Arial,sans-serif!important;letter-spacing:-.025em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-card-description{
+  display:block!important;color:#c2cece!important;font:400 14px/1.7 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-card-link{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;
+  margin-top:auto!important;padding-top:16px!important;color:#c8ff62!important;
+  font:750 10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;letter-spacing:.08em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-tools-grid{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-tool-card{
+  min-width:0!important;min-height:194px!important;display:flex!important;flex-direction:column!important;
+  align-items:flex-start!important;padding:19px!important;border:1px solid #35484a!important;border-radius:8px!important;
+  background:linear-gradient(150deg,#18272a,#10191d)!important;
+  transition:border-color .16s ease,background .16s ease!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-tool-card:hover{
+  border-color:#89a45d!important;background:linear-gradient(150deg,#20332a,#111b1e)!important
+}
+body.hacklogs-bug-hunting-page .hl-hub-tool-no{
+  display:grid!important;place-items:center!important;width:36px!important;height:36px!important;
+  border:1px solid #607b4d!important;border-radius:6px!important;background:#1a2b21!important;
+  color:#c8ff62!important;font:750 12px ui-monospace,monospace!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-tool-tag{margin-top:16px!important}
+body.hacklogs-bug-hunting-page .hl-hub-tool-card strong{
+  margin:7px 0!important;color:#eff6f2!important;font:720 18px/1.35 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-tool-desc{
+  color:#c2cece!important;font:400 14px/1.65 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-tool-link{
+  margin-top:auto!important;padding-top:15px!important;color:#c8ff62!important;
+  font:750 10px/1.5 ui-monospace,monospace!important;letter-spacing:.08em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-end{
+  display:flex!important;align-items:center!important;justify-content:space-between!important;gap:25px!important;
+  margin-top:38px!important;margin-bottom:48px!important;padding:27px 28px!important;
+  border:1px solid #3c5144!important;border-radius:8px!important;
+  background:radial-gradient(ellipse at 18% 0%,rgba(200,255,98,.08),transparent 52%),linear-gradient(140deg,#17251e,#11191c)!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-end h2{
+  margin:8px 0!important;color:#f0f6f3!important;font:730 clamp(25px,3vw,34px)/1.15 Inter,Arial,sans-serif!important;
+  letter-spacing:-.04em!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-end p{
+  max-width:660px!important;margin:0!important;color:#c2cece!important;font:400 15px/1.7 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-bug-hunting-page .hl-hub-end-actions{
+  display:flex!important;flex-direction:column!important;gap:9px!important;flex:0 0 auto!important;
+}
+body.hacklogs-bug-hunting-page main .hl-hub-end-actions a,
+body.hacklogs-bug-hunting-page main .hl-hub-end-actions a:visited,
+body.hacklogs-bug-hunting-page main .hl-hub-end-actions a *{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:42px!important;padding:10px 13px!important;border:1px solid #6e8850!important;
+  border-radius:5px!important;background:#17242a!important;color:#dcebe1!important;
+  font:750 11px/1.4 Inter,Arial,sans-serif!important;letter-spacing:.035em!important;text-align:center!important;
+}
+body.hacklogs-bug-hunting-page main .hl-hub-end-actions a:hover,
+body.hacklogs-bug-hunting-page main .hl-hub-end-actions a:hover *{
+  border-color:#c8ff62!important;background:#1d2c2c!important;color:#c8ff62!important;
+}
 @media(max-width:1100px){
- body.hacklogs-bug-hunting-page .hl-hub-path-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- body.hacklogs-bug-hunting-page .hl-hub-research-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
- body.hacklogs-bug-hunting-page .hl-hub-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.hacklogs-bug-hunting-page .hl-hub-path-grid,
+  body.hacklogs-bug-hunting-page .hl-hub-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  body.hacklogs-bug-hunting-page .hl-hub-research-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
-@media(max-width:760px){
- body.hacklogs-bug-hunting-page .hl-hub-hero{padding:55px 0 27px}
- body.hacklogs-bug-hunting-page .hl-hub-hero-inner,
- body.hacklogs-bug-hunting-page .hl-hub-section,
- body.hacklogs-bug-hunting-page .hl-hub-end{width:calc(100% - 36px)}
- body.hacklogs-bug-hunting-page .hl-hub-hero h1{font-size:clamp(40px,9vw,56px)}
- body.hacklogs-bug-hunting-page .hl-hub-hero p{font-size:16px;line-height:1.75}
- body.hacklogs-bug-hunting-page .hl-hub-stats{gap:10px 13px;margin-top:32px}
- body.hacklogs-bug-hunting-page .hl-hub-section{padding:45px 0}
- body.hacklogs-bug-hunting-page .hl-hub-section-head{align-items:flex-start;flex-direction:column;gap:10px;margin-bottom:21px}
- body.hacklogs-bug-hunting-page .hl-hub-section-head>p{font-size:15px}
- body.hacklogs-bug-hunting-page .hl-hub-end{align-items:flex-start;flex-direction:column;margin-top:32px;padding:24px 21px}
- body.hacklogs-bug-hunting-page .hl-hub-end-actions{width:100%}
- body.hacklogs-bug-hunting-page .hl-hub-end-actions a{width:100%}
+@media(max-width:920px){
+  body.hacklogs-bug-hunting-page main>.hl-hub-hero{min-height:510px!important}
+}
+@media(max-width:800px){
+  body.hacklogs-bug-hunting-page main>.hl-hub-hero{min-height:460px!important;padding:48px 18px!important}
+  body.hacklogs-bug-hunting-page .hl-hub-section,
+  body.hacklogs-bug-hunting-page .hl-hub-end{width:calc(100% - 36px)!important}
+  body.hacklogs-bug-hunting-page .hl-hub-section{padding:39px 0!important}
+  body.hacklogs-bug-hunting-page .hl-hub-section-head{
+    align-items:flex-start!important;flex-direction:column!important;gap:10px!important;margin-bottom:20px!important;
+  }
+  body.hacklogs-bug-hunting-page .hl-hub-section-head h2{font-size:clamp(28px,7vw,36px)!important}
+  body.hacklogs-bug-hunting-page .hl-hub-section-head>p{font-size:15px!important}
+  body.hacklogs-bug-hunting-page .hl-hub-end{align-items:flex-start!important;flex-direction:column!important;padding:22px!important}
+  body.hacklogs-bug-hunting-page .hl-hub-end-actions{width:100%!important}
+  body.hacklogs-bug-hunting-page .hl-hub-end-actions a{width:100%!important}
 }
 @media(max-width:560px){
- body.hacklogs-bug-hunting-page .hl-hub-path-grid,
- body.hacklogs-bug-hunting-page .hl-hub-research-grid,
- body.hacklogs-bug-hunting-page .hl-hub-tools-grid{grid-template-columns:minmax(0,1fr);gap:13px}
- body.hacklogs-bug-hunting-page .hl-hub-path-card{min-height:175px}
- body.hacklogs-bug-hunting-page .hl-hub-card-title{font-size:19px}
- body.hacklogs-bug-hunting-page .hl-hub-card-description{font-size:15px}
- body.hacklogs-bug-hunting-page .hl-hub-tool-card{min-height:190px}
- body.hacklogs-bug-hunting-page .hl-hub-stats{align-items:flex-start;flex-direction:column}
- body.hacklogs-bug-hunting-page .hl-hub-stats i{display:none}
+  body.hacklogs-bug-hunting-page .hl-hub-path-grid,
+  body.hacklogs-bug-hunting-page .hl-hub-research-grid,
+  body.hacklogs-bug-hunting-page .hl-hub-tools-grid{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  body.hacklogs-bug-hunting-page .hl-hub-path-card{min-height:164px!important}
+  body.hacklogs-bug-hunting-page .hl-hub-card-title{font-size:18px!important}
+  body.hacklogs-bug-hunting-page .hl-hub-card-description{font-size:15px!important}
+  body.hacklogs-bug-hunting-page .hl-hub-tool-card{min-height:180px!important}
+  body.hacklogs-bug-hunting-page .hl-hub-hero-actions{flex-direction:column!important;align-items:stretch!important}
+  body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a{width:100%!important}
+  body.hacklogs-bug-hunting-page .hl-hub-stats{gap:8px 12px!important;margin-top:22px!important}
+  body.hacklogs-bug-hunting-page .hl-hub-stats i{display:none!important}
 }
 @media(prefers-reduced-motion:reduce){
- body.hacklogs-bug-hunting-page .hl-hub-path-card,
- body.hacklogs-bug-hunting-page .hl-hub-research-card,
- body.hacklogs-bug-hunting-page .hl-hub-tool-card{transition:none}
- body.hacklogs-bug-hunting-page .hl-hub-path-card:hover,
- body.hacklogs-bug-hunting-page .hl-hub-research-card:hover,
- body.hacklogs-bug-hunting-page .hl-hub-tool-card:hover{transform:none}
+  body.hacklogs-bug-hunting-page main.hl-hub *,
+  body.hacklogs-bug-hunting-page main.hl-hub *::before,
+  body.hacklogs-bug-hunting-page main.hl-hub *::after{
+    animation:none!important;scroll-behavior:auto!important;transition:none!important;
+  }
 }
