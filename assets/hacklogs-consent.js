@@ -196,7 +196,7 @@
       '<span class="hl-consent-eyebrow">PRIVACY PREFERENCES</span>',
       '<h2 id="hl-consent-title">Your privacy. Your choice.</h2>',
       '<p>HackLogs uses essential storage for site functions. With your permission, we also use analytics to understand visits and an external advertising provider to display ads. You can reject optional use or change your choices later.</p>',
-      '<a href="/privacy-policy.html">Read the Privacy Policy</a>',
+      '<a href="/privacy/">Read the Privacy Policy</a>',
       '</div>',
       '<div class="hl-consent-actions">',
       '<button type="button" class="hl-consent-button primary" data-hl-consent-action="accept">Accept all</button>',
@@ -238,7 +238,7 @@
       '<button type="button" class="hl-consent-button" data-hl-consent-action="cancel">Cancel</button>',
       '<button type="button" class="hl-consent-button primary" data-hl-consent-action="save">Save preferences</button>',
       '</div>',
-      '<a class="hl-consent-policy-link" href="/privacy-policy.html">Privacy Policy</a>',
+      '<a class="hl-consent-policy-link" href="/privacy/">Privacy Policy</a>',
       '</form>'
     ].join("");
     document.body.appendChild(dialog);
