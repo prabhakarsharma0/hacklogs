@@ -10,8 +10,7 @@
   const canHover = () => window.matchMedia("(hover: hover) and (pointer: fine)").matches && !isMobile();
   const openTimers = new WeakMap();
   const closeTimers = new WeakMap();
-  let savedScrollY = 0;
-  let savedStyles = null;
+  let pageScrollLocked = false;
 
   // Keep the page overlay outside the sticky header's stacking/containing block.
   const backdrop = document.createElement("button");
@@ -89,30 +88,17 @@
     });
   }
 
-  // Lock background scrolling without fixing the body or changing page geometry.
-  // The old fixed-body + padding-top approach inserted a visible blank strip above
-  // the document when the mobile menu opened.
+  // The fixed backdrop blocks background gestures while the nav remains scrollable.
+  // Do not mutate html/body overflow, position, offsets or padding: sticky header and
+  // the document must retain their exact geometry at every scroll position.
   function preventBackgroundScroll(event) {
     if (nav.contains(event.target)) return;
     if (event.cancelable) event.preventDefault();
   }
 
   function lockPageScroll() {
-    if (savedStyles) return;
-    savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
-    const body = document.body, html = document.documentElement;
-    savedStyles = {
-      htmlOverflow: html.style.overflow,
-      bodyOverflow: body.style.overflow,
-      bodyOverscroll: body.style.overscrollBehavior
-    };
-
-    // Keep the header in its normal sticky flow; the nav panel/backdrop are overlays.
-    // No fixed positioning, body top offset or compensating padding is required.
-    html.style.overflow = "hidden";
-    body.style.overflow = "hidden";
-    body.style.overscrollBehavior = "none";
-
+    if (pageScrollLocked) return;
+    pageScrollLocked = true;
     document.addEventListener("touchmove", preventBackgroundScroll, {capture: true, passive: false});
     document.addEventListener("wheel", preventBackgroundScroll, {capture: true, passive: false});
     backdrop.hidden = false;
@@ -120,19 +106,12 @@
   }
 
   function unlockPageScroll() {
-    if (!savedStyles) return;
-    const body = document.body, html = document.documentElement;
+    if (!pageScrollLocked) return;
     backdrop.classList.remove("is-visible");
     backdrop.hidden = true;
     document.removeEventListener("touchmove", preventBackgroundScroll, true);
     document.removeEventListener("wheel", preventBackgroundScroll, true);
-    html.style.overflow = savedStyles.htmlOverflow;
-    body.style.overflow = savedStyles.bodyOverflow;
-    body.style.overscrollBehavior = savedStyles.bodyOverscroll;
-    const restoreY = savedScrollY;
-    savedStyles = null;
-    // Restore the original scroll position after the overflow styles are released.
-    requestAnimationFrame(() => window.scrollTo(0, restoreY));
+    pageScrollLocked = false;
   }
 
   function openNav() {
