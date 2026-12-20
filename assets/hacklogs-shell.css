@@ -1870,8 +1870,11 @@ main h3{font-size:24px!important;line-height:1.28!important}
 .site-footer .footer-bottom{border-color:#2a3d41!important}
 .site-footer .footer-bottom span{color:#9eafaa!important}
 
-/* Calm the hero canvas: retain the research artwork, remove noisy animated mesh. */
-.hacklogs-vanta-layer{display:none!important}
+/* Restore the original green Vanta network lines in the desktop hero.
+   The motion engine already respects reduced-motion, save-data and mobile settings. */
+@media(min-width:761px){
+  .hacklogs-vanta-layer{display:block!important;opacity:.42!important}
+}
 body.hacklogs-home .hl-shared-hero{
   background:
     radial-gradient(ellipse 56% 62% at 50% 14%,rgba(143,227,192,.075),transparent 72%),
