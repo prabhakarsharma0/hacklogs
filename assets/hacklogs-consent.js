@@ -304,8 +304,8 @@
 
     const path = window.location.pathname.replace(/\/+$/, "") || "/";
     const homepage = path === "/" || path === "/index.html";
-    const writeupArchive = path === "/writeups.html";
-    const cveArchive = path === "/security-intelligence.html";
+    const writeupArchive = path === "/writeups" || path === "/writeups.html";
+    const cveArchive = path === "/cve-explained" || path === "/security-intelligence.html";
     const toolPage = path.startsWith("/tools/");
     const articlePage = !!document.querySelector("#content");
     const eligible = homepage || writeupArchive || cveArchive || toolPage || articlePage;
