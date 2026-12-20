@@ -539,11 +539,7 @@ main h1, main h2, main h3, main h4{font-family:Inter,Arial,sans-serif!important}
   .site-nav{max-height:calc(100dvh - 155px)!important;left:0!important;right:0!important}
 }
 
-/* Keep the shared mobile header pinned above the modal nav sheet while body scroll is frozen. */
-.site-header.site-nav-lock{
-  position:fixed!important;top:0!important;left:0!important;right:0!important;
-  width:100%!important;z-index:10000!important;transform:none!important;
-}
+/* Mobile menu keeps the shared header sticky; the nav sheet overlays the page. */
 
 /* Mobile navigation accordion: one active panel, no stale hidden panels. */
 @media(max-width:920px){
