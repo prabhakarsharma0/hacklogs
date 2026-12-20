@@ -2169,3 +2169,119 @@ body.hacklogs-bug-hunting-page main .hl-hub-end-actions a:hover *{
     animation:none!important;scroll-behavior:auto!important;transition:none!important;
   }
 }
+
+
+/* ARTICLE READING SCALE — larger body copy, headings, code and tables across generated reports. */
+main.wrap:has(.article-layout) #body.article{
+  font-size:21px!important;
+  line-height:1.88!important;
+  color:#d5e0e1!important;
+  letter-spacing:0!important;
+}
+main.wrap:has(.article-layout) #body.article p,
+main.wrap:has(.article-layout) #body.article li,
+main.wrap:has(.article-layout) #body.article dd,
+main.wrap:has(.article-layout) #body.article dt{
+  font-size:21px!important;
+  line-height:1.88!important;
+  color:#d5e0e1!important;
+}
+main.wrap:has(.article-layout) #body.article p{margin:20px 0!important}
+main.wrap:has(.article-layout) #body.article ul,
+main.wrap:has(.article-layout) #body.article ol{
+  margin:19px 0 22px!important;
+  padding-left:30px!important;
+}
+main.wrap:has(.article-layout) #body.article li{margin:10px 0!important;padding-left:3px!important}
+main.wrap:has(.article-layout) #body.article h2{
+  margin:48px 0 19px!important;
+  font-size:clamp(29px,3vw,34px)!important;
+  line-height:1.24!important;
+  letter-spacing:-.035em!important;
+}
+main.wrap:has(.article-layout) #body.article h3{
+  margin:34px 0 15px!important;
+  font-size:25px!important;
+  line-height:1.3!important;
+}
+main.wrap:has(.article-layout) #body.article h4{
+  margin:27px 0 13px!important;
+  font-size:21px!important;
+  line-height:1.35!important;
+}
+main.wrap:has(.article-layout) #body.article blockquote{
+  margin:25px 0!important;
+  padding:17px 22px!important;
+  color:#d5e0e1!important;
+  font-size:19px!important;
+  line-height:1.8!important;
+}
+main.wrap:has(.article-layout) #body.article :not(pre)>code{
+  padding:3px 6px!important;
+  font-size:.9em!important;
+  line-height:1.6!important;
+}
+main.wrap:has(.article-layout) #body.article pre{
+  max-width:100%!important;
+  overflow-x:auto!important;
+  padding:20px!important;
+  margin:23px 0!important;
+  font:15.5px/1.8 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  tab-size:4!important;
+}
+main.wrap:has(.article-layout) #body.article pre code{
+  font:inherit!important;
+  line-height:inherit!important;
+}
+main.wrap:has(.article-layout) #body.article table{
+  width:100%!important;
+  max-width:100%!important;
+  font-size:17px!important;
+  line-height:1.7!important;
+}
+main.wrap:has(.article-layout) #body.article th,
+main.wrap:has(.article-layout) #body.article td{
+  padding:13px 15px!important;
+  font-size:17px!important;
+  line-height:1.7!important;
+  vertical-align:top!important;
+}
+main.wrap:has(.article-layout) #body.article th{
+  color:#c8ff62!important;
+  font-weight:750!important;
+}
+main.wrap:has(.article-layout) #body.article a{
+  color:#c8ff62!important;
+  text-decoration-thickness:1px!important;
+  text-underline-offset:4px!important;
+}
+@media(max-width:800px){
+  main.wrap:has(.article-layout) #body.article,
+  main.wrap:has(.article-layout) #body.article p,
+  main.wrap:has(.article-layout) #body.article li,
+  main.wrap:has(.article-layout) #body.article dd,
+  main.wrap:has(.article-layout) #body.article dt{
+    font-size:19px!important;
+    line-height:1.85!important;
+  }
+  main.wrap:has(.article-layout) #body.article p{margin:18px 0!important}
+  main.wrap:has(.article-layout) #body.article h2{font-size:29px!important;margin:40px 0 16px!important}
+  main.wrap:has(.article-layout) #body.article h3{font-size:23px!important}
+  main.wrap:has(.article-layout) #body.article h4{font-size:20px!important}
+  main.wrap:has(.article-layout) #body.article pre{font-size:14.5px!important;padding:16px!important}
+  main.wrap:has(.article-layout) #body.article table,
+  main.wrap:has(.article-layout) #body.article th,
+  main.wrap:has(.article-layout) #body.article td{font-size:16px!important}
+  main.wrap:has(.article-layout) #body.article th,
+  main.wrap:has(.article-layout) #body.article td{padding:11px 12px!important}
+}
+@media(max-width:430px){
+  main.wrap:has(.article-layout) #body.article,
+  main.wrap:has(.article-layout) #body.article p,
+  main.wrap:has(.article-layout) #body.article li,
+  main.wrap:has(.article-layout) #body.article dd,
+  main.wrap:has(.article-layout) #body.article dt{font-size:18.5px!important;line-height:1.82!important}
+  main.wrap:has(.article-layout) #body.article h2{font-size:27px!important}
+  main.wrap:has(.article-layout) #body.article h3{font-size:22px!important}
+  main.wrap:has(.article-layout) #body.article pre{font-size:13.5px!important;padding:13px!important}
+}
