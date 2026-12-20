@@ -101,6 +101,7 @@
    });
  };
  const start=()=>{
+   if(document.body.classList.contains("hacklogs-bug-hunting-page"))return;
    markMotionCards();
    initNativeReveals();
    if(!canAnimate)return;
