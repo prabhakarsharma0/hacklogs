@@ -445,7 +445,13 @@ jobs:
                               flags=re.IGNORECASE,
                           )
                       return tag
-                  page_html = re.sub(r"<link\b[^>]*>", set_link_href, page_html, count=1, flags=re.IGNORECASE)
+                  page_html = re.sub(
+                      r"""<link\b(?=[^>]*\brel=["']canonical["'])[^>]*>""",
+                      set_link_href,
+                      page_html,
+                      count=1,
+                      flags=re.IGNORECASE,
+                  )
                   page_html = re.sub(
                       r"""(<meta\b(?=[^>]*\bproperty=["']og:url["'])[^>]*\bcontent=)["'][^"']*["']""",
                       lambda match: match.group(1) + '"' + clean_url + '"',
