@@ -1182,7 +1182,7 @@ jobs:
               destinations = [
                   (r"Home", "/"),
                   (r"Bug Hunting", "/bug-hunting/"),
-                  (r"Security Intelligence(?:\s*↗)?", "/security-intelligence.html"),
+                  (r"Security Intelligence(?:\s*↗)?", "/cve-explained/"),
                   (r"Tools(?:\s*↗)?", "/tools/"),
                   (r"About", "/about/"),
                   (r"Contact", "/contact/"),
