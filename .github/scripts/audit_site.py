@@ -1662,8 +1662,8 @@ def main() -> None:
     # Main landing pages and both research archives must have complete, self-canonical share cards.
     static_social_pages = {
         "index.html": "https://hacklogs.com/",
-        "writeups.html": "https://hacklogs.com/writeups.html",
-        "security-intelligence.html": "https://hacklogs.com/security-intelligence.html",
+        "writeups.html": "https://hacklogs.com/writeups/",
+        "security-intelligence.html": "https://hacklogs.com/cve-explained/",
     }
     for relative, expected_url in static_social_pages.items():
         source = (ROOT / relative).read_text(encoding="utf-8", errors="replace")
