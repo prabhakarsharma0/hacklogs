@@ -1843,7 +1843,7 @@ def main() -> None:
             raise SystemExit("ERROR: Shared header must expose the high-contrast Contact CTA")
         if 'linkedin.com/in/prabhakar-sharmaps/' in header_source:
             raise SystemExit("ERROR: LinkedIn must not appear as an extra top-level header button")
-        if 'href="/contact.html"' not in footer_source or 'linkedin.com/in/prabhakar-sharmaps/' not in footer_source:
+        if 'href="/contact/"' not in footer_source or 'linkedin.com/in/prabhakar-sharmaps/' not in footer_source:
             raise SystemExit("ERROR: Contact and LinkedIn must remain accessible in the shared footer")
 
     for retired_selector in (".hunt-console", ".hunt-target", ".signal-row", ".field-signal", ".intel-panel"):
