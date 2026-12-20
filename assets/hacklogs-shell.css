@@ -1726,3 +1726,20 @@ body.hacklogs-tool-page button.btn.danger{
   body.hacklogs-tool-page .bola-workspace,
   body.hacklogs-tool-page .panel{padding:18px!important}
 }
+
+
+/* Standard interior-page hero height across About, Contact and Bug Hunting. */
+body.hacklogs-about-page main .hl-page-banner,
+body.hacklogs-contact-page main .hl-page-banner{
+  min-height:300px!important;
+  display:grid!important;
+  place-items:center!important;
+  padding:54px 24px!important;
+}
+@media(max-width:800px){
+  body.hacklogs-about-page main .hl-page-banner,
+  body.hacklogs-contact-page main .hl-page-banner{
+    min-height:250px!important;
+    padding:48px 18px!important;
+  }
+}
