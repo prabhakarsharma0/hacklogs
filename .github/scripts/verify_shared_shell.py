@@ -54,7 +54,7 @@ def main() -> None:
         fail(f"{route} must have six top-level nav links; found {len(nav_links)}")
 
     has_contact_cta = (
-        'href="/contact.html"' in header
+        'href="/contact/"' in header
         and re.search(
             r'class=["\'][^"\']*\bsite-nav-cta\b[^"\']*["\']',
             header,
