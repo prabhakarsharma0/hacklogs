@@ -385,7 +385,7 @@ def audit_shared_shell_output(pages: list[Path]) -> int:
                 f"ERROR: {page.relative_to(ROOT)} primary navigation must contain six links; found {len(nav_links)}"
             )
         has_contact_cta = (
-            'href="/contact.html"' in header
+            'href="/contact/"' in header
             and re.search(r'class=["\'][^"\']*\bsite-nav-cta\b[^"\']*["\']', header, re.IGNORECASE)
         )
         if not has_contact_cta:
