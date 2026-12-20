@@ -89,7 +89,9 @@
     });
   }
 
-  // Freeze the document scroll without fixing <body>; the sticky header must stay visible.
+  // Lock background scrolling without fixing the body or changing page geometry.
+  // The old fixed-body + padding-top approach inserted a visible blank strip above
+  // the document when the mobile menu opened.
   function preventBackgroundScroll(event) {
     if (nav.contains(event.target)) return;
     if (event.cancelable) event.preventDefault();
@@ -99,32 +101,18 @@
     if (savedStyles) return;
     savedScrollY = window.scrollY || document.documentElement.scrollTop || 0;
     const body = document.body, html = document.documentElement;
-    // Read layout before mutating styles to avoid a synchronous forced reflow.
-    const headerHeight = header.offsetHeight;
     savedStyles = {
       htmlOverflow: html.style.overflow,
-      bodyPosition: body.style.position,
-      bodyTop: body.style.top,
-      bodyLeft: body.style.left,
-      bodyRight: body.style.right,
-      bodyWidth: body.style.width,
-      bodyPaddingTop: body.style.paddingTop,
       bodyOverflow: body.style.overflow,
       bodyOverscroll: body.style.overscrollBehavior
     };
+
+    // Keep the header in its normal sticky flow; the nav panel/backdrop are overlays.
+    // No fixed positioning, body top offset or compensating padding is required.
     html.style.overflow = "hidden";
-    body.style.position = "fixed";
-    body.style.top = "-" + savedScrollY + "px";
-    body.style.left = "0";
-    body.style.right = "0";
-    body.style.width = "100%";
-    // Preserve the header's original flow space while the header itself is fixed.
-    body.style.paddingTop = headerHeight + "px";
     body.style.overflow = "hidden";
     body.style.overscrollBehavior = "none";
-    // The stylesheet intentionally uses !important for the sticky header.
-    // A state class provides an equally strong override while the mobile menu is open.
-    header.classList.add("site-nav-lock");
+
     document.addEventListener("touchmove", preventBackgroundScroll, {capture: true, passive: false});
     document.addEventListener("wheel", preventBackgroundScroll, {capture: true, passive: false});
     backdrop.hidden = false;
@@ -139,19 +127,12 @@
     document.removeEventListener("touchmove", preventBackgroundScroll, true);
     document.removeEventListener("wheel", preventBackgroundScroll, true);
     html.style.overflow = savedStyles.htmlOverflow;
-    body.style.position = savedStyles.bodyPosition;
-    body.style.top = savedStyles.bodyTop;
-    body.style.left = savedStyles.bodyLeft;
-    body.style.right = savedStyles.bodyRight;
-    body.style.width = savedStyles.bodyWidth;
-    body.style.paddingTop = savedStyles.bodyPaddingTop;
     body.style.overflow = savedStyles.bodyOverflow;
     body.style.overscrollBehavior = savedStyles.bodyOverscroll;
-    header.classList.remove("site-nav-lock");
     const restoreY = savedScrollY;
     savedStyles = null;
-    // Wait for body/header layout restoration before returning to the saved offset.
-    requestAnimationFrame(() => requestAnimationFrame(() => window.scrollTo(0, restoreY)));
+    // Restore the original scroll position after the overflow styles are released.
+    requestAnimationFrame(() => window.scrollTo(0, restoreY));
   }
 
   function openNav() {
