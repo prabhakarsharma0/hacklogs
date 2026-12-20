@@ -1769,3 +1769,27 @@ main .hl-page-banner p{
   main .hl-page-banner h1{font-size:clamp(38px,9vw,52px)!important}
   main .hl-page-banner p{font-size:16px!important}
 }
+
+
+/* Shared hero height contract: homepage, About and Contact.
+   Keep each page's own artwork, copy and styling; align only the section height. */
+body.hacklogs-home main>.hl-shared-hero,
+body.hacklogs-about-page main>.hl-page-banner,
+body.hacklogs-contact-page main>.hl-page-banner{
+  box-sizing:border-box!important;
+  min-height:590px!important;
+}
+@media(max-width:920px){
+  body.hacklogs-home main>.hl-shared-hero,
+  body.hacklogs-about-page main>.hl-page-banner,
+  body.hacklogs-contact-page main>.hl-page-banner{
+    min-height:510px!important;
+  }
+}
+@media(max-width:800px){
+  body.hacklogs-home main>.hl-shared-hero,
+  body.hacklogs-about-page main>.hl-page-banner,
+  body.hacklogs-contact-page main>.hl-page-banner{
+    min-height:460px!important;
+  }
+}
