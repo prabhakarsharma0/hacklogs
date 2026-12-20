@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1a1a1a"><title>Bug Hunting & Research Domains | HackLogs</title><meta name="description" content="HackLogs research domains across web and API security, identity, account takeover, OAuth, mobile and cloud security."><link rel="canonical" href="https://hacklogs.com/services.html"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261216"><link rel="stylesheet" href="/assets/hacklogs-shared-pages.css"><link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261216c"><style>.hl-work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.hl-work-card{display:flex;flex-direction:column;min-width:0;border:1px solid #3a3a3a;background:#202020;color:#f2f2f2;transition:border-color .18s,background .18s}.hl-work-card:hover{border-color:#858585;background:#242424}.hl-work-art{width:100%;aspect-ratio:16/9;background:#141414;border-bottom:1px solid #393939;overflow:hidden}.hl-work-art img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .22s}.hl-work-card:hover .hl-work-art img{transform:scale(1.025)}.hl-work-copy{padding:18px 20px;display:flex;flex-direction:column;flex:1}.hl-work-meta{display:flex;justify-content:space-between;gap:10px;color:#999;font:10px/1.5 ui-monospace,monospace}.hl-work-meta b{color:#caff00}.hl-work-copy h3{font-size:19px!important;line-height:1.3!important;margin:13px 0 8px!important}.hl-work-copy p{font-size:13px!important;line-height:1.7!important;margin:0!important;color:#b7b7b7!important}.hl-work-foot{margin-top:auto;padding-top:14px;display:flex;justify-content:space-between;gap:10px;border-top:1px solid #393939;color:#969696;font:10px ui-monospace,monospace}.hl-work-foot span:last-child{color:#caff00}.hl-archive-controls{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:0 0 20px;padding:14px 0;border-block:1px solid #393939;flex-wrap:wrap}.hl-archive-filters{display:flex;gap:7px;flex-wrap:wrap}.hl-archive-filters button{padding:8px 12px;border:1px solid #414141;background:#222;color:#ccc;border-radius:3px;font-size:11px}.hl-archive-filters button[aria-pressed=true]{background:#caff00;color:#111;border-color:#caff00}.hl-archive-search{max-width:300px;min-width:200px}.hl-archive-search input{width:100%;padding:10px 12px;background:#202020;border:1px solid #414141;color:#f2f2f2;font-size:12px}.hl-archive-pagination{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:22px;flex-wrap:wrap}.hl-archive-pagination button{padding:8px 12px;border:1px solid #414141;background:#222;color:#ddd;border-radius:3px;font-size:11px}.hl-archive-pagination button[aria-current=page]{background:#caff00;color:#111;border-color:#caff00}.hl-no-results{padding:28px;border:1px dashed #444;color:#aaa}@media(max-width:680px){.hl-work-grid{grid-template-columns:1fr}.hl-archive-controls{align-items:stretch;flex-direction:column}.hl-archive-search{max-width:none;width:100%}}</style><link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1a1a1a"><title>Bug Hunting Research Hub | HackLogs</title><meta name="description" content="Explore real HackLogs bug bounty research across web and API, identity, cloud and mobile security, with practical browser-based testing tools."><link rel="canonical" href="https://hacklogs.com/bug-hunting/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261216"><link rel="stylesheet" href="/assets/hacklogs-shared-pages.css"><link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261216c"><link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
 <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261216readable2">
   <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
 </head><body id="top" class="hacklogs-bug-hunting-page"><header class="shell">
@@ -14,37 +14,264 @@
   </nav>
   <a class="hl-contact-cta" href="/contact.html">Contact Us <span aria-hidden="true">↗</span></a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
-</header><main>
-<section class="hl-page-banner"><div class="inner"><div class="eyebrow">HACKLOGS / BUG HUNTING</div><h1>Understand the boundary.<br><span class="lime">Test the assumption.</span></h1><p>Focused vulnerability research across web applications, identity workflows, APIs, mobile and cloud systems.</p><div class="chips"><span class="chip">WEB &amp; API</span><span class="chip">IDENTITY</span><span class="chip">MOBILE</span><span class="chip">CLOUD</span></div></div></section>
-<div class="hl-page">
-<section class="hl-section"><div class="hl-section-head"><div><div class="eyebrow">RESEARCH DOMAINS / 01</div><h2>What we investigate</h2></div><p>Research is organized around real application boundaries and security assumptions—not generic service promises.</p></div>
-<div class="hl-group"><h3>Web &amp; API Security</h3><p>Authorization, request handling and application logic across modern web products and APIs.</p><div class="hl-service-grid">
-<article class="hl-service-tile"><span class="hl-service-icon">01</span><h4>IDOR / BOLA</h4><p>Object ownership, tenant isolation and authorization enforcement.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">02</span><h4>Business Logic</h4><p>Unexpected state transitions, workflow abuse and trust assumptions.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">03</span><h4>SSRF</h4><p>Server-side request paths, URL parsing and network trust boundaries.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">04</span><h4>Client-side Security</h4><p>Path handling, browser boundaries and client-side attack surfaces.</p></article>
-</div></div>
-<div class="hl-group"><h3>Identity &amp; Session Security</h3><p>Research into how applications create, link, verify and maintain user identity.</p><div class="hl-service-grid">
-<article class="hl-service-tile"><span class="hl-service-icon">05</span><h4>Account Takeover</h4><p>Account recovery, identity verification and account-state transitions.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">06</span><h4>OAuth &amp; OIDC</h4><p>Redirect validation, account binding and authorization flows.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">07</span><h4>Session Security</h4><p>Session lifecycle, token handling and state invalidation.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">08</span><h4>Account Linking</h4><p>Merging, recovery and cross-provider identity relationships.</p></article>
-</div></div>
-<div class="hl-group"><h3>Mobile, Cloud &amp; Research Tools</h3><p>Focused investigations and utilities that help researchers work safely and systematically.</p><div class="hl-service-grid">
-<article class="hl-service-tile"><span class="hl-service-icon">09</span><h4>Mobile Security</h4><p>Application behaviour, storage, network and client trust controls.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">10</span><h4>Cloud Security</h4><p>Identity permissions, exposed services and configuration boundaries.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">11</span><h4>CVE Analysis</h4><p>Vendor advisories, vulnerability context, impact and mitigation.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">12</span><h4>Local-first Tools</h4><p>JWT inspection, header review and HAR evidence mapping.</p></article>
-</div></div>
-</section>
-<section class="hl-section"><div class="hl-section-head"><div><div class="eyebrow">THE STANDARD / 02</div><h2>How research is handled</h2></div><p>Testing must be authorized, evidence-backed and careful about the data it touches.</p></div><div class="hl-service-grid">
-<article class="hl-service-tile"><span class="hl-service-icon">A</span><h4>Scope first</h4><p>Confirm permitted targets, accounts, rules and testing limits.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">B</span><h4>Evidence led</h4><p>Separate observable behaviour from assumptions and impact claims.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">C</span><h4>Reproducible</h4><p>Record enough detail for a reviewer to follow the reasoning.</p></article>
-<article class="hl-service-tile"><span class="hl-service-icon">D</span><h4>Responsible</h4><p>Minimize data exposure and respect disclosure requirements.</p></article>
-</div></section>
-<section class="hl-section"><div class="hl-cta"><div class="eyebrow">EXPLORE THE FIELD DESK</div><h2>From first observation<br>to <em>verified evidence.</em></h2><p>Read practical writeups, explore CVE breakdowns and use the local-first security workbench.</p><a class="hl-btn" href="/writeups.html">Browse writeups ↗</a> <a class="hl-btn secondary" href="/tools/">Open tools ↗</a></div></section>
-</div></main><footer class="site-footer"><div class="shell footer-inner">
+</header><main class="hl-hub">
+  <section class="hl-hub-hero">
+    <div class="hl-hub-hero-inner">
+      <div class="hl-hub-eyebrow">HACKLOGS / BUG HUNTING FIELD DESK</div>
+      <h1>Choose a surface.<br><span>Find the flaw.</span></h1>
+      <p>This is the starting point for practical bug bounty research. Pick an attack surface, open a real investigation, then use the field tools to inspect behaviour and organize evidence.</p>
+      <div class="hl-hub-hero-actions">
+        <a class="hl-hub-primary" href="#research-paths">EXPLORE RESEARCH PATHS <span aria-hidden="true">↓</span></a>
+        <a class="hl-hub-secondary" href="/tools/">OPEN SECURITY TOOLS ↗</a>
+      </div>
+      <div class="hl-hub-stats" aria-label="Research library totals">
+        <span><b>28</b> PUBLISHED ENTRIES</span><i></i><span><b>19</b> TECHNICAL WRITEUPS</span><i></i><span><b>4</b> BROWSER TOOLS</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="hl-hub-section" id="research-paths">
+    <div class="hl-hub-section-head">
+      <div><div class="hl-hub-kicker">START HERE / 01</div><h2>Pick a research path.</h2></div>
+      <p>Each path leads to published work. Identity &amp; Sessions is a curated reading path across relevant web investigations—not a separate archive category.</p>
+    </div>
+    <div class="hl-hub-path-grid">
+      <a class="hl-hub-path-card" href="#web-api"><span class="hl-hub-path-index">01 / APPLICATIONS</span><strong>Web &amp; API Security</strong><span>Authorization, request parsing, XSS and application logic.</span><b>12 WRITEUPS ↘</b></a>
+      <a class="hl-hub-path-card" href="#identity-sessions"><span class="hl-hub-path-index">02 / IDENTITY</span><strong>Identity &amp; Sessions</strong><span>OAuth, account recovery, linking, tokens and session state.</span><b>7 CURATED WRITEUPS ↘</b></a>
+      <a class="hl-hub-path-card" href="#cloud-security"><span class="hl-hub-path-index">03 / INFRASTRUCTURE</span><strong>Cloud Security</strong><span>Cloud credentials, webhooks, metadata and trust boundaries.</span><b>4 WRITEUPS ↘</b></a>
+      <a class="hl-hub-path-card" href="#mobile-security"><span class="hl-hub-path-index">04 / ANDROID</span><strong>Mobile Security</strong><span>Android app behaviour, file access and mobile testing practice.</span><b>3 WRITEUPS ↘</b></a>
+    </div>
+  </section>
+
+  <section class="hl-hub-section hl-hub-library" id="web-api">
+    <div class="hl-hub-section-head">
+      <div><div class="hl-hub-kicker">APPLICATIONS / 02</div><h2>Web &amp; API Security</h2></div>
+      <p>Work through concrete attack surfaces: browser-side requests, server-side parsing, input handling and authorization assumptions.</p>
+    </div>
+    <div class="hl-hub-research-grid"><a class="hl-hub-research-card" href="/blind-xss/">
+    <span class="hl-hub-art"><img src="/assets/covers/blind-xss-6e3d7e8b30.svg" alt="The XSS That Waited: How Customer Data Executed Inside the Admin Panel cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>WEB &amp; API</b><time datetime="2026-12-12T11:46:00.000+05:30">12 DEC 2026</time></span>
+      <span class="hl-hub-card-title">The XSS That Waited: How Customer Data Executed Inside the Admin Panel</span>
+      <span class="hl-hub-card-description">A blind-ish stored XSS let customer data execute in an internal admin console. Here is the exact injection point, the execution path, and how to fix it.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/client-side/">
+    <span class="hl-hub-art"><img src="/assets/covers/client-side-fd2d56387a.svg" alt="Client-Side Path Traversal (CSPT) cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>WEB &amp; API</b><time datetime="2026-12-07T09:35:00.000+05:30">07 DEC 2026</time></span>
+      <span class="hl-hub-card-title">Client-Side Path Traversal (CSPT)</span>
+      <span class="hl-hub-card-description">Learn how Client-Side Path Traversal (CSPT) can hijack fetch() calls, bypass authorization, and delete user data. A hands-on lab with Node.js, the exact exploit, and the fix.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/server-side/">
+    <span class="hl-hub-art"><img src="/assets/covers/server-side-03dd5cd113.svg" alt="Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>WEB &amp; API</b><time datetime="2026-12-05T12:54:00.000+05:30">05 DEC 2026</time></span>
+      <span class="hl-hub-card-title">Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters</span>
+      <span class="hl-hub-card-description">Learn how Server-Side Parameter Pollution (SSPP) can bypass authorization and leak data. A hands-on lab with Python Flask, hidden URL-encoding tricks, real attack scenarios, and the exact fix.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/account-merging/">
+    <span class="hl-hub-art"><img src="/assets/covers/account-merging-278c822db7.svg" alt="Account Merging Vulnerabilities: How They Can Break Security cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>WEB &amp; API</b><time datetime="2026-12-03T10:04:00.000+05:30">03 DEC 2026</time></span>
+      <span class="hl-hub-card-title">Account Merging Vulnerabilities: How They Can Break Security</span>
+      <span class="hl-hub-card-description">Understand account merging vulnerabilities, identity verification risks and how weak merge flows can expose accounts. Includes a controlled lab and remediation guidance.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/hackers-abuse/">
+    <span class="hl-hub-art"><img src="/assets/covers/hackers-abuse-ec77e0fe90.svg" alt="Team Invitation Vulnerabilities: Role Escalation and Reusable Links cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>WEB &amp; API</b><time datetime="2026-12-01T07:16:00.000+05:30">01 DEC 2026</time></span>
+      <span class="hl-hub-card-title">Team Invitation Vulnerabilities: Role Escalation and Reusable Links</span>
+      <span class="hl-hub-card-description">Explore common team invitation security flaws, including client-controlled roles and reusable invite links, with a local lab and practical remediation steps.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/hack-forgot/">
+    <span class="hl-hub-art"><img src="/assets/covers/hack-forgot-521e6f4667.svg" alt="Password Reset Vulnerabilities: How Forgot Password Flows Fail cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>WEB &amp; API</b><time datetime="2026-11-30T08:33:00.000+05:30">30 NOV 2026</time></span>
+      <span class="hl-hub-card-title">Password Reset Vulnerabilities: How Forgot Password Flows Fail</span>
+      <span class="hl-hub-card-description">Learn to assess password reset security, including account enumeration, weak reset tokens and recovery-flow mistakes using a controlled lab.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/hack-jwt/">
+    <span class="hl-hub-art"><img src="/assets/covers/hack-jwt-715b85ee4a.svg" alt="JWT and Cookie Security Testing: How Authentication Breaks cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>WEB &amp; API</b><time datetime="2026-11-29T10:17:00.000+05:30">29 NOV 2026</time></span>
+      <span class="hl-hub-card-title">JWT and Cookie Security Testing: How Authentication Breaks</span>
+      <span class="hl-hub-card-description">Understand JWT and cookie security testing through a local authentication lab covering token validation, expiry, signing secrets and cookie protections.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/http-like/">
+    <span class="hl-hub-art"><img src="/assets/covers/http-like-da8fe1e3fd.svg" alt="HTTP Request Analysis for Bug Bounty: Headers, Methods and Trust cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>WEB &amp; API</b><time datetime="2026-11-28T13:30:00.000+05:30">28 NOV 2026</time></span>
+      <span class="hl-hub-card-title">HTTP Request Analysis for Bug Bounty: Headers, Methods and Trust</span>
+      <span class="hl-hub-card-description">Learn HTTP request analysis for bug bounty testing by editing raw requests, comparing responses, examining headers and validating trust assumptions in a local lab.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/hacked-found/">
+    <span class="hl-hub-art"><img src="/assets/covers/hacked-found-8bfc918cc8.svg" alt="SQL Injection in Web Applications: Lessons from an Authorized Assessment cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>WEB &amp; API</b><time datetime="2026-11-27T10:12:00.000+05:30">27 NOV 2026</time></span>
+      <span class="hl-hub-card-title">SQL Injection in Web Applications: Lessons from an Authorized Assessment</span>
+      <span class="hl-hub-card-description">Review an authorized web application assessment describing a suspected SQL injection path, reported database exposure, evidence limitations and remediation lessons.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a></div>
+  </section>
+
+  <section class="hl-hub-section hl-hub-library" id="identity-sessions">
+    <div class="hl-hub-section-head">
+      <div><div class="hl-hub-kicker">AUTHENTICATION / 03</div><h2>Identity &amp; Sessions</h2></div>
+      <p>A focused route through seven existing investigations on how accounts are created, verified, linked, recovered and authenticated.</p>
+    </div>
+    <div class="hl-hub-research-grid"><a class="hl-hub-research-card" href="/mcp-oauth/">
+    <span class="hl-hub-art"><img src="/assets/covers/mcp-oauth-49add8918b.svg" alt="MCP OAuth Token Theft: The Hidden Trust Gap cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>IDENTITY &amp; SESSIONS</b><time datetime="2026-12-16T10:02:00.000+05:30">16 DEC 2026</time></span>
+      <span class="hl-hub-card-title">MCP OAuth Token Theft: The Hidden Trust Gap</span>
+      <span class="hl-hub-card-description">Learn how MCP OAuth issuer validation flaws can expose client credentials and tokens, with real CVEs, safe testing steps and practical fixes.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/double-take/">
+    <span class="hl-hub-art"><img src="/assets/covers/double-take-a19f99ec5d.svg" alt="Double-Take OAuth: One Parameter, Two Callbacks cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>IDENTITY &amp; SESSIONS</b><time datetime="2026-12-13T10:25:00.000+05:30">13 DEC 2026</time></span>
+      <span class="hl-hub-card-title">Double-Take OAuth: One Parameter, Two Callbacks</span>
+      <span class="hl-hub-card-description">Hunt OAuth callback parser mismatches where duplicate parameters are validated and consumed differently, using a practical local lab and bug bounty workflow.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/dotless-stole/">
+    <span class="hl-hub-art"><img src="/assets/covers/dotless-stole-ee9b772d15.svg" alt="The Dotless &quot;i&quot; That Stole Accounts: Unicode Normalization ATO Explained cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>IDENTITY &amp; SESSIONS</b><time datetime="2026-12-09T09:59:00.000+05:30">09 DEC 2026</time></span>
+      <span class="hl-hub-card-title">The Dotless &quot;i&quot; That Stole Accounts: Unicode Normalization ATO Explained</span>
+      <span class="hl-hub-card-description">How a single Unicode character can bypass email verification and give you someone else&#39;s account. A hands-on breakdown of the bug class that scanners miss.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a></div>
+  </section>
+
+  <section class="hl-hub-section hl-hub-library" id="cloud-security">
+    <div class="hl-hub-section-head">
+      <div><div class="hl-hub-kicker">INFRASTRUCTURE / 04</div><h2>Cloud Security</h2></div>
+      <p>Explore credential handling, webhook information exposure, metadata access and cloud service trust boundaries.</p>
+    </div>
+    <div class="hl-hub-research-grid"><a class="hl-hub-research-card" href="/ai-hulud/">
+    <span class="hl-hub-art"><img src="/assets/covers/ai-hulud-817e9eb345.svg" alt="AI Hulud: The Hidden Risk in AI Agent Configs cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>CLOUD SECURITY</b><time datetime="2026-12-15T18:05:00.000+05:30">15 DEC 2026</time></span>
+      <span class="hl-hub-card-title">AI Hulud: The Hidden Risk in AI Agent Configs</span>
+      <span class="hl-hub-card-description">AI Hulud used stolen GitHub tokens to plant malicious agent configs, turning trusted repositories into potential credential-theft launchpads.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/open-url/">
+    <span class="hl-hub-art"><img src="/assets/covers/open-url-588c5b1abd.svg" alt="Kestra Webhook Enumeration: How Error Messages Exposed Internal Workflows cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>CLOUD SECURITY</b><time datetime="2026-12-14T11:03:00.000+05:30">14 DEC 2026</time></span>
+      <span class="hl-hub-card-title">Kestra Webhook Enumeration: How Error Messages Exposed Internal Workflows</span>
+      <span class="hl-hub-card-description">Kestra&#39;s public webhook endpoint exposed flow and namespace names through different 404 errors. Learn the root cause, impact, fix, and safe testing approach.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/two-keys/">
+    <span class="hl-hub-art"><img src="/assets/covers/two-keys-df17d5750d.svg" alt="The Two Keys That Broke the Cloud: Polymorphic API Key Confusion cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>CLOUD SECURITY</b><time datetime="2026-12-10T09:05:00.000+05:30">10 DEC 2026</time></span>
+      <span class="hl-hub-card-title">The Two Keys That Broke the Cloud: Polymorphic API Key Confusion</span>
+      <span class="hl-hub-card-description">What happens when a cloud API accepts two authentication headers at the same time? I found out. And it gave me access to S3 buckets and Lambda functions.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/ssrf-attacks/">
+    <span class="hl-hub-art"><img src="/assets/covers/ssrf-attacks-93b665557e.svg" alt="SSRF Attacks: How Cloud Metadata Can Expose Credentials cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>CLOUD SECURITY</b><time datetime="2026-12-02T09:46:00.000+05:30">02 DEC 2026</time></span>
+      <span class="hl-hub-card-title">SSRF Attacks: How Cloud Metadata Can Expose Credentials</span>
+      <span class="hl-hub-card-description">Learn how server-side request forgery can reach cloud metadata services in a controlled lab, why temporary credentials are at risk and how to mitigate SSRF.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a></div>
+  </section>
+
+  <section class="hl-hub-section hl-hub-library" id="mobile-security">
+    <div class="hl-hub-section-head">
+      <div><div class="hl-hub-kicker">ANDROID / 05</div><h2>Mobile Security</h2></div>
+      <p>Practical Android research covering application components, file access and repeatable mobile assessment workflows.</p>
+    </div>
+    <div class="hl-hub-research-grid"><a class="hl-hub-research-card" href="/dirty-stream/">
+    <span class="hl-hub-art"><img src="/assets/covers/dirty-stream-a8ec60c68e.svg" alt="Dirty Stream: The Android Bug That Lets Any App Overwrite Your File cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>MOBILE SECURITY</b><time datetime="2026-12-11T09:07:00.000+05:30">11 DEC 2026</time></span>
+      <span class="hl-hub-card-title">Dirty Stream: The Android Bug That Lets Any App Overwrite Your File</span>
+      <span class="hl-hub-card-description">Explore Android content-provider path handling, file access boundaries and safer implementation patterns.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/owasp-mastg/">
+    <span class="hl-hub-art"><img src="/assets/covers/owasp-mastg-6a9f29b4ff.svg" alt="OWASP MASTG v2: The Mobile Bug Hunters Still Miss cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>MOBILE SECURITY</b><time datetime="2026-12-08T08:46:00.000+05:30">08 DEC 2026</time></span>
+      <span class="hl-hub-card-title">OWASP MASTG v2: The Mobile Bug Hunters Still Miss</span>
+      <span class="hl-hub-card-description">Explore OWASP MASTG v2, its mobile security tests and demos, and how to validate Android app weaknesses with reproducible evidence.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a>
+<a class="hl-hub-research-card" href="/find-real/">
+    <span class="hl-hub-art"><img src="/assets/covers/find-real-ae55fdd7e9.svg" alt="Android App Security Testing: Find Bugs Without a Decompiler cover artwork" loading="lazy" decoding="async"></span>
+    <span class="hl-hub-card-copy">
+      <span class="hl-hub-card-meta"><b>MOBILE SECURITY</b><time datetime="2026-12-04T09:51:00.000+05:30">04 DEC 2026</time></span>
+      <span class="hl-hub-card-title">Android App Security Testing: Find Bugs Without a Decompiler</span>
+      <span class="hl-hub-card-description">Learn practical Android app security testing without a decompiler. Explore APK inspection, hardcoded secrets, exported components and safe validation steps.</span>
+      <span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>
+    </span>
+  </a></div>
+  </section>
+
+  <section class="hl-hub-section" id="field-tools">
+    <div class="hl-hub-section-head">
+      <div><div class="hl-hub-kicker">FIELD WORKBENCH / 06</div><h2>Move from reading to testing.</h2></div>
+      <p>Four browser-based utilities for token inspection, response review, authorization test planning and identity-flow evidence mapping.</p>
+    </div>
+    <div class="hl-hub-tools-grid">
+      <a class="hl-hub-tool-card" href="/tools/jwt-decoder/">
+  <span class="hl-hub-tool-no">01</span><span class="hl-hub-tool-tag">TOKEN ANALYSIS</span>
+  <strong>JWT Decoder</strong><span class="hl-hub-tool-desc">Decode token headers and claims locally. Signature verification is not performed.</span><span class="hl-hub-tool-link">OPEN TOOL ↗</span>
+</a>
+      <a class="hl-hub-tool-card" href="/tools/security-headers-checker/">
+  <span class="hl-hub-tool-no">02</span><span class="hl-hub-tool-tag">HTTP RESPONSE</span>
+  <strong>Security Headers Checker</strong><span class="hl-hub-tool-desc">Review public response headers and common browser security controls.</span><span class="hl-hub-tool-link">OPEN TOOL ↗</span>
+</a>
+      <a class="hl-hub-tool-card" href="/tools/idor-bola-mapper/">
+  <span class="hl-hub-tool-no">03</span><span class="hl-hub-tool-tag">AUTHORIZATION</span>
+  <strong>IDOR / BOLA Mapper</strong><span class="hl-hub-tool-desc">Turn HAR exports into a manual, cross-account authorization checklist.</span><span class="hl-hub-tool-link">OPEN TOOL ↗</span>
+</a>
+      <a class="hl-hub-tool-card" href="/tools/account-lineage/">
+  <span class="hl-hub-tool-no">04</span><span class="hl-hub-tool-tag">IDENTITY LIFECYCLE</span>
+  <strong>AccountLineage</strong><span class="hl-hub-tool-desc">Map account resolution and verification evidence across authentication flows.</span><span class="hl-hub-tool-link">OPEN TOOL ↗</span>
+</a>
+    </div>
+  </section>
+
+  <section class="hl-hub-end">
+    <div><div class="hl-hub-kicker">KEEP INVESTIGATING / 07</div><h2>Need vulnerability context?</h2><p>Browse the CVE Explained library for vulnerability mechanics, affected products, impact and mitigation notes—or open the complete writeup archive.</p></div>
+    <div class="hl-hub-end-actions"><a href="/security-intelligence.html">EXPLORE CVE EXPLAINED ↗</a><a href="/writeups.html">BROWSE ALL WRITEUPS ↗</a></div>
+  </section>
+</main><footer class="site-footer"><div class="shell footer-inner">
   <div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
   <nav class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/services.html">Bug Hunting</a><a href="/writeups.html">Writeups</a><a href="/security-intelligence.html">CVE Explained</a><a href="/tools/">Tools</a><a href="/process.html">Method</a></nav>
   <nav class="footer-column"><b>HACKLOGS</b><a href="/about.html">About</a><a href="/contribute.html">Contribute</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial Policy</a></nav>
