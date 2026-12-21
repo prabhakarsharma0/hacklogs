@@ -395,7 +395,8 @@ jobs:
                   "cve_id": meta.get("cve_id", ""),
                   "severity": meta.get("severity", ""),
                   "source_file": file.name,
-                  "cover_image": meta.get("cover_image", "")
+                  "cover_image": meta.get("cover_image", ""),
+                  "hub_section": str(meta.get("hub_section") or "").strip()
               })
           archive_items.sort(key=lambda item: item.get("date", ""), reverse=True)
           Path("archive.json").write_text(json.dumps(archive_items, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -742,6 +743,127 @@ jobs:
               encoding="utf-8"
           )
           print(f"SUCCESS: Generated complete homepage archive with {len(archive_items)} reports.")
+
+          # Build the Bug Hunting hub from the exact same published-writeup archive.
+          # This runs after short URLs and covers have been assigned, and updates both
+          # the legacy page and its clean /bug-hunting/ route before deployment.
+          from datetime import datetime as _hub_datetime
+
+          hub_writeups = [
+              item for item in archive_items
+              if item.get("content_type") == "writeup"
+          ]
+          hub_groups = {
+              "WEB_API": [],
+              "IDENTITY": [],
+              "CLOUD": [],
+              "MOBILE": [],
+          }
+          for item in hub_writeups:
+              explicit_section = str(item.get("hub_section") or "").strip().lower()
+              category_value = str(item.get("category") or "").strip().lower()
+              if explicit_section in {"identity", "identity & sessions", "identity-sessions"}:
+                  group_key = "IDENTITY"
+              elif "identity" in category_value or "session" in category_value or "oauth" in category_value:
+                  group_key = "IDENTITY"
+              elif "cloud" in category_value or any(token in category_value for token in ("aws", "azure", "gcp")):
+                  group_key = "CLOUD"
+              elif "mobile" in category_value or "android" in category_value:
+                  group_key = "MOBILE"
+              else:
+                  group_key = "WEB_API"
+              hub_groups[group_key].append(item)
+
+          hub_labels = {
+              "WEB_API": "WEB & API",
+              "IDENTITY": "IDENTITY & SESSIONS",
+              "CLOUD": "CLOUD SECURITY",
+              "MOBILE": "MOBILE SECURITY",
+          }
+
+          def render_hub_card(item, group_label):
+              title_value = str(item.get("title") or "Untitled research note").strip()
+              description_value = str(item.get("description") or "Open this research note for the methodology, evidence and remediation guidance.").strip()
+              article_url = str(item.get("url") or "").strip()
+              if not article_url.startswith("/") or article_url.startswith("//"):
+                  raise SystemExit(f"ERROR: Bug Hunting writeup has no safe local article URL: {title_value}")
+              cover_url = str(item.get("cover_image") or "").strip()
+              if not cover_url.startswith("/") or cover_url.startswith("//"):
+                  cover_url = "/assets/hacklogs-og-new.jpg"
+              date_value = str(item.get("date") or "").strip()
+              try:
+                  parsed_date = _hub_datetime.fromisoformat(date_value.replace("Z", "+00:00"))
+                  date_label = parsed_date.strftime("%d %b %Y").upper()
+              except (ValueError, TypeError):
+                  date_label = "FIELD REPORT"
+              return (
+                  f'<a class="hl-hub-research-card" href="{html.escape(article_url, quote=True)}">'
+                  f'<span class="hl-hub-art"><img src="{html.escape(cover_url, quote=True)}" alt="" loading="lazy" decoding="async"></span>'
+                  '<span class="hl-hub-card-copy">'
+                  f'<span class="hl-hub-card-meta"><b>{html.escape(group_label)}</b>'
+                  f'<time datetime="{html.escape(date_value, quote=True)}">{date_label}</time></span>'
+                  f'<span class="hl-hub-card-title">{html.escape(title_value)}</span>'
+                  f'<span class="hl-hub-card-description">{html.escape(description_value)}</span>'
+                  '<span class="hl-hub-card-link">READ RESEARCH <span aria-hidden="true">↗</span></span>'
+                  '</span></a>'
+              )
+
+          hub_markers = {
+              "WEB_API": "<!-- HACKLOGS_HUB_CARDS_WEB_API -->",
+              "IDENTITY": "<!-- HACKLOGS_HUB_CARDS_IDENTITY -->",
+              "CLOUD": "<!-- HACKLOGS_HUB_CARDS_CLOUD -->",
+              "MOBILE": "<!-- HACKLOGS_HUB_CARDS_MOBILE -->",
+          }
+          hub_count_markers = {
+              "WEB_API": "<!-- HACKLOGS_HUB_COUNT_WEB_API -->",
+              "IDENTITY": "<!-- HACKLOGS_HUB_COUNT_IDENTITY -->",
+              "CLOUD": "<!-- HACKLOGS_HUB_COUNT_CLOUD -->",
+              "MOBILE": "<!-- HACKLOGS_HUB_COUNT_MOBILE -->",
+          }
+          for hub_page_path in (Path("services.html"), Path("bug-hunting/index.html")):
+              if not hub_page_path.is_file():
+                  raise SystemExit(f"ERROR: Bug Hunting hub page copy is missing: {hub_page_path}")
+              hub_html = hub_page_path.read_text(encoding="utf-8")
+              for group_key, marker in hub_markers.items():
+                  if marker not in hub_html:
+                      raise SystemExit(f"ERROR: Bug Hunting hub dynamic placeholder is missing: {marker}")
+                  cards_html = "\n".join(
+                      render_hub_card(item, hub_labels[group_key])
+                      for item in hub_groups[group_key]
+                  )
+                  if not cards_html:
+                      cards_html = '<div class="hl-no-results">No published research in this path yet.</div>'
+                  hub_html = hub_html.replace(marker, cards_html, 1)
+                  count_marker = hub_count_markers[group_key]
+                  if count_marker not in hub_html:
+                      raise SystemExit(f"ERROR: Bug Hunting hub count placeholder is missing: {count_marker}")
+                  hub_html = hub_html.replace(count_marker, str(len(hub_groups[group_key])), 1)
+
+              for count_marker, count_value in (
+                  ("<!-- HACKLOGS_HUB_TOTAL_ENTRIES -->", len(archive_items)),
+                  ("<!-- HACKLOGS_HUB_WRITEUP_COUNT -->", len(hub_writeups)),
+              ):
+                  if count_marker not in hub_html:
+                      raise SystemExit(f"ERROR: Bug Hunting hub statistic placeholder is missing: {count_marker}")
+                  hub_html = hub_html.replace(count_marker, str(count_value), 1)
+
+              card_count = hub_html.count('class="hl-hub-research-card"')
+              if card_count != len(hub_writeups):
+                  raise SystemExit(
+                      f"ERROR: Bug Hunting hub rendered {card_count} cards for {len(hub_writeups)} published writeups"
+                  )
+              for item in hub_writeups:
+                  expected_href = f'href="{html.escape(str(item.get("url") or ""), quote=True)}"'
+                  if expected_href not in hub_html:
+                      raise SystemExit(f"ERROR: Bug Hunting hub is missing published writeup: {item.get('title')}")
+              hub_page_path.write_text(hub_html, encoding="utf-8")
+
+          print(
+              "SUCCESS: Generated Bug Hunting hub from "
+              f"{len(hub_writeups)} published writeups "
+              f"(web/api={len(hub_groups['WEB_API'])}, identity={len(hub_groups['IDENTITY'])}, "
+              f"cloud={len(hub_groups['CLOUD'])}, mobile={len(hub_groups['MOBILE'])})."
+          )
 
           # Embed the completed archive in index.html so the first page render
           # never waits on a separate /archive.json network request.
