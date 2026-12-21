@@ -542,5 +542,18 @@ img,svg,video,iframe{max-width:100%}
 </script>
 <script src="/assets/hacklogs-motion.js?v=20261216motion1" defer></script>
   <script src="/assets/hacklogs-consent.js?v=20261216-consent1" defer></script>
+
+<!-- 2026-12-21 TOOLS HUB DESKTOP WIDTH FIX -->
+<style id="tools-hub-desktop-width-fix">
+@media(min-width:1101px){
+  body.hacklogs-tools-page main.tools-main{
+    width:min(1720px,calc(100% - 80px))!important;
+    max-width:1720px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+}
+</style>
+
 </body>
 </html>
