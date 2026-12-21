@@ -1723,7 +1723,7 @@ jobs:
           # Ensure the clean CVE route contains the server-rendered report cards.
           cve_page="$tmpdir/cve-explained.html"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 \
-            "\${PAGES_URL%/}/cve-explained/?deploy=\${GITHUB_SHA}" --output "$cve_page"
+            "${PAGES_URL%/}/cve-explained/?deploy=${GITHUB_SHA}" --output "$cve_page"
           python - "$cve_page" <<'PY'
           import json
           import re
