@@ -3147,3 +3147,19 @@ body.hacklogs-bug-hunting-page main.hl-hub{
     margin-right:auto!important;
   }
 }
+
+
+/* WIDER DESKTOP CANVAS — individual tools, About and Contact only. */
+@media(min-width:901px){
+  body.hacklogs-tool-page main.jwt-main,
+  body.hacklogs-tool-page main.shc-main,
+  body.hacklogs-tool-page main.bola-main,
+  body.hacklogs-tool-page main.al-main,
+  body.hacklogs-about-page main .hl-page,
+  body.hacklogs-contact-page main .hl-page{
+    width:min(1720px,calc(100% - 80px))!important;
+    max-width:1720px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+}
