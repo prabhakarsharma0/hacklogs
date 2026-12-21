@@ -5,6 +5,7 @@ description: How a single Unicode character can bypass email verification and
   scanners miss.
 focus_keyword: Unicode Normalization Account Takeover
 category: Web Security
+hub_section: Identity & Sessions
 difficulty: Medium
 date: 2026-12-09T09:59:00.000+05:30
 ---
