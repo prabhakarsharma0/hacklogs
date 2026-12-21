@@ -3136,3 +3136,14 @@ body.hacklogs-bug-hunting-page main.hl-hub{
     line-height:1.38!important;
   }
 }
+
+
+/* TOOLS HUB DESKTOP WIDTH — remove the narrow boxed-in feel without changing tool detail pages. */
+@media(min-width:901px){
+  body.hacklogs-tools-page main.tools-main{
+    width:min(1720px,calc(100% - 80px))!important;
+    max-width:1720px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+}
