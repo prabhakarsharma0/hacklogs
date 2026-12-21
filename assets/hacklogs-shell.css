@@ -3096,3 +3096,43 @@ body.hacklogs-article-page .meta #reading-time{
     line-height:1.7!important;
   }
 }
+
+
+/* FINAL BUG HUNTING DESKTOP CANVAS + CROSS-BROWSER TYPE BASELINE.
+   The shared shell stylesheet is loaded last by the build, so this is the
+   authoritative page-scoped override rather than an earlier page stylesheet. */
+body.hacklogs-bug-hunting-page main.hl-hub{
+  -webkit-text-size-adjust:100%!important;
+  text-size-adjust:100%!important;
+  font-size:16px!important;
+}
+@media(min-width:1101px){
+  body.hacklogs-bug-hunting-page .hl-hub-section,
+  body.hacklogs-bug-hunting-page .hl-hub-end{
+    width:min(1720px,calc(100% - 80px))!important;
+    max-width:1720px!important;
+    margin-left:auto!important;
+    margin-right:auto!important;
+  }
+  body.hacklogs-bug-hunting-page .hl-hub-section-head>p{
+    max-width:620px!important;
+    font-size:17px!important;
+    line-height:1.78!important;
+  }
+  body.hacklogs-bug-hunting-page .hl-hub-path-card>span:nth-of-type(2),
+  body.hacklogs-bug-hunting-page .hl-hub-card-description,
+  body.hacklogs-bug-hunting-page .hl-hub-tool-desc,
+  body.hacklogs-bug-hunting-page .hl-hub-end p{
+    font-size:16px!important;
+    line-height:1.75!important;
+  }
+  body.hacklogs-bug-hunting-page .hl-hub-path-card strong,
+  body.hacklogs-bug-hunting-page .hl-hub-card-title{
+    font-size:21px!important;
+    line-height:1.38!important;
+  }
+  body.hacklogs-bug-hunting-page .hl-hub-tool-card strong{
+    font-size:20px!important;
+    line-height:1.38!important;
+  }
+}
