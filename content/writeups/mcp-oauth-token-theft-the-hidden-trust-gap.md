@@ -6,6 +6,7 @@ description: Learn how MCP OAuth issuer validation flaws can expose client
   fixes.
 focus_keyword: MCP OAuth Security
 category: Web Security
+hub_section: Identity & Sessions
 difficulty: Hard
 research_status: Research Note
 date: 2026-12-16T10:02:00.000+05:30
