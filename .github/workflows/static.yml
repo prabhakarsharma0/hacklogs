@@ -1720,6 +1720,44 @@ jobs:
             verify_shared_shell "$route"
           done
 
+          # Ensure the clean CVE route contains the server-rendered report cards.
+          cve_page="$tmpdir/cve-explained.html"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 \
+            "\${PAGES_URL%/}/cve-explained/?deploy=\${GITHUB_SHA}" --output "$cve_page"
+          python - "$cve_page" <<'PY'
+          import json
+          import re
+          import sys
+          from pathlib import Path
+          page = Path(sys.argv[1]).read_text(encoding="utf-8")
+          grid_start = page.find('<div class="hl-work-grid" id="reports">')
+          grid_end = page.find('<nav class="hl-archive-pagination"', grid_start)
+          if grid_start < 0 or grid_end < 0:
+              raise SystemExit("ERROR: Clean CVE Explained page is missing its report grid")
+          grid = page[grid_start:grid_end]
+          cards = re.findall(r'<a class="hl-work-card" href=', grid)
+          if len(cards) < 6:
+              raise SystemExit(f"ERROR: Clean CVE Explained page has only {len(cards)} server-rendered CVE cards")
+          if "HACKLOGS_INTELLIGENCE_CARDS" in grid:
+              raise SystemExit("ERROR: Clean CVE Explained page still contains the unrendered card placeholder")
+          data_match = re.search(
+              r'<script\s+id="hacklogs-intelligence-data"\s+type="application/json">([\s\S]*?)</script>',
+              page,
+              re.I,
+          )
+          if not data_match:
+              raise SystemExit("ERROR: Clean CVE Explained page is missing embedded report data")
+          try:
+              reports = json.loads(data_match.group(1))
+          except json.JSONDecodeError as exc:
+              raise SystemExit(f"ERROR: Clean CVE Explained page has invalid embedded data: {exc}")
+          if len(reports) != len(cards):
+              raise SystemExit(
+                  f"ERROR: Clean CVE Explained page has {len(cards)} cards but {len(reports)} embedded reports"
+              )
+          print(f"Verified clean CVE Explained route: {len(cards)} static cards and matching embedded reports.")
+          PY
+
           verify_not_published() {
             local path="$1"
             local url="${PAGES_URL%/}/${path}?deploy=${GITHUB_SHA}"
