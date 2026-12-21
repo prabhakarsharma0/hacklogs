@@ -6,6 +6,7 @@ description: Hunt OAuth callback parser mismatches where duplicate parameters
   bounty workflow.
 focus_keyword: OAuth duplicate parameter testing
 category: Web Security
+hub_section: Identity & Sessions
 difficulty: Medium
 research_status: Research Note
 date: 2026-12-13T10:25:00.000+05:30
