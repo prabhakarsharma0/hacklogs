@@ -3181,3 +3181,28 @@ body.hacklogs-bug-hunting-page main.hl-hub{
     max-width:100%!important;
   }
 }
+
+/* FINAL FOOTER CANVAS — align footer content with the full-width page canvas.
+   Remove the old 1320px centered cap that created oversized side gutters. */
+.site-footer>.footer-inner,
+.site-footer .footer-inner{
+  box-sizing:border-box!important;
+  width:calc(100% - clamp(40px,4.4vw,68px))!important;
+  max-width:none!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+@media(max-width:1000px){
+  .site-footer>.footer-inner,
+  .site-footer .footer-inner{
+    width:calc(100% - 40px)!important;
+    max-width:none!important;
+  }
+}
+@media(max-width:600px){
+  .site-footer>.footer-inner,
+  .site-footer .footer-inner{
+    width:calc(100% - 28px)!important;
+    max-width:none!important;
+  }
+}
