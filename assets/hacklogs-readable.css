@@ -1318,20 +1318,7 @@ button,input,select,textarea{font-size:16px!important}
 
 
 /* 2026-12-21 PAGE WIDTH + TOOL READABILITY TUNING */
-/* Desktop canvas: apply to the real containers loaded by these routes. */
-@media(min-width:1101px){
-  body.hacklogs-tool-page main.jwt-main,
-  body.hacklogs-tool-page main.shc-main,
-  body.hacklogs-tool-page main.bola-main,
-  body.hacklogs-tool-page main.al-main,
-  body.hacklogs-about-page main .hl-page,
-  body.hacklogs-contact-page main .hl-page{
-    width:min(1720px,calc(100% - 80px))!important;
-    max-width:1720px!important;
-    margin-left:auto!important;
-    margin-right:auto!important;
-  }
-}
+/* Outer page width is controlled by the final page-scoped rules in hacklogs-shell.css. */
 
 /* JWT Decoder: readable instructions, field labels and decoded output. */
 body.hacklogs-tool-page.jwt-tool-page .jwt-main .intro{
