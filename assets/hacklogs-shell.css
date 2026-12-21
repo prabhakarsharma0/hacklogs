@@ -3136,3 +3136,48 @@ body.hacklogs-bug-hunting-page main.hl-hub{
     line-height:1.38!important;
   }
 }
+
+
+/* FINAL FULL-WIDTH CONTENT CANVAS — remove boxed gutters on requested pages only. */
+/* Main content spans the viewport with a modest page-edge inset.
+   No centered 1280/1720px box. Shared header and footer are untouched. */
+@media(min-width:901px){
+  body.hacklogs-tools-page main.tools-main,
+  body.hacklogs-tool-page main.jwt-main,
+  body.hacklogs-tool-page main.shc-main,
+  body.hacklogs-tool-page main.bola-main,
+  body.hacklogs-tool-page main.al-main{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding-left:clamp(20px,2.2vw,34px)!important;
+    padding-right:clamp(20px,2.2vw,34px)!important;
+  }
+  body.hacklogs-about-page main .hl-page,
+  body.hacklogs-contact-page main .hl-page{
+    box-sizing:border-box!important;
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding-left:clamp(20px,2.2vw,34px)!important;
+    padding-right:clamp(20px,2.2vw,34px)!important;
+  }
+  body.hacklogs-tool-page .jwt-main .guide,
+  body.hacklogs-tool-page .bola-main .bola-guide,
+  body.hacklogs-tool-page .al-main .al-guide{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+  }
+  body.hacklogs-tool-page .bola-main .bola-hero,
+  body.hacklogs-tool-page .bola-main .bola-motion-map{
+    max-width:none!important;
+  }
+  body.hacklogs-tool-page .jwt-main .intro{
+    max-width:100%!important;
+  }
+}
