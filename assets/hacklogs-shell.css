@@ -2896,3 +2896,155 @@ body.hacklogs-article-page .meta #reading-time{
   body.hacklogs-article-page #body.article{max-width:100ch!important}
   body.hacklogs-article-page .toc-sidebar{max-width:285px!important}
 }
+
+
+/* MOBILE MEGA MENU — override the higher-specificity desktop centering transform. */
+@media(max-width:1080px){
+  header#site-header.site-header .site-nav.open{
+    position:absolute!important;
+    top:calc(100% + 7px)!important;
+    left:16px!important;
+    right:16px!important;
+    width:auto!important;
+    max-width:none!important;
+    min-width:0!important;
+    margin:0!important;
+    box-sizing:border-box!important;
+    overflow-x:hidden!important;
+    overflow-y:auto!important;
+    transform:none!important;
+  }
+  header#site-header.site-header .site-nav.open .site-nav-group{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr) 46px!important;
+    width:100%!important;
+    max-width:100%!important;
+    min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  header#site-header.site-header .site-nav .site-nav-group.is-open>.site-mega,
+  header#site-header.site-header .site-nav .site-nav-group.is-open>.site-mega[hidden]{
+    position:static!important;
+    inset:auto!important;
+    left:auto!important;
+    right:auto!important;
+    grid-column:1/-1!important;
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    height:auto!important;
+    max-height:none!important;
+    margin:6px 0 12px!important;
+    padding:12px!important;
+    box-sizing:border-box!important;
+    transform:none!important;
+    translate:none!important;
+    overflow:visible!important;
+  }
+  header#site-header.site-header .site-nav .site-nav-group.is-open>.site-mega .site-mega-grid{
+    display:grid!important;
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  header#site-header.site-header .site-nav .site-mega-column{
+    width:100%!important;
+    min-width:0!important;
+    max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  header#site-header.site-header .site-nav .site-mega-card{
+    width:100%!important;
+    min-width:0!important;
+    grid-template-columns:30px minmax(0,1fr) auto!important;
+    box-sizing:border-box!important;
+  }
+  header#site-header.site-header .site-nav .site-mega-card>span:nth-child(2){
+    min-width:0!important;
+    overflow-wrap:anywhere!important;
+  }
+  header#site-header.site-header .site-nav .site-mega-card small{
+    overflow-wrap:anywhere!important;
+  }
+}
+@media(max-width:560px){
+  header#site-header.site-header>.site-header-inner{
+    width:calc(100% - 28px)!important;
+    gap:10px!important;
+  }
+  header#site-header.site-header .site-menu-toggle{
+    flex:0 0 auto!important;
+    min-width:88px!important;
+    min-height:42px!important;
+    padding:0 12px!important;
+    white-space:nowrap!important;
+  }
+  header#site-header.site-header .site-nav.open{
+    left:12px!important;
+    right:12px!important;
+  }
+}
+
+/* DESKTOP READABILITY — visible content gets a larger, stable editorial scale. */
+@media(min-width:1081px){
+  body.hacklogs-article-page main.wrap{
+    width:min(1600px,calc(100% - 80px))!important;
+    max-width:1600px!important;
+  }
+  body.hacklogs-article-page .article-layout{
+    grid-template-columns:minmax(0,1fr) 260px!important;
+    gap:clamp(42px,4vw,66px)!important;
+  }
+  body.hacklogs-article-page .article-layout>.article,
+  body.hacklogs-article-page #body.article{
+    width:100%!important;
+    max-width:none!important;
+    min-width:0!important;
+  }
+  body.hacklogs-article-page #body.article,
+  body.hacklogs-article-page #body.article p,
+  body.hacklogs-article-page #body.article li,
+  body.hacklogs-article-page #body.article dd,
+  body.hacklogs-article-page #body.article dt{
+    font-size:24px!important;
+    line-height:1.82!important;
+  }
+  body.hacklogs-article-page #body.article p{margin:0 0 1.3em!important}
+  body.hacklogs-article-page #body.article li{margin:.55em 0!important}
+  body.hacklogs-article-page #body.article h2{
+    font-size:clamp(38px,2.8vw,44px)!important;
+    line-height:1.18!important;
+    margin:58px 0 22px!important;
+  }
+  body.hacklogs-article-page #body.article h3{font-size:31px!important;line-height:1.28!important}
+  body.hacklogs-article-page #body.article h4{font-size:26px!important;line-height:1.32!important}
+  body.hacklogs-article-page #body.article blockquote{font-size:22px!important}
+  body.hacklogs-article-page #body.article pre{font-size:17px!important}
+  body.hacklogs-article-page #body.article th,
+  body.hacklogs-article-page #body.article td{font-size:19px!important}
+}
+@media(min-width:1450px){
+  body.hacklogs-article-page #body.article,
+  body.hacklogs-article-page #body.article p,
+  body.hacklogs-article-page #body.article li,
+  body.hacklogs-article-page #body.article dd,
+  body.hacklogs-article-page #body.article dt{
+    font-size:25px!important;
+    line-height:1.82!important;
+  }
+  body.hacklogs-article-page .article-layout{
+    grid-template-columns:minmax(0,1fr) 275px!important;
+    gap:70px!important;
+  }
+  body.hacklogs-article-page #body.article h2{font-size:44px!important}
+  body.hacklogs-article-page #body.article h3{font-size:32px!important}
+}
+@media(max-width:1080px) and (min-width:761px){
+  body.hacklogs-article-page .article-layout{grid-template-columns:minmax(0,1fr) 210px!important;gap:24px!important}
+  body.hacklogs-article-page #body.article,
+  body.hacklogs-article-page #body.article p,
+  body.hacklogs-article-page #body.article li{font-size:21px!important;line-height:1.82!important}
+}
