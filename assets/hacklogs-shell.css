@@ -3048,3 +3048,51 @@ body.hacklogs-article-page .meta #reading-time{
   body.hacklogs-article-page #body.article p,
   body.hacklogs-article-page #body.article li{font-size:21px!important;line-height:1.82!important}
 }
+
+
+/* FINAL DESKTOP TYPE OVERRIDE — deliberately changes font size only, not layout width. */
+@media(min-width:1081px){
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article,
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article p,
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article li,
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article dd,
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article dt{
+    font-size:26px!important;
+    line-height:1.78!important;
+    font-weight:400!important;
+  }
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article p{
+    margin-bottom:1.2em!important;
+  }
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article h2{
+    font-size:44px!important;
+    line-height:1.16!important;
+  }
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article h3{
+    font-size:34px!important;
+    line-height:1.25!important;
+  }
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article h4{
+    font-size:29px!important;
+    line-height:1.3!important;
+  }
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article blockquote,
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article blockquote p{
+    font-size:23px!important;
+    line-height:1.75!important;
+  }
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article th,
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article td{
+    font-size:20px!important;
+    line-height:1.6!important;
+  }
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article pre,
+  html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article pre code{
+    font-size:17px!important;
+    line-height:1.75!important;
+  }
+  html body#article-top.hacklogs-article-page .description{
+    font-size:22px!important;
+    line-height:1.7!important;
+  }
+}
