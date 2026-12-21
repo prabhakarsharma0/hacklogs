@@ -687,6 +687,60 @@ def main():
         raise SystemExit("ERROR: CVE Explained card count does not match the report manifest")
     intel_path.write_text(intel_html, encoding="utf-8")
 
+    # The clean /cve-explained/ route is copied earlier in the build, before
+    # this script injects the final card markup and cover URLs. Mirror the fully
+    # rendered CVE page into that route after generation so it cannot stay stale.
+    clean_intel_path = ROOT / "cve-explained" / "index.html"
+    if not clean_intel_path.is_file():
+        raise SystemExit("ERROR: Clean /cve-explained/ route was not created before CVE card rendering")
+    clean_intel_url = BASE.rstrip("/") + "/cve-explained/"
+    clean_intel_html = intel_html
+
+    canonical_pattern = re.compile(
+        r'(<link\b(?=[^>]*\brel=["\']canonical["\'])[^>]*\bhref=["\'])[^"\']*(["\'][^>]*>)',
+        re.I,
+    )
+    clean_intel_html, canonical_count = canonical_pattern.subn(
+        lambda match: match.group(1) + html.escape(clean_intel_url, quote=True) + match.group(2),
+        clean_intel_html,
+        count=1,
+    )
+    if canonical_count != 1:
+        raise SystemExit("ERROR: Could not set clean canonical URL on /cve-explained/")
+
+    og_url_pattern = re.compile(
+        r'(<meta\b(?=[^>]*\bproperty=["\']og:url["\'])[^>]*\bcontent=["\'])[^"\']*(["\'][^>]*>)',
+        re.I,
+    )
+    clean_intel_html, og_url_count = og_url_pattern.subn(
+        lambda match: match.group(1) + html.escape(clean_intel_url, quote=True) + match.group(2),
+        clean_intel_html,
+        count=1,
+    )
+    if og_url_count != 1:
+        raise SystemExit("ERROR: Could not set clean Open Graph URL on /cve-explained/")
+
+    clean_card_count = clean_intel_html.count('class="hl-work-card"')
+    if clean_card_count != len(intelligence):
+        raise SystemExit(
+            f"ERROR: Clean /cve-explained/ page has {clean_card_count} CVE cards; expected {len(intelligence)}"
+        )
+    embedded_match = re.search(
+        r'<script\s+id="hacklogs-intelligence-data"\s+type="application/json">([\s\S]*?)</script>',
+        clean_intel_html,
+        re.I,
+    )
+    if not embedded_match:
+        raise SystemExit("ERROR: Clean /cve-explained/ page is missing its embedded CVE data")
+    try:
+        clean_embedded_data = json.loads(embedded_match.group(1))
+    except json.JSONDecodeError as exc:
+        raise SystemExit(f"ERROR: Clean /cve-explained/ embedded CVE data is invalid: {exc}")
+    if len(clean_embedded_data) != len(intelligence):
+        raise SystemExit("ERROR: Clean /cve-explained/ embedded data count does not match CVE cards")
+    clean_intel_path.write_text(clean_intel_html, encoding="utf-8")
+    print(f"SUCCESS: Synced {clean_card_count} CVE cards and embedded report data to /cve-explained/.")
+
     if len({item["cover_image"] for item in archive}) != len(archive):
         raise SystemExit("ERROR: Report cover assets are not unique")
     topics = sorted({item["cover_topic"] for item in archive})
