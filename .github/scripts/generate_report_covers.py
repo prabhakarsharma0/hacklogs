@@ -720,7 +720,12 @@ def main():
     if og_url_count != 1:
         raise SystemExit("ERROR: Could not set clean Open Graph URL on /cve-explained/")
 
-    clean_card_count = clean_intel_html.count('class="hl-work-card"')
+    clean_grid_start = clean_intel_html.find('<div class="hl-work-grid" id="reports">')
+    clean_grid_end = clean_intel_html.find('<nav class="hl-archive-pagination"', clean_grid_start)
+    if clean_grid_start < 0 or clean_grid_end < 0:
+        raise SystemExit("ERROR: Clean /cve-explained/ report grid boundaries are missing")
+    clean_grid_markup = clean_intel_html[clean_grid_start:clean_grid_end]
+    clean_card_count = clean_grid_markup.count('<a class="hl-work-card" href=')
     if clean_card_count != len(intelligence):
         raise SystemExit(
             f"ERROR: Clean /cve-explained/ page has {clean_card_count} CVE cards; expected {len(intelligence)}"
