@@ -3206,3 +3206,46 @@ body.hacklogs-bug-hunting-page main.hl-hub{
     max-width:none!important;
   }
 }
+
+/* FINAL FOOTER EDGE-TO-EDGE OVERRIDE.
+   The footer must not inherit the generic .shell/1320px editorial canvas. */
+html body .site-footer{
+  box-sizing:border-box!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+}
+html body .site-footer > .footer-inner,
+html body .site-footer .footer-inner{
+  box-sizing:border-box!important;
+  display:grid!important;
+  width:100%!important;
+  max-width:none!important;
+  margin-left:0!important;
+  margin-right:0!important;
+  padding-left:16px!important;
+  padding-right:16px!important;
+  justify-content:stretch!important;
+}
+@media(max-width:1000px){
+  html body .site-footer > .footer-inner,
+  html body .site-footer .footer-inner{
+    width:100%!important;
+    max-width:none!important;
+    margin-left:0!important;
+    margin-right:0!important;
+    padding-left:18px!important;
+    padding-right:18px!important;
+  }
+}
+@media(max-width:600px){
+  html body .site-footer > .footer-inner,
+  html body .site-footer .footer-inner{
+    width:100%!important;
+    max-width:none!important;
+    padding-left:14px!important;
+    padding-right:14px!important;
+  }
+}
