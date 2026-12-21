@@ -2700,3 +2700,126 @@ body.hacklogs-article-page .comments-kicker{
   body.hacklogs-article-page *:after,
   .site-footer *,.site-footer *:before,.site-footer *:after{transition:none!important;animation:none!important}
 }
+
+
+/* ARTICLE HEADER — remove the enclosing card; use an open editorial masthead. */
+body.hacklogs-article-page .article-header{
+  position:relative!important;
+  isolation:auto!important;
+  display:block!important;
+  width:100%!important;
+  max-width:none!important;
+  overflow:visible!important;
+  margin:0 0 36px!important;
+  padding:12px 0 28px!important;
+  border:0!important;
+  border-bottom:1px solid rgba(157,192,158,.22)!important;
+  border-radius:0!important;
+  background:transparent!important;
+  box-shadow:none!important;
+  text-align:left!important;
+}
+body.hacklogs-article-page .article-header:before{
+  content:none!important;
+  display:none!important;
+}
+body.hacklogs-article-page .article-header .eyebrow{
+  display:flex!important;
+  align-items:center!important;
+  gap:11px!important;
+  margin:0 0 18px!important;
+  color:#c8ff62!important;
+  font:750 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.16em!important;
+  text-align:left!important;
+}
+body.hacklogs-article-page .article-header .eyebrow:before{
+  content:""!important;
+  display:block!important;
+  width:27px!important;
+  height:1px!important;
+  flex:0 0 27px!important;
+  background:#c8ff62!important;
+}
+body.hacklogs-article-page #title{
+  max-width:22ch!important;
+  margin:0 0 17px!important;
+  color:#f3f7f4!important;
+  font:780 clamp(38px,4.5vw,60px)/1.09 Inter,Arial,sans-serif!important;
+  letter-spacing:-.055em!important;
+  overflow-wrap:normal!important;
+}
+body.hacklogs-article-page .description{
+  max-width:820px!important;
+  margin:0!important;
+  color:#c2d0c8!important;
+  font:430 clamp(17px,1.45vw,20px)/1.78 Inter,Arial,sans-serif!important;
+}
+body.hacklogs-article-page .article-cover{
+  width:min(100%,1080px)!important;
+  max-width:1080px!important;
+  aspect-ratio:1200/630!important;
+  height:auto!important;
+  margin:28px 0 22px!important;
+  overflow:hidden!important;
+  border:1px solid rgba(157,192,158,.18)!important;
+  border-radius:7px!important;
+  background:#101917!important;
+  box-shadow:none!important;
+}
+body.hacklogs-article-page .article-cover img{
+  display:block!important;width:100%!important;height:100%!important;object-fit:cover!important;
+}
+body.hacklogs-article-page .meta{
+  justify-content:flex-start!important;
+  gap:8px 9px!important;
+  margin:0!important;
+}
+body.hacklogs-article-page .meta .category,
+body.hacklogs-article-page .meta #date,
+body.hacklogs-article-page .meta #difficulty,
+body.hacklogs-article-page .meta .research-status,
+body.hacklogs-article-page .meta #reading-time{
+  min-height:29px!important;
+  padding:5px 9px!important;
+  border-radius:4px!important;
+  background:rgba(200,255,98,.035)!important;
+  font-size:10px!important;
+}
+@media(max-width:760px){
+  body.hacklogs-article-page .article-header{
+    margin:0 0 29px!important;
+    padding:7px 0 23px!important;
+    border-bottom-color:rgba(157,192,158,.2)!important;
+  }
+  body.hacklogs-article-page .article-header .eyebrow{
+    margin:0 0 15px!important;
+    font-size:10px!important;
+  }
+  body.hacklogs-article-page #title{
+    max-width:100%!important;
+    margin:0 0 15px!important;
+    font-size:clamp(34px,8vw,46px)!important;
+    line-height:1.1!important;
+  }
+  body.hacklogs-article-page .description{
+    max-width:100%!important;
+    font-size:17px!important;
+    line-height:1.72!important;
+  }
+  body.hacklogs-article-page .article-cover{
+    width:100%!important;
+    margin:22px 0 18px!important;
+    border-radius:6px!important;
+  }
+  body.hacklogs-article-page .meta{
+    gap:7px!important;
+  }
+  body.hacklogs-article-page .share-button{
+    margin-left:0!important;
+  }
+}
+@media(max-width:430px){
+  body.hacklogs-article-page #title{font-size:34px!important}
+  body.hacklogs-article-page .article-header{padding-top:4px!important}
+}
