@@ -1794,39 +1794,36 @@ def main() -> None:
             ("Home", "https://hacklogs.com/"),
             (expected_parent, expected_parent_url),
         ]
-        if (
-            not article_schema
-            or not breadcrumb_schema
-            or len(graph) != 2
-            or article_schema.get("headline") != visible_title
-            or not visible_title
-            or article_schema.get("description") != meta_content_value(source, "name", "description")
-            or article_schema.get("url") != expected_article_url
-            or (article_schema.get("mainEntityOfPage") or {}).get("@id") != expected_article_url
-            or article_schema.get("image") != expected_image
-            or (article_schema.get("author") or {}).get("@type") != "Person"
-            or (article_schema.get("author") or {}).get("name") != "Prabhakar Sharma"
-            or (article_schema.get("author") or {}).get("url") != "https://www.linkedin.com/in/prabhakar-sharmaps/"
-            or (article_schema.get("publisher") or {}).get("name") != "HackLogs"
-            or not article_schema.get("datePublished")
-            or not article_schema.get("dateModified")
-            or breadcrumb_schema.get("@id") != expected_article_url + "#breadcrumb"
-            or actual_breadcrumbs != expected_breadcrumbs
-            or normalized_visible_links != expected_visible_links
-            or visible_title not in html.unescape(re.sub(r"<[^>]+>", "", visible_breadcrumb)).strip()
-            or "By Prabhakar Sharma" not in source
-        ):
+        breadcrumb_text = html.unescape(re.sub(r"<[^>]+>", "", visible_breadcrumb)).strip()
+        schema_checks = {
+            "article_node": bool(article_schema),
+            "breadcrumb_node": bool(breadcrumb_schema),
+            "graph_has_exactly_two_nodes": len(graph) == 2,
+            "headline_matches_h1": bool(article_schema and article_schema.get("headline") == visible_title and visible_title),
+            "description_matches_meta": bool(article_schema and article_schema.get("description") == meta_content_value(source, "name", "description")),
+            "canonical_url_matches": bool(article_schema and article_schema.get("url") == expected_article_url),
+            "main_entity_matches": bool(article_schema and (article_schema.get("mainEntityOfPage") or {}).get("@id") == expected_article_url),
+            "image_matches_social_image": bool(article_schema and article_schema.get("image") == expected_image),
+            "author_type_is_person": bool(article_schema and (article_schema.get("author") or {}).get("@type") == "Person"),
+            "author_name_matches_byline": bool(article_schema and (article_schema.get("author") or {}).get("name") == "Prabhakar Sharma"),
+            "author_url_matches": bool(article_schema and (article_schema.get("author") or {}).get("url") == "https://www.linkedin.com/in/prabhakar-sharmaps/"),
+            "publisher_matches": bool(article_schema and (article_schema.get("publisher") or {}).get("name") == "HackLogs"),
+            "published_and_modified_dates_present": bool(article_schema and article_schema.get("datePublished") and article_schema.get("dateModified")),
+            "breadcrumb_id_matches": bool(breadcrumb_schema and breadcrumb_schema.get("@id") == expected_article_url + "#breadcrumb"),
+            "breadcrumb_items_match": actual_breadcrumbs == expected_breadcrumbs,
+            "visible_breadcrumb_links_match": normalized_visible_links == expected_visible_links,
+            "visible_current_page_matches": bool(visible_title and visible_title in breadcrumb_text),
+            "visible_author_byline_exists": "By Prabhakar Sharma" in source,
+        }
+        if not all(schema_checks.values()):
             raise SystemExit(
                 f"ERROR: BlogPosting/BreadcrumbList structured data or visible byline/breadcrumb "
                 f"is incomplete or inconsistent in {page.relative_to(ROOT)} "
                 f"(headline={article_schema.get('headline') if article_schema else None!r}; "
                 f"visible_title={visible_title!r}; breadcrumbs={actual_breadcrumbs!r}; "
-                f"description_match={bool(article_schema and article_schema.get('description') == meta_content_value(source, 'name', 'description'))}; "
-                f"url_match={bool(article_schema and article_schema.get('url') == expected_article_url)}; "
-                f"image_match={bool(article_schema and article_schema.get('image') == expected_image)}; "
-                f"author={(article_schema or {}).get('author')!r}; publisher={(article_schema or {}).get('publisher')!r}; "
-                f"dates={bool(article_schema and article_schema.get('datePublished') and article_schema.get('dateModified'))}; "
-                f"visible_links={normalized_visible_links!r}; byline={'By Prabhakar Sharma' in source})"
+                f"failed_checks={[key for key, passed in schema_checks.items() if not passed]!r}; "
+                f"article_node={article_schema!r}; breadcrumb_id={(breadcrumb_schema or {}).get('@id')!r}; "
+                f"breadcrumb_text={breadcrumb_text!r})"
             )
         seo_titles_checked += 1
         if "window.HACKLOGS_STATIC_ARTICLE =" not in source:
