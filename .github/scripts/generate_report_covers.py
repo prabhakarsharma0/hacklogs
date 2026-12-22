@@ -487,7 +487,7 @@ def main():
             modified_dt = published_dt
 
         description_match = re.search(
-            r'<meta\\b(?=[^>]*\\bname=["\\']description["\\'])(?=[^>]*\\bcontent=["\\']([^"\\']*)["\\'])[^>]*>',
+            r'<meta\b(?=[^>]*\bname=["\\']description["\\'])(?=[^>]*\bcontent=["\\']([^"\\']*)["\\'])[^>]*>',
             source,
             re.I,
         )
