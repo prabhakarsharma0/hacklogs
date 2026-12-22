@@ -297,12 +297,22 @@ def audit_page_layout_contract() -> None:
         raise SystemExit("ERROR: Tools pages are missing their independent workspace width")
     if re.search(r"body\s+\.shell\s*\{[^}]*\bwidth\s*:", tools_page, re.IGNORECASE | re.DOTALL):
         raise SystemExit("ERROR: Tools hub contains a global body .shell width override")
-    tools_styles = re.findall(r"<style\b[^>]*>([\s\S]*?)</style\s*>", tools_page, re.IGNORECASE)
-    if not tools_styles or len(tools_styles[0]) > 6000:
-        raise SystemExit("ERROR: Tools hub contains copied/redundant homepage CSS instead of its focused base styles")
+    tools_scope_marker = "/* Consolidated page styles: tools/index.html [hl-inline-tools] */"
+    tools_scope_blocks = re.findall(
+        re.escape(tools_scope_marker) + r"\s*([\s\S]*?)(?=\n/\* Consolidated page styles:|\Z)",
+        shell_css,
+    )
+    tools_styles = "\n".join(tools_scope_blocks)
+    if (
+        not tools_styles
+        or ".tools-hero" not in tools_styles
+        or ".tool-card" not in tools_styles
+        or len(tools_styles) > 32000
+    ):
+        raise SystemExit("ERROR: Tools hub styles are missing from the single scoped CSS bundle")
     for dead_home_selector in (".archive", ".report", ".signal-row", ".ticker-track", ".hunt-console"):
-        if dead_home_selector in tools_styles[0]:
-            raise SystemExit(f"ERROR: Copied homepage selector {dead_home_selector} remains in the Tools base stylesheet")
+        if dead_home_selector in tools_styles:
+            raise SystemExit(f"ERROR: Copied homepage selector {dead_home_selector} remains in the Tools styles")
 
     if not re.search(r"<main\b", about, re.IGNORECASE) or not re.search(r"<article\b", about, re.IGNORECASE):
         raise SystemExit("ERROR: Editorial/legal pages lost their reading-page structure")
