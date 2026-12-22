@@ -1140,9 +1140,10 @@ jobs:
               # Keep existing compact paths working while canonical URLs live at /<slug>/.
               write_legacy_redirect(Path("s") / short_slug / "index.html", destination)
               write_legacy_redirect(Path("r") / short_slug / "index.html", destination)
-          # Preserve the compact XSS alias and redirect the retired CVE intelligence route.
+          # Preserve legacy paths while sending visitors directly to the current canonical archives.
           write_legacy_redirect(Path("r") / "xss-waited" / "index.html", BASE + "/blind-xss/")
-          write_legacy_redirect(Path("cve-intelligence") / "-" / "index.html", BASE + "/security-intelligence.html")
+          write_legacy_redirect(Path("security-intelligence") / "index.html", BASE + "/cve-explained/")
+          write_legacy_redirect(Path("cve-intelligence") / "-" / "index.html", BASE + "/cve-explained/")
           print(f"SUCCESS: Generated {len(legacy_redirects)} legacy article redirects, {len(redirect_lines) * 2 + 1} /s/ and /r/ compatibility redirects, and the retired CVE route redirect; canonical reports use root-level clean URLs.")
 
 
