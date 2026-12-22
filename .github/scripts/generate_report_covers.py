@@ -468,6 +468,15 @@ def main():
                 published_dt = None
 
         source_file = str(item.get("source_file") or item.get("file") or "").strip()
+        if source_file:
+            candidates = (
+                ROOT / source_file,
+                ROOT / "content" / "writeups" / source_file,
+                ROOT / "content" / "intelligence" / source_file,
+            )
+            resolved_source = next((candidate for candidate in candidates if candidate.is_file()), None)
+            if resolved_source:
+                source_file = resolved_source.relative_to(ROOT).as_posix()
         modified_dt = None
         if source_file:
             try:
