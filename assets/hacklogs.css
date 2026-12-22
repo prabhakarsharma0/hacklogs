@@ -8686,16 +8686,16 @@ html body#article-top.hacklogs-article-page .comments-section{
    priority over those unlayered declarations. Layout widths and mobile styles stay intact. */
 @layer hl-desktop-readable-type {
   @media (min-width: 1081px) {
-    html body main {
+    html body:not(#article-top) main {
       font-size: clamp(19px, 1.25vw, 21px) !important;
     }
 
-    html body main :is(p, li, dd, dt, blockquote, figcaption, summary) {
+    html body:not(#article-top) main :is(p, li, dd, dt, blockquote, figcaption, summary) {
       font-size: clamp(20px, 1.5vw, 23px) !important;
       line-height: 1.75 !important;
     }
 
-    html body main :is(
+    html body:not(#article-top) main :is(
       .intro,
       .description,
       .lead,
@@ -8710,27 +8710,18 @@ html body#article-top.hacklogs-article-page .comments-section{
       line-height: 1.75 !important;
     }
 
-    html body main :is(h3, h4) {
+    html body:not(#article-top) main :is(h3, h4) {
       font-size: clamp(23px, 1.8vw, 27px) !important;
       line-height: 1.32 !important;
     }
 
-    html body main :is(td, th) {
+    html body:not(#article-top) main :is(td, th) {
       font-size: clamp(17px, 1.2vw, 19px) !important;
       line-height: 1.65 !important;
     }
 
-    html body main :is(input, select, textarea, button) {
+    html body:not(#article-top) main :is(input, select, textarea, button) {
       font-size: clamp(16px, 1.15vw, 19px) !important;
-    }
-
-    html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article,
-    html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article p,
-    html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article li,
-    html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article dd,
-    html body#article-top.hacklogs-article-page main.wrap .article-layout > #body.article dt {
-      font-size: clamp(22px, 1.55vw, 24px) !important;
-      line-height: 1.78 !important;
     }
   }
 }
