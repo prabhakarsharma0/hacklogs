@@ -119,6 +119,8 @@ The problem is the missing function-level authorization check.
 
 A successful ID swap test does not prove that every action is protected.
 
+This is also where AI-assisted testing can produce false confidence: an agent may check a resource read but miss the action or workflow boundary. The [AI Bug Bounty Agents: Test for False Negatives](/ai-bounty/) investigation shows how to establish a manual authorization baseline and measure those missed cases. For adjacent identity transitions, compare [Account Merging Vulnerabilities](/account-merging/) and [Team Invitation Vulnerabilities](/hackers-abuse/), where the server must verify who is allowed to move data or join a workspace.
+
 A secure application must enforce both the resource boundary and the requested action's permission.
 
 For the official distinction, read [OWASP API Broken Function Level Authorization](https://owasp.org/www-project-web-security-testing-guide/latest/16-API_Testing/04-Broken_Function_Level_Authorization/) and [OWASP API Broken Object Level Authorization](https://owasp.github.io/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/12-API_Testing/02-API_Broken_Object_Level_Authorization).
@@ -797,7 +799,7 @@ Do not copy another researcher's finding and submit it as your own. Do not claim
 
 ## 14. Further reading — more HackLogs investigations
 
-The permission boundary does not end with delete operations. These existing HackLogs reports explore related identity, role and authorization problems.
+The permission boundary does not end with delete operations. These HackLogs reports connect action-level authorization with identity transitions and AI-assisted testing.
 
 ### Team Invitation Vulnerabilities: Role Escalation and Reusable Links
 
@@ -810,6 +812,12 @@ Explore how invitation workflows can mishandle role assignment, membership state
 [Read the HackLogs investigation](https://hacklogs.com/account-merging/)
 
 Understand how identity resolution and account ownership decisions can introduce trust-boundary failures.
+
+### AI Bug Bounty Agents: Test for False Negatives
+
+[Read the HackLogs investigation](/ai-bounty/)
+
+See how a controlled manual baseline exposes authorization and workflow cases an AI-assisted process may miss.
 
 ### Client-Side Path Traversal (CSPT)
 
