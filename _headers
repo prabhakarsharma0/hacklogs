@@ -41,9 +41,9 @@
 /feed/*
   Cache-Control: no-cache, no-store, max-age=0, must-revalidate
 
-# Versioned first-party assets can be cached for a year; change the query
-# version whenever one of these files is updated.
-/assets/hacklogs-chrome.css
+# Fingerprinted first-party assets use a new filename on every deployment.
+# Query strings are deliberately not used for cache busting.
+/assets/hacklogs-*.css
   Cache-Control: public, max-age=31536000, immutable
 
 /assets/hacklogs-navigation.js
