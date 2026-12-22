@@ -1740,12 +1740,13 @@ def main() -> None:
         raise SystemExit("ERROR: Readable feed page is missing its canonical URL or raw RSS subscription link")
     if "Follow HackLogs in your RSS reader" not in feed_html:
         raise SystemExit("ERROR: Readable feed page is missing RSS subscription instructions")
+    feed_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     required_feed_layout = (
-        "html,body{width:100%;margin:0!important;padding:0!important;min-height:100%}",
         ".feed-page{width:min(980px,calc(100% - 40px));max-width:980px!important;margin:0 auto!important;box-sizing:border-box;",
+        "body{width:100%;margin:0!important;padding:0!important;min-height:100%;",
     )
-    if any(rule not in feed_html for rule in required_feed_layout):
-        raise SystemExit("ERROR: RSS page must reset the browser body margin and center its responsive content wrapper")
+    if re.search(r"<style\b", feed_html, re.IGNORECASE) or any(rule not in feed_css for rule in required_feed_layout):
+        raise SystemExit("ERROR: RSS page must use the unified CSS to reset body margins and center its responsive content wrapper")
 
     footer_template = ROOT / "partials" / "site-footer.html"
     if footer_template.exists():
