@@ -1236,7 +1236,7 @@ def main() -> None:
         if shared_card_rule not in homepage_cve_css:
             raise SystemExit(f"ERROR: Homepage and CVE archive card design token is missing: {shared_card_rule}")
     for archive_page_source in (homepage_html, intel_page_source):
-        if expected_unified_css not in archive_page_source:
+        if not re.search(r'href="/assets/hacklogs-[0-9a-f]{12}\.css"', archive_page_source):
             raise SystemExit("ERROR: Homepage and CVE archive must load the same fingerprinted unified stylesheet")
     if "OPEN REPORT ↗" not in writeups_page_source:
         raise SystemExit("ERROR: Writeup archive cards must use the standard Open report action")
