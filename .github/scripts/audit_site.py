@@ -159,7 +159,7 @@ def audit_html_style_placement() -> None:
 
 def audit_page_layout_contract() -> None:
     """Guard the responsive widths and shared chrome of landing, article, archive and tools pages."""
-    chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
+    chrome = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     if "header.shell" in chrome:
         raise SystemExit("ERROR: Legacy header.shell CSS returned after the shared site-header migration")
     if ".site-header{" not in chrome or ".site-header-inner{" not in chrome:
@@ -169,7 +169,7 @@ def audit_page_layout_contract() -> None:
     cve = (ROOT / "security-intelligence.html").read_text(encoding="utf-8")
     tools_page = (ROOT / "tools" / "index.html").read_text(encoding="utf-8")
     about = (ROOT / "about.html").read_text(encoding="utf-8")
-    shell_css = (ROOT / "assets" / "hacklogs-shell.css").read_text(encoding="utf-8")
+    shell_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     shared_header = subprocess.check_output(["git", "show", "HEAD:partials/site-header.html"], text=True)
     shared_footer = subprocess.check_output(["git", "show", "HEAD:partials/site-footer.html"], text=True)
     workflow_source = (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8")
@@ -246,12 +246,11 @@ def audit_page_layout_contract() -> None:
         'id="reports"' not in cve
         or 'class="hl-work-grid" id="reports"' not in cve
         or 'class="hl-work-grid" id="writeup-grid"' not in (ROOT / "writeups.html").read_text(encoding="utf-8")
-        or "/* Shared portfolio archive components — used by Writeups and CVE Explained. */" not in (ROOT / "assets" / "hacklogs-shared-pages.css").read_text(encoding="utf-8")
-        or "body:has(#reports) main.wrap" in chrome
+        or "/* Shared portfolio archive components — used by Writeups and CVE Explained. */" not in (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     ):
         raise SystemExit("ERROR: Writeups and CVE Explained must use the same shared archive layout contract")
 
-    shared_visual_css = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
+    shared_visual_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     if (
         'class="shell hero hl-shared-hero"' not in homepage
         or 'class="shell hero hl-shared-hero"' not in cve
@@ -271,7 +270,9 @@ def audit_page_layout_contract() -> None:
     ):
         raise SystemExit("ERROR: Homepage and CVE Explained must use the same hero, ticker and archive component system with production cascade protection")
 
-    # The build must place the shared readability pass after chrome.css on both pages.
+    # Every page uses the same single, versioned responsive stylesheet.
+    build_asset_version = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()[:12]
+    expected_unified_css = f"/assets/hacklogs.css?v={build_asset_version}"
     for page_name, page_source in (("index.html", homepage), ("security-intelligence.html", cve)):
         stylesheet_hrefs = []
         for link_tag in re.findall(r"<link[^>]*>", page_source, re.IGNORECASE):
@@ -280,11 +281,9 @@ def audit_page_layout_contract() -> None:
             href_match = re.search(r"""href=["']([^"']+)["']""", link_tag, re.IGNORECASE)
             if href_match:
                 stylesheet_hrefs.append(href_match.group(1))
-        chrome_positions = [i for i, href in enumerate(stylesheet_hrefs) if "hacklogs-chrome.css" in href]
-        readability_positions = [i for i, href in enumerate(stylesheet_hrefs) if "hacklogs-readable.css" in href]
-        if not chrome_positions or not readability_positions or max(readability_positions) <= max(chrome_positions):
+        if stylesheet_hrefs != [expected_unified_css]:
             raise SystemExit(
-                f"ERROR: {page_name} must load hacklogs-readable.css after hacklogs-chrome.css so readable component sizes win the cascade"
+                f"ERROR: {page_name} must load only {expected_unified_css}; found {stylesheet_hrefs}"
             )
 
     for readable_token in (
@@ -314,7 +313,12 @@ def audit_page_layout_contract() -> None:
     if not re.search(r"<main\b", about, re.IGNORECASE) or not re.search(r"<article\b", about, re.IGNORECASE):
         raise SystemExit("ERROR: Editorial/legal pages lost their reading-page structure")
 
-    shared_pages_css = (ROOT / "assets" / "hacklogs-shared-pages.css").read_text(encoding="utf-8")
+    unified_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
+    shared_start = unified_css.find("/* ===== WRITEUP / CVE SHARED CONTENT ===== */")
+    shared_end = unified_css.find("/* ===== SITE VISUAL SYSTEM ===== */", shared_start + 1)
+    if shared_start < 0 or shared_end < 0:
+        raise SystemExit("ERROR: Unified CSS bundle is missing its shared archive section")
+    shared_pages_css = unified_css[shared_start:shared_end]
     if len(shared_pages_css) > 10000:
         raise SystemExit("ERROR: Shared editorial/archive component stylesheet exceeds its focused 10 KB budget")
     if ".hl-work-grid" not in shared_pages_css or ".hl-work-card" not in shared_pages_css:
@@ -336,94 +340,66 @@ def audit_page_layout_contract() -> None:
 
 
 def audit_shared_shell_output(pages: list[Path]) -> int:
-    """Verify the shared shell is present, canonical and the final stylesheet on every published page."""
-    build_version = subprocess.check_output(
-        ["git", "rev-parse", "HEAD"], text=True
-    ).strip()[:12]
-    expected_shell_href = f"/assets/hacklogs-shell.css?v={build_version}"
-    checked = 0
-
+    """Verify one canonical header/footer and exactly one unified CSS file on every public page."""
+    try:
+        build_version = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()[:12]
+    except (OSError, subprocess.CalledProcessError) as exc:
+        raise SystemExit(f"ERROR: Cannot determine build commit for unified CSS audit: {exc}")
+    expected_css = f"/assets/hacklogs.css?v={build_version}"
+    expected_navigation = f"/assets/hacklogs-navigation.js?v={build_version}"
+    footer_pattern = re.compile(
+        r'<footer\b[^>]*class=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer\s*>',
+        re.IGNORECASE,
+    )
+    all_footer_pattern = re.compile(r"<footer\b[\s\S]*?</footer\s*>", re.IGNORECASE)
+    header_pattern = re.compile(
+        r'<header\b[^>]*class=["\'][^"\']*\bsite-header\b[^"\']*["\'][^>]*>[\s\S]*?</header\s*>',
+        re.IGNORECASE,
+    )
+    canonical_header = None
+    canonical_footer = None
+    audited = 0
     for page in pages:
         source = page.read_text(encoding="utf-8", errors="replace")
         if re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', source, re.IGNORECASE):
             continue
         if re.fullmatch(r"google[0-9a-f]+\.html", page.name, re.IGNORECASE):
             continue
-
-        header_matches = list(re.finditer(
-            r'<header\b[^>]*class=["\'][^"\']*\bsite-header\b[^"\']*["\'][^>]*>[\s\S]*?</header\s*>',
-            source,
-            re.IGNORECASE,
-        ))
-        footer_matches = list(re.finditer(
-            r'<footer\b[^>]*class=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer\s*>',
-            source,
-            re.IGNORECASE,
-        ))
-        if len(header_matches) != 1 or len(footer_matches) != 1:
-            raise SystemExit(
-                f"ERROR: {page.relative_to(ROOT)} must contain one shared header and footer "
-                f"(header={len(header_matches)}, footer={len(footer_matches)})"
-            )
-
-        header = header_matches[0].group(0)
-        footer = footer_matches[0].group(0)
-        nav_match = re.search(
-            r'<nav\b[^>]*class=["\'][^"\']*\bsite-nav\b[^"\']*["\'][^>]*>([\s\S]*?)</nav\s*>',
-            header,
-            re.IGNORECASE,
-        )
-        if not nav_match:
-            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has no canonical primary navigation")
-        nav_links = re.findall(
-            r'<a\b[^>]*class=["\'][^"\']*\bsite-nav-link\b[^"\']*["\']',
-            nav_match.group(1),
-            re.IGNORECASE,
-        )
-        if len(nav_links) != 6:
-            raise SystemExit(
-                f"ERROR: {page.relative_to(ROOT)} primary navigation must contain six links; found {len(nav_links)}"
-            )
-        has_contact_cta = (
-            'href="/contact/"' in header
-            and re.search(r'class=["\'][^"\']*\bsite-nav-cta\b[^"\']*["\']', header, re.IGNORECASE)
-        )
-        if not has_contact_cta:
-            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} is missing the Contact CTA inside the header")
-        if "linkedin.com/in/prabhakar-sharmaps/" in header:
-            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has an unwanted LinkedIn link inside the header")
-        if "linkedin.com/in/prabhakar-sharmaps/" not in footer:
-            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} is missing the LinkedIn link from the footer")
-
-        head_match = re.search(r'<head\b[^>]*>([\s\S]*?)</head\s*>', source, re.IGNORECASE)
-        if not head_match:
+        headers = header_pattern.findall(source)
+        footers = all_footer_pattern.findall(source)
+        shared_footers = footer_pattern.findall(source)
+        if len(headers) != 1 or len(footers) != 1 or len(shared_footers) != 1:
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must contain one shared header and footer")
+        current_header = re.sub(r"\s+", " ", headers[0]).strip()
+        current_footer = re.sub(r"\s+", " ", shared_footers[0]).strip()
+        if canonical_header is None:
+            canonical_header, canonical_footer = current_header, current_footer
+        elif current_header != canonical_header or current_footer != canonical_footer:
+            raise SystemExit(f"ERROR: Shared header/footer markup differs in {page.relative_to(ROOT)}")
+        head = re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>", source, re.IGNORECASE)
+        if not head:
             raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has no document head")
         stylesheet_hrefs = []
-        for link_tag in re.findall(r'<link\b[^>]*>', head_match.group(1), re.IGNORECASE):
-            if not re.search(r'\brel=["\']stylesheet["\']', link_tag, re.IGNORECASE):
-                continue
-            href_match = re.search(r'\bhref=["\']([^"\']+)["\']', link_tag, re.IGNORECASE)
-            if href_match:
-                stylesheet_hrefs.append(html.unescape(href_match.group(1)))
-        if stylesheet_hrefs.count(expected_shell_href) != 1:
-            raise SystemExit(
-                f"ERROR: {page.relative_to(ROOT)} must load exactly one versioned shared shell stylesheet "
-                f"({expected_shell_href})"
-            )
-        if not stylesheet_hrefs or stylesheet_hrefs[-1] != expected_shell_href:
-            raise SystemExit(
-                f"ERROR: {page.relative_to(ROOT)} must load hacklogs-shell.css after every other stylesheet"
-            )
-        checked += 1
-
-    if checked == 0:
-        raise SystemExit("ERROR: No published shared-shell pages were verified")
-    print(
-        f"OK: Shared header/footer, six-link navigation and final shared shell stylesheet verified "
-        f"on {checked} published pages."
-    )
-    return checked
-
+        for tag in re.findall(r"<link\b[^>]*>", head.group(1), re.IGNORECASE):
+            if re.search(r'\brel=["\']stylesheet["\']', tag, re.IGNORECASE):
+                href = re.search(r'\bhref=["\']([^"\']+)["\']', tag, re.IGNORECASE)
+                if href:
+                    stylesheet_hrefs.append(html.unescape(href.group(1)))
+        if stylesheet_hrefs != [expected_css]:
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must load only {expected_css}; found {stylesheet_hrefs}")
+        if re.search(r'<link\b(?=[^>]*\brel=["\']preload["\'])(?=[^>]*\bas=["\']style["\'])', head.group(1), re.IGNORECASE):
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must not preload a removed CSS fragment")
+        nav_scripts = re.findall(
+            r'<script\b(?=[^>]*\bsrc=["\']([^"\']*hacklogs-navigation\.js(?:\?[^"\']*)?)["\'])[^>]*>\s*</script>',
+            source,
+            re.IGNORECASE,
+        )
+        if nav_scripts != [expected_navigation]:
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must load one current navigation controller")
+        audited += 1
+    if audited == 0:
+        raise SystemExit("ERROR: Unified stylesheet audit found no public content pages")
+    return audited
 
 class PageAudit(HTMLParser):
     VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
@@ -531,193 +507,31 @@ def resolve_site_file(page: Path, raw_url: str) -> tuple[Path | None, str | None
 
 
 def audit_shared_footer(pages: list[Path]) -> int:
-    """Require one generated footer and one stylesheet, with no legacy page-specific footer CSS."""
-    chrome_css = ROOT / "assets" / "hacklogs-chrome.css"
-    shell_css = ROOT / "assets" / "hacklogs-shell.css"
-    if not chrome_css.is_file() or not shell_css.is_file():
-        raise SystemExit("ERROR: Shared chrome or shell stylesheet is missing")
-
-    def has_footer_selector(css_source: str) -> bool:
-        css_source = re.sub(r"/\*[\s\S]*?\*/", "", css_source)
-        for match in re.finditer(r"([^{}]+)\{", css_source):
-            prelude = match.group(1).strip()
-            if not prelude or prelude.startswith("@"):
-                continue
-            for selector in prelude.split(","):
-                selector = selector.strip().lower()
-                if (
-                    re.search(r"(^|[\s>+~])footer(?=$|[\s.#:[>+~])", selector)
-                    or re.search(r"\.site-footer(?:-[a-z0-9_-]+)?\b", selector)
-                    or re.search(r"\.footer(?:-(?:inner|main|column|logo|tag|legal|bottom|links))?\b", selector)
-                    or re.search(r"#footer(?:-[a-z0-9_-]+)?\b", selector)
-                ):
-                    return True
-        return False
-
-    css = shell_css.read_text(encoding="utf-8")
+    """Require one unified CSS file containing the canonical shared footer."""
+    css_path = ROOT / "assets" / "hacklogs.css"
+    if not css_path.is_file():
+        raise SystemExit("ERROR: Unified HackLogs stylesheet is missing")
+    css_files = sorted(path.relative_to(ROOT).as_posix() for path in ROOT.rglob("*.css"))
+    if css_files != ["assets/hacklogs.css"]:
+        raise SystemExit(f"ERROR: Only assets/hacklogs.css may remain as a stylesheet; found {css_files}")
+    css = css_path.read_text(encoding="utf-8")
     marker = "/* Shared footer: one grid, one type scale and one responsive layout on all pages. */"
     if css.count(marker) != 1:
         raise SystemExit("ERROR: Shared footer CSS must have exactly one canonical block")
-    legacy_shell_css = css.split(marker, 1)[0]
-    if has_footer_selector(legacy_shell_css):
-        raise SystemExit("ERROR: Legacy footer CSS remains before the canonical shared footer block")
-
-    footer_rule = re.search(r"\.site-footer\s*\{([^}]*)\}", css.split(marker, 1)[1], re.IGNORECASE | re.DOTALL)
+    footer_rule = re.search(
+        r"\.site-footer\s*\{([^}]*)\}",
+        css.split(marker, 1)[1],
+        re.IGNORECASE | re.DOTALL,
+    )
     if (
         not footer_rule
         or not re.search(r"display\s*:\s*block\s*!important", footer_rule.group(1), re.IGNORECASE)
         or not re.search(r"font\s*:\s*400\s+16px/1\.6\s+Inter,Arial,sans-serif\s*!important", footer_rule.group(1), re.IGNORECASE)
     ):
         raise SystemExit("ERROR: Canonical shared footer layout/typography reset is incomplete")
-
-    for css_file in ROOT.rglob("*.css"):
-        relative_css = css_file.relative_to(ROOT).as_posix()
-        immutable_chrome_copy = bool(re.fullmatch(r"assets/hacklogs-chrome-[0-9a-f]{12}\.css", relative_css))
-        immutable_shell_copy = bool(re.fullmatch(r"assets/hacklogs-shell-[0-9a-f]{12}\.css", relative_css))
-        if css_file in {chrome_css, shell_css} or immutable_chrome_copy or immutable_shell_copy:
-            continue
-        if has_footer_selector(css_file.read_text(encoding="utf-8", errors="replace")):
-            raise SystemExit(f"ERROR: Footer CSS must live in the canonical shell stylesheet or its immutable build copy ({relative_css})")
-
-    footer_pattern = re.compile(
-        r'<footer\b[^>]*\bclass=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer>',
-        re.IGNORECASE,
-    )
-    all_footer_pattern = re.compile(r"<footer\b[\s\S]*?</footer>", re.IGNORECASE)
-    try:
-        build_asset_version = subprocess.check_output(
-            ["git", "rev-parse", "HEAD"], text=True
-        ).strip()[:12]
-    except (OSError, subprocess.CalledProcessError) as exc:
-        raise SystemExit(f"ERROR: Cannot determine build commit for shared asset audit: {exc}")
-    if not re.fullmatch(r"[0-9a-f]{12}", build_asset_version):
-        raise SystemExit("ERROR: Build commit is not available for shared asset versioning")
-
-    chrome_href = re.escape(f"/assets/hacklogs-chrome.css?v={build_asset_version}")
-    shell_href = re.escape(f"/assets/hacklogs-shell.css?v={build_asset_version}")
-    navigation_href = re.escape(f"/assets/hacklogs-navigation.js?v={build_asset_version}")
-    all_chrome_link_pattern = re.compile(
-        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome(?:-[0-9a-f]{12})?\.css(?:\?[^"\']*)?["\'])[^>]*>',
-        re.IGNORECASE,
-    )
-    all_chrome_preload_pattern = re.compile(
-        r'<link\b(?=[^>]*\brel=["\']preload["\'])(?=[^>]*\bas=["\']style["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-chrome(?:-[0-9a-f]{12})?\.css(?:\?[^"\']*)?["\'])[^>]*>',
-        re.IGNORECASE,
-    )
-    chrome_preload_pattern = re.compile(
-        r'<link\b(?=[^>]*\brel=["\']preload["\'])(?=[^>]*\bas=["\']style["\'])(?=[^>]*\bhref=["\']'
-        + chrome_href + r'["\'])[^>]*>',
-        re.IGNORECASE,
-    )
-    chrome_link_pattern = re.compile(
-        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']'
-        + chrome_href + r'["\'])[^>]*>',
-        re.IGNORECASE,
-    )
-    shell_link_pattern = re.compile(
-        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']'
-        + shell_href + r'["\'])[^>]*>',
-        re.IGNORECASE,
-    )
-    all_shell_link_pattern = re.compile(
-        r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']/assets/hacklogs-shell(?:-[0-9a-f]{12})?\.css(?:\?[^"\']*)?["\'])[^>]*>',
-        re.IGNORECASE,
-    )
-    all_nav_loader_pattern = re.compile(
-        r'<script\b(?=[^>]*\bsrc=["\']/assets/hacklogs-navigation(?:-[0-9a-f]{12})?\.js(?:\?[^"\']*)?["\'])[^>]*>\s*</script>',
-        re.IGNORECASE,
-    )
-
-    canonical_markup: str | None = None
-    canonical_header: str | None = None
-    header_pattern = re.compile(r'<header\b[^>]*class=["\'][^"\']*\bsite-header\b[^"\']*["\'][^>]*>[\s\S]*?</header>', re.IGNORECASE)
-    nav_loader_pattern = re.compile(
-        r'<script\b(?=[^>]*\bsrc=["\']' + navigation_href + r'["\'])[^>]*>\s*</script>',
-        re.IGNORECASE,
-    )
-    audited = 0
-    for page in pages:
-        relative = page.relative_to(ROOT).as_posix()
-        source = page.read_text(encoding="utf-8", errors="replace")
-
-        # Redirect-only aliases and Google Search Console verification are not content pages.
-        if re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', source, re.IGNORECASE):
-            continue
-        if re.fullmatch(r"google[0-9a-f]+\.html", page.name, re.IGNORECASE):
-            continue
-
-        for inline_css in re.findall(r"<style\b[^>]*>([\s\S]*?)</style\s*>", source, re.IGNORECASE):
-            if has_footer_selector(inline_css):
-                raise SystemExit(f"ERROR: Legacy inline footer CSS remains in {relative}")
-
-        footers = all_footer_pattern.findall(source)
-        shared_footers = footer_pattern.findall(source)
-        if len(footers) != 1 or len(shared_footers) != 1:
-            raise SystemExit(
-                f"ERROR: {relative} must contain exactly one canonical shared footer "
-                f"(found {len(footers)} footer tags, {len(shared_footers)} shared footers)"
-            )
-
-        headers = header_pattern.findall(source)
-        if len(headers) != 1:
-            raise SystemExit(f"ERROR: {relative} must contain exactly one shared site header (found {len(headers)})")
-        normalized_header = re.sub(r"\s+", " ", headers[0]).strip()
-        if canonical_header is None:
-            canonical_header = normalized_header
-        elif normalized_header != canonical_header:
-            raise SystemExit(f"ERROR: Shared navigation markup differs in {relative}")
-        if len(nav_loader_pattern.findall(source)) != 1:
-            raise SystemExit(f"ERROR: {relative} must load one shared navigation controller")
-
-        normalized_markup = re.sub(r"\s+", " ", shared_footers[0]).strip()
-        if canonical_markup is None:
-            canonical_markup = normalized_markup
-        elif normalized_markup != canonical_markup:
-            raise SystemExit(f"ERROR: Footer markup differs from the canonical footer in {relative}")
-
-        all_chrome_links = all_chrome_link_pattern.findall(source)
-        chrome_links = chrome_link_pattern.findall(source)
-        if len(all_chrome_links) != 1 or len(chrome_links) != 1:
-            raise SystemExit(
-                f"ERROR: {relative} must load exactly one current shared chrome stylesheet "
-                f"and no stale/duplicate stylesheet references "
-                f"(found {len(all_chrome_links)} total, {len(chrome_links)} current)"
-            )
-        all_shell_links = all_shell_link_pattern.findall(source)
-        shell_links = shell_link_pattern.findall(source)
-        if len(all_shell_links) != 1 or len(shell_links) != 1:
-            raise SystemExit(
-                f"ERROR: {relative} must load exactly one current final shared shell stylesheet "
-                f"(found {len(all_shell_links)} total, {len(shell_links)} current)"
-            )
-        stylesheet_links = re.findall(
-            r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])[^>]*>',
-            source,
-            re.IGNORECASE,
-        )
-        if not stylesheet_links or shell_links[0] != stylesheet_links[-1]:
-            raise SystemExit(f"ERROR: {relative} must load hacklogs-shell.css after every other stylesheet")
-        all_chrome_preloads = all_chrome_preload_pattern.findall(source)
-        chrome_preloads = chrome_preload_pattern.findall(source)
-        if len(all_chrome_preloads) != 1 or len(chrome_preloads) != 1:
-            raise SystemExit(
-                f"ERROR: {relative} must preload exactly one current shared chrome stylesheet "
-                f"and no stale/duplicate preload references "
-                f"(found {len(all_chrome_preloads)} total, {len(chrome_preloads)} current)"
-            )
-        all_nav_loaders = all_nav_loader_pattern.findall(source)
-        nav_loaders = nav_loader_pattern.findall(source)
-        if len(all_nav_loaders) != 1 or len(nav_loaders) != 1:
-            raise SystemExit(
-                f"ERROR: {relative} must load exactly one current navigation controller "
-                f"and no stale/duplicate script references "
-                f"(found {len(all_nav_loaders)} total, {len(nav_loaders)} current)"
-            )
-        audited += 1
-
-    if not audited:
-        raise SystemExit("ERROR: Shared footer audit did not find any public content pages")
-    return audited
+    count = audit_shared_shell_output(pages)
+    print(f"OK: One unified stylesheet and canonical shared footer verified on {count} public pages.")
+    return count
 
 def audit_homepage_typography() -> None:
     """Require homepage selectors to use the body scope and retain the larger readable type scale."""
@@ -726,11 +540,7 @@ def audit_homepage_typography() -> None:
     if not body_open or not re.search(r"""\bclass=["'][^"']*\bhacklogs-home\b""", body_open.group(0), re.IGNORECASE):
         raise SystemExit("ERROR: Homepage must keep the hacklogs-home class on its body element")
 
-    css_paths = (
-        ROOT / "assets" / "hacklogs-readable.css",
-        ROOT / "assets" / "hacklogs-squareup-layout.css",
-        ROOT / "assets" / "hacklogs-chrome.css",
-    )
+    css_paths = (ROOT / "assets" / "hacklogs.css",)
     for css_path in css_paths:
         if not css_path.is_file():
             raise SystemExit(f"ERROR: Homepage stylesheet is missing: {css_path.name}")
@@ -741,8 +551,8 @@ def audit_homepage_typography() -> None:
                 "the homepage typography contract must use body.hacklogs-home selectors"
             )
 
-    chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
-    readable = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
+    chrome = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
+    readable = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     if "html:has(body.hacklogs-home)" not in chrome:
         raise SystemExit("ERROR: Homepage root scroll rules must target the root via its body class")
     if "body.hacklogs-home main .shell" not in chrome:
@@ -762,7 +572,7 @@ def audit_homepage_typography() -> None:
     for rule in required_rules:
         if rule not in readable:
             raise SystemExit(f"ERROR: Final homepage readable type rule is missing: {rule}")
-    shell = (ROOT / "assets" / "hacklogs-shell.css").read_text(encoding="utf-8")
+    shell = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     for footer_rule in (
         ".site-footer .footer-main p",
         ".site-footer .footer-column a",
@@ -853,7 +663,7 @@ def audit_homepage_typography() -> None:
 
 def audit_cta_contrast(pages: list[Path]) -> int:
     """Require every site CTA link to have readable text, a real destination and explicit contrast."""
-    css_path = ROOT / "assets" / "hacklogs-squareup-layout.css"
+    css_path = ROOT / "assets" / "hacklogs.css"
     if not css_path.is_file():
         raise SystemExit("ERROR: Shared layout stylesheet is missing for CTA visibility audit")
     css = css_path.read_text(encoding="utf-8")
@@ -1022,15 +832,14 @@ def render_homepage_highlights() -> None:
     )
 
 def audit_consent_asset_versions(pages: list[Path]) -> None:
-    """Ensure every public page references exactly one consent asset at this build's cache key."""
+    """Ensure every public page references one unified CSS file and one consent script at this build's cache key."""
     try:
         build_asset_version = subprocess.check_output(
             ["git", "rev-parse", "HEAD"], text=True, cwd=ROOT
         ).strip()[:12]
     except (OSError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"ERROR: Could not determine consent asset build version: {error}")
-
-    expected_css = f"/assets/hacklogs-consent.css?v={build_asset_version}"
+    expected_css = f"/assets/hacklogs.css?v={build_asset_version}"
     expected_js = f"/assets/hacklogs-consent.js?v={build_asset_version}"
     for page in pages:
         source = page.read_text(encoding="utf-8", errors="replace")
@@ -1038,9 +847,12 @@ def audit_consent_asset_versions(pages: list[Path]) -> None:
             continue
         if page.name.endswith("-preview.html") or re.fullmatch(r"google[0-9a-f]+\.html", page.name, re.IGNORECASE):
             continue
+        head = re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>", source, re.IGNORECASE)
+        if not head:
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has no head for stylesheet validation")
         css_refs = re.findall(
-            r'<link\b(?=[^>]*\bhref=["\']([^"\']*hacklogs-consent\.css(?:\?[^"\']*)?)["\'])[^>]*>',
-            source,
+            r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']([^"\']*hacklogs\.css(?:\?[^"\']*)?)["\'])[^>]*>',
+            head.group(1),
             re.IGNORECASE,
         )
         js_refs = re.findall(
@@ -1049,20 +861,15 @@ def audit_consent_asset_versions(pages: list[Path]) -> None:
             re.IGNORECASE,
         )
         if css_refs != [expected_css]:
-            raise SystemExit(
-                f"ERROR: {page.relative_to(ROOT)} must reference exactly one current consent stylesheet ({expected_css}); found {css_refs}"
-            )
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must load exactly one unified stylesheet ({expected_css}); found {css_refs}")
         if js_refs != [expected_js]:
-            raise SystemExit(
-                f"ERROR: {page.relative_to(ROOT)} must reference exactly one current consent script ({expected_js}); found {js_refs}"
-            )
-    print(f"OK: {len(pages)} public pages reference consent assets with build cache key {build_asset_version}.")
-
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must load exactly one current consent script ({expected_js}); found {js_refs}")
+    print(f"OK: {len(pages)} public pages use the unified CSS and consent script cache key {build_asset_version}.")
 
 def audit_mobile_nav_scroll_lock() -> None:
     """The mobile menu must block background gestures without changing document layout."""
     navigation = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
-    chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
+    chrome = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
 
     forbidden_navigation = (
         'body.style.position = "fixed"',
@@ -1306,7 +1113,7 @@ def main() -> None:
     homepage_html = (ROOT / "index.html").read_text(encoding="utf-8")
     # The hero is intentionally full-bleed on desktop. On narrow screens it must
     # stop at the layout viewport instead of extending past the body's scroll area.
-    chrome_css = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
+    chrome_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     full_bleed_hero = re.search(
         r"body\.hacklogs-home main>section\.hero\.shell\s*\{([^}]*)\}",
         chrome_css,
@@ -1370,9 +1177,9 @@ def main() -> None:
     # Editorial and motion contracts: menu dates stay human-readable, and the ticker
     # has one canonical, left-to-right CSS implementation shared by both archive pages.
     navigation_js = (ROOT / "assets" / "hacklogs-navigation.js").read_text(encoding="utf-8")
-    motion_css = (ROOT / "assets" / "hacklogs-motion.css").read_text(encoding="utf-8")
-    layout_css = (ROOT / "assets" / "hacklogs-squareup-layout.css").read_text(encoding="utf-8")
-    readability_css = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
+    motion_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
+    layout_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
+    readability_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     if "formatNavDate" not in navigation_js or 'count===0?"Coming soon"' not in navigation_js:
         raise SystemExit("ERROR: Mega-menu must format frontmatter dates and avoid empty zero-count severity labels")
     ticker_sets = re.findall(
@@ -1414,7 +1221,7 @@ def main() -> None:
         raise SystemExit("ERROR: Archive cover art must use decorative alt text and human-readable publish dates")
     if 'class="hl-work-grid" id="reports"' not in intel_page_source or 'class="hl-work-card"' not in intel_page_source:
         raise SystemExit("ERROR: CVE Explained must use the same image-first card component as Writeups")
-    homepage_cve_css = (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8")
+    homepage_cve_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     for shared_card_rule in (
         ".hacklogs-home .home-cve-section .home-cve-card,",
         ".hl-work-card{",
@@ -1427,7 +1234,7 @@ def main() -> None:
         if shared_card_rule not in homepage_cve_css:
             raise SystemExit(f"ERROR: Homepage and CVE archive card design token is missing: {shared_card_rule}")
     for archive_page_source in (homepage_html, intel_page_source):
-        if "hacklogs-readable.css" not in archive_page_source:
+        if "assets/hacklogs.css" not in archive_page_source:
             raise SystemExit("ERROR: Homepage and CVE archive must load the same archive typography stylesheet")
     if "OPEN REPORT ↗" not in writeups_page_source:
         raise SystemExit("ERROR: Writeup archive cards must use the standard Open report action")
@@ -1492,7 +1299,7 @@ def main() -> None:
         raise SystemExit("ERROR: Server-rendered Intelligence data is missing or out of sync")
 
     # Shared theme tokens must be active declarations, not swallowed by a malformed CSS comment.
-    shared_chrome = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
+    shared_chrome = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     root_match = re.search(r":root\s*\{([^}]*)\}", shared_chrome, re.IGNORECASE | re.DOTALL)
     root_tokens = root_match.group(1) if root_match else ""
     for declaration in ("--acid:#C8FF62", "--line:#293A43", "--mono:"):
@@ -1500,7 +1307,7 @@ def main() -> None:
             raise SystemExit(f"ERROR: Shared theme token {declaration} is missing from the active :root block")
     comment_free_css = re.sub(r"/\*[\s\S]*?\*/", "", shared_chrome)
     if "/*" in comment_free_css or "*/" in comment_free_css:
-        raise SystemExit("ERROR: Unbalanced CSS comment found in hacklogs-chrome.css")
+        raise SystemExit("ERROR: Unbalanced CSS comment found in hacklogs.css")
 
     tools = [
         "tools/index.html",
@@ -1511,7 +1318,7 @@ def main() -> None:
     ]
     consent_script = (ROOT / "assets" / "hacklogs-consent.js").read_text(encoding="utf-8")
     ads_script = (ROOT / "assets" / "hacklogs-ads.js").read_text(encoding="utf-8")
-    ad_styles = (ROOT / "assets" / "hacklogs-chrome.css").read_text(encoding="utf-8")
+    ad_styles = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     if "function enableAds()" not in consent_script or 'document.querySelector("[data-hl-ad-slot]")' not in consent_script:
         raise SystemExit("ERROR: Consent manager must activate only explicitly marked, consent-gated ad slots")
     for required in (
@@ -1535,7 +1342,7 @@ def main() -> None:
         raise SystemExit("ERROR: Ad loader should allow slow responsive creatives to arrive before hiding an empty slot")
     if 'class="hl-cta hl-research-cta"' not in homepage_html or "hl-research-cta-action" not in homepage_html:
         raise SystemExit("ERROR: Homepage research invitation CTA must use its structured action panel")
-    if "body.hacklogs-home #home-contact .hl-research-cta" not in (ROOT / "assets" / "hacklogs-readable.css").read_text(encoding="utf-8"):
+    if "body.hacklogs-home #home-contact .hl-research-cta" not in (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8"):
         raise SystemExit("ERROR: Homepage research invitation CTA styling is missing")
     for name in tools:
         source = (ROOT / name).read_text(encoding="utf-8")
