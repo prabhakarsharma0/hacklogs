@@ -1,22 +1,6 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1a1a1a"><title>Bug Hunting Research Hub | HackLogs</title><meta name="description" content="Explore real HackLogs bug bounty research across web and API, identity, cloud and mobile security, with practical browser-based testing tools."><link rel="canonical" href="https://hacklogs.com/bug-hunting/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261216"><link rel="stylesheet" href="/assets/hacklogs-shared-pages.css"><link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261216c"><link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
 <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261216readable2">
   <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
-  <style id="hacklogs-bug-hunting-hero-width">
-    /* Keep this override local to Bug Hunting; the shared banner can stay compact elsewhere. */
-    body.hacklogs-bug-hunting-page .hl-hub-hero .hl-hub-hero-inner {
-      width: min(1500px, 100%) !important;
-      max-width: 1500px !important;
-      padding-inline: clamp(0px, 1.3vw, 20px) !important;
-      margin-inline: auto !important;
-    }
-    @media (max-width: 680px) {
-      body.hacklogs-bug-hunting-page .hl-hub-hero .hl-hub-hero-inner {
-        width: 100% !important;
-        max-width: none !important;
-        padding-inline: 0 !important;
-      }
-    }
-  </style>
 </head><body id="top" class="hacklogs-bug-hunting-page"><header class="shell">
   <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
   <nav class="nav" id="nav" aria-label="Primary navigation">
@@ -31,17 +15,19 @@
   <a class="hl-contact-cta" href="/contact.html">Contact Us <span aria-hidden="true">↗</span></a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
 </header><main class="hl-hub">
-  <section class="hl-hub-hero hl-page-banner">
-    <div class="inner hl-hub-hero-inner">
-      <div class="hl-hub-eyebrow">HACKLOGS / BUG HUNTING FIELD DESK</div>
+  <section class="shell hero hl-shared-hero">
+    <div class="hero-copy">
+      <div class="kicker">HACKLOGS / BUG HUNTING FIELD DESK</div>
       <h1>Choose a surface.<br><span>Find the flaw.</span></h1>
       <p>This is the starting point for practical bug bounty research. Pick an attack surface, open a real investigation, then use the field tools to inspect behaviour and organize evidence.</p>
-      <div class="hl-hub-hero-actions">
-        <a class="hl-hub-primary" href="#research-paths">EXPLORE RESEARCH PATHS <span aria-hidden="true">↓</span></a>
-        <a class="hl-hub-secondary" href="/tools/">OPEN SECURITY TOOLS ↗</a>
+      <div class="chips" aria-label="Research library totals">
+        <span class="chip"><b>28</b>&nbsp; PUBLISHED ENTRIES</span>
+        <span class="chip"><b>19</b>&nbsp; TECHNICAL WRITEUPS</span>
+        <span class="chip"><b>4</b>&nbsp; BROWSER TOOLS</span>
       </div>
-      <div class="hl-hub-stats" aria-label="Research library totals">
-        <span><b><!-- HACKLOGS_HUB_TOTAL_ENTRIES -->28</b> PUBLISHED ENTRIES</span><i></i><span><b><!-- HACKLOGS_HUB_WRITEUP_COUNT -->19</b> TECHNICAL WRITEUPS</span><i></i><span><b>4</b> BROWSER TOOLS</span>
+      <div class="hero-actions">
+        <a class="cta" href="#research-paths">EXPLORE RESEARCH PATHS <b>↗</b></a>
+        <a class="cta-secondary" href="/tools/">OPEN SECURITY TOOLS ↗</a>
       </div>
     </div>
   </section>
