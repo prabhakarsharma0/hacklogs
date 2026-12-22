@@ -514,7 +514,7 @@ An endpoint may work correctly for its owner while failing when a different acco
 
 A single-account test cannot establish cross-account authorization.
 
-Use separate test identities and compare the owner, requester, permissions, and response.
+Use separate test identities and compare the owner, requester, permissions, and response. Account ownership changes provide another valuable fixture: [Account Merging Vulnerabilities](/account-merging/) demonstrates why the initiating session alone cannot authorize a transfer.
 
 ### 2. State-changing requests
 
@@ -522,13 +522,13 @@ Do not evaluate authorization only through `GET` requests.
 
 An application may allow a user to read a resource correctly but mishandle `POST`, `PATCH`, or `DELETE` operations.
 
-A successful response must also be checked for an actual state change.
+A successful response must also be checked for an actual state change. The [Beyond IDOR: Finding Hidden Delete Permissions](/beyond-idor/) lab demonstrates this with action-specific delete permissions and post-request state verification.
 
 ### 3. Multi-step business logic
 
 A workflow may protect the initial form but fail to protect a later confirmation or approval action.
 
-Test the final operation independently, while respecting the application's intended state and workflow.
+Test the final operation independently, while respecting the application's intended state and workflow. [Team Invitation Vulnerabilities](/hackers-abuse/) is a useful companion: its acceptance endpoint must re-check recipient identity, assigned role and single-use state, not rely on the earlier invite screen.
 
 ### 4. Role and tenant boundaries
 
@@ -635,6 +635,7 @@ The local BOLA scenario in this article is one example of a broader authorizatio
 
 - [Account Merging Vulnerabilities: How They Can Break Security](/account-merging/) — examine how weak identity verification and account-resolution logic can expose accounts.
 - [Team Invitation Vulnerabilities: Role Escalation and Reusable Links](/hackers-abuse/) — explore role assignment, invitation state, and membership authorization.
+- [Beyond IDOR: Finding Hidden Delete Permissions](/beyond-idor/) — compare AI false negatives with a manual baseline for action-level API permissions.
 - [Double-Take OAuth: One Parameter, Two Callbacks](/double-take/) — understand how inconsistent validation and parameter consumption can break an authentication flow.
 - [CVE Explained archive](/security-intelligence.html) — review vulnerability analysis, affected systems, impact, and mitigation.
 
