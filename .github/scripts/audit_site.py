@@ -1844,6 +1844,10 @@ def main() -> None:
         if any(legacy in source for legacy in ('id="desktop-banner"', 'id="mobile-banner"', 'class="native-ad-box"', "bauval.org/")):
             raise SystemExit(f"ERROR: Legacy direct article ad placement remains in {page.relative_to(ROOT)}")
 
+    # Every sitemap entry must be a crawlable, self-canonical, indexable URL.
+    # Redirect aliases, generic loaders and 404 pages must never enter the sitemap.
+    for sitemap_url in sitemap_urls:
+        parsed_url = urlsplit(sitemap_url)
         if (
             parsed_url.scheme != "https"
             or parsed_url.netloc.lower() != "hacklogs.com"
