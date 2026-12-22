@@ -1011,6 +1011,12 @@ def main() -> None:
                 if target_audit and fragment not in target_audit.ids:
                     broken_links.append((page.relative_to(ROOT).as_posix(), raw_url))
         for tag, raw_url in audit.assets:
+            # Fingerprinted CSS is generated from the single source bundle after this audit.
+            # Validate the source now; the deploy step creates the immutable hashed copy.
+            if tag == "link" and re.fullmatch(r"/assets/hacklogs-[0-9a-f]{12}\.css", raw_url):
+                if not (ROOT / "assets" / "hacklogs.css").is_file():
+                    broken_assets.append((page.relative_to(ROOT).as_posix(), "link:assets/hacklogs.css source missing"))
+                continue
             target, _ = resolve_site_file(page, raw_url)
             if target is not None and not target.exists():
                 broken_assets.append((page.relative_to(ROOT).as_posix(), f"{tag}:{raw_url}"))
