@@ -8680,113 +8680,107 @@ html body#article-top.hacklogs-article-page .comments-section{
   html body#article-top.hacklogs-article-page main.wrap{width:calc(100% - 28px)!important}
 }
 
-/* DESKTOP READABILITY LAYER — explicit-size override.
-   Earlier body font-size changes could not affect page copy because many components
-   declare their own px sizes (often !important). This layer intentionally takes
-   priority over those unlayered declarations. Layout widths and mobile styles stay intact. */
-@layer hl-desktop-readable-type {
-  @media (min-width: 801px) {
-    html body:not(#article-top) main {
-      font-size: clamp(19px, 1.25vw, 21px) !important;
-    }
-
-    html body:not(#article-top) main :is(p, li, dd, dt, blockquote, figcaption, summary) {
-      font-size: clamp(20px, 1.5vw, 23px) !important;
-      line-height: 1.75 !important;
-    }
-
-    html body:not(#article-top) main :is(
-      .intro,
-      .description,
-      .lead,
-      .lede,
-      .summary,
-      .card-description,
-      .hl-hub-card-description,
-      .hl-hub-tool-desc,
-      .hl-hub-path-card > span:nth-of-type(2)
-    ) {
-      font-size: clamp(20px, 1.5vw, 23px) !important;
-      line-height: 1.75 !important;
-    }
-
-    html body:not(#article-top) main :is(h3, h4) {
-      font-size: clamp(23px, 1.8vw, 27px) !important;
-      line-height: 1.32 !important;
-    }
-
-    html body:not(#article-top) main :is(td, th) {
-      font-size: clamp(17px, 1.2vw, 19px) !important;
-      line-height: 1.65 !important;
-    }
-
-    html body:not(#article-top) main :is(input, select, textarea, button) {
-      font-size: clamp(16px, 1.15vw, 19px) !important;
-    }
+/* FINAL DESKTOP READABILITY — deliberately unlayered.
+   Legacy component rules are also unlayered; this final block wins by source order
+   and selector weight instead of relying on a lower-priority cascade layer. */
+@media (min-width: 801px) {
+  html body:not(#article-top) main {
+    font-size: clamp(19px, 1.25vw, 21px) !important;
   }
 
-  /* Article pages use their own editorial grid, so enlarge their reading copy explicitly. */
-  @media (min-width: 1001px) {
-    html body#article-top.hacklogs-article-page .article-layout > #body.article,
-    html body#article-top.hacklogs-article-page .article-layout > #body.article :is(p, li, dd, dt) {
-      font-size: clamp(21px, 1.5vw, 23px) !important;
-      line-height: 1.8 !important;
-    }
+  html body:not(#article-top) main :is(p, li, dd, dt, blockquote, figcaption, summary) {
+    font-size: clamp(20px, 1.5vw, 23px) !important;
+    line-height: 1.75 !important;
+  }
+
+  html body:not(#article-top) main :is(
+    .intro,
+    .description,
+    .lead,
+    .lede,
+    .summary,
+    .card-description,
+    .hl-hub-card-description,
+    .hl-hub-tool-desc,
+    .hl-hub-path-card > span:nth-of-type(2)
+  ) {
+    font-size: clamp(20px, 1.5vw, 23px) !important;
+    line-height: 1.75 !important;
+  }
+
+  html body:not(#article-top) main :is(h3, h4) {
+    font-size: clamp(23px, 1.8vw, 27px) !important;
+    line-height: 1.32 !important;
+  }
+
+  html body:not(#article-top) main :is(td, th) {
+    font-size: clamp(17px, 1.2vw, 19px) !important;
+    line-height: 1.65 !important;
+  }
+
+  html body:not(#article-top) main :is(input, select, textarea, button) {
+    font-size: clamp(16px, 1.15vw, 19px) !important;
   }
 }
 
+/* Article body and page furniture: explicit selectors outrank the old tiny component rules. */
+@media (min-width: 1001px) {
+  html body#article-top.hacklogs-article-page .article-layout > #body.article,
+  html body#article-top.hacklogs-article-page .article-layout > #body.article :is(p, li, dd, dt) {
+    font-size: clamp(21px, 1.5vw, 23px) !important;
+    line-height: 1.8 !important;
+  }
+}
 
-/* ARTICLE READING UI — make the page description, outline and metadata readable. */
-@layer hl-desktop-readable-type {
-  @media (min-width: 801px) {
-    html body#article-top.hacklogs-article-page #title {
-      max-width: 35ch !important;
-      font-size: clamp(46px, 3.8vw, 62px) !important;
-      line-height: 1.1 !important;
-    }
+@media (min-width: 801px) {
+  html body#article-top.hacklogs-article-page #title {
+    max-width: 35ch !important;
+    font-size: clamp(46px, 3.8vw, 62px) !important;
+    line-height: 1.1 !important;
+  }
 
-    html body#article-top.hacklogs-article-page .description {
-      max-width: 1180px !important;
-      font-size: clamp(20px, 1.35vw, 22px) !important;
-      line-height: 1.8 !important;
-    }
+  html body#article-top.hacklogs-article-page .description {
+    max-width: 1180px !important;
+    font-size: clamp(20px, 1.35vw, 22px) !important;
+    line-height: 1.8 !important;
+  }
 
-    html body#article-top.hacklogs-article-page .article-layout > #body.article h2 {
-      font-size: 34px !important;
-      line-height: 1.3 !important;
-    }
+  html body#article-top.hacklogs-article-page .article-layout > #body.article h2 {
+    font-size: 34px !important;
+    line-height: 1.3 !important;
+  }
 
-    html body#article-top.hacklogs-article-page .article-layout > #body.article h3 {
-      font-size: 26px !important;
-      line-height: 1.35 !important;
-    }
+  html body#article-top.hacklogs-article-page .article-layout > #body.article h3 {
+    font-size: 26px !important;
+    line-height: 1.35 !important;
+  }
 
-    html body#article-top.hacklogs-article-page .article-layout > #body.article h4 {
-      font-size: 22px !important;
-      line-height: 1.4 !important;
-    }
+  html body#article-top.hacklogs-article-page .article-layout > #body.article h4 {
+    font-size: 22px !important;
+    line-height: 1.4 !important;
+  }
 
-    html body#article-top.hacklogs-article-page .article-breadcrumb {
-      font-size: 13px !important;
-      line-height: 1.65 !important;
-    }
+  html body#article-top.hacklogs-article-page .article-breadcrumb {
+    font-size: 13px !important;
+    line-height: 1.65 !important;
+  }
 
-    html body#article-top.hacklogs-article-page .meta {
-      font-size: 13px !important;
-      line-height: 1.6 !important;
-      gap: 10px 14px !important;
-    }
+  html body#article-top.hacklogs-article-page .meta,
+  html body#article-top.hacklogs-article-page .meta > * {
+    font-size: 13px !important;
+    line-height: 1.6 !important;
+    gap: 10px 14px !important;
+  }
 
-    html body#article-top.hacklogs-article-page .toc-title {
-      font-size: 14px !important;
-      line-height: 1.6 !important;
-      letter-spacing: .1em !important;
-    }
+  html body#article-top.hacklogs-article-page .toc-title {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    letter-spacing: .1em !important;
+  }
 
-    html body#article-top.hacklogs-article-page .toc-link {
-      font-size: clamp(13px, .9vw, 15px) !important;
-      line-height: 1.65 !important;
-      padding: 7px 8px !important;
-    }
+  html body#article-top.hacklogs-article-page .toc-link {
+    font-size: clamp(13px, .9vw, 15px) !important;
+    line-height: 1.65 !important;
+    padding: 7px 8px !important;
   }
 }
