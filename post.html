@@ -860,12 +860,31 @@ main, .wrap, .shell, .article-header, #content, .article-body, .comments-section
 
 
 <style id="hacklogs-readable-article-metadata">
+.article-breadcrumb{
+  display:flex!important;align-items:center!important;flex-wrap:wrap!important;
+  gap:8px!important;margin:0 0 18px!important;
+  color:#81949B!important;font:650 12px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.025em!important;
+}
+.article-breadcrumb a{color:#C8FF62!important;text-decoration:none!important}
+.article-breadcrumb a:hover{text-decoration:underline!important;text-underline-offset:3px!important}
+.article-breadcrumb [aria-current="page"]{color:#C2D0D3!important}
 .meta{gap:10px 12px!important;align-items:center!important;flex-wrap:wrap!important}
 .meta #date, .meta #difficulty{display:inline-flex!important;align-items:center!important;padding:7px 10px!important;border:1px solid #293A43!important;border-radius:5px!important;background:#121B21!important;color:#C2D0D3!important;white-space:normal!important;line-height:1.5!important}
 .meta #difficulty{color:#C8FF62!important;border-color:rgba(200,255,98,.3)!important}
 .meta .meta-dot{display:none!important}
 .meta #reading-time{color:#A2B3BA!important}
-@media(max-width:600px){.meta{gap:8px!important}.meta #date, .meta #difficulty{font-size:12px!important;padding:6px 8px!important}}
+.meta .article-author{
+  display:inline-flex!important;align-items:center!important;
+  color:#C8D4D5!important;font:750 11px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace!important;
+  letter-spacing:.06em!important;text-transform:uppercase!important;
+}
+@media(max-width:600px){
+  .article-breadcrumb{font-size:11px!important;gap:6px!important;margin-bottom:14px!important}
+  .meta{gap:8px!important}
+  .meta #date, .meta #difficulty{font-size:12px!important;padding:6px 8px!important}
+  .meta .article-author{font-size:10px!important}
+}
 </style>
 <style id="hacklogs-shared-cover-art">
 .article-cover{width:100%;max-width:1120px;height:auto;aspect-ratio:1200/630;margin:24px auto 30px;overflow:hidden;border:1px solid #293A43;border-radius:8px;background:#151e16}
@@ -1047,6 +1066,7 @@ main, .wrap, .shell, .article-header, #content, .article-body, .comments-section
 
   <article id="content" hidden>
 
+    <nav class="article-breadcrumb" id="article-breadcrumb" aria-label="Breadcrumb"></nav>
     <div class="article-header">
       <div class="eyebrow" id="article-eyebrow">HackLogs / Research Archive</div>
 
@@ -1057,6 +1077,7 @@ main, .wrap, .shell, .article-header, #content, .article-body, .comments-section
       <div class="article-cover" id="article-cover"></div>
       <div class="meta">
         <span class="category" id="category"></span>
+        <span class="article-author">By Prabhakar Sharma</span>
         <span class="meta-dot">·</span>
         <span id="date"></span>
         <span class="meta-dot">·</span>
