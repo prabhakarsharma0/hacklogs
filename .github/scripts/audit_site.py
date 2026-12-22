@@ -972,27 +972,20 @@ def main() -> None:
     article_template = ROOT / "post.html"
     if article_template.is_file():
         template_source = article_template.read_text(encoding="utf-8", errors="replace")
-        cover_style_match = re.search(
-            r'<style\b[^>]*\bid=["\']hacklogs-shared-cover-art["\'][^>]*>([\s\S]*?)</style\s*>',
-            template_source,
-            re.IGNORECASE,
-        )
-        wide_layout_match = re.search(
-            r'<style\b[^>]*\bid=["\']hacklogs-wide-article-layout-v1["\'][^>]*>([\s\S]*?)</style\s*>',
-            template_source,
-            re.IGNORECASE,
+        unified_article_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
+        article_scope_css = re.search(
+            r"/\\* Consolidated page styles: [^\\n]+\\[hl-inline-article\\] \\*/[\\s\\S]*?(?=\\n/\\* Consolidated page styles:|\\Z)",
+            unified_article_css,
         )
         if (
-            not cover_style_match
-            or "max-width:1120px" not in cover_style_match.group(1)
-            or "max-width:860px" in cover_style_match.group(1)
-            or not wide_layout_match
-            or "1440px" not in wide_layout_match.group(1)
-            or ".article-cover" in wide_layout_match.group(1)
+            re.search(r"<style\\b", template_source, re.IGNORECASE)
+            or not article_scope_css
+            or "max-width:1120px" not in unified_article_css
+            or "main.wrap" not in unified_article_css
+            or "1440px" not in unified_article_css
         ):
             raise SystemExit(
-                "ERROR: Article cover sizing must have one 1120px rule; "
-                "the wide layout block must only control the page wrapper."
+                "ERROR: Article cover and wide-layout rules must live in the unified CSS bundle"
             )
 
     broken_links: list[tuple[str, str]] = []
