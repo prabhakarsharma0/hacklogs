@@ -552,6 +552,15 @@ def audit_homepage_typography() -> None:
 
     chrome = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     readable = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
+    final_readability = readable.rsplit("/* FINAL DESKTOP READABILITY", 1)
+    if (
+        len(final_readability) != 2
+        or "@layer" in final_readability[1]
+        or "html body#article-top.hacklogs-article-page .toc-link" not in final_readability[1]
+        or "html body#article-top.hacklogs-article-page .description" not in final_readability[1]
+        or "html body:not(#article-top) main :is(p, li, dd, dt, blockquote, figcaption, summary)" not in final_readability[1]
+    ):
+        raise SystemExit("ERROR: Desktop readability rules must be final, unlayered rules in the unified stylesheet")
     if "html:has(body.hacklogs-home)" not in chrome:
         raise SystemExit("ERROR: Homepage root scroll rules must target the root via its body class")
     if "body.hacklogs-home main .shell" not in chrome:
