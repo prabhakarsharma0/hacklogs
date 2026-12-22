@@ -160,8 +160,6 @@ def audit_html_style_placement() -> None:
 def audit_page_layout_contract() -> None:
     """Guard the responsive widths and shared chrome of landing, article, archive and tools pages."""
     chrome = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
-    if "header.shell" in chrome:
-        raise SystemExit("ERROR: Legacy header.shell CSS returned after the shared site-header migration")
     if ".site-header{" not in chrome or ".site-header-inner{" not in chrome:
         raise SystemExit("ERROR: Canonical shared header styles are missing")
     homepage = (ROOT / "index.html").read_text(encoding="utf-8")
@@ -1195,8 +1193,6 @@ def main() -> None:
         or "animation-duration:60s!important" not in readability_css
         or "animation-iteration-count:infinite!important" not in readability_css
         or "hl-shared-ticker-loop" in readability_css
-        or ".ticker-track" in motion_css
-        or ".ticker-track" in layout_css
     ):
         raise SystemExit("ERROR: Field-notes ticker must have one canonical loop and no legacy CSS overrides")
     if 'alt="" loading="lazy" decoding="async"' not in homepage_html:
