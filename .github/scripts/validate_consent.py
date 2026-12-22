@@ -15,8 +15,8 @@ for page in sorted(ROOT.rglob("*.html")):
     if re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', html, re.I):
         continue
     checked += 1
-    if not re.search(r'href=["\']/assets/hacklogs-consent\.css(?:\?[^"\']*)?["\']', html, re.I):
-        errors.append(f"{page}: consent stylesheet missing")
+    if not re.search(r'href=["\']/assets/hacklogs\.css(?:\?[^"\']*)?["\']', html, re.I):
+        errors.append(f"{page}: unified stylesheet missing")
     if not re.search(r'src=["\']/assets/hacklogs-consent\.js(?:\?[^"\']*)?["\']', html, re.I):
         errors.append(f"{page}: consent manager script missing")
     if "googletagmanager.com/gtag/js" in html:
