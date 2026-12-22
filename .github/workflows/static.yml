@@ -1323,44 +1323,30 @@ jobs:
                   rss_discovery = '<link rel="alternate" type="application/rss+xml" title="HackLogs RSS Feed" href="https://hacklogs.com/feed.xml">'
                   if 'type="application/rss+xml"' not in updated_html:
                       updated_html = re.sub(r"</head>", "  " + rss_discovery + "\n</head>", updated_html, count=1, flags=re.IGNORECASE)
-                  # Preload the shared chrome stylesheet early in <head> while retaining
-                  # its later stylesheet link so page-specific CSS keeps its cascade order.
+                  # One responsive site stylesheet is served to every page and browser.
+                  # All CSS source files are merged in assets/hacklogs.css; breakpoints stay
+                  # inside that single file rather than becoming separate browser stylesheets.
                   build_asset_version = CONTENT_REF[:12]
-                  # Use immutable, commit-specific asset paths so aggressive edge caches
-                  # cannot keep serving an older shared stylesheet after a deployment.
-                  chrome_css_path = Path("assets/hacklogs-chrome.css")
+                  unified_css_path = Path("assets/hacklogs.css")
                   navigation_js_path = Path("assets/hacklogs-navigation.js")
-                  shell_css_path = Path("assets/hacklogs-shell.css")
-                  chrome_css_href = f"/{chrome_css_path.as_posix()}?v={build_asset_version}"
+                  if not unified_css_path.is_file():
+                      raise SystemExit("ERROR: Unified HackLogs stylesheet is missing")
+                  unified_css_href = f"/{unified_css_path.as_posix()}?v={build_asset_version}"
                   navigation_js_href = f"/{navigation_js_path.as_posix()}?v={build_asset_version}"
-                  shell_css_href = f"/{shell_css_path.as_posix()}?v={build_asset_version}"
-                  layout_css_href = f"/assets/hacklogs-squareup-layout.css?v={build_asset_version}"
-                  readability_css_href = f"/assets/hacklogs-readable.css?v={build_asset_version}"
+                  # Strip every legacy local stylesheet reference before adding the one bundle.
+                  local_css_link_pattern = re.compile(
+                      r"""<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["'](?:/)?assets/[^"']+\.css(?:\?[^"']*)?["'])[^>]*>""",
+                      re.IGNORECASE,
+                  )
+                  updated_html = local_css_link_pattern.sub("", updated_html)
                   updated_html = re.sub(
-                      r"""(?P<attr>(?:href|src)=["'])/assets/hacklogs-motion\.(?P<ext>css|js)(?:\?[^"']*)?(?P<end>["'])""",
-                      lambda match: match.group("attr") + f"/assets/hacklogs-motion.{match.group('ext')}?v={build_asset_version}" + match.group("end"),
+                      r"""<link\b(?=[^>]*\brel=["']preload["'])(?=[^>]*\bas=["']style["'])[^>]*>""",
+                      "",
                       updated_html,
                       flags=re.IGNORECASE,
                   )
-                  updated_html = re.sub(
-                      r"""(<link\b[^>]*href=["'])/assets/hacklogs-squareup-layout\.css(?:\?[^"']*)?(["'][^>]*>)""",
-                      lambda match: match.group(1) + layout_css_href + match.group(2),
-                      updated_html,
-                      flags=re.IGNORECASE,
-                  )
-                  chrome_preload = f'<link rel="preload" as="style" href="{chrome_css_href}">'
-                  updated_html = re.sub(
-                      r"(<head\b[^>]*>)",
-                      r"\1\n  " + chrome_preload,
-                      updated_html,
-                      count=1,
-                      flags=re.IGNORECASE,
-                  )
-                  final_stylesheet_link = f'  <link rel="stylesheet" href="{chrome_css_href}">\n'
-                  final_stylesheet_link += f'  <link rel="stylesheet" href="{readability_css_href}">\n'
-                  # Load the global shell last so page-specific CSS cannot alter header, footer or action controls.
-                  final_stylesheet_link += f'  <link rel="stylesheet" href="{shell_css_href}">\n'
-                  final_stylesheet_link += f'  <script src="{navigation_js_href}" defer></script>\n</head>'
+                  final_stylesheet_link = f'  <link rel="stylesheet" href="{unified_css_href}">\\n'
+                  final_stylesheet_link += f'  <script src="{navigation_js_href}" defer></script>\\n</head>'
                   updated_html = re.sub(
                       r"</head>",
                       lambda _match: final_stylesheet_link,
@@ -1376,21 +1362,14 @@ jobs:
           # Clean legacy direct trackers and inject one site-wide consent manager.
           # Basic opt-in: Google Analytics and the external ad provider remain unloaded
           # until the visitor explicitly enables their respective purposes.
-          consent_css_path = Path("assets/hacklogs-consent.css")
           consent_js_path = Path("assets/hacklogs-consent.js")
           ads_js_path = Path("assets/hacklogs-ads.js")
-          for asset_path in (consent_css_path, consent_js_path, ads_js_path):
+          for asset_path in (consent_js_path, ads_js_path):
               if not asset_path.is_file():
                   raise SystemExit(f"ERROR: Consent/ads asset is missing: {asset_path}")
 
           build_asset_version = CONTENT_REF[:12]
-          consent_css_tag = f'<link rel="stylesheet" href="/assets/hacklogs-consent.css?v={build_asset_version}">'
           consent_js_tag = f'<script src="/assets/hacklogs-consent.js?v={build_asset_version}" defer></script>'
-          shell_css_tag = f'<link rel="stylesheet" href="/assets/hacklogs-shell.css?v={build_asset_version}">'
-          shell_css_pattern = re.compile(
-              r"""<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']/assets/hacklogs-shell(?:-[0-9a-f]{12})?\.css(?:\?[^"']*)?["'])[^>]*>""",
-              re.IGNORECASE,
-          )
 
           # Remove the old direct Google tag snippets. A fresh Google tag is
           # now inserted by hacklogs-consent.js only after analytics opt-in.
@@ -1417,10 +1396,6 @@ jobs:
           )
           old_ads_asset_pattern = re.compile(
               r"""<script\b(?=[^>]*\bsrc=["']/assets/hacklogs-ads\.js(?:\?[^"']*)?["'])[^>]*>\s*</script>""",
-              re.IGNORECASE,
-          )
-          consent_css_pattern = re.compile(
-              r"""<link\b(?=[^>]*\bhref=["']/assets/hacklogs-consent\.css(?:\?[^"']*)?["'])[^>]*>""",
               re.IGNORECASE,
           )
           consent_js_pattern = re.compile(
@@ -1501,23 +1476,7 @@ jobs:
                   if updated_html != before:
                       stripped_ad_loaders += 1
 
-                  # Normalize rather than merely detect existing tags. The current
-                  # commit hash changes the URL so browsers cannot keep stale consent CSS/JS.
-                  updated_html = normalize_single_consent_asset(
-                      updated_html, consent_css_pattern, consent_css_tag, r"</head>", html_page
-                  )
-                  # Move the shared shell stylesheet to the very end of <head>, after consent
-                  # and any page-owned styles, so it owns the final header/footer/button cascade.
-                  updated_html = shell_css_pattern.sub("", updated_html)
-                  updated_html, shell_inserted = re.subn(
-                      r"</head>",
-                      "  " + shell_css_tag + "\n</head>",
-                      updated_html,
-                      count=1,
-                      flags=re.IGNORECASE,
-                  )
-                  if shell_inserted != 1:
-                      raise SystemExit(f"ERROR: Could not place the final shared shell stylesheet in {html_page}")
+                  # Consent styles are already included in the unified CSS bundle.
                   updated_html = normalize_single_consent_asset(
                       updated_html, consent_js_pattern, consent_js_tag, r"</body>", html_page
                   )
@@ -1626,7 +1585,7 @@ jobs:
           trap 'rm -rf "$tmpdir"' EXIT
 
           asset_version="${GITHUB_SHA:0:12}"
-          for asset in "assets/hacklogs-chrome.css?v=${asset_version}" "assets/hacklogs-navigation.js?v=${asset_version}"; do
+          for asset in "assets/hacklogs.css?v=${asset_version}" "assets/hacklogs-navigation.js?v=${asset_version}"; do
             curl --fail --silent --show-error --location "${PAGES_URL%/}/${asset}" -o /dev/null
             echo "Verified published shared asset: ${asset}"
           done
@@ -1683,7 +1642,7 @@ jobs:
             echo "ERROR: Published Tools hub should have four visible OPEN TOOL actions; found $action_count"
             exit 1
           fi
-          curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs-chrome.css?v=${GITHUB_SHA:0:12}" -o "$tmpdir/chrome.css"
+          curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs.css?v=${GITHUB_SHA:0:12}" -o "$tmpdir/chrome.css"
           grep -Fq 'body.hacklogs-tools-page .tool-card-action{' "$tmpdir/chrome.css" || {
             echo "ERROR: Published Tools hub action styling is missing from the shared stylesheet"
             exit 1
@@ -1691,7 +1650,7 @@ jobs:
           echo "Verified published Tools hub diagrams, four OPEN TOOL actions and scoped readability CSS."
 
           shell_css="$tmpdir/hacklogs-shell.css"
-          curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs-shell.css?v=${GITHUB_SHA:0:12}" -o "$shell_css"
+          curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs.css?v=${GITHUB_SHA:0:12}" -o "$shell_css"
           for expected in "FINAL CANONICAL CHROME" "width:calc(100% - 96px)!important" "scroll-padding-top:96px!important" "mask-image:linear-gradient(90deg,transparent 0,#000 52px" "header#site-header .site-header-inner{" "header#site-header .site-nav>a.site-nav-cta" "background:#c8ff62!important" "color:#10170b!important" ".site-footer>.footer-inner," "text-align:left!important" "main a.hl-btn:not(.secondary)" "main button:not(.search-clear)" "main .hl-page-banner p{"; do
             grep -Fq "$expected" "$shell_css" || {
               echo "ERROR: Shared shell stylesheet is missing contract: $expected"
@@ -1713,7 +1672,7 @@ jobs:
               echo "ERROR: $route does not contain exactly one canonical shared header and footer (header=$header_count footer=$footer_count)"
               exit 1
             fi
-            python -c 'import re,sys; from pathlib import Path; p,c,r=sys.argv[1:]; s=Path(p).read_text(encoding="utf-8"); h=re.search(r"<header\b[^>]*class=\"[^\"]*\bsite-header\b[^\"]*\"[^>]*>[\s\S]*?</header\s*>",s,re.I); f=re.search(r"<footer\b[^>]*class=\"[^\"]*\bsite-footer\b[^\"]*\"[^>]*>[\s\S]*?</footer\s*>",s,re.I); d=re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>",s,re.I); assert h and f and d, f"{r}: shared header/footer/head missing"; h=h.group(0); f=f.group(0); n=re.search(r"<nav\b[^>]*class=\"[^\"]*\bsite-nav\b[^\"]*\"[^>]*>([\s\S]*?)</nav\s*>",h,re.I); assert n, f"{r}: primary navigation missing"; links=re.findall(r"<a\b[^>]*class=\"[^\"]*\bsite-nav-link\b[^\"]*\"",(n.group(1)),re.I); assert len(links)==6, f"{r}: expected six nav links, got {len(links)}"; assert "href=\"/contact/\"" in h and re.search(r"class=\"[^\"]*\bsite-nav-cta\b[^\"]*\" ",h,re.I), f"{r}: Contact CTA missing from header"; assert "linkedin.com/in/prabhakar-sharmaps/" not in h, f"{r}: unwanted LinkedIn header link"; assert "linkedin.com/in/prabhakar-sharmaps/" in f, f"{r}: LinkedIn footer link missing"; expected=f"/assets/hacklogs-shell.css?v={c[:12]}"; styles=[(m.group(1)) for tag in re.findall(r"<link\b[^>]*>",d.group(1),re.I) if re.search(r"\brel=\"stylesheet\"",tag,re.I) for m in [re.search(r"\bhref=\"([^\"]+)\"",tag,re.I)] if m]; assert styles.count(expected)==1 and styles[-1]==expected, f"{r}: shared shell stylesheet must be present once and last"; print(f"Verified shared shell: {r}")' "$output" "$GITHUB_SHA" "$route"
+            python -c 'import re,sys; from pathlib import Path; p,c,r=sys.argv[1:]; s=Path(p).read_text(encoding="utf-8"); h=re.search(r"<header\b[^>]*class=\"[^\"]*\bsite-header\b[^\"]*\"[^>]*>[\s\S]*?</header\s*>",s,re.I); f=re.search(r"<footer\b[^>]*class=\"[^\"]*\bsite-footer\b[^\"]*\"[^>]*>[\s\S]*?</footer\s*>",s,re.I); d=re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>",s,re.I); assert h and f and d, f"{r}: shared header/footer/head missing"; h=h.group(0); f=f.group(0); n=re.search(r"<nav\b[^>]*class=\"[^\"]*\bsite-nav\b[^\"]*\"[^>]*>([\s\S]*?)</nav\s*>",h,re.I); assert n, f"{r}: primary navigation missing"; links=re.findall(r"<a\b[^>]*class=\"[^\"]*\bsite-nav-link\b[^\"]*\"",(n.group(1)),re.I); assert len(links)==6, f"{r}: expected six nav links, got {len(links)}"; assert "href=\"/contact/\"" in h and re.search(r"class=\"[^\"]*\bsite-nav-cta\b[^\"]*\" ",h,re.I), f"{r}: Contact CTA missing from header"; assert "linkedin.com/in/prabhakar-sharmaps/" not in h, f"{r}: unwanted LinkedIn header link"; assert "linkedin.com/in/prabhakar-sharmaps/" in f, f"{r}: LinkedIn footer link missing"; expected=f"/assets/hacklogs.css?v={c[:12]}"; styles=[(m.group(1)) for tag in re.findall(r"<link\b[^>]*>",d.group(1),re.I) if re.search(r"\brel=\"stylesheet\"",tag,re.I) for m in [re.search(r"\bhref=\"([^\"]+)\"",tag,re.I)] if m]; assert styles.count(expected)==1 and styles[-1]==expected, f"{r}: shared shell stylesheet must be present once and last"; print(f"Verified shared shell: {r}")' "$output" "$GITHUB_SHA" "$route"
           }
 
           for route in "/" "about/" "contact/" "bug-hunting/" "writeups/" "cve-explained/" "research-method/" "about.html" "services.html" "contact.html" "writeups.html" "security-intelligence.html" "double-take/" "tools/" "tools/jwt-decoder/" "tools/security-headers-checker/" "tools/idor-bola-mapper/" "tools/account-lineage/"; do
