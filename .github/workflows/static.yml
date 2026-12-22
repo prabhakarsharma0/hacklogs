@@ -1588,6 +1588,54 @@ jobs:
           print(f"SUCCESS: One consent-gated contextual ad slot prepared on {ad_pages} public pages (including articles, CVEs, about and contact).")
           print(f"SUCCESS: Removed legacy direct GA snippets from {stripped_ga} pages and legacy ad loaders from {stripped_ad_loaders} pages.")
 
+          # Final independent pass: one versioned stylesheet on every real content page.
+          # This runs after consent/ad/header rewrites so no later transform can drop the link.
+          unified_css_href = "/assets/hacklogs-" + CONTENT_REF[:12] + ".css"
+          unified_css_passed = 0
+          for page_path in Path(".").rglob("*.html"):
+              if "partials" in page_path.parts or "admin" in page_path.parts or ".git" in page_path.parts:
+                  continue
+              if page_path.name.endswith("-preview.html") or re.fullmatch(r"google[0-9a-f]+\.html", page_path.name, re.IGNORECASE):
+                  continue
+              page_source = page_path.read_text(encoding="utf-8")
+              if re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', page_source, re.IGNORECASE):
+                  continue
+              head_match = re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>", page_source, re.IGNORECASE)
+              if not head_match:
+                  raise SystemExit(f"ERROR: Content page has no head for the unified CSS pass: {page_path}")
+              page_source = re.sub(
+                  r"""<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*>""",
+                  "",
+                  page_source,
+                  flags=re.IGNORECASE,
+              )
+              page_source = re.sub(
+                  r"""<link\b(?=[^>]*\brel=["']preload["'])(?=[^>]*\bas=["']style["'])[^>]*>""",
+                  "",
+                  page_source,
+                  flags=re.IGNORECASE,
+              )
+              css_tag = '  <link rel="stylesheet" href="' + unified_css_href + '">\n</head>'
+              page_source, replaced = re.subn(
+                  r"</head\s*>",
+                  lambda _match: css_tag,
+                  page_source,
+                  count=1,
+                  flags=re.IGNORECASE,
+              )
+              if replaced != 1:
+                  raise SystemExit(f"ERROR: Could not install the unified stylesheet in {page_path}")
+              final_refs = re.findall(
+                  r"""<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>""",
+                  page_source,
+                  re.IGNORECASE,
+              )
+              if final_refs != [unified_css_href]:
+                  raise SystemExit(f"ERROR: {page_path} has invalid final stylesheet references: {final_refs}")
+              page_path.write_text(page_source, encoding="utf-8")
+              unified_css_passed += 1
+          print(f"SUCCESS: Enforced exactly one fingerprinted stylesheet on {unified_css_passed} content pages.")
+
           # Preview pages are internal design/test artifacts, not public website content.
           for preview_name in ("softswiss-style-preview.html", "article-page-preview.html"):
               preview_path = Path(preview_name)
