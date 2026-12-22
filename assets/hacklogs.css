@@ -8685,7 +8685,7 @@ html body#article-top.hacklogs-article-page .comments-section{
    declare their own px sizes (often !important). This layer intentionally takes
    priority over those unlayered declarations. Layout widths and mobile styles stay intact. */
 @layer hl-desktop-readable-type {
-  @media (min-width: 1081px) {
+  @media (min-width: 801px) {
     html body:not(#article-top) main {
       font-size: clamp(19px, 1.25vw, 21px) !important;
     }
@@ -8722,6 +8722,15 @@ html body#article-top.hacklogs-article-page .comments-section{
 
     html body:not(#article-top) main :is(input, select, textarea, button) {
       font-size: clamp(16px, 1.15vw, 19px) !important;
+    }
+  }
+
+  /* Article pages use their own editorial grid, so enlarge their reading copy explicitly. */
+  @media (min-width: 1001px) {
+    html body#article-top.hacklogs-article-page .article-layout > #body.article,
+    html body#article-top.hacklogs-article-page .article-layout > #body.article :is(p, li, dd, dt) {
+      font-size: clamp(21px, 1.5vw, 23px) !important;
+      line-height: 1.8 !important;
     }
   }
 }
