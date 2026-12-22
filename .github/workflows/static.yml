@@ -1454,6 +1454,20 @@ jobs:
               updated_html = original_html
               redirect_only = bool(re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', updated_html, re.IGNORECASE))
               redirect_only = redirect_only or bool(re.fullmatch(r"google[0-9a-f]+\.html", html_page.name, re.IGNORECASE))
+              if redirect_only:
+                  # Redirect and verification-only documents do not need stylesheets.
+                  updated_html = re.sub(
+                      r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])[^>]*>',
+                      "",
+                      updated_html,
+                      flags=re.IGNORECASE,
+                  )
+                  updated_html = re.sub(
+                      r'<link\b(?=[^>]*\brel=["\']preload["\'])(?=[^>]*\bas=["\']style["\'])[^>]*>',
+                      "",
+                      updated_html,
+                      flags=re.IGNORECASE,
+                  )
 
               if not redirect_only:
                   before = updated_html
