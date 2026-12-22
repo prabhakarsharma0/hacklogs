@@ -1756,7 +1756,12 @@ def main() -> None:
             re.IGNORECASE,
         )
         visible_title = html.unescape(re.sub(r"<[^>]+>", "", title_h1_match.group(1))).strip() if title_h1_match else ""
-        is_intelligence_page = 'window.HACKLOGS_CONTENT_FOLDER = "content/intelligence"' in source
+        is_intelligence_page = bool(
+            re.search(
+                r"""window\.HACKLOGS_CONTENT_FOLDER\s*=\s*["']content/intelligence["']\s*;""",
+                source,
+            )
+        )
         expected_parent = "CVE Explained" if is_intelligence_page else "Writeups"
         expected_parent_url = (
             "https://hacklogs.com/cve-explained/"
@@ -1820,7 +1825,8 @@ def main() -> None:
                 f"ERROR: BlogPosting/BreadcrumbList structured data or visible byline/breadcrumb "
                 f"is incomplete or inconsistent in {page.relative_to(ROOT)} "
                 f"(headline={article_schema.get('headline') if article_schema else None!r}; "
-                f"visible_title={visible_title!r}; breadcrumbs={actual_breadcrumbs!r}; "
+                f"visible_title={visible_title!r}; expected_parent={expected_parent!r}; "
+                f"breadcrumbs={actual_breadcrumbs!r}; expected_breadcrumbs={expected_breadcrumbs!r}; "
                 f"failed_checks={[key for key, passed in schema_checks.items() if not passed]!r}; "
                 f"article_node={article_schema!r}; breadcrumb_id={(breadcrumb_schema or {}).get('@id')!r}; "
                 f"breadcrumb_text={breadcrumb_text!r})"
