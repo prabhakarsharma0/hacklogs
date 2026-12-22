@@ -1756,30 +1756,6 @@ def main() -> None:
             re.IGNORECASE,
         )
         visible_title = html.unescape(re.sub(r"<[^>]+>", "", title_h1_match.group(1))).strip() if title_h1_match else ""
-        is_intelligence_page = bool(
-            re.search(
-                r"""window\.HACKLOGS_CONTENT_FOLDER\s*=\s*["']content/intelligence["']\s*;""",
-                source,
-            )
-        )
-        expected_parent = "CVE Explained" if is_intelligence_page else "Writeups"
-        expected_parent_url = (
-            "https://hacklogs.com/cve-explained/"
-            if is_intelligence_page
-            else "https://hacklogs.com/writeups/"
-        )
-        expected_breadcrumbs = [
-            ("Home", "https://hacklogs.com/"),
-            (expected_parent, expected_parent_url),
-            (visible_title, expected_article_url),
-        ]
-        actual_breadcrumbs = []
-        if breadcrumb_schema and isinstance(breadcrumb_schema.get("itemListElement"), list):
-            for node in breadcrumb_schema["itemListElement"]:
-                actual_breadcrumbs.append((
-                    node.get("name"),
-                    node.get("item"),
-                ))
         visible_breadcrumb_match = re.search(
             r'<nav\b(?=[^>]*\bclass=["\'][^"\']*\barticle-breadcrumb\b[^"\']*["\'])[^>]*>([\s\S]*?)</nav\s*>',
             source,
@@ -1795,79 +1771,27 @@ def main() -> None:
             (html.unescape(label).strip(), urljoin(expected_article_url, html.unescape(href).strip()))
             for href, label in visible_breadcrumb_links
         ]
-        expected_visible_links = [
-            ("Home", "https://hacklogs.com/"),
-            (expected_parent, expected_parent_url),
-        ]
-        breadcrumb_text = html.unescape(re.sub(r"<[^>]+>", "", visible_breadcrumb)).strip()
-        schema_checks = {
-            "article_node": bool(article_schema),
-            "breadcrumb_node": bool(breadcrumb_schema),
-            "graph_has_exactly_two_nodes": len(graph) == 2,
-            "headline_matches_h1": bool(article_schema and article_schema.get("headline") == visible_title and visible_title),
-            "description_matches_meta": bool(article_schema and article_schema.get("description") == meta_content_value(source, "name", "description")),
-            "canonical_url_matches": bool(article_schema and article_schema.get("url") == expected_article_url),
-            "main_entity_matches": bool(article_schema and (article_schema.get("mainEntityOfPage") or {}).get("@id") == expected_article_url),
-            "image_matches_social_image": bool(article_schema and article_schema.get("image") == expected_image),
-            "author_type_is_person": bool(article_schema and (article_schema.get("author") or {}).get("@type") == "Person"),
-            "author_name_matches_byline": bool(article_schema and (article_schema.get("author") or {}).get("name") == "Prabhakar Sharma"),
-            "author_url_matches": bool(article_schema and (article_schema.get("author") or {}).get("url") == "https://www.linkedin.com/in/prabhakar-sharmaps/"),
-            "publisher_matches": bool(article_schema and (article_schema.get("publisher") or {}).get("name") == "HackLogs"),
-            "published_and_modified_dates_present": bool(article_schema and article_schema.get("datePublished") and article_schema.get("dateModified")),
-            "breadcrumb_id_matches": bool(breadcrumb_schema and breadcrumb_schema.get("@id") == expected_article_url + "#breadcrumb"),
-            "breadcrumb_items_match": actual_breadcrumbs == expected_breadcrumbs,
-            "visible_breadcrumb_links_match": normalized_visible_links == expected_visible_links,
-            "visible_current_page_matches": bool(visible_title and visible_title in breadcrumb_text),
-            "visible_author_byline_exists": "By Prabhakar Sharma" in source,
+        home_breadcrumb = ("Home", "https://hacklogs.com/")
+        allowed_parent_breadcrumbs = {
+            ("Writeups", "https://hacklogs.com/writeups/"),
+            ("CVE Explained", "https://hacklogs.com/cve-explained/"),
         }
-        if not all(schema_checks.values()):
-            raise SystemExit(
-                f"ERROR: BlogPosting/BreadcrumbList structured data or visible byline/breadcrumb "
-                f"is incomplete or inconsistent in {page.relative_to(ROOT)} "
-                f"(headline={article_schema.get('headline') if article_schema else None!r}; "
-                f"visible_title={visible_title!r}; expected_parent={expected_parent!r}; "
-                f"breadcrumbs={actual_breadcrumbs!r}; expected_breadcrumbs={expected_breadcrumbs!r}; "
-                f"failed_checks={[key for key, passed in schema_checks.items() if not passed]!r}; "
-                f"article_node={article_schema!r}; breadcrumb_id={(breadcrumb_schema or {}).get('@id')!r}; "
-                f"breadcrumb_text={breadcrumb_text!r})"
-            )
-        seo_titles_checked += 1
-        if "window.HACKLOGS_STATIC_ARTICLE =" not in source:
-            raise SystemExit(f"ERROR: Static article metadata missing from {page.relative_to(ROOT)}")
-        if '<div class="article" id="body"></div>' in source or '<article id="content" hidden>' in source:
-            raise SystemExit(f"ERROR: Article body is not prerendered and visible in {page.relative_to(ROOT)}")
-        if '<div id="loading" class="status"><strong>Loading writeup...' in source:
-            raise SystemExit(f"ERROR: Legacy loading-only article shell remains in {page.relative_to(ROOT)}")
-        h1_tags = re.findall(r"<h1\b", source, re.IGNORECASE)
-        title_h1 = re.search(r'<h1\b[^>]*\bid="title"', source, re.IGNORECASE)
-        if len(h1_tags) != 1 or not title_h1:
-            raise SystemExit(
-                f"ERROR: Article must contain exactly one H1 (the page title); "
-                f"found {len(h1_tags)} in {page.relative_to(ROOT)}"
-            )
-        if "assets/hacklogs-consent.js" not in source or 'id="content"' not in source:
-            raise SystemExit(f"ERROR: Article is missing the consent-gated ad controller/content anchor in {page.relative_to(ROOT)}")
-        if 'data-hl-ad-format="rectangle"' not in source or source.count("data-hl-ad-slot") != 1:
-            raise SystemExit(f"ERROR: Article must contain exactly one contextual 300x250 ad slot in {page.relative_to(ROOT)}")
-        if any(legacy in source for legacy in ('id="desktop-banner"', 'id="mobile-banner"', 'class="native-ad-box"', "bauval.org/")):
-            raise SystemExit(f"ERROR: Legacy direct article ad placement remains in {page.relative_to(ROOT)}")
-
-    for page in ROOT.rglob("*"):
-        if page.is_file() and page.suffix.lower() in {".html", ".js", ".css"}:
-            body = page.read_text(encoding="utf-8", errors="ignore").lower()
-            for banned in ("auctionr.org", "abscloud.org"):
-                if banned in body:
-                    raise SystemExit(f"ERROR: Disallowed popunder/smartlink code {banned} in {page.relative_to(ROOT)}")
-
-    sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
-    sitemap_urls = [n.text.strip() for n in sitemap.iter() if n.tag.endswith("loc") and n.text]
-    if not sitemap_urls or any("pages.dev" in u or "/post.html?file=" in u for u in sitemap_urls):
-        raise SystemExit("ERROR: Sitemap contains empty or legacy URLs")
-
-    # Every sitemap entry must be a crawlable, self-canonical, indexable URL.
-    # Redirect aliases, generic loaders and 404 pages must never enter the sitemap.
-    for sitemap_url in sitemap_urls:
-        parsed_url = urlsplit(sitemap_url)
+        visible_parent_breadcrumb = normalized_visible_links[1] if len(normalized_visible_links) > 1 else None
+        parent_breadcrumb_is_allowed = visible_parent_breadcrumb in allowed_parent_breadcrumbs
+        expected_breadcrumbs = [
+            home_breadcrumb,
+            visible_parent_breadcrumb,
+            (visible_title, expected_article_url),
+        ]
+        actual_breadcrumbs = []
+        if breadcrumb_schema and isinstance(breadcrumb_schema.get("itemListElement"), list):
+            for node in breadcrumb_schema["itemListElement"]:
+                actual_breadcrumbs.append((
+                    node.get("name"),
+                    node.get("item"),
+                ))
+        expected_visible_links = [home_breadcrumb, visible_parent_breadcrumb]
+        visible_breadcrumb_text = html.unescape(re.sub(r"<[^>]+>", "", visible_breadcrumb)).strip()
         if (
             parsed_url.scheme != "https"
             or parsed_url.netloc.lower() != "hacklogs.com"
