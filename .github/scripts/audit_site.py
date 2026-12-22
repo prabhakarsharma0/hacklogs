@@ -1268,8 +1268,11 @@ def main() -> None:
     # available through the dedicated Process and Editorial Policy pages.
     if "Hunt. Verify." in homepage_html or 'id="featured"' in homepage_html:
         raise SystemExit("ERROR: Retired homepage research-standard panel has returned")
-    if "grid-template-columns:minmax(0,1fr)!important" not in homepage_html or ".step:before{display:none!important}" not in homepage_html:
-        raise SystemExit("ERROR: Homepage field method must use the numbered vertical-list layout")
+    if (
+        "grid-template-columns:minmax(0,1fr)!important" not in readability_css
+        or ".step:before{display:none!important}" not in readability_css
+    ):
+        raise SystemExit("ERROR: Homepage field method must use the numbered vertical-list layout in the unified CSS")
     if "hacklogs-consent.js" not in homepage_html or 'id="archive-ad"' in homepage_html:
         raise SystemExit("ERROR: Homepage must use the consent-gated shared ad placement, not the retired archive slot")
     if "REPORTS · PAGE " not in homepage_html:
