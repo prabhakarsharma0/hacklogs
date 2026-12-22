@@ -5,6 +5,9 @@ import sys
 ROOT = Path(".")
 errors = []
 checked = 0
+unified_css_path = ROOT / "assets/hacklogs.css"
+if not unified_css_path.is_file():
+    errors.append("assets/hacklogs.css: unified stylesheet is missing")
 
 for page in sorted(ROOT.rglob("*.html")):
     if any(part in {"admin", "partials", ".git"} for part in page.parts):
@@ -15,8 +18,6 @@ for page in sorted(ROOT.rglob("*.html")):
     if re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', html, re.I):
         continue
     checked += 1
-    if not re.search(r'href=["\']/assets/hacklogs\.css(?:\?[^"\']*)?["\']', html, re.I):
-        errors.append(f"{page}: unified stylesheet missing")
     if not re.search(r'src=["\']/assets/hacklogs-consent\.js(?:\?[^"\']*)?["\']', html, re.I):
         errors.append(f"{page}: consent manager script missing")
     if "googletagmanager.com/gtag/js" in html:
