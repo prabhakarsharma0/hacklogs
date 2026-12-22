@@ -974,11 +974,11 @@ def main() -> None:
         template_source = article_template.read_text(encoding="utf-8", errors="replace")
         unified_article_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
         article_scope_css = re.search(
-            r"/\\* Consolidated page styles: [^\\n]+\\[hl-inline-article\\] \\*/[\\s\\S]*?(?=\\n/\\* Consolidated page styles:|\\Z)",
+            r"/\* Consolidated page styles: [^\n]+\[hl-inline-article\] \*/[\s\S]*?(?=\n/\* Consolidated page styles:|\Z)",
             unified_article_css,
         )
         if (
-            re.search(r"<style\\b", template_source, re.IGNORECASE)
+            re.search(r"<style\b", template_source, re.IGNORECASE)
             or not article_scope_css
             or "max-width:1120px" not in unified_article_css
             or "main.wrap" not in unified_article_css
