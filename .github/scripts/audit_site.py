@@ -859,7 +859,7 @@ def audit_consent_asset_versions(pages: list[Path]) -> None:
             re.IGNORECASE,
         )
         if css_refs != [expected_css]:
-            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must load exactly one unified stylesheet ({expected_css}); found {css_refs}")
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must load exactly one unified stylesheet ({expected_css}); head refs={css_refs}; head tail={head.group(1)[-500:]!r}; document has expected link={expected_css in source}")
         if js_refs != [expected_js]:
             raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must load exactly one current consent script ({expected_js}); found {js_refs}")
     print(f"OK: {len(pages)} public pages use the unified CSS and consent script cache key {build_asset_version}.")
