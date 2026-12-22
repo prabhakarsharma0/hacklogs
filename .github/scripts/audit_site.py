@@ -1478,7 +1478,7 @@ def main() -> None:
     cve_img_paths = []
     for image_tag in re.findall(r"<img\b[^>]*>", intel_html, re.IGNORECASE):
         image_src = re.search(r'\bsrc="([^"]+)"', image_tag, re.IGNORECASE)
-        if image_src and image_src.group(1).startswith("/assets/covers/"):
+        if image_src and image_src.group(1).startswith(("/assets/covers/", "/images/uploads/")):
             cve_img_paths.append(image_src.group(1))
     expected_covers = [str(item.get("cover_image") or "") for item in intelligence]
     if len(cve_img_paths) != len(intelligence) or set(cve_img_paths) != set(expected_covers):
