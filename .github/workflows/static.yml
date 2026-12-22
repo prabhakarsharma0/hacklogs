@@ -1331,7 +1331,9 @@ jobs:
                   navigation_js_path = Path("assets/hacklogs-navigation.js")
                   if not unified_css_path.is_file():
                       raise SystemExit("ERROR: Unified HackLogs stylesheet is missing")
-                  unified_css_href = f"/{unified_css_path.as_posix()}?v={build_asset_version}"
+                  # Fingerprint the filename itself. Query-only cache busting is unsafe
+                  # when an upstream CDN is configured to ignore query strings.
+                  unified_css_href = f"/assets/hacklogs-{build_asset_version}.css"
                   navigation_js_href = f"/{navigation_js_path.as_posix()}?v={build_asset_version}"
                   # Strip every legacy local stylesheet reference before adding the one bundle.
                   local_css_link_pattern = re.compile(
@@ -1568,6 +1570,15 @@ jobs:
 
       # Upload exactly once per fresh workflow run. Do not rerun this job within the same run,
       # because Pages artifacts from earlier attempts can remain and cause duplicate-name failures.
+      - name: Create immutable, content-versioned stylesheet
+        shell: bash
+        run: |
+          set -euo pipefail
+          asset_version="${GITHUB_SHA:0:12}"
+          cp assets/hacklogs.css "assets/hacklogs-${asset_version}.css"
+          test -s "assets/hacklogs-${asset_version}.css"
+          echo "Created assets/hacklogs-${asset_version}.css"
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -1599,7 +1610,20 @@ jobs:
           trap 'rm -rf "$tmpdir"' EXIT
 
           asset_version="${GITHUB_SHA:0:12}"
-          for asset in "assets/hacklogs.css?v=${asset_version}" "assets/hacklogs-navigation.js?v=${asset_version}"; do
+          css_asset="assets/hacklogs-${asset_version}.css"
+          curl --fail --silent --show-error --location \
+            -D "$tmpdir/unified-css.headers" \
+            "${PAGES_URL%/}/${css_asset}" \
+            -o "$tmpdir/unified-css"
+          grep -Eiq '^content-type:[[:space:]]*text/css([;[:space:]]|$)' "$tmpdir/unified-css.headers" || {
+            echo "ERROR: Unified stylesheet must be served as text/css"
+            cat "$tmpdir/unified-css.headers"
+            exit 1
+          }
+          test -s "$tmpdir/unified-css"
+          echo "Verified published CSS asset and text/css MIME type: ${css_asset}"
+
+          for asset in "assets/hacklogs-navigation.js?v=${asset_version}"; do
             curl --fail --silent --show-error --location "${PAGES_URL%/}/${asset}" -o /dev/null
             echo "Verified published shared asset: ${asset}"
           done
@@ -1656,7 +1680,7 @@ jobs:
             echo "ERROR: Published Tools hub should have four visible OPEN TOOL actions; found $action_count"
             exit 1
           fi
-          curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs.css?v=${GITHUB_SHA:0:12}" -o "$tmpdir/chrome.css"
+          curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs-${GITHUB_SHA:0:12}.css" -o "$tmpdir/chrome.css"
           grep -Fq 'body.hacklogs-tools-page .tool-card-action{' "$tmpdir/chrome.css" || {
             echo "ERROR: Published Tools hub action styling is missing from the shared stylesheet"
             exit 1
@@ -1664,7 +1688,7 @@ jobs:
           echo "Verified published Tools hub diagrams, four OPEN TOOL actions and scoped readability CSS."
 
           unified_css="$tmpdir/hacklogs.css"
-          curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs.css?v=${GITHUB_SHA:0:12}" -o "$unified_css"
+          curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs-${GITHUB_SHA:0:12}.css" -o "$unified_css"
           for expected in "FINAL CANONICAL CHROME" "width:calc(100% - 96px)!important" "scroll-padding-top:96px!important" "mask-image:linear-gradient(90deg,transparent 0,#000 52px" "header#site-header .site-header-inner{" "header#site-header .site-nav>a.site-nav-cta" "background:#c8ff62!important" "color:#10170b!important" ".site-footer>.footer-inner," "text-align:left!important" "main a.hl-btn:not(.secondary)" "main button:not(.search-clear)" "main .hl-page-banner p{"; do
             grep -Fq "$expected" "$unified_css" || {
               echo "ERROR: Shared shell stylesheet is missing contract: $expected"
@@ -1686,7 +1710,7 @@ jobs:
               echo "ERROR: $route does not contain exactly one canonical shared header and footer (header=$header_count footer=$footer_count)"
               exit 1
             fi
-            python -c 'import re,sys; from pathlib import Path; p,c,r=sys.argv[1:]; s=Path(p).read_text(encoding="utf-8"); h=re.search(r"<header\b[^>]*class=\"[^\"]*\bsite-header\b[^\"]*\"[^>]*>[\s\S]*?</header\s*>",s,re.I); f=re.search(r"<footer\b[^>]*class=\"[^\"]*\bsite-footer\b[^\"]*\"[^>]*>[\s\S]*?</footer\s*>",s,re.I); d=re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>",s,re.I); assert h and f and d, f"{r}: shared header/footer/head missing"; h=h.group(0); f=f.group(0); n=re.search(r"<nav\b[^>]*class=\"[^\"]*\bsite-nav\b[^\"]*\"[^>]*>([\s\S]*?)</nav\s*>",h,re.I); assert n, f"{r}: primary navigation missing"; links=re.findall(r"<a\b[^>]*class=\"[^\"]*\bsite-nav-link\b[^\"]*\"",(n.group(1)),re.I); assert len(links)==6, f"{r}: expected six nav links, got {len(links)}"; assert "href=\"/contact/\"" in h and re.search(r"class=\"[^\"]*\bsite-nav-cta\b[^\"]*\" ",h,re.I), f"{r}: Contact CTA missing from header"; assert "linkedin.com/in/prabhakar-sharmaps/" not in h, f"{r}: unwanted LinkedIn header link"; assert "linkedin.com/in/prabhakar-sharmaps/" in f, f"{r}: LinkedIn footer link missing"; expected=f"/assets/hacklogs.css?v={c[:12]}"; styles=[(m.group(1)) for tag in re.findall(r"<link\b[^>]*>",d.group(1),re.I) if re.search(r"\brel=\"stylesheet\"",tag,re.I) for m in [re.search(r"\bhref=\"([^\"]+)\"",tag,re.I)] if m]; assert styles.count(expected)==1 and styles[-1]==expected, f"{r}: shared shell stylesheet must be present once and last"; print(f"Verified shared shell: {r}")' "$output" "$GITHUB_SHA" "$route"
+            python -c 'import re,sys; from pathlib import Path; p,c,r=sys.argv[1:]; s=Path(p).read_text(encoding="utf-8"); h=re.search(r"<header\b[^>]*class=\"[^\"]*\bsite-header\b[^\"]*\"[^>]*>[\s\S]*?</header\s*>",s,re.I); f=re.search(r"<footer\b[^>]*class=\"[^\"]*\bsite-footer\b[^\"]*\"[^>]*>[\s\S]*?</footer\s*>",s,re.I); d=re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>",s,re.I); assert h and f and d, f"{r}: shared header/footer/head missing"; h=h.group(0); f=f.group(0); n=re.search(r"<nav\b[^>]*class=\"[^\"]*\bsite-nav\b[^\"]*\"[^>]*>([\s\S]*?)</nav\s*>",h,re.I); assert n, f"{r}: primary navigation missing"; links=re.findall(r"<a\b[^>]*class=\"[^\"]*\bsite-nav-link\b[^\"]*\"",(n.group(1)),re.I); assert len(links)==6, f"{r}: expected six nav links, got {len(links)}"; assert "href=\"/contact/\"" in h and re.search(r"class=\"[^\"]*\bsite-nav-cta\b[^\"]*\" ",h,re.I), f"{r}: Contact CTA missing from header"; assert "linkedin.com/in/prabhakar-sharmaps/" not in h, f"{r}: unwanted LinkedIn header link"; assert "linkedin.com/in/prabhakar-sharmaps/" in f, f"{r}: LinkedIn footer link missing"; expected=f"/assets/hacklogs-{c[:12]}.css"; styles=[(m.group(1)) for tag in re.findall(r"<link\b[^>]*>",d.group(1),re.I) if re.search(r"\brel=\"stylesheet\"",tag,re.I) for m in [re.search(r"\bhref=\"([^\"]+)\"",tag,re.I)] if m]; assert styles.count(expected)==1 and styles[-1]==expected, f"{r}: shared shell stylesheet must be present once and last"; print(f"Verified shared shell: {r}")' "$output" "$GITHUB_SHA" "$route"
           }
 
           for route in "/" "about/" "contact/" "bug-hunting/" "writeups/" "cve-explained/" "research-method/" "about.html" "services.html" "contact.html" "writeups.html" "security-intelligence.html" "double-take/" "tools/" "tools/jwt-decoder/" "tools/security-headers-checker/" "tools/idor-bola-mapper/" "tools/account-lineage/"; do
