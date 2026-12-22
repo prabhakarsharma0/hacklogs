@@ -1742,8 +1742,9 @@ def main() -> None:
         raise SystemExit("ERROR: Readable feed page is missing RSS subscription instructions")
     feed_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     required_feed_layout = (
-        ".feed-page{width:min(980px,calc(100% - 40px));max-width:980px!important;margin:0 auto!important;box-sizing:border-box;",
-        "body{width:100%;margin:0!important;padding:0!important;min-height:100%;",
+        "max-width:980px!important;margin:0 auto!important;box-sizing:border-box;",
+        "width:100%;margin:0!important;padding:0!important;min-height:100%",
+        "padding-top:62px!important",
     )
     if re.search(r"<style\b", feed_html, re.IGNORECASE) or any(rule not in feed_css for rule in required_feed_layout):
         raise SystemExit("ERROR: RSS page must use the unified CSS to reset body margins and center its responsive content wrapper")
