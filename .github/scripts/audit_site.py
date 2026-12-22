@@ -1820,7 +1820,13 @@ def main() -> None:
                 f"ERROR: BlogPosting/BreadcrumbList structured data or visible byline/breadcrumb "
                 f"is incomplete or inconsistent in {page.relative_to(ROOT)} "
                 f"(headline={article_schema.get('headline') if article_schema else None!r}; "
-                f"visible_title={visible_title!r}; breadcrumbs={actual_breadcrumbs!r})"
+                f"visible_title={visible_title!r}; breadcrumbs={actual_breadcrumbs!r}; "
+                f"description_match={bool(article_schema and article_schema.get('description') == meta_content_value(source, 'name', 'description'))}; "
+                f"url_match={bool(article_schema and article_schema.get('url') == expected_article_url)}; "
+                f"image_match={bool(article_schema and article_schema.get('image') == expected_image)}; "
+                f"author={(article_schema or {}).get('author')!r}; publisher={(article_schema or {}).get('publisher')!r}; "
+                f"dates={bool(article_schema and article_schema.get('datePublished') and article_schema.get('dateModified'))}; "
+                f"visible_links={normalized_visible_links!r}; byline={'By Prabhakar Sharma' in source})"
             )
         seo_titles_checked += 1
         if "window.HACKLOGS_STATIC_ARTICLE =" not in source:
