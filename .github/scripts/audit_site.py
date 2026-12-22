@@ -201,8 +201,8 @@ def audit_page_layout_contract() -> None:
         raise SystemExit("ERROR: Canonical shared header partial is incomplete")
     if 'class="site-footer"' not in shared_footer or "footer-connect" not in shared_footer:
         raise SystemExit("ERROR: Canonical shared footer partial is incomplete")
-    if "shell_css_href" not in workflow_source or "global shell last" not in workflow_source:
-        raise SystemExit("ERROR: Build must load the global shell stylesheet after page-specific styles")
+    if "unified_css_href" not in workflow_source or "assets/hacklogs.css" not in workflow_source:
+        raise SystemExit("ERROR: Build must publish the single unified responsive stylesheet")
     if 'class="hl-page-banner"' not in about or "class=\"hl-about-intro\"" not in about:
         raise SystemExit("ERROR: About page must use the shared page banner and intro rhythm")
     if "hl-two-col" in about or "hl-visual" in about:
