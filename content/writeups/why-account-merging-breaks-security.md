@@ -23,6 +23,7 @@ That's the bug this post is about.
 - **Validation signal:** In the local example, the unfixed endpoint returns success and copies the synthetic premium flag and saved items without target-account approval. The fixed example rejects a request without the target-side confirmation code.
 - **Expected security property:** Both account owners must explicitly authorize the merge, and the server must verify that approval before transferring data or entitlements.
 
+Account merges sit beside other authorization-sensitive identity transitions. [Team Invitation Vulnerabilities](/hackers-abuse/) examines how an invite must remain bound to its intended identity and role, while [Beyond IDOR: Finding Hidden Delete Permissions](/beyond-idor/) shows why account membership must not be mistaken for permission to perform a specific action. The [AI Bug Bounty Agents: Test for False Negatives](/ai-bounty/) lab adds a practical way to check whether automated workflows miss these boundaries.
 
 ## Spot it yourself first
 
@@ -233,7 +234,7 @@ This is a minimal in-memory teaching example. It does not implement production-g
 
 ## Related HackLogs Research
 
-Authorization bugs can also appear when different application layers interpret the same request differently. See [Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate Parameters](https://hacklogs.com/server-side/) for a practical example involving duplicate parameters and inconsistent checks.
+Account ownership and membership are only part of the same trust-boundary problem. Continue with [Team Invitation Vulnerabilities](/hackers-abuse/) to compare recipient and role binding, [Beyond IDOR: Finding Hidden Delete Permissions](/beyond-idor/) to examine action-specific API authorization, and [AI Bug Bounty Agents: Test for False Negatives](/ai-bounty/) to measure what an automated workflow can miss. For a separate example of inconsistent request interpretation, see [Server-Side Parameter Pollution (SSPP)](https://hacklogs.com/server-side/).
 
 ## The pattern to remember
 
