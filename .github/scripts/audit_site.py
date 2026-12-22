@@ -1844,6 +1844,18 @@ def main() -> None:
         if any(legacy in source for legacy in ('id="desktop-banner"', 'id="mobile-banner"', 'class="native-ad-box"', "bauval.org/")):
             raise SystemExit(f"ERROR: Legacy direct article ad placement remains in {page.relative_to(ROOT)}")
 
+    for page in ROOT.rglob("*"):
+        if page.is_file() and page.suffix.lower() in {".html", ".js", ".css"}:
+            body = page.read_text(encoding="utf-8", errors="ignore").lower()
+            for banned in ("auctionr.org", "abscloud.org"):
+                if banned in body:
+                    raise SystemExit(f"ERROR: Disallowed popunder/smartlink code {banned} in {page.relative_to(ROOT)}")
+
+    sitemap = ET.parse(ROOT / "sitemap.xml").getroot()
+    sitemap_urls = [n.text.strip() for n in sitemap.iter() if n.tag.endswith("loc") and n.text]
+    if not sitemap_urls or any("pages.dev" in u or "/post.html?file=" in u for u in sitemap_urls):
+        raise SystemExit("ERROR: Sitemap contains empty or legacy URLs")
+
     # Every sitemap entry must be a crawlable, self-canonical, indexable URL.
     # Redirect aliases, generic loaders and 404 pages must never enter the sitemap.
     for sitemap_url in sitemap_urls:
