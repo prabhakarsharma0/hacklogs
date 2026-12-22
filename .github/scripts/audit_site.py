@@ -1357,6 +1357,7 @@ def main() -> None:
 
     lineage_page = ROOT / "tools" / "account-lineage" / "index.html"
     lineage_source = lineage_page.read_text(encoding="utf-8")
+    unified_tool_css = (ROOT / "assets" / "hacklogs.css").read_text(encoding="utf-8")
     for required in (
         'rel="canonical" href="https://hacklogs.com/tools/account-lineage/"',
         'id="har-files"',
@@ -1364,83 +1365,103 @@ def main() -> None:
         'id="manual-form"',
         'id="export-json"',
         'AccountLineageEngine',
+        'class="al-hero"',
+        'class="al-hero-art"',
+        'class="al-flow-line main"',
+        'class="al-motion-sweep"',
     ):
         if required not in lineage_source:
-            raise SystemExit(f"ERROR: AccountLineage page is missing required feature/SEO marker: {required}")
+            raise SystemExit(f"ERROR: AccountLineage page is missing required feature/markup marker: {required}")
     for forbidden in ("localStorage", "XMLHttpRequest", "navigator.sendBeacon", "fetch("):
         if forbidden in lineage_source:
             raise SystemExit(f"ERROR: AccountLineage must not persist or transmit captured input ({forbidden})")
-
     for required in (
-        'class="al-hero"',
-        'class="al-hero-art"',
-        '@keyframes alFlowDash',
-        'prefers-reduced-motion:reduce',
-        'class="al-flow-line main"',
+        "@keyframes hl-inline-tools-account-lineage-alSweepPass",
+        "@keyframes hl-inline-tools-account-lineage-alFlowDash",
+        "animation-duration:10s!important",
+        "animation-duration:8s!important",
+        "prefers-reduced-motion:reduce",
     ):
-        if required not in lineage_source:
-            raise SystemExit(f"ERROR: AccountLineage shared visual system is missing: {required}")
+        if required not in unified_tool_css:
+            raise SystemExit(f"ERROR: AccountLineage motion CSS is missing from the unified stylesheet: {required}")
     if "--al-bg" in lineage_source or "radial-gradient(ellipse at 78% 8%" in lineage_source:
         raise SystemExit("ERROR: AccountLineage still contains its retired standalone theme overrides")
 
-    # Each tool page must ship a topic-specific motion illustration with an accessible
-    # reduced-motion fallback. This catches missing markup, renamed keyframes and regressions.
+    # Each tool page must ship topic-specific motion CSS in the single bundle,
+    # while its semantic motion elements remain in HTML.
     motion_contracts = {
-        "tools/index.html": (
-            'class="tools-console"',
-            'class="tools-workflow-diagram"',
-            'class="tool-card-diagram"',
-            'class="tool-card-action"',
-            "prefers-reduced-motion",
-        ),
-        "tools/jwt-decoder/index.html": (
-            'class="jwt-motion"',
-            'class="jwt-motion-scan"',
-            "@keyframes jwtTokenTravel",
-            "@keyframes jwtScanPass",
-            "animation-duration:6s!important",
-            "animation-duration:8s!important",
-            "prefers-reduced-motion:reduce",
-        ),
-        "tools/security-headers-checker/index.html": (
-            'class="shc-motion"',
-            'class="shc-motion-scan"',
-            'position:relative;isolation:isolate;overflow:hidden',
-            "@keyframes shcHeaderPulse",
-            "@keyframes shcScanPass{0%{top:0}100%{top:calc(100% - 3px)}}",
-            "animation-duration:6s!important",
-            "animation-duration:8s!important",
-            "prefers-reduced-motion:reduce",
-        ),
-        "tools/idor-bola-mapper/index.html": (
-            'class="bola-motion"',
-            'class="bola-motion-links"',
-            '<div class="bola-motion-path">',
-            ".bola-motion-links{position:absolute;left:21%;right:21%;top:50%;height:1px;z-index:0",
-            'position:relative;z-index:1;display:grid;',
-            "@keyframes bolaObjectTravel",
-            "@keyframes bolaScanPass",
-            "animation-duration:5s!important",
-            "animation-duration:9s!important",
-            "prefers-reduced-motion:reduce",
-        ),
-        "tools/account-lineage/index.html": (
-            'class="al-hero-art"',
-            'class="al-motion-sweep"',
-            "@keyframes alSweepPass",
-            "@keyframes alFlowDash",
-            "animation-duration:10s!important",
-            "animation-duration:8s!important",
-            "prefers-reduced-motion:reduce",
-        ),
+        "tools/index.html": {
+            "html": (
+                'class="tools-console"',
+                'class="tools-workflow-diagram"',
+                'class="tool-card-diagram"',
+                'class="tool-card-action"',
+            ),
+            "css": (
+                ".tools-console{",
+                ".tools-workflow-diagram",
+                ".tool-card-diagram",
+                "prefers-reduced-motion:reduce",
+            ),
+        },
+        "tools/jwt-decoder/index.html": {
+            "html": ('class="jwt-motion"', 'class="jwt-motion-scan"'),
+            "css": (
+                "@keyframes hl-inline-tools-jwt-decoder-jwtTokenTravel",
+                "@keyframes hl-inline-tools-jwt-decoder-jwtScanPass",
+                "animation-duration:6s!important",
+                "animation-duration:8s!important",
+                "prefers-reduced-motion:reduce",
+            ),
+        },
+        "tools/security-headers-checker/index.html": {
+            "html": ('class="shc-motion"', 'class="shc-motion-scan"'),
+            "css": (
+                ".shc-motion-header{",
+                "@keyframes hl-inline-tools-security-headers-checker-shcHeaderPulse",
+                "@keyframes hl-inline-tools-security-headers-checker-shcScanPass",
+                "animation-duration:6s!important",
+                "animation-duration:8s!important",
+                "prefers-reduced-motion:reduce",
+            ),
+        },
+        "tools/idor-bola-mapper/index.html": {
+            "html": (
+                'class="bola-motion"',
+                'class="bola-motion-links"',
+                '<div class="bola-motion-path">',
+            ),
+            "css": (
+                ".bola-motion-links{position:absolute;left:21%;right:21%;top:50%;height:1px;z-index:0",
+                'position:relative;z-index:1;display:grid;',
+                "@keyframes hl-inline-tools-idor-bola-mapper-bolaObjectTravel",
+                "@keyframes hl-inline-tools-idor-bola-mapper-bolaScanPass",
+                "animation-duration:5s!important",
+                "animation-duration:9s!important",
+                "prefers-reduced-motion:reduce",
+            ),
+        },
+        "tools/account-lineage/index.html": {
+            "html": ('class="al-hero-art"', 'class="al-motion-sweep"'),
+            "css": (
+                "@keyframes hl-inline-tools-account-lineage-alSweepPass",
+                "@keyframes hl-inline-tools-account-lineage-alFlowDash",
+                "animation-duration:10s!important",
+                "animation-duration:8s!important",
+                "prefers-reduced-motion:reduce",
+            ),
+        },
     }
-    for relative, markers in motion_contracts.items():
+    for relative, contract in motion_contracts.items():
         motion_source = (ROOT / relative).read_text(encoding="utf-8")
         if "data-enable-motion" in motion_source or "MOTION SOFTENED FOR ACCESSIBILITY" in motion_source:
             raise SystemExit(f"ERROR: Detached motion opt-in UI remains in {relative}")
-        for marker in markers:
+        for marker in contract["html"]:
             if marker not in motion_source:
-                raise SystemExit(f"ERROR: Tool motion contract missing {marker!r} in {relative}")
+                raise SystemExit(f"ERROR: Tool motion markup missing {marker!r} in {relative}")
+        for marker in contract["css"]:
+            if marker not in unified_tool_css:
+                raise SystemExit(f"ERROR: Tool motion CSS missing {marker!r} in the unified bundle ({relative})")
 
     def meta_content_value(source: str, attribute: str, key: str) -> str | None:
         pattern = re.compile(
