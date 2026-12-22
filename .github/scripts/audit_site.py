@@ -1756,7 +1756,7 @@ def main() -> None:
             re.IGNORECASE,
         )
         visible_title = html.unescape(re.sub(r"<[^>]+>", "", title_h1_match.group(1))).strip() if title_h1_match else ""
-        is_intelligence_page = 'window.HACKLOGS_CONTENT_TYPE = "Security Intelligence"' in source
+        is_intelligence_page = 'window.HACKLOGS_CONTENT_FOLDER = "content/intelligence"' in source
         expected_parent = "CVE Explained" if is_intelligence_page else "Writeups"
         expected_parent_url = (
             "https://hacklogs.com/cve-explained/"
