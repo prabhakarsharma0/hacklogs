@@ -270,7 +270,7 @@ def audit_page_layout_contract() -> None:
 
     # Every page uses the same single, versioned responsive stylesheet.
     build_asset_version = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()[:12]
-    expected_unified_css = f"/assets/hacklogs.css?v={build_asset_version}"
+    expected_unified_css = f"/assets/hacklogs-{build_asset_version}.css"
     for page_name, page_source in (("index.html", homepage), ("security-intelligence.html", cve)):
         stylesheet_hrefs = []
         for link_tag in re.findall(r"<link[^>]*>", page_source, re.IGNORECASE):
@@ -343,7 +343,7 @@ def audit_shared_shell_output(pages: list[Path]) -> int:
         build_version = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()[:12]
     except (OSError, subprocess.CalledProcessError) as exc:
         raise SystemExit(f"ERROR: Cannot determine build commit for unified CSS audit: {exc}")
-    expected_css = f"/assets/hacklogs.css?v={build_version}"
+    expected_css = f"/assets/hacklogs-{build_version}.css"
     expected_navigation = f"/assets/hacklogs-navigation.js?v={build_version}"
     footer_pattern = re.compile(
         r'<footer\b[^>]*class=["\'][^"\']*\bsite-footer\b[^"\']*["\'][^>]*>[\s\S]*?</footer\s*>',
@@ -837,7 +837,7 @@ def audit_consent_asset_versions(pages: list[Path]) -> None:
         ).strip()[:12]
     except (OSError, subprocess.CalledProcessError) as error:
         raise SystemExit(f"ERROR: Could not determine consent asset build version: {error}")
-    expected_css = f"/assets/hacklogs.css?v={build_asset_version}"
+    expected_css = f"/assets/hacklogs-{build_asset_version}.css"
     expected_js = f"/assets/hacklogs-consent.js?v={build_asset_version}"
     for page in pages:
         source = page.read_text(encoding="utf-8", errors="replace")
