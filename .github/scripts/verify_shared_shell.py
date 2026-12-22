@@ -68,7 +68,7 @@ def main() -> None:
     if "linkedin.com/in/prabhakar-sharmaps/" not in footer:
         fail(f"{route} has lost the LinkedIn footer link")
 
-    expected_shell = f"/assets/hacklogs.css?v={commit[:12]}"
+    expected_shell = f"/assets/hacklogs-{commit[:12]}.css"
     stylesheet_hrefs = []
     for tag in re.findall(r'<link\b[^>]*>', head_match.group(1), re.IGNORECASE):
         if not re.search(r'\brel=["\']stylesheet["\']', tag, re.IGNORECASE):
