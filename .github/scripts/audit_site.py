@@ -1738,28 +1738,89 @@ def main() -> None:
             re.IGNORECASE,
         )
         if len(schema_blocks) != 1:
-            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must contain exactly one JSON-LD block")
+            raise SystemExit(f"ERROR: {page.relative_to(ROOT)} must contain exactly one JSON-LD graph")
         try:
-            article_schema = json.loads(schema_blocks[0])
+            structured_data = json.loads(schema_blocks[0])
         except json.JSONDecodeError as exc:
             raise SystemExit(f"ERROR: Invalid JSON-LD in {page.relative_to(ROOT)}: {exc}")
+        graph = structured_data.get("@graph") if isinstance(structured_data, dict) else None
+        if structured_data.get("@context") != "https://schema.org" or not isinstance(graph, list):
+            raise SystemExit(f"ERROR: JSON-LD must expose a schema.org @graph in {page.relative_to(ROOT)}")
+        article_schema = next((node for node in graph if node.get("@type") == "BlogPosting"), None)
+        breadcrumb_schema = next((node for node in graph if node.get("@type") == "BreadcrumbList"), None)
         expected_article_url = f"https://hacklogs.com/{page.parent.name}/"
         expected_image = meta_content_value(source, "property", "og:image")
+        title_h1_match = re.search(
+            r'<h1\b[^>]*\bid=["\']title["\'][^>]*>([\s\S]*?)</h1\s*>',
+            source,
+            re.IGNORECASE,
+        )
+        visible_title = html.unescape(re.sub(r"<[^>]+>", "", title_h1_match.group(1))).strip() if title_h1_match else ""
+        is_intelligence_page = 'window.HACKLOGS_CONTENT_TYPE = "Security Intelligence"' in source
+        expected_parent = "CVE Explained" if is_intelligence_page else "Writeups"
+        expected_parent_url = (
+            "https://hacklogs.com/cve-explained/"
+            if is_intelligence_page
+            else "https://hacklogs.com/writeups/"
+        )
+        expected_breadcrumbs = [
+            ("Home", "https://hacklogs.com/"),
+            (expected_parent, expected_parent_url),
+            (visible_title, expected_article_url),
+        ]
+        actual_breadcrumbs = []
+        if breadcrumb_schema and isinstance(breadcrumb_schema.get("itemListElement"), list):
+            for node in breadcrumb_schema["itemListElement"]:
+                actual_breadcrumbs.append((
+                    node.get("name"),
+                    node.get("item"),
+                ))
+        visible_breadcrumb_match = re.search(
+            r'<nav\b(?=[^>]*\bclass=["\'][^"\']*\barticle-breadcrumb\b[^"\']*["\'])[^>]*>([\s\S]*?)</nav\s*>',
+            source,
+            re.IGNORECASE,
+        )
+        visible_breadcrumb = visible_breadcrumb_match.group(1) if visible_breadcrumb_match else ""
+        visible_breadcrumb_links = re.findall(
+            r'<a\b[^>]*\bhref=["\']([^"\']+)["\'][^>]*>([\s\S]*?)</a>',
+            visible_breadcrumb,
+            re.IGNORECASE,
+        )
+        normalized_visible_links = [
+            (html.unescape(label).strip(), urljoin(expected_article_url, html.unescape(href).strip()))
+            for href, label in visible_breadcrumb_links
+        ]
+        expected_visible_links = [
+            ("Home", "https://hacklogs.com/"),
+            (expected_parent, expected_parent_url),
+        ]
         if (
-            article_schema.get("@context") != "https://schema.org"
-            or article_schema.get("@type") != "TechArticle"
-            or not article_schema.get("headline")
+            not article_schema
+            or not breadcrumb_schema
+            or len(graph) != 2
+            or article_schema.get("headline") != visible_title
+            or not visible_title
             or article_schema.get("description") != meta_content_value(source, "name", "description")
             or article_schema.get("url") != expected_article_url
             or (article_schema.get("mainEntityOfPage") or {}).get("@id") != expected_article_url
             or article_schema.get("image") != expected_image
-            or (article_schema.get("author") or {}).get("name") != "HackLogs"
+            or (article_schema.get("author") or {}).get("@type") != "Person"
+            or (article_schema.get("author") or {}).get("name") != "Prabhakar Sharma"
+            or (article_schema.get("author") or {}).get("url") != "https://www.linkedin.com/in/prabhakar-sharmaps/"
             or (article_schema.get("publisher") or {}).get("name") != "HackLogs"
+            or not article_schema.get("datePublished")
+            or not article_schema.get("dateModified")
+            or breadcrumb_schema.get("@id") != expected_article_url + "#breadcrumb"
+            or actual_breadcrumbs != expected_breadcrumbs
+            or normalized_visible_links != expected_visible_links
+            or visible_title not in html.unescape(re.sub(r"<[^>]+>", "", visible_breadcrumb)).strip()
+            or "By Prabhakar Sharma" not in source
         ):
             raise SystemExit(
-                f"ERROR: TechArticle JSON-LD is incomplete or inconsistent in {page.relative_to(ROOT)} "
-                f"(schema description={article_schema.get('description')!r}; "
-                f"page description={meta_content_value(source, 'name', 'description')!r})"
+                f"ERROR: BlogPosting/BreadcrumbList structured data or visible byline/breadcrumb "
+                f"is incomplete or inconsistent in {page.relative_to(ROOT)} "
+                f"(headline={article_schema.get('headline') if article_schema else None!r}; "
+                f"visible_title={visible_title!r}; breadcrumbs={actual_breadcrumbs!r})"
             )
         seo_titles_checked += 1
         if "window.HACKLOGS_STATIC_ARTICLE =" not in source:
