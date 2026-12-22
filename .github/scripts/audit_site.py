@@ -297,22 +297,17 @@ def audit_page_layout_contract() -> None:
         raise SystemExit("ERROR: Tools pages are missing their independent workspace width")
     if re.search(r"body\s+\.shell\s*\{[^}]*\bwidth\s*:", tools_page, re.IGNORECASE | re.DOTALL):
         raise SystemExit("ERROR: Tools hub contains a global body .shell width override")
-    tools_scope_marker = "/* Consolidated page styles: tools/index.html [hl-inline-tools] */"
-    tools_scope_blocks = re.findall(
-        re.escape(tools_scope_marker) + r"\s*([\s\S]*?)(?=\n/\* Consolidated page styles:|\Z)",
-        shell_css,
-    )
-    tools_styles = "\n".join(tools_scope_blocks)
-    if (
-        not tools_styles
-        or ".tools-hero" not in tools_styles
-        or ".tool-card" not in tools_styles
-        or len(tools_styles) > 32000
+    if re.search(r"<style\b", tools_page, re.IGNORECASE):
+        raise SystemExit("ERROR: Tools hub still contains inline CSS instead of using the unified stylesheet")
+    for required_tool_style in (
+        ".tools-hero{",
+        ".tools-console{",
+        ".tools-grid{",
+        ".tool-card{",
+        ".tool-card-content{",
     ):
-        raise SystemExit("ERROR: Tools hub styles are missing from the single scoped CSS bundle")
-    for dead_home_selector in (".archive", ".report", ".signal-row", ".ticker-track", ".hunt-console"):
-        if dead_home_selector in tools_styles:
-            raise SystemExit(f"ERROR: Copied homepage selector {dead_home_selector} remains in the Tools styles")
+        if required_tool_style not in shell_css:
+            raise SystemExit(f"ERROR: Tools hub design rule is missing from the unified CSS: {required_tool_style}")
 
     if not re.search(r"<main\b", about, re.IGNORECASE) or not re.search(r"<article\b", about, re.IGNORECASE):
         raise SystemExit("ERROR: Editorial/legal pages lost their reading-page structure")
