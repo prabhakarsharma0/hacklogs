@@ -849,7 +849,7 @@ def audit_consent_asset_versions(pages: list[Path]) -> None:
         if not head:
             raise SystemExit(f"ERROR: {page.relative_to(ROOT)} has no head for stylesheet validation")
         css_refs = re.findall(
-            r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']([^"\']*hacklogs\.css(?:\?[^"\']*)?)["\'])[^>]*>',
+            r'<link\b(?=[^>]*\brel=["\']stylesheet["\'])(?=[^>]*\bhref=["\']([^"\']*hacklogs-[0-9a-f]{12}\.css(?:\?[^"\']*)?)["\'])[^>]*>',
             head.group(1),
             re.IGNORECASE,
         )
