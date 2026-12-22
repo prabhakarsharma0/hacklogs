@@ -1217,6 +1217,9 @@ jobs:
               updated_html = original_html
               redirect_only = bool(re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', updated_html, re.IGNORECASE))
               redirect_only = redirect_only or bool(re.fullmatch(r"google[0-9a-f]+\.html", html_page.name, re.IGNORECASE))
+              # Root legal/static pages are content, never redirect-only files.
+              if html_page.name in STATIC_PAGES:
+                  redirect_only = False
               if not redirect_only:
                   # Replace old .html navigation URLs with the clean directory routes.
                   # Keep bare in-page anchors (for example href="#research") intact.
@@ -1456,6 +1459,9 @@ jobs:
               updated_html = original_html
               redirect_only = bool(re.search(r'<meta\b[^>]*\bhttp-equiv=["\']refresh["\']', updated_html, re.IGNORECASE))
               redirect_only = redirect_only or bool(re.fullmatch(r"google[0-9a-f]+\.html", html_page.name, re.IGNORECASE))
+              # Root legal/static pages are content, never redirect-only files.
+              if html_page.name in STATIC_PAGES:
+                  redirect_only = False
               if redirect_only:
                   # Redirect and verification-only documents do not need stylesheets.
                   updated_html = re.sub(
