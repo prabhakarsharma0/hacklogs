@@ -1541,6 +1541,40 @@ jobs:
                   if any("bauval.org" in block for block in script_blocks):
                       raise SystemExit(f"ERROR: Direct ad-provider script survived in {html_page}")
 
+              # Final stylesheet failsafe, after every page transform: normal pages get
+              # exactly one fingerprinted bundle; redirects and verification files get none.
+              if not redirect_only:
+                  if not re.search(r"</head\s*>", updated_html, re.IGNORECASE):
+                      raise SystemExit(f"ERROR: Public page has no closing head for unified CSS: {html_page}")
+                  updated_html = re.sub(
+                      r"""<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*>""",
+                      "",
+                      updated_html,
+                      flags=re.IGNORECASE,
+                  )
+                  updated_html = re.sub(
+                      r"""<link\b(?=[^>]*\brel=["']preload["'])(?=[^>]*\bas=["']style["'])[^>]*>""",
+                      "",
+                      updated_html,
+                      flags=re.IGNORECASE,
+                  )
+                  unified_css_href = "/assets/hacklogs-" + CONTENT_REF[:12] + ".css"
+                  unified_css_tag = '  <link rel="stylesheet" href="' + unified_css_href + '">\n</head>'
+                  updated_html = re.sub(
+                      r"</head\s*>",
+                      lambda _match: unified_css_tag,
+                      updated_html,
+                      count=1,
+                      flags=re.IGNORECASE,
+                  )
+                  style_refs = re.findall(
+                      r"""<link\b(?=[^>]*\brel=["']stylesheet["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>""",
+                      updated_html,
+                      re.IGNORECASE,
+                  )
+                  if style_refs != [unified_css_href]:
+                      raise SystemExit(f"ERROR: {html_page} must finish with exactly one unified stylesheet; found {style_refs}")
+
               if updated_html != original_html:
                   html_page.write_text(updated_html, encoding="utf-8")
 
