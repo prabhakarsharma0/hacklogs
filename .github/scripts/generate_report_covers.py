@@ -6,7 +6,8 @@ from PIL import Image, ImageOps
 import cairocffi as cairo
 import cairosvg
 from pathlib import Path
-from datetime import datetime
+from datetime import datetime, timezone
+import subprocess
 from urllib.parse import urlsplit
 
 ROOT = Path.cwd()
@@ -391,6 +392,22 @@ def main():
             else:
                 raise SystemExit(f"ERROR: Article page is missing for cover {slug}")
         source = page.read_text(encoding="utf-8")
+        # Publish a visible breadcrumb that matches the structured BreadcrumbList.
+        is_intelligence_page = item in intelligence
+        parent_name = "CVE Explained" if is_intelligence_page else "Writeups"
+        parent_url = BASE + ("/cve-explained/" if is_intelligence_page else "/writeups/")
+        breadcrumb_markup = (
+            '<nav class="article-breadcrumb" aria-label="Breadcrumb">'
+            '<a href="/">Home</a><span aria-hidden="true">/</span>'
+            f'<a href="{html.escape(parent_url, quote=True)}">{html.escape(parent_name)}</a>'
+            '<span aria-hidden="true">/</span>'
+            f'<span aria-current="page">{html.escape(title_raw)}</span>'
+            '</nav>'
+        )
+        breadcrumb_placeholder = '<nav class="article-breadcrumb" id="article-breadcrumb" aria-label="Breadcrumb"></nav>'
+        if breadcrumb_placeholder not in source:
+            raise SystemExit(f"ERROR: Article breadcrumb placeholder is missing for {slug}")
+        source = source.replace(breadcrumb_placeholder, breadcrumb_markup, 1)
         # Keep the topic-specific SVG as the on-page article cover, but do not use SVG for social previews.
         # LinkedIn's crawler may not render SVG Open Graph images consistently. Use the 1200x630 PNG social preview.
         social_image = BASE + f"/assets/social-covers/{slug}-{fingerprint}.png"
@@ -436,42 +453,86 @@ def main():
         source, n = re.subn(r"</head\s*>", variable+"\n</head>", source, count=1, flags=re.I)
         if n != 1:
             raise SystemExit(f"ERROR: Could not inject cover metadata into {slug}")
-        # Emit one evidence-aligned TechArticle entity for every published report.
-        # The social image is the same unique 1200x630 PNG used by Open Graph/Twitter.
+        # Emit BlogPosting + BreadcrumbList JSON-LD for every published report.
+        # Social image is the article-specific 1200x630 PNG shared by Open Graph/Twitter.
         published = str(item.get("date") or "").strip()
+        published_dt = None
         if published:
             try:
-                published = datetime.fromisoformat(published.replace("Z", "+00:00")).isoformat()
+                published_dt = datetime.fromisoformat(published.replace("Z", "+00:00"))
+                if published_dt.tzinfo is None:
+                    published_dt = published_dt.replace(tzinfo=timezone.utc)
+                published = published_dt.isoformat()
             except ValueError:
                 published = ""
+                published_dt = None
+
+        source_file = str(item.get("source_file") or item.get("file") or "").strip()
+        modified_dt = None
+        if source_file:
+            try:
+                modified_raw = subprocess.check_output(
+                    ["git", "log", "-1", "--format=%cI", "--", source_file],
+                    cwd=ROOT,
+                    text=True,
+                    stderr=subprocess.DEVNULL,
+                ).strip()
+                if modified_raw:
+                    modified_dt = datetime.fromisoformat(modified_raw.replace("Z", "+00:00"))
+                    if modified_dt.tzinfo is None:
+                        modified_dt = modified_dt.replace(tzinfo=timezone.utc)
+            except (subprocess.CalledProcessError, ValueError):
+                modified_dt = None
+        if published_dt and (modified_dt is None or modified_dt < published_dt):
+            modified_dt = published_dt
+
         description_match = re.search(
-            r'<meta\b(?=[^>]*\bname=["\']description["\'])(?=[^>]*\bcontent=["\']([^"\']*)["\'])[^>]*>',
+            r'<meta\\b(?=[^>]*\\bname=["\\']description["\\'])(?=[^>]*\\bcontent=["\\']([^"\\']*)["\\'])[^>]*>',
             source,
             re.I,
         )
         page_description = html.unescape(description_match.group(1)).strip() if description_match else str(item.get("description") or "").strip()
         article_url = BASE.rstrip("/") + "/" + str(item.get("url") or "").lstrip("/")
-        article_schema = {
-            "@context": "https://schema.org",
-            "@type": "TechArticle",
+        article_node = {
+            "@type": "BlogPosting",
+            "@id": article_url + "#blogposting",
             "headline": title_raw,
             "description": page_description,
             "url": article_url,
             "mainEntityOfPage": {"@type": "WebPage", "@id": article_url},
             "image": social_image,
-            "author": {"@type": "Organization", "name": "HackLogs", "url": BASE},
+            "author": {
+                "@type": "Person",
+                "name": "Prabhakar Sharma",
+                "url": "https://www.linkedin.com/in/prabhakar-sharmaps/",
+            },
             "publisher": {"@type": "Organization", "name": "HackLogs", "url": BASE},
             "inLanguage": "en",
             "isAccessibleForFree": True,
         }
         if published:
-            article_schema["datePublished"] = published
+            article_node["datePublished"] = published
+        if modified_dt:
+            article_node["dateModified"] = modified_dt.isoformat()
         if item.get("category"):
-            article_schema["articleSection"] = str(item["category"]).strip()
+            article_node["articleSection"] = str(item["category"]).strip()
 
+        breadcrumb_node = {
+            "@type": "BreadcrumbList",
+            "@id": article_url + "#breadcrumb",
+            "itemListElement": [
+                {"@type": "ListItem", "position": 1, "name": "Home", "item": BASE + "/"},
+                {"@type": "ListItem", "position": 2, "name": parent_name, "item": parent_url},
+                {"@type": "ListItem", "position": 3, "name": title_raw, "item": article_url},
+            ],
+        }
+        structured_data = {
+            "@context": "https://schema.org",
+            "@graph": [article_node, breadcrumb_node],
+        }
         schema_script = (
             '<script type="application/ld+json">'
-            + json.dumps(article_schema, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")
+            + json.dumps(structured_data, ensure_ascii=False, separators=(",", ":")).replace("</", "<" + chr(92) + "/")
             + "</script>"
         )
         source = re.sub(
