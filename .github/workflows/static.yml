@@ -1345,8 +1345,8 @@ jobs:
                       updated_html,
                       flags=re.IGNORECASE,
                   )
-                  final_stylesheet_link = f'  <link rel="stylesheet" href="{unified_css_href}">\\n'
-                  final_stylesheet_link += f'  <script src="{navigation_js_href}" defer></script>\\n</head>'
+                  final_stylesheet_link = f'  <link rel="stylesheet" href="{unified_css_href}">\n'
+                  final_stylesheet_link += f'  <script src="{navigation_js_href}" defer></script>\n</head>'
                   updated_html = re.sub(
                       r"</head>",
                       lambda _match: final_stylesheet_link,
