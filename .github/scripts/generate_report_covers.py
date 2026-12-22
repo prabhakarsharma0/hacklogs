@@ -393,7 +393,7 @@ def main():
                 raise SystemExit(f"ERROR: Article page is missing for cover {slug}")
         source = page.read_text(encoding="utf-8")
         # Publish a visible breadcrumb that matches the structured BreadcrumbList.
-        is_intelligence_page = item in intelligence
+        is_intelligence_page = str(item.get("content_type") or "").strip().lower() == "intelligence"
         parent_name = "CVE Explained" if is_intelligence_page else "Writeups"
         parent_url = BASE + ("/cve-explained/" if is_intelligence_page else "/writeups/")
         breadcrumb_markup = (
