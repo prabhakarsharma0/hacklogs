@@ -21,6 +21,7 @@ This post has two parts. First, you build a tiny invite system yourself and brea
 - **Validation signal:** Compare the invite's intended email and role with the accepted identity and assigned role; then check whether the same token can be accepted again.
 - **Expected security property:** The server enforces the invited identity and server-selected role, and consumes an invite token after successful acceptance.
 
+Invitation acceptance is one point in a wider identity and authorization chain. [Account Merging Vulnerabilities](/account-merging/) covers the two-sided approval required before account ownership or entitlements move. [Beyond IDOR: Finding Hidden Delete Permissions](/beyond-idor/) covers the related mistake of trusting account membership without checking the requested action. The [AI Bug Bounty Agents: Test for False Negatives](/ai-bounty/) investigation explains how to test whether an automated workflow misses those boundaries.
 
 ## How team invites normally work
 
@@ -251,9 +252,11 @@ Do not include live invite tokens, other users' email addresses, workspace data 
 
 ## Takeaway
 
-The best bugs aren't always about clever payloads. Often they're about a form field that simply shouldn't exist, like a `role` the client gets to pick for itself. Every time you see a feature that moves someone from "outsider" to "insider" (invites, join links, account merges), ask one question: **what is actually stopping anyone else from doing the same thing?**
+The best bugs aren't always about clever payloads. Often they're about a form field that simply shouldn't exist, like a `role` the client gets to pick for itself. Every time you see a feature that moves someone from "outsider" to "insider" (invites, join links, account merges), ask one question: **what is actually stopping anyone else from doing the same thing?** Compare that identity boundary with [Account Merging Vulnerabilities](/account-merging/) and the action-level checks in [Beyond IDOR: Finding Hidden Delete Permissions](/beyond-idor/).
 
 ## Related HackLogs Research
 
-- [Account Merging Vulnerabilities: How They Can Break Security](https://hacklogs.com/account-merging/) — Compare invitation acceptance with the identity checks required for account ownership changes.
+- [Account Merging Vulnerabilities: How They Can Break Security](/account-merging/) — Compare invitation acceptance with the identity checks required for account ownership changes.
+- [Beyond IDOR: Finding Hidden Delete Permissions](/beyond-idor/) — Test the action-level permission checks that must hold after a user joins a workspace.
+- [AI Bug Bounty Agents: Test for False Negatives](/ai-bounty/) — Evaluate whether an AI-assisted workflow catches role, object and workflow authorization failures.
 - [Double-Take OAuth: One Parameter, Two Callbacks](https://hacklogs.com/double-take/) — Review another authentication boundary where request interpretation matters.
