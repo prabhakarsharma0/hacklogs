@@ -1238,8 +1238,11 @@ def main() -> None:
         raise SystemExit("ERROR: Writeup archive cards must prefer each report's original topic-specific cover asset")
     if "archive_excerpt" not in (ROOT / ".github" / "workflows" / "static.yml").read_text(encoding="utf-8"):
         raise SystemExit("ERROR: Build must use sentence-safe excerpts for no-JavaScript archive cards")
-    if '.report .report-art > img.report-cover-image' not in homepage_html or 'object-fit:contain' not in homepage_html:
-        raise SystemExit("ERROR: Homepage archive cards do not preserve the full cover image")
+    if (
+        ".report .report-art > img.report-cover-image" not in homepage_cve_css
+        or "object-fit:contain" not in homepage_cve_css
+    ):
+        raise SystemExit("ERROR: Homepage archive card cover-fit rules are missing from the unified CSS bundle")
 
     # The homepage hero and CVE panel must be grounded in published reports, not mock data.
     if 'class="hero-research-card"' not in homepage_html or 'LATEST PUBLISHED WRITEUP' not in homepage_html:
