@@ -68,7 +68,7 @@ def main() -> None:
     if "linkedin.com/in/prabhakar-sharmaps/" not in footer:
         fail(f"{route} has lost the LinkedIn footer link")
 
-    expected_shell = f"/assets/hacklogs-shell.css?v={commit[:12]}"
+    expected_shell = f"/assets/hacklogs.css?v={commit[:12]}"
     stylesheet_hrefs = []
     for tag in re.findall(r'<link\b[^>]*>', head_match.group(1), re.IGNORECASE):
         if not re.search(r'\brel=["\']stylesheet["\']', tag, re.IGNORECASE):
@@ -77,14 +77,12 @@ def main() -> None:
         if href:
             stylesheet_hrefs.append(href.group(1))
 
-    if stylesheet_hrefs.count(expected_shell) != 1:
-        fail(f"{route} must load {expected_shell} exactly once")
-    if not stylesheet_hrefs or stylesheet_hrefs[-1] != expected_shell:
-        fail(f"{route} must load hacklogs-shell.css as its final stylesheet")
+    if stylesheet_hrefs != [expected_shell]:
+        fail(f"{route} must load only the single unified stylesheet {expected_shell}")
 
     print(
         f"Verified six-link header, Contact CTA in header, LinkedIn in footer, "
-        f"and final shared shell stylesheet: {route}"
+        f"and single unified CSS bundle: {route}"
     )
 
 
