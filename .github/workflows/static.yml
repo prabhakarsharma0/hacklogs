@@ -1645,6 +1645,9 @@ jobs:
                   print(f"Excluded internal preview page: {preview_name}")
           PY
 
+      - name: Render Kubernetes redirect-trust cover artwork
+        run: python .github/scripts/render_kubernetes_cover.py
+
       - name: Generate unique, topic-specific report cover art
         run: python .github/scripts/generate_report_covers.py
       - name: Render Bug Hunting hub with final unique cover artwork
