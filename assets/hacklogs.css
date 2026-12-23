@@ -7131,13 +7131,7 @@ body.hacklogs-bug-hunting-page main .hl-hub-end-actions a:hover *{
   body.hacklogs-bug-hunting-page .hl-hub-stats{gap:8px 12px!important;margin-top:22px!important}
   body.hacklogs-bug-hunting-page .hl-hub-stats i{display:none!important}
 }
-@media(prefers-reduced-motion:reduce){
-  body.hacklogs-bug-hunting-page main.hl-hub *,
-  body.hacklogs-bug-hunting-page main.hl-hub *::before,
-  body.hacklogs-bug-hunting-page main.hl-hub *::after{
-    animation:none!important;scroll-behavior:auto!important;transition:none!important;
-  }
-}
+
 
 
 /* ARTICLE READING SCALE — larger body copy, headings, code and tables across generated reports. */

@@ -1,6 +1,23 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#1a1a1a"><title>Bug Hunting Research Hub | HackLogs</title><meta name="description" content="Explore real HackLogs bug bounty research across web and API, identity, cloud and mobile security, with practical browser-based testing tools."><link rel="canonical" href="https://hacklogs.com/bug-hunting/"><link rel="icon" type="image/svg+xml" href="/favicon.svg"><link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261216"><link rel="stylesheet" href="/assets/hacklogs-shared-pages.css"><link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261216c"><link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
 <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261216readable2">
   <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
+<style id="bug-hunting-field-notes-motion">
+body.hacklogs-bug-hunting-page .hl-shared-ticker .ticker-track{
+  display:flex!important;
+  width:max-content!important;
+  animation:hlBugHuntingFieldNotes 32s linear infinite!important;
+  will-change:transform;
+}
+body.hacklogs-bug-hunting-page .hl-shared-ticker .ticker-set{
+  display:flex!important;
+  flex:none!important;
+  align-items:center!important;
+  flex-wrap:nowrap!important;
+}
+body.hacklogs-bug-hunting-page .hl-shared-ticker .ticker-set span{flex:none!important}
+body.hacklogs-bug-hunting-page .hl-shared-ticker:hover .ticker-track{animation-play-state:paused!important}
+@keyframes hlBugHuntingFieldNotes{to{transform:translate3d(-50%,0,0)}}
+</style>
 </head><body id="top" class="hacklogs-bug-hunting-page"><header class="shell">
   <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
   <nav class="nav" id="nav" aria-label="Primary navigation">
@@ -15,22 +32,31 @@
   <a class="hl-contact-cta" href="/contact.html">Contact Us <span aria-hidden="true">↗</span></a>
   <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
 </header><main class="hl-hub">
-  <section class="shell hero hl-shared-hero">
-    <div class="hero-copy">
-      <div class="kicker">HACKLOGS / BUG HUNTING FIELD DESK</div>
+  <section class="hl-hub-hero">
+    <div class="hl-hub-hero-inner">
+      <div class="hl-hub-eyebrow">HACKLOGS / BUG HUNTING FIELD DESK</div>
       <h1>Choose a surface.<br><span>Find the flaw.</span></h1>
       <p>This is the starting point for practical bug bounty research. Pick an attack surface, open a real investigation, then use the field tools to inspect behaviour and organize evidence.</p>
-      <div class="chips" aria-label="Research library totals">
-        <span class="chip"><b><!-- HACKLOGS_HUB_TOTAL_ENTRIES --></b>&nbsp; PUBLISHED ENTRIES</span>
-        <span class="chip"><b><!-- HACKLOGS_HUB_WRITEUP_COUNT --></b>&nbsp; TECHNICAL WRITEUPS</span>
-        <span class="chip"><b>4</b>&nbsp; BROWSER TOOLS</span>
+      <div class="hl-hub-stats" aria-label="Research library totals">
+        <span><b><!-- HACKLOGS_HUB_TOTAL_ENTRIES --></b> PUBLISHED ENTRIES</span><i aria-hidden="true"></i>
+        <span><b><!-- HACKLOGS_HUB_WRITEUP_COUNT --></b> TECHNICAL WRITEUPS</span><i aria-hidden="true"></i>
+        <span><b>4</b> BROWSER TOOLS</span>
       </div>
-      <div class="hero-actions">
-        <a class="cta" href="#research-paths">EXPLORE RESEARCH PATHS <b>↗</b></a>
-        <a class="cta-secondary" href="/tools/">OPEN SECURITY TOOLS ↗</a>
+      <div class="hl-hub-hero-actions">
+        <a class="hl-hub-primary" href="#research-paths">EXPLORE RESEARCH PATHS <b>↗</b></a>
+        <a class="hl-hub-secondary" href="/tools/">OPEN SECURITY TOOLS ↗</a>
       </div>
     </div>
   </section>
+
+  <div class="ticker hl-shared-ticker" role="region" aria-label="HackLogs research focus areas">
+    <div class="ticker-track">
+      <div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON &amp; ASSET MAPPING</span><span>AUTHORIZATION &amp; IDENTITY TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div>
+      <div class="ticker-set" aria-hidden="true"><span>SESSION &amp; ACCOUNT FLOWS</span><span>MOBILE APP SECURITY</span><span>CLOUD TRUST BOUNDARIES</span><span>EVIDENCE-LED REPORTING</span><span>RECON · VALIDATE · DISCLOSE</span></div>
+      <div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON &amp; ASSET MAPPING</span><span>AUTHORIZATION &amp; IDENTITY TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div>
+      <div class="ticker-set" aria-hidden="true"><span>SESSION &amp; ACCOUNT FLOWS</span><span>MOBILE APP SECURITY</span><span>CLOUD TRUST BOUNDARIES</span><span>EVIDENCE-LED REPORTING</span><span>RECON · VALIDATE · DISCLOSE</span></div>
+    </div>
+  </div>
 
   <section class="hl-hub-section" id="research-paths">
     <div class="hl-hub-section-head">
