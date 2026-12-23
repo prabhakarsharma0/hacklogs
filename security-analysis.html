@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B1014">
+  <title>Security Analysis | HackLogs</title>
+  <meta name="description" content="Explore evidence-led security analysis from HackLogs: incidents, attack paths, security assumptions, impact and practical defensive lessons.">
+  <link rel="canonical" href="https://hacklogs.com/security-analysis/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="HackLogs">
+  <meta property="og:title" content="Security Analysis | HackLogs">
+  <meta property="og:description" content="Explore evidence-led security analysis from HackLogs: incidents, attack paths, security assumptions, impact and practical defensive lessons.">
+  <meta property="og:url" content="https://hacklogs.com/security-analysis/">
+  <meta property="og:image" content="https://hacklogs.com/assets/hacklogs-og-new.jpg">
+  <meta property="og:image:alt" content="HackLogs — Bug Bounty Field Desk">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Security Analysis | HackLogs">
+  <meta name="twitter:description" content="Explore evidence-led security analysis from HackLogs: incidents, attack paths, security assumptions, impact and practical defensive lessons.">
+  <meta name="twitter:image" content="https://hacklogs.com/assets/hacklogs-og-new.jpg">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=20261217-pageunify1">
+  <link rel="stylesheet" href="/assets/hacklogs-shared-pages.css?v=20261217-cvealign1">
+  <link rel="stylesheet" href="/assets/hacklogs-squareup-layout.css?v=20261217-pageunify1">
+  <link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
+  <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261217-pageunify1">
+  <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
+  <script src="/assets/hacklogs-cover-fallbacks.js?v=20261216b" defer></script>
+</head>
+<body id="top" class="hacklogs-cve-page">
+<header class="shell">
+  <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <a href="/">Home</a>
+    <a href="/services.html">Bug Hunting</a>
+    <a href="/writeups/">Writeups</a>
+    <a href="/cve-explained/" aria-current="page">Security Analysis</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about.html">About</a>
+    <a class="mobile-nav-contact" href="/contact.html">Contact Us ↗</a>
+  </nav>
+  <a class="hl-contact-cta" href="/contact.html">Contact Us <span aria-hidden="true">↗</span></a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
+</header>
+<main>
+  <section class="shell hero hl-shared-hero">
+    <div class="hero-copy">
+      <div class="kicker">HACKLOGS / SECURITY ANALYSIS</div>
+      <h1>Understand the incident.<br><span>Find the security lesson.</span></h1>
+      <p>Evidence-led security analysis covering incidents, trust boundaries, attack paths, technical impact and defensive lessons — grounded in public evidence and reproducible research.</p>
+      <div class="chips">
+        <span class="chip">INCIDENT ANALYSIS</span>
+        <span class="chip">ATTACK PATHS</span>
+        <span class="chip">EVIDENCE</span>
+        <span class="chip">DEFENSIVE ACTIONS</span>
+      </div>
+      <div class="hero-actions">
+        <a class="cta" href="#cve-reports">LATEST SECURITY ANALYSIS <b>↗</b></a>
+        <a class="cta-secondary" href="/writeups/">BUG BOUNTY WRITEUPS ↗</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker hl-shared-ticker" role="region" aria-label="HackLogs focus areas">
+    <div class="ticker-track">
+      <div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON &amp; ASSET MAPPING</span><span>AUTHORIZATION &amp; IDENTITY TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div>
+      <div class="ticker-set" aria-hidden="true"><span>SESSION &amp; ACCOUNT FLOWS</span><span>MOBILE APP SECURITY</span><span>CLOUD TRUST BOUNDARIES</span><span>EVIDENCE-LED REPORTING</span><span>RECON · VALIDATE · DISCLOSE</span></div>
+      <div class="ticker-set" aria-hidden="true"><span><b>H/</b> FIELD NOTES</span><span>RECON &amp; ASSET MAPPING</span><span>AUTHORIZATION &amp; IDENTITY TESTING</span><span>WEB / API BUG HUNTING</span><span>RESPONSIBLE DISCLOSURE</span></div>
+      <div class="ticker-set" aria-hidden="true"><span>SESSION &amp; ACCOUNT FLOWS</span><span>MOBILE APP SECURITY</span><span>CLOUD TRUST BOUNDARIES</span><span>EVIDENCE-LED REPORTING</span><span>RECON · VALIDATE · DISCLOSE</span></div>
+    </div>
+  </div>
+
+  <section class="shell archive hl-shared-archive" id="cve-reports">
+    <div class="archive-head">
+      <div>
+        <div class="eyebrow">SECURITY RESEARCH / 01</div>
+        <h2>Latest security analysis.</h2>
+      </div>
+      <p>Explore independent security analysis, technical context, evidence, and lessons for security researchers.</p>
+    </div>
+
+    <div class="archive-tools">
+      <div class="filters" id="intelligence-filters" aria-label="Filter security analysis">
+        <button type="button" data-filter="all" aria-pressed="true">All</button>
+      </div>
+      <div class="archive-search">
+        <input class="search" type="search" id="intelligence-search" placeholder="Search incident, software or security topic…" aria-label="Search CVE explainers">
+      </div>
+    </div>
+    <div class="hl-archive-summary">
+      <span class="count" id="count" role="status" aria-live="polite">Loading reports…</span>
+    </div>
+    <div class="hl-work-grid" id="reports"><!-- HACKLOGS_INTELLIGENCE_CARDS --></div>
+    <nav class="hl-archive-pagination" id="intel-pagination" aria-label="Security analysis pages" hidden></nav>
+    <script id="hacklogs-intelligence-data" type="application/json">[]</script>
+  </section>
+
+  <div class="hl-page">
+    <section class="hl-section">
+      <div class="hl-cta">
+        <div class="eyebrow">TURN INFORMATION INTO ACTION</div>
+        <h2>Know the weakness.<br><em>Understand the fix.</em></h2>
+        <p>Explore practical writeups that turn a security hypothesis into reproducible evidence and responsible disclosure.</p>
+        <a class="hl-btn" href="/writeups/">Explore Bug Bounty Writeups ↗</a>
+        <a class="hl-btn secondary" href="/tools/">Open security tools ↗</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer"><div class="shell footer-inner">
+<div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
+<nav class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/services.html">Bug Hunting</a><a href="/writeups/">Writeups</a><a href="/cve-explained/">Security Analysis</a><a href="/tools/">Tools</a><a href="/writeups/">Method</a></nav>
+<nav class="footer-column"><b>HACKLOGS</b><a href="/about.html">About</a><a href="/contribute.html">Contribute</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial Policy</a></nav>
+<nav class="footer-column"><b>CONNECT</b><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/feed/">RSS Feed ↗</a></nav>
+<div class="footer-legal"><p>HackLogs is an independent publication. Test only systems you are authorized to assess.</p></div>
+<div class="footer-bottom"><span>© <span id="year">2026</span> HACKLOGS</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
+</div></footer>
+<script>
+(() => {
+  "use strict";
+
+  const grid = document.getElementById("reports");
+  const filterBar = document.getElementById("intelligence-filters");
+  const searchInput = document.getElementById("intelligence-search");
+  const count = document.getElementById("count");
+  const pagination = document.getElementById("intel-pagination");
+  const embedded = document.getElementById("hacklogs-intelligence-data");
+
+  if (!grid || !filterBar || !searchInput || !count || !pagination) return;
+
+  const pageSize = 6;
+  const severityOrder = ["Critical", "High", "Medium", "Low", "Analysis"];
+  const params = new URLSearchParams(window.location.search);
+  let reports = [];
+  let activeFilter = "all";
+  let activePage = Math.max(1, Number.parseInt(params.get("page") || "1", 10) || 1);
+  let filteredRows = [];
+
+  const escapeHtml = value => String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;"
+  }[char]));
+
+  const formatDate = value => {
+    const match = String(value || "").match(/^(\d{4})-(\d{2})-(\d{2})/);
+    if (!match) return "DATE NOT LISTED";
+    const months = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+    return match[3] + " " + (months[Number(match[2]) - 1] || "") + " " + match[1];
+  };
+
+  const formatExcerpt = (value, limit) => {
+    const full = String(value || "").replace(/\s+/g, " ").trim();
+    if (full.length <= limit) return full;
+    const head = full.slice(0, limit).trim();
+    const sentenceEnd = Math.max(head.lastIndexOf(". "), head.lastIndexOf("! "), head.lastIndexOf("? "));
+    if (sentenceEnd >= Math.floor(limit * 0.55)) return head.slice(0, sentenceEnd + 1);
+    const clean = head.replace(/\s+\S*$/, "").replace(/[\s,;:—-]+$/, "").trim();
+    return (clean || head) + "…";
+  };
+
+  function updateAddressBar() {
+    const url = new URL(window.location.href);
+    if (activeFilter === "all") url.searchParams.delete("severity");
+    else url.searchParams.set("severity", activeFilter);
+    if (activePage > 1) url.searchParams.set("page", String(activePage));
+    else url.searchParams.delete("page");
+    const query = searchInput.value.trim();
+    if (query) url.searchParams.set("q", query);
+    else url.searchParams.delete("q");
+    window.history.replaceState(null, "", url.pathname + url.search + url.hash);
+  }
+
+  function buildFilters() {
+    const found = new Set(reports.map(report => String(report.severity || "Analysis").trim()).filter(Boolean));
+    const available = severityOrder.filter(label => found.has(label));
+    const extras = [...found].filter(label => !severityOrder.includes(label)).sort();
+    const values = ["all", ...available, ...extras];
+    filterBar.replaceChildren();
+
+    values.forEach(value => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.dataset.filter = value.toLowerCase();
+      button.setAttribute("aria-pressed", String(value.toLowerCase() === activeFilter));
+      button.textContent = value === "all" ? "All" : value;
+      filterBar.appendChild(button);
+    });
+  }
+
+  function cardMarkup(report) {
+    const href = String(report.url || "#");
+    const cover = String(report.cover_image || "");
+    const reportId = String(report.id || "SECURITY ANALYSIS");
+    const severity = String(report.severity || "Analysis");
+    const cvss = report.cvss ? " · CVSS " + String(report.cvss) : "";
+    const metaRight = severity.toUpperCase() + cvss;
+    const footerLabel = /^CVE-\d{4}-\d{4,}$/i.test(reportId) ? reportId : "SECURITY ANALYSIS";
+    return '<a class="hl-work-card" href="' + escapeHtml(href) + '">' +
+      '<div class="hl-work-art"><img src="' + escapeHtml(cover) + '" alt="" loading="lazy" decoding="async"></div>' +
+      '<div class="hl-work-copy">' +
+        '<div class="hl-work-meta"><span>' + escapeHtml(formatDate(report.date)) + '</span><b>' + escapeHtml(metaRight) + '</b></div>' +
+        '<h3>' + escapeHtml(report.title) + '</h3>' +
+        '<p>' + escapeHtml(formatExcerpt(report.description, 180)) + '</p>' +
+        '<div class="hl-work-foot"><span>' + escapeHtml(footerLabel) + '</span><span>OPEN REPORT ↗</span></div>' +
+      '</div>' +
+    '</a>';
+  }
+
+  function renderPagination(pageCount) {
+    if (pageCount <= 1) {
+      pagination.hidden = true;
+      pagination.replaceChildren();
+      return;
+    }
+
+    pagination.hidden = false;
+    const previous = document.createElement("button");
+    previous.type = "button";
+    previous.textContent = "← Previous";
+    previous.disabled = activePage === 1;
+    previous.addEventListener("click", () => changePage(activePage - 1));
+
+    const status = document.createElement("span");
+    status.textContent = activePage + " / " + pageCount;
+    status.setAttribute("aria-live", "polite");
+
+    const next = document.createElement("button");
+    next.type = "button";
+    next.textContent = "Next →";
+    next.disabled = activePage === pageCount;
+    next.addEventListener("click", () => changePage(activePage + 1));
+
+    pagination.replaceChildren(previous, status, next);
+  }
+
+  function draw(nextPage = 1) {
+    const query = searchInput.value.trim().toLowerCase();
+    filteredRows = reports.filter(report => {
+      const severity = String(report.severity || "Analysis").toLowerCase();
+      const matchesFilter = activeFilter === "all" || severity === activeFilter;
+      const haystack = [report.id, report.title, report.description, report.severity, report.cvss].join(" ").toLowerCase();
+      return matchesFilter && (!query || haystack.includes(query));
+    });
+
+    const pageCount = Math.max(1, Math.ceil(filteredRows.length / pageSize));
+    activePage = Math.min(Math.max(1, nextPage), pageCount);
+    const start = (activePage - 1) * pageSize;
+    const visible = filteredRows.slice(start, start + pageSize);
+
+    count.textContent = filteredRows.length + " report" + (filteredRows.length === 1 ? "" : "s");
+    grid.innerHTML = visible.length
+      ? visible.map(cardMarkup).join("")
+      : '<div class="hl-no-results">No security analysis reports match this search.</div>';
+
+    renderPagination(pageCount);
+    updateAddressBar();
+  }
+
+  filterBar.addEventListener("click", event => {
+    const button = event.target.closest("button[data-filter]");
+    if (!button) return;
+    activeFilter = button.dataset.filter;
+    filterBar.querySelectorAll("button").forEach(item => {
+      item.setAttribute("aria-pressed", String(item === button));
+    });
+    draw(1);
+  });
+
+  searchInput.addEventListener("input", () => draw(1));
+
+  async function init() {
+    try {
+      if (embedded && embedded.textContent.trim()) {
+        reports = JSON.parse(embedded.textContent);
+      } else {
+        const response = await fetch("/intelligence.json", { cache: "no-store" });
+        if (!response.ok) throw new Error("CVE archive unavailable");
+        reports = await response.json();
+      }
+      if (!Array.isArray(reports)) throw new Error("CVE archive data is invalid");
+
+      const available = new Set(reports.map(report => String(report.severity || "Analysis").toLowerCase()));
+      const requested = String(params.get("severity") || "all").toLowerCase();
+      activeFilter = requested === "all" || available.has(requested) ? requested : "all";
+      buildFilters();
+      searchInput.value = params.get("q") || "";
+      draw(activePage);
+    } catch (error) {
+      count.textContent = "Archive unavailable";
+      grid.innerHTML = '<div class="hl-no-results">The CVE archive is temporarily unavailable. Please try again shortly.</div>';
+      console.error("Security Analysis archive failed to load:", error);
+    }
+  }
+
+  init();
+})();
+</script>
+<script src="/assets/hacklogs-motion.js?v=20261216motion1" defer></script>
+<script src="/assets/hacklogs-consent.js?v=20261216-consent1" defer></script>
+</body>
+</html>
