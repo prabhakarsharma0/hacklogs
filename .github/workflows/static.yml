@@ -1764,34 +1764,21 @@ jobs:
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 \
             "${PAGES_URL%/}/85-077/?deploy=${GITHUB_SHA}" -o "$latest_cover_html"
           latest_cover_path="$(python - "$latest_cover_html" <<'PY'
+          import re
           import sys
-          from html.parser import HTMLParser
+          from pathlib import Path
           from urllib.parse import urlparse
 
-          class CoverParser(HTMLParser):
-              def __init__(self):
-                  super().__init__()
-                  self.in_cover = False
-                  self.src = ""
-
-              def handle_starttag(self, tag, attrs):
-                  values = dict(attrs)
-                  if tag == "div" and values.get("id") == "article-cover":
-                      self.in_cover = True
-                  elif self.in_cover and tag == "img":
-                      self.src = values.get("src", "")
-
-              def handle_endtag(self, tag):
-                  if tag == "div" and self.in_cover:
-                      self.in_cover = False
-
-          parser = CoverParser()
-          parser.feed(open(sys.argv[1], encoding="utf-8").read())
-          if not parser.src:
-              raise SystemExit("ERROR: Latest report HTML has no visible article-cover image")
-          path = urlparse(parser.src).path
+          page = Path(sys.argv[1]).read_text(encoding="utf-8")
+          match = re.search(
+              r'window\.HACKLOGS_COVER_IMAGE\s*=\s*["\']([^"\']+)["\']',
+              page,
+          )
+          if not match:
+              raise SystemExit("ERROR: Latest report has no generated cover-image metadata")
+          path = urlparse(match.group(1)).path
           if not path.startswith("/assets/covers/85-077-") or not path.endswith(".png"):
-              raise SystemExit(f"ERROR: Latest report is not using its fingerprinted cover URL: {parser.src}")
+              raise SystemExit(f"ERROR: Latest report is not using its fingerprinted cover URL: {match.group(1)}")
           print(path)
           PY
           )"
