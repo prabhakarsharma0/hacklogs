@@ -2033,9 +2033,12 @@ jobs:
 
           # Ensure the clean CVE route contains the server-rendered report cards.
           cve_page="$tmpdir/cve-explained.html"
+          cve_json="$tmpdir/intelligence.json"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 \
             "${PAGES_URL%/}/cve-explained/?deploy=${GITHUB_SHA}" --output "$cve_page"
-          python - "$cve_page" <<'PY'
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 \
+            "${PAGES_URL%/}/intelligence.json?deploy=${GITHUB_SHA}" --output "$cve_json"
+          python - "$cve_page" "$cve_json" <<'PY'
           import json
           import re
           import sys
@@ -2056,17 +2059,23 @@ jobs:
               page,
               re.I,
           )
-          if not data_match:
-              raise SystemExit("ERROR: Clean CVE Explained page is missing embedded report data")
           try:
-              reports = json.loads(data_match.group(1))
-          except json.JSONDecodeError as exc:
-              raise SystemExit(f"ERROR: Clean CVE Explained page has invalid embedded data: {exc}")
+              if data_match:
+                  reports = json.loads(data_match.group(1))
+              else:
+                  # This archive hydrates from the separately served JSON endpoint.
+                  reports = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          except (json.JSONDecodeError, OSError) as exc:
+              raise SystemExit(f"ERROR: CVE Explained report data is missing or invalid: {exc}")
+          if not isinstance(reports, list):
+              raise SystemExit("ERROR: CVE Explained report data endpoint did not return an array")
+          if any(not str(report.get("url") or "").startswith("/cve-explained/") for report in reports):
+              raise SystemExit("ERROR: CVE report data contains a non-descriptive or wrong-category URL")
           if len(reports) != len(cards):
               raise SystemExit(
                   f"ERROR: Clean CVE Explained page has {len(cards)} cards but {len(reports)} embedded reports"
               )
-          print(f"Verified clean CVE Explained route: {len(cards)} static cards and matching embedded reports.")
+          print(f"Verified clean CVE Explained route: {len(cards)} server-rendered cards and {len(reports)} valid JSON reports.")
           PY
 
           verify_not_published() {
