@@ -44,7 +44,7 @@ LEGACY_GENERATED_COVER_FILES = {
     "the-xss-that-waited-how-customer-data-executed-inside-the-admin-panel.md",
     "why-account-merging-breaks-security.md",
 }
-COVER_ASSET_VERSION = "20261216-uploaded-original-covers-3"
+COVER_ASSET_VERSION = "20261223-fingerprinted-uploaded-covers-4"
 
 def topic(item):
     value = " ".join(str(item.get(k) or "") for k in ("title", "description", "category", "id", "cve_id")).lower()
@@ -350,10 +350,18 @@ def main():
         social_dir.mkdir(parents=True, exist_ok=True)
 
         if uploaded:
-            uploaded_path, image_path, image_digest = uploaded
+            uploaded_path, uploaded_url, image_digest = uploaded
             kind = "uploaded-" + slug
             visual_identity = "|".join((slug, title_raw, str(item.get("description") or ""), kind, image_digest))
             fingerprint = hashlib.sha256((COVER_ASSET_VERSION + "|" + visual_identity).encode("utf-8")).hexdigest()[:10]
+
+            # Never serve a mutable CMS upload filename directly. The CMS path remains
+            # the source of truth, while public pages use a content-fingerprinted PNG.
+            # This prevents stale Cloudflare/Edge cache entries when a cover is replaced
+            # in Decap CMS using the same original filename.
+            image_path = f"/assets/covers/{slug}-{fingerprint}.png"
+            public_cover_path = ROOT / image_path.lstrip("/")
+            public_cover_path.parent.mkdir(parents=True, exist_ok=True)
             social_path = social_dir/f"{slug}-{fingerprint}.png"
             try:
                 with Image.open(uploaded_path) as original:
@@ -363,6 +371,7 @@ def main():
                         method=Image.Resampling.LANCZOS,
                         centering=(0.5, 0.5),
                     )
+                    normalized.save(public_cover_path, format="PNG", optimize=True)
                     normalized.save(social_path, format="PNG", optimize=True)
             except Exception as exc:
                 raise SystemExit(
