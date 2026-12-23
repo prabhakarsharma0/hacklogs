@@ -7,7 +7,7 @@ category: Cloud Security
 difficulty: Hard
 research_status: Research Note
 date: 2026-12-23T10:53:00.000+05:30
-cover_image: /images/uploads/kubernetes-control-plane-token-leak.webp
+cover_image: /images/uploads/kubernetes-control-plane-token-leak.jpg
 ---
 # Beyond CVE-2026-126533: Hunting Kubernetes Redirect Trust
 
