@@ -393,18 +393,21 @@ def main():
         cover_map[str(item.get("url") or "")] = image_path
         cover_topic_map[str(item.get("url") or "")] = kind
 
-        page = ROOT/slug/"index.html"
+        route_parts = [part for part in urlsplit(str(item.get("url") or "")).path.split("/") if part]
+        if len(route_parts) < 2 or route_parts[0] not in {"writeups", "cve-explained", "security-analysis"}:
+            raise SystemExit(f"ERROR: Article has an invalid category-based canonical URL: {item.get('url')}")
+        page = ROOT.joinpath(*route_parts) / "index.html"
         if not page.is_file():
-            legacy = ROOT/"s"/slug/"index.html"
-            if legacy.is_file():
-                page = legacy
-            else:
-                raise SystemExit(f"ERROR: Article page is missing for cover {slug}")
+            raise SystemExit(f"ERROR: Article page is missing for canonical route {item.get('url')}")
         source = page.read_text(encoding="utf-8")
-        # Publish a visible breadcrumb that matches the structured BreadcrumbList.
-        is_intelligence_page = str(item.get("content_type") or "").strip().lower() == "intelligence"
-        parent_name = "CVE Explained" if is_intelligence_page else "Writeups"
-        parent_url = BASE + ("/cve-explained/" if is_intelligence_page else "/writeups/")
+        # Publish a visible breadcrumb and schema parent that match the canonical route category.
+        parent_routes = {
+            "writeups": ("Writeups", "/writeups/"),
+            "cve-explained": ("CVE Explained", "/cve-explained/"),
+            "security-analysis": ("Security Analysis", "/security-analysis/"),
+        }
+        parent_name, parent_path = parent_routes[route_parts[0]]
+        parent_url = BASE + parent_path
         breadcrumb_markup = (
             '<nav class="article-breadcrumb" aria-label="Breadcrumb">'
             '<a href="/">Home</a><span aria-hidden="true">/</span>'
