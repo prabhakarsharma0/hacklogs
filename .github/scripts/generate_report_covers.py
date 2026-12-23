@@ -416,10 +416,13 @@ def main():
             f'<span aria-current="page">{html.escape(title_raw)}</span>'
             '</nav>'
         )
-        breadcrumb_placeholder = '<nav class="article-breadcrumb" id="article-breadcrumb" aria-label="Breadcrumb"></nav>'
-        if breadcrumb_placeholder not in source:
-            raise SystemExit(f"ERROR: Article breadcrumb placeholder is missing for {slug}")
-        source = source.replace(breadcrumb_placeholder, breadcrumb_markup, 1)
+        breadcrumb_pattern = re.compile(
+            r'<nav\b(?=[^>]*\bclass=["\'][^"\']*\barticle-breadcrumb\b[^"\']*["\'])[^>]*>[\s\S]*?</nav\s*>',
+            re.I,
+        )
+        source, breadcrumb_count = breadcrumb_pattern.subn(breadcrumb_markup, source, count=1)
+        if breadcrumb_count != 1:
+            raise SystemExit(f"ERROR: Article breadcrumb block is missing or duplicated for {slug}")
         # Keep the topic-specific SVG as the on-page article cover, but do not use SVG for social previews.
         # LinkedIn's crawler may not render SVG Open Graph images consistently. Use the 1200x630 PNG social preview.
         social_image = BASE + f"/assets/social-covers/{slug}-{fingerprint}.png"

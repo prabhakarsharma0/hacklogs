@@ -17,6 +17,15 @@
 /tools/*
   Cache-Control: no-cache, no-store, max-age=0, must-revalidate
 
+/writeups/*
+  Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+
+/cve-explained/*
+  Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+
+/security-analysis/*
+  Cache-Control: no-cache, no-store, max-age=0, must-revalidate
+
 /s/*
   Cache-Control: no-cache, no-store, max-age=0, must-revalidate
 

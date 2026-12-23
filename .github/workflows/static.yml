@@ -47,6 +47,7 @@ jobs:
           from pathlib import Path
           from datetime import date
           from xml.sax.saxutils import escape
+          from urllib.parse import urlsplit
           import subprocess
           import re
           import html
@@ -76,6 +77,7 @@ jobs:
               "disclaimer.html",
               "editorial-policy.html",
               "security-intelligence.html",
+              "security-analysis.html",
           ]
 
           # Clean public routes. Legacy .html files remain available for old links,
@@ -86,6 +88,7 @@ jobs:
               "services.html": "bug-hunting/",
               "writeups.html": "writeups/",
               "security-intelligence.html": "cve-explained/",
+              "security-analysis.html": "security-analysis/",
               "process.html": "research-method/",
               "contribute.html": "contribute/",
               "editorial-policy.html": "editorial-policy/",
@@ -145,12 +148,100 @@ jobs:
                   candidate = "research"
               base = candidate
               suffix = 2
-              reserved_root_paths = {"about","contact","copyright","cve-intelligence","disclaimer","editorial-policy","non-affiliation","privacy-policy","security-intelligence","terms","post","admin","tools","assets","s","r","content","partials","images","feed","sitemap"}
+              reserved_root_paths = {"about","contact","copyright","cve-intelligence","cve-explained","security-analysis","writeups","disclaimer","editorial-policy","non-affiliation","privacy-policy","security-intelligence","terms","post","admin","tools","assets","s","r","content","partials","images","feed","sitemap"}
               while candidate in used or candidate in reserved_root_paths or Path(candidate).exists() or Path(candidate + ".html").exists():
                   candidate = f"{base[:27].rstrip('-')}-{suffix}"
                   suffix += 1
               used.add(candidate)
               return candidate
+
+          URL_SLUG_STOP_WORDS = {
+              "a", "an", "and", "are", "as", "at", "can", "for", "from",
+              "how", "in", "into", "is", "it", "its", "of", "on", "or",
+              "the", "that", "these", "this", "those", "to", "was", "were",
+              "what", "when", "where", "which", "who", "why", "with", "without",
+              "your", "my", "i", "day", "lets", "let"
+          }
+
+          def make_descriptive_slug(filename, metadata, route_group, used_routes):
+              title = str(metadata.get("title") or Path(filename).stem.replace("-", " ")).strip()
+              cve = str(metadata.get("cve_id") or "").strip().lower()
+              is_cve = bool(re.fullmatch(r"cve-\d{4}-\d{4,}", cve))
+              explicit = str(metadata.get("url_slug") or "").strip()
+
+              if explicit:
+                  candidate = re.sub(r"[^a-z0-9]+", "-", explicit.lower()).strip("-")
+              else:
+                  title_for_slug = re.sub(re.escape(cve), " ", title, flags=re.IGNORECASE) if is_cve else title
+                  title_for_slug = re.sub(r"(?<=\d),(?=\d{3}\b)", "", title_for_slug)
+                  words = [
+                      word for word in make_slug(title_for_slug).split("-")
+                      if word and word not in URL_SLUG_STOP_WORDS
+                  ]
+                  candidate = "-".join(words) or make_slug(Path(filename).stem)
+                  if is_cve:
+                      candidate = cve + "-" + candidate
+
+              if is_cve and not candidate.startswith(cve + "-") and candidate != cve:
+                  candidate = cve + "-" + candidate
+              candidate = re.sub(r"-+", "-", candidate).strip("-")
+              if not candidate:
+                  candidate = "research-note"
+
+              # Keep complete words and leave the route useful in browser bars and shares.
+              prefix = cve + "-" if is_cve else ""
+              body = candidate[len(prefix):] if prefix and candidate.startswith(prefix) else candidate
+              words = body.split("-")
+              while len(prefix + "-".join(words)) > 90 and len(words) > 1:
+                  words.pop()
+              candidate = (prefix + "-".join(words))[:90].rstrip("-")
+
+              route = f"{route_group}/{candidate}"
+              base = candidate
+              suffix = 2
+              while route in used_routes or (Path(route) / "index.html").exists():
+                  candidate = f"{base[:84].rstrip('-')}-{suffix}"
+                  route = f"{route_group}/{candidate}"
+                  suffix += 1
+              used_routes.add(route)
+              return candidate
+
+          def register_article_redirect(old_path, destination_path, redirect_map):
+              normalized = "/" + str(old_path).strip("/") + "/"
+              if normalized == destination_path:
+                  return
+              previous = redirect_map.get(normalized)
+              if previous and previous != destination_path:
+                  raise SystemExit(f"ERROR: Conflicting article URL migration for {normalized}: {previous} vs {destination_path}")
+              redirect_map[normalized] = destination_path
+
+          def rewrite_internal_article_links(source, redirect_map):
+              pattern = re.compile(r'(<a\b[^>]*\bhref\s*=\s*)(["\'])(.*?)\2', re.IGNORECASE)
+              def replace_link(match):
+                  raw_href = html.unescape(match.group(3)).strip()
+                  try:
+                      parsed = urlsplit(raw_href)
+                  except ValueError:
+                      return match.group(0)
+                  if parsed.scheme and parsed.scheme not in {"http", "https"}:
+                      return match.group(0)
+                  if parsed.netloc and parsed.netloc.lower() not in {"hacklogs.com", "www.hacklogs.com"}:
+                      return match.group(0)
+                  path = parsed.path or "/"
+                  if not path.startswith("/"):
+                      path = "/" + path
+                  if path != "/" and not path.endswith("/") and not path.lower().endswith(".html"):
+                      path += "/"
+                  destination = redirect_map.get(path)
+                  if not destination:
+                      return match.group(0)
+                  suffix = ("?" + parsed.query if parsed.query else "") + ("#" + parsed.fragment if parsed.fragment else "")
+                  if parsed.netloc:
+                      new_href = f"{parsed.scheme or 'https'}://{parsed.netloc}{destination}{suffix}"
+                  else:
+                      new_href = destination + suffix
+                  return match.group(1) + match.group(2) + html.escape(new_href, quote=True) + match.group(2)
+              return pattern.sub(replace_link, source)
 
           def parse_frontmatter(content):
               match = re.match(r"^---\s*\r?\n([\s\S]*?)\r?\n---\s*(?:\r?\n|$)", content)
@@ -247,7 +338,7 @@ jobs:
                   raise SystemExit(f"ERROR: Article template element #{element_id} was not found exactly once")
               return page
 
-          def prerender_article(page, raw_markdown, metadata, article_title, is_intelligence=False):
+          def prerender_article(page, raw_markdown, metadata, article_title, article_route_group="writeups"):
               body_marker = '<div class="article" id="body"></div>'
               rendered_body = render_article_markdown(
                   re.sub(r"^---\s*\r?\n[\s\S]*?\r?\n---\s*(?:\r?\n|$)", "", raw_markdown, count=1)
@@ -289,13 +380,30 @@ jobs:
               page = replace_article_element(page, "h1", "title", article_title)
               description = metadata.get("description") or "Practical security research and bug bounty writeups from HackLogs."
               page = replace_article_element(page, "p", "description", description)
-              eyebrow = (
-                  "HackLogs / CVE Intelligence" if metadata.get("cve_id")
-                  else "HackLogs / Security Intelligence" if is_intelligence
-                  else "HackLogs / Research Archive"
-              )
+              route_labels = {
+                  "writeups": {"label": "Writeups", "eyebrow": "BUG BOUNTY WRITEUPS", "category": "General"},
+                  "cve-explained": {"label": "CVE Explained", "eyebrow": "CVE EXPLAINED", "category": "CVE Explained"},
+                  "security-analysis": {"label": "Security Analysis", "eyebrow": "SECURITY ANALYSIS", "category": "Security Analysis"},
+              }
+              route_info = route_labels[article_route_group]
+              eyebrow = "HackLogs / " + route_info["eyebrow"]
               page = replace_article_element(page, "div", "article-eyebrow", eyebrow)
-              category = metadata.get("category") or ("Security Intelligence" if is_intelligence else "General")
+              category = metadata.get("category") or route_info["category"]
+              crumb_markup = (
+                  '<nav class="article-breadcrumb" id="article-breadcrumb" aria-label="Breadcrumb">'
+                  '<a href="/">Home</a><span aria-hidden="true">/</span>'
+                  f'<a href="/{article_route_group}/">{route_info["label"]}</a>'
+                  '<span aria-hidden="true">/</span>'
+                  f'<span aria-current="page">{html.escape(article_title)}</span>'
+                  '</nav>'
+              )
+              crumb_pattern = re.compile(
+                  r'<nav\b(?=[^>]*\bid=["\']article-breadcrumb["\'])[^>]*>[\s\S]*?</nav\s*>',
+                  re.IGNORECASE,
+              )
+              page, crumb_count = crumb_pattern.subn(lambda _match: crumb_markup, page, count=1)
+              if crumb_count != 1:
+                  raise SystemExit("ERROR: Article breadcrumb placeholder is missing")
               page = replace_article_element(page, "span", "category", category)
               date_value = str(metadata.get("date") or "").strip()
               try:
@@ -404,6 +512,13 @@ jobs:
 
           used_slugs = set()
           used_short_slugs = set()
+          used_article_routes = set()
+          article_url_redirects = {
+              "/security-intelligence.html": "/cve-explained/",
+              "/security-intelligence/": "/cve-explained/",
+              "/cve-intelligence/-/": "/cve-explained/",
+              "/security-analysis.html": "/security-analysis/",
+          }
           writeup_short_urls = {}
           redirect_lines = []
           legacy_redirects = []
@@ -512,13 +627,24 @@ jobs:
 
               content = file.read_text(encoding="utf-8")
               metadata = parse_frontmatter(content)
-              short_slug = make_short_slug(file.name, metadata, used_short_slugs)
-              short_url = f"{BASE}/{short_slug}/"
-              writeup_short_urls[file.name] = f"/{short_slug}/"
+              legacy_short_slug = make_short_slug(file.name, metadata, used_short_slugs)
+              descriptive_slug = make_descriptive_slug(file.name, metadata, "writeups", used_article_routes)
+              article_route = f"writeups/{descriptive_slug}"
+              canonical_path = f"/{article_route}/"
+              canonical_url = BASE + canonical_path
+              writeup_short_urls[file.name] = canonical_path
               archive_entry = next((item for item in archive_items if item.get("slug") == slug), None)
               if archive_entry is None:
                   raise SystemExit(f"ERROR: Homepage archive entry missing for {file.name}")
-              archive_entry["url"] = f"/{short_slug}/"
+              archive_entry["url"] = canonical_path
+
+              for old_path in (
+                  f"/{legacy_short_slug}/",
+                  f"/{slug}/",
+                  f"/s/{legacy_short_slug}/",
+                  f"/r/{legacy_short_slug}/",
+              ):
+                  register_article_redirect(old_path, canonical_path, article_url_redirects)
 
               title = metadata.get("title") or file.stem.replace("-", " ")
               seo_title = make_seo_title(metadata.get("seo_title") or SEO_TITLE_OVERRIDES.get(file.name) or title)
@@ -529,8 +655,8 @@ jobs:
                   metadata.get("description") or
                   "Practical security research and bug bounty writeup on HackLogs."
               )
-              # The concise route serves the article directly and is its canonical URL.
-              canonical = short_url
+              # The descriptive category-based route is the canonical article URL.
+              canonical = canonical_url
 
               page = template
               # Generated clean article URLs are indexable; only the generic legacy loader stays noindex.
@@ -547,11 +673,11 @@ jobs:
                   f'<meta name="description" content="{html.escape(description, quote=True)}">',
                   1
               )
-              page = prerender_article(page, content, metadata, title, is_intelligence=False)
+              page = prerender_article(page, content, metadata, title, article_route_group="writeups")
 
               injection = f"""
           <link rel="canonical" href="{canonical}">
-          <meta name="hacklogs:short-url" content="{short_url}">
+          <meta name="hacklogs:short-url" content="{canonical_url}">
           <meta property="og:type" content="article">
           <meta property="og:title" content="{html.escape(page_title, quote=True)}">
           <meta property="og:description" content="{html.escape(description, quote=True)}">
@@ -583,15 +709,19 @@ jobs:
                   1
               )
 
-              output_dir = Path(short_slug)
+              output_dir = Path(article_route)
               output_dir.mkdir(parents=True, exist_ok=True)
 
               output_file = output_dir / "index.html"
               output_file.write_text(page, encoding="utf-8")
-              # Preserve the former long URL as a compatibility redirect.
-              legacy_redirects.append((Path(slug) / "index.html", short_url))
-              redirect_lines.append((short_slug, short_url))
-              print(f"Generated short article page: {short_url}")
+              # Preserve the previous root-level short URL and filename-derived URL.
+              legacy_redirects.append((Path(legacy_short_slug) / "index.html", canonical_url))
+              legacy_redirects.append((Path(slug) / "index.html", canonical_url))
+              redirect_lines.append((legacy_short_slug, canonical_url))
+              if file.name.lower() == "the-xss-that-waited-how-customer-data-executed-inside-the-admin-panel.md":
+                  legacy_redirects.append((Path("r") / "xss-waited" / "index.html", canonical_url))
+                  register_article_redirect("/r/xss-waited/", canonical_path, article_url_redirects)
+              print(f"Generated descriptive writeup page: {canonical_url}")
 
               lastmod = get_lastmod(file, today)
 
@@ -642,23 +772,35 @@ jobs:
                   is_valid_cve_id(report_cve_id)
                   and primary_cve_reports[report_cve_id][1] == report_file
               )
-              short_slug = make_short_slug(report_file.name, meta, used_short_slugs)
-              short_url = f"{BASE}/{short_slug}/"
-              intelligence_short_urls[report_file.name] = f"/{short_slug}/"
+              legacy_short_slug = make_short_slug(report_file.name, meta, used_short_slugs)
+              route_group = "cve-explained" if is_valid_cve_id(report_cve_id) else "security-analysis"
+              descriptive_slug = make_descriptive_slug(report_file.name, meta, route_group, used_article_routes)
+              article_route = f"{route_group}/{descriptive_slug}"
+              canonical_path = f"/{article_route}/"
+              canonical_url = BASE + canonical_path
+              intelligence_short_urls[report_file.name] = canonical_path
+              for old_path in (
+                  f"/{legacy_short_slug}/",
+                  f"/{slug}/",
+                  f"/s/{legacy_short_slug}/",
+                  f"/r/{legacy_short_slug}/",
+                  f"/security-intelligence/{slug}/",
+              ):
+                  register_article_redirect(old_path, canonical_path, article_url_redirects)
               title = meta.get("title") or meta.get("cve_id") or report_file.stem
               seo_title = make_seo_title(meta.get("seo_title") or SEO_TITLE_OVERRIDES.get(report_file.name) or title)
               page_title = f"{seo_title} | HackLogs"
               if len(page_title) > 59:
                   raise SystemExit(f"ERROR: Final SEO title (including HackLogs brand) exceeds 59 characters: {report_file.name}")
               description = make_meta_description(meta.get("description") or "Security intelligence and technical analysis from HackLogs.")
-              url = short_url
+              url = canonical_url
               page = template.replace("<title>HackLogs — Writeup</title>", f"<title>{html.escape(page_title)}</title>", 1)
               page = page.replace('  <meta name="robots" content="noindex,follow">', "", 1)
               page = page.replace('<meta name="description" content="Practical security research and bug bounty writeups.">', f'<meta name="description" content="{html.escape(description, quote=True)}">', 1)
-              page = prerender_article(page, raw, meta, title, is_intelligence=True)
+              page = prerender_article(page, raw, meta, title, article_route_group=route_group)
               inject = f"""
           <link rel="canonical" href="{url}">
-          <meta name="hacklogs:short-url" content="{short_url}">
+          <meta name="hacklogs:short-url" content="{canonical_url}">
           <meta property="og:type" content="article">
           <meta property="og:title" content="{html.escape(page_title, quote=True)}">
           <meta property="og:description" content="{html.escape(description, quote=True)}">
@@ -679,17 +821,20 @@ jobs:
             window.HACKLOGS_CONTENT_REF = {json.dumps(CONTENT_REF)};
             window.HACKLOGS_CONTENT_FOLDER = "content/intelligence";
             window.HACKLOGS_STATIC_ARTICLE = {json.dumps({"meta": meta}, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92)+"u003c")};
-            window.HACKLOGS_CONTENT_TYPE = "Security Intelligence";
+            window.HACKLOGS_CONTENT_TYPE = {json.dumps(route_group == "cve-explained" and "CVE" or "Security Analysis")};
+            window.HACKLOGS_ARTICLE_ROUTE_PREFIX = {json.dumps("/" + route_group + "/")};
           </script>
           """
               page = page.replace("</head>", inject + "\n</head>", 1)
-              output = Path(short_slug) / "index.html"
+              output = Path(article_route) / "index.html"
               output.parent.mkdir(parents=True, exist_ok=True)
               output.write_text(page, encoding="utf-8")
-              # Preserve the former Security Intelligence URL as a compatibility redirect.
-              legacy_redirects.append((Path("security-intelligence") / slug / "index.html", short_url))
-              redirect_lines.append((short_slug, short_url))
-              print(f"Generated short intelligence page: {short_url}")
+              # Preserve root-level short/filename routes and the former intelligence namespace.
+              legacy_redirects.append((Path(legacy_short_slug) / "index.html", canonical_url))
+              legacy_redirects.append((Path(slug) / "index.html", canonical_url))
+              legacy_redirects.append((Path("security-intelligence") / slug / "index.html", canonical_url))
+              redirect_lines.append((legacy_short_slug, canonical_url))
+              print(f"Generated descriptive intelligence page: {canonical_url}")
               if is_primary_cve_report:
                   intelligence_items.append({
                       "id": report_cve_id,
@@ -698,12 +843,24 @@ jobs:
                       "severity": meta.get("severity", "Analysis"),
                       "cvss": meta.get("cvss", ""),
                       "date": meta.get("date", ""),
-                      "url": "/" + short_slug + "/",
+                      "url": canonical_path,
                       "file": report_file.name,
                   })
               sitemap_urls.append(f"""
             <url><loc>{escape(url)}</loc><lastmod>{get_lastmod(report_file,today)}</lastmod><priority>0.7</priority></url>
           """)
+          # Rewrite old article links in rendered article bodies and static pages to their new canonical paths.
+          rewritten_internal_links = 0
+          for html_page in Path(".").rglob("*.html"):
+              if any(part in {"admin", "partials", ".github"} for part in html_page.parts) or html_page == TEMPLATE:
+                  continue
+              old_html = html_page.read_text(encoding="utf-8", errors="replace")
+              new_html = rewrite_internal_article_links(old_html, article_url_redirects)
+              if new_html != old_html:
+                  html_page.write_text(new_html, encoding="utf-8")
+                  rewritten_internal_links += 1
+          print(f"SUCCESS: Rewrote legacy internal article links to descriptive canonical routes across {rewritten_internal_links} HTML pages.")
+
           # Merge CVE reports and general security analysis into the homepage archive.
           # Only the canonical report for each CVE uses the CVE Explained category.
           for report_file in intelligence_files:
@@ -851,7 +1008,12 @@ jobs:
               if not slug:
                   continue
               is_intel = item.get("content_type") == "intelligence"
-              href = item.get("url") or (("/security-intelligence/" if is_intel else "/") + slug + "/")
+              default_route_group = (
+                  "cve-explained" if is_intel and item.get("cve_id")
+                  else "security-analysis" if is_intel
+                  else "writeups"
+              )
+              href = item.get("url") or f"/{default_route_group}/{slug}/"
               art_key, art_word = archive_art(item)
               art_word_html = html_escape.escape(art_word)
               static_cards.append(
@@ -917,24 +1079,6 @@ jobs:
           intelligence_page.write_text(intelligence_html, encoding="utf-8")
           print(f"SUCCESS: Generated Security Intelligence archive with {len(intelligence_items)} reports and server-rendered every report card.")
 
-          # Keep the old public article URLs working after the move.
-          for old_slug in ["cve-2026-1357-unauthenticated-arbitrary-file-upload-remote-code-execution", "the-day-the-internet-thought-rsa-2048-was-broken-and-what-actually-happened"]:
-              redirect = Path(old_slug) / "index.html"
-              redirect.parent.mkdir(parents=True, exist_ok=True)
-              destination = f"/security-intelligence/{old_slug}/"
-              redirect.write_text(
-                  '<!doctype html><html lang="en"><head><meta charset="utf-8">'
-                  '<meta name="robots" content="noindex">'
-                  f'<link rel="canonical" href="{BASE}{destination}">'
-                  f'<meta http-equiv="refresh" content="0;url={destination}">'
-                  f'<title>Article moved — HackLogs</title></head><body>'
-                  f'<p>This article has moved. <a href="{destination}">Continue to the updated article</a>.</p>'
-                  f'<script>location.replace({json.dumps(destination)});</script>'
-                  '</body></html>',
-                  encoding="utf-8"
-              )
-              print(f"Preserved old URL with redirect: /{old_slug}/")
-
           # Generate an RSS 2.0 feed from the same Markdown writeups used for article pages.
           import xml.etree.ElementTree as ET
           from datetime import datetime, timezone
@@ -988,7 +1132,7 @@ jobs:
                       published = published.replace(tzinfo=timezone.utc)
               except (ValueError, AttributeError):
                   published = datetime.fromisoformat(get_lastmod(file, today) + "T00:00:00+00:00")
-              rss_link = BASE + writeup_short_urls.get(file.name, "/" + slug + "/")
+              rss_link = BASE + writeup_short_urls.get(file.name, "/writeups/" + slug + "/")
               rss_items.append((published, title, description, rss_link, meta.get("category", "Cybersecurity Research")))
 
           # Include every Security Intelligence report in the same feed, using its short URL.
@@ -1004,7 +1148,8 @@ jobs:
                       published = published.replace(tzinfo=timezone.utc)
               except (ValueError, AttributeError):
                   published = datetime.fromisoformat(get_lastmod(report_file, today) + "T00:00:00+00:00")
-              rss_link = BASE + intelligence_short_urls.get(report_file.name, "/")
+              fallback_group = "cve-explained" if meta.get("cve_id") else "security-analysis"
+              rss_link = BASE + intelligence_short_urls.get(report_file.name, f"/{fallback_group}/{make_slug(report_file.name)}/")
               rss_items.append((published, title, description, rss_link, "Security Intelligence"))
 
           if len(rss_items) != len(files) + len(intelligence_files):
@@ -1128,7 +1273,7 @@ jobs:
                   "<meta http-equiv='refresh' content='0;url=" + safe_destination + "'>"
                   "<title>Opening HackLogs research…</title></head><body>"
                   "<p>Opening the HackLogs report… "
-                  f"<a href='{safe_destination}'>Continue to the short article URL</a>.</p>"
+                  f"<a href='{safe_destination}'>Continue to the canonical article URL</a>.</p>"
                   f"<script>window.location.replace({json.dumps(destination)});</script>"
                   "</body></html>",
                   encoding="utf-8"
@@ -1141,10 +1286,9 @@ jobs:
               write_legacy_redirect(Path("s") / short_slug / "index.html", destination)
               write_legacy_redirect(Path("r") / short_slug / "index.html", destination)
           # Preserve legacy paths while sending visitors directly to the current canonical archives.
-          write_legacy_redirect(Path("r") / "xss-waited" / "index.html", BASE + "/blind-xss/")
           write_legacy_redirect(Path("security-intelligence") / "index.html", BASE + "/cve-explained/")
           write_legacy_redirect(Path("cve-intelligence") / "-" / "index.html", BASE + "/cve-explained/")
-          print(f"SUCCESS: Generated {len(legacy_redirects)} legacy article redirects, {len(redirect_lines) * 2 + 1} /s/ and /r/ compatibility redirects, and the retired CVE route redirect; canonical reports use root-level clean URLs.")
+          print(f"SUCCESS: Generated {len(legacy_redirects)} legacy article redirects, {len(redirect_lines) * 2 + 1} /s/ and /r/ compatibility redirects, and the retired CVE route redirect; canonical reports use descriptive category-based URLs.")
 
 
           print(f"\nSUCCESS: Generated {len(files)} article pages.")
@@ -1647,6 +1791,10 @@ jobs:
 
       - name: Generate unique, topic-specific report cover art
         run: python .github/scripts/generate_report_covers.py
+
+      - name: Render Security Analysis archive with finalized cover artwork
+        run: python .github/scripts/render_security_analysis_archive.py
+
       - name: Render Bug Hunting hub with final unique cover artwork
         run: python .github/scripts/render_bug_hunting_hub.py
 
@@ -1723,7 +1871,8 @@ jobs:
           verify_article() {
             local slug="$1"
             local expected="$2"
-            local output="$tmpdir/${slug}.html"
+            local safe_slug="${slug//\//_}"
+            local output="$tmpdir/${safe_slug}.html"
             local url="${PAGES_URL%/}/${slug}/?deploy=${GITHUB_SHA}"
 
             curl --fail --silent --show-error --location \
@@ -1751,18 +1900,45 @@ jobs:
             echo "Verified prerendered live article with exactly one H1: $url"
           }
 
-          verify_article "instagram-whatsapp" "Your Instagram feed stopped refreshing."
-          verify_article "double-take" "OAuth callback parser mismatches"
-          verify_article "cve-2026-142748" "A critical code injection vulnerability in ASP.NET"
-          verify_article "ssrf-attacks" "Capital One"
-          verify_article "thought-rsa" "No AI lab publicly announced that it had broken RSA-2048."
-          verify_article "cve-2026-118148" "correlate computer-account creation or modification events"
+          verify_article "security-analysis/instagram-whatsapp-facebook-went-down-happened" "Your Instagram feed stopped refreshing."
+          verify_article "writeups/double-take-oauth-one-parameter-two-callbacks" "OAuth callback parser mismatches"
+          verify_article "cve-explained/cve-2026-142748-nemesiis-critical-microsoft-iis-vulnerability-explained" "A critical code injection vulnerability in ASP.NET"
+          verify_article "writeups/ssrf-attacks-cloud-metadata-expose-credentials" "Capital One"
+          verify_article "security-analysis/internet-thought-rsa-2048-broken-actually-happened" "No AI lab publicly announced that it had broken RSA-2048."
+          verify_article "cve-explained/cve-2026-118148-ad-bug-gives-system-access" "correlate computer-account creation or modification events"
+
+          verify_shared_shell "writeups/double-take-oauth-one-parameter-two-callbacks/"
+          verify_shared_shell "cve-explained/cve-2026-142748-nemesiis-critical-microsoft-iis-vulnerability-explained/"
+          verify_shared_shell "security-analysis/"
+          verify_shared_shell "security-analysis/instagram-whatsapp-facebook-went-down-happened/"
+          verify_article "security-analysis/85077-ai-security-reports-counts-real-vulnerability" "85,077 AI Security Reports"
+
+          verify_legacy_redirect() {
+            local old_route="$1"
+            local new_route="$2"
+            local safe_name="${old_route//\//_}"
+            local output="$tmpdir/legacy-${safe_name}.html"
+            curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
+              "${PAGES_URL%/}/${old_route%/}/?deploy=${GITHUB_SHA}" --output "$output"
+            grep -Fq "$new_route" "$output" || {
+              echo "ERROR: Legacy route /${old_route}/ does not redirect to ${new_route}"
+              exit 1
+            }
+            echo "Verified legacy article URL redirect: /${old_route}/ -> ${new_route}"
+          }
+
+          verify_legacy_redirect "ssrf-attacks" "/writeups/ssrf-attacks-cloud-metadata-expose-credentials/"
+          verify_legacy_redirect "two-keys" "/writeups/two-keys-broke-cloud-polymorphic-api-key-confusion/"
+          verify_legacy_redirect "open-url" "/writeups/kestra-webhook-enumeration-error-messages-exposed-internal-workflows/"
+          verify_legacy_redirect "ai-bounty" "/writeups/ai-bug-bounty-agents-test-false-negatives/"
+          verify_legacy_redirect "85-077" "/security-analysis/85077-ai-security-reports-counts-real-vulnerability/"
+          verify_legacy_redirect "cve-2026-154269" "/cve-explained/cve-2026-154269-drupal-json-api-data-exposure/"
 
           # Verify the visible cover as well as the HTML page. A 200 response alone
           # is insufficient: stale CDN placeholders can still return a tiny PNG.
           latest_cover_html="$tmpdir/85-077-cover.html"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 \
-            "${PAGES_URL%/}/85-077/?deploy=${GITHUB_SHA}" -o "$latest_cover_html"
+            "${PAGES_URL%/}/security-analysis/85077-ai-security-reports-counts-real-vulnerability/?deploy=${GITHUB_SHA}" -o "$latest_cover_html"
           latest_cover_path="$(python - "$latest_cover_html" <<'PY'
           import re
           import sys
@@ -1777,7 +1953,7 @@ jobs:
           if not match:
               raise SystemExit("ERROR: Latest report has no generated cover-image metadata")
           path = urlparse(match.group(1)).path
-          if not path.startswith("/assets/covers/85-077-") or not path.endswith(".png"):
+          if not path.startswith("/assets/covers/85077-") or not path.endswith(".png"):
               raise SystemExit(f"ERROR: Latest report is not using its fingerprinted cover URL: {match.group(1)}")
           print(path)
           PY
@@ -1854,7 +2030,7 @@ jobs:
             python -c 'import re,sys; from pathlib import Path; p,c,r=sys.argv[1:]; s=Path(p).read_text(encoding="utf-8"); h=re.search(r"<header\b[^>]*class=\"[^\"]*\bsite-header\b[^\"]*\"[^>]*>[\s\S]*?</header\s*>",s,re.I); f=re.search(r"<footer\b[^>]*class=\"[^\"]*\bsite-footer\b[^\"]*\"[^>]*>[\s\S]*?</footer\s*>",s,re.I); d=re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>",s,re.I); assert h and f and d, f"{r}: shared header/footer/head missing"; h=h.group(0); f=f.group(0); n=re.search(r"<nav\b[^>]*class=\"[^\"]*\bsite-nav\b[^\"]*\"[^>]*>([\s\S]*?)</nav\s*>",h,re.I); assert n, f"{r}: primary navigation missing"; links=re.findall(r"<a\b[^>]*class=\"[^\"]*\bsite-nav-link\b[^\"]*\"",(n.group(1)),re.I); assert len(links)==6, f"{r}: expected six nav links, got {len(links)}"; assert "href=\"/contact/\"" in h and re.search(r"class=\"[^\"]*\bsite-nav-cta\b[^\"]*\" ",h,re.I), f"{r}: Contact CTA missing from header"; assert "linkedin.com/in/prabhakar-sharmaps/" not in h, f"{r}: unwanted LinkedIn header link"; assert "linkedin.com/in/prabhakar-sharmaps/" in f, f"{r}: LinkedIn footer link missing"; expected=f"/assets/hacklogs-{c[:12]}.css"; styles=[(m.group(1)) for tag in re.findall(r"<link\b[^>]*>",d.group(1),re.I) if re.search(r"\brel=\"stylesheet\"",tag,re.I) for m in [re.search(r"\bhref=\"([^\"]+)\"",tag,re.I)] if m]; assert styles.count(expected)==1 and styles[-1]==expected, f"{r}: shared shell stylesheet must be present once and last"; print(f"Verified shared shell: {r}")' "$output" "$GITHUB_SHA" "$route"
           }
 
-          for route in "/" "about/" "contact/" "bug-hunting/" "writeups/" "cve-explained/" "research-method/" "about.html" "services.html" "contact.html" "writeups.html" "security-intelligence.html" "double-take/" "tools/" "tools/jwt-decoder/" "tools/security-headers-checker/" "tools/idor-bola-mapper/" "tools/account-lineage/"; do
+          for route in "/" "about/" "contact/" "bug-hunting/" "writeups/" "cve-explained/" "security-analysis/" "research-method/" "about.html" "services.html" "contact.html" "writeups.html" "security-intelligence.html" "double-take/" "tools/" "tools/jwt-decoder/" "tools/security-headers-checker/" "tools/idor-bola-mapper/" "tools/account-lineage/"; do
             verify_shared_shell "$route"
           done
 

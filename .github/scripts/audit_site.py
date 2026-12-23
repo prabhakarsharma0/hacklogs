@@ -1034,19 +1034,22 @@ def main() -> None:
     short_pages = []
     cover_paths = []
     cover_topics = []
+    article_route_pattern = re.compile(r"/(?:writeups|cve-explained|security-analysis)/[a-z0-9-]+/")
     article_routes = {
         str(item.get("url") or "")
         for item in archive
-        if re.fullmatch(r"/[a-z0-9-]+/", str(item.get("url") or ""))
+        if article_route_pattern.fullmatch(str(item.get("url") or ""))
     }
-    # The RSA analysis has no directly related second report yet; its curated
-    # CVE Explained archive link is an acceptable discovery destination.
+    # The RSA analysis has no directly related second report yet; category archives
+    # are acceptable contextual discovery destinations.
+    article_routes.add("/cve-explained/")
+    article_routes.add("/security-analysis/")
     article_routes.add("/security-intelligence.html")
     related_link_pages = 0
     for item in archive:
         destination = str(item.get("url") or "")
-        if not re.fullmatch(r"/[a-z0-9-]+/", destination):
-            raise SystemExit(f"ERROR: Archive entry does not use a clean root-level URL: {item.get('title')} — {destination}")
+        if not article_route_pattern.fullmatch(destination):
+            raise SystemExit(f"ERROR: Archive entry does not use a descriptive category-based URL: {item.get('title')} — {destination}")
         target, _ = resolve_site_file(ROOT / "index.html", destination)
         if target is None or not target.is_file():
             raise SystemExit(f"ERROR: Missing clean article route: {destination}")
@@ -1554,6 +1557,7 @@ def main() -> None:
         "index.html": "https://hacklogs.com/",
         "writeups.html": "https://hacklogs.com/writeups/",
         "security-intelligence.html": "https://hacklogs.com/cve-explained/",
+        "security-analysis.html": "https://hacklogs.com/security-analysis/",
     }
     for relative, expected_url in static_social_pages.items():
         source = (ROOT / relative).read_text(encoding="utf-8", errors="replace")
@@ -1570,10 +1574,13 @@ def main() -> None:
             raise SystemExit(f"ERROR: SEO title is {len(page_title)} chars (maximum 59): {page.relative_to(ROOT)} — {page_title}")
         if not page_title.endswith("| HackLogs"):
             raise SystemExit(f"ERROR: SEO title is missing the HackLogs brand suffix: {page.relative_to(ROOT)}")
+        relative_article_parts = page.relative_to(ROOT).parent.parts
+        article_route = "/" + "/".join(relative_article_parts) + "/"
+        expected_article_url = "https://hacklogs.com" + article_route
         audit_social_metadata(
             source,
             str(page.relative_to(ROOT)),
-            f"https://hacklogs.com/{page.parent.name}/",
+            expected_article_url,
             "article",
             expected_image=None,
         )
@@ -1593,7 +1600,6 @@ def main() -> None:
             raise SystemExit(f"ERROR: JSON-LD must expose a schema.org @graph in {page.relative_to(ROOT)}")
         article_schema = next((node for node in graph if node.get("@type") == "BlogPosting"), None)
         breadcrumb_schema = next((node for node in graph if node.get("@type") == "BreadcrumbList"), None)
-        expected_article_url = f"https://hacklogs.com/{page.parent.name}/"
         expected_image = meta_content_value(source, "property", "og:image")
         title_h1_match = re.search(
             r'<h1\b[^>]*\bid=["\']title["\'][^>]*>([\s\S]*?)</h1\s*>',
@@ -1617,12 +1623,17 @@ def main() -> None:
             for href, label in visible_breadcrumb_links
         ]
         home_breadcrumb = ("Home", "https://hacklogs.com/")
-        allowed_parent_breadcrumbs = {
-            ("Writeups", "https://hacklogs.com/writeups/"),
-            ("CVE Explained", "https://hacklogs.com/cve-explained/"),
+        parent_breadcrumbs = {
+            "writeups": ("Writeups", "https://hacklogs.com/writeups/"),
+            "cve-explained": ("CVE Explained", "https://hacklogs.com/cve-explained/"),
+            "security-analysis": ("Security Analysis", "https://hacklogs.com/security-analysis/"),
         }
+        expected_parent_breadcrumb = parent_breadcrumbs.get(relative_article_parts[0])
         visible_parent_breadcrumb = normalized_visible_links[1] if len(normalized_visible_links) > 1 else None
-        parent_breadcrumb_is_allowed = visible_parent_breadcrumb in allowed_parent_breadcrumbs
+        parent_breadcrumb_is_allowed = (
+            expected_parent_breadcrumb is not None
+            and visible_parent_breadcrumb == expected_parent_breadcrumb
+        )
         expected_breadcrumbs = [
             home_breadcrumb,
             visible_parent_breadcrumb,
@@ -1814,7 +1825,7 @@ def main() -> None:
 
     print(
         "SITE AUDIT PASSED: "
-        f"{len(pages)} public HTML pages, {shared_footer_pages} pages with identical shared footers, {len(archive)} short article routes, "
+        f"{len(pages)} public HTML pages, {shared_footer_pages} pages with identical shared footers, {len(archive)} descriptive article routes, "
         f"{related_link_pages} reports with contextual internal links, "
         f"{seo_titles_checked} SEO titles checked (maximum 59 characters), "
         f"{len(intelligence)} CVE Explained reports, {len(tools)} tool ad slots, "
