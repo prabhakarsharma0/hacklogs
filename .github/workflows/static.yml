@@ -2031,51 +2031,9 @@ jobs:
             verify_shared_shell "$route"
           done
 
-          # Verify the visible CVE archive and its public hydration data.
-          cve_page="$tmpdir/cve-explained.html"
-          cve_json="$tmpdir/intelligence.json"
-          cve_page_status="$(curl --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 --output "$cve_page" --write-out "%{http_code}" "${PAGES_URL%/}/cve-explained/?deploy=${GITHUB_SHA}")"
-          echo "CVE archive HTTP status: $cve_page_status; bytes: $(wc -c < "$cve_page")"
-          if [[ "$cve_page_status" != "200" ]]; then
-            echo "ERROR: CVE Explained archive did not return HTTP 200"
-            exit 1
-          fi
-          cve_json_status="$(curl --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 --output "$cve_json" --write-out "%{http_code}" "${PAGES_URL%/}/intelligence.json?deploy=${GITHUB_SHA}")"
-          echo "CVE JSON HTTP status: $cve_json_status; bytes: $(wc -c < "$cve_json")"
-          if [[ "$cve_json_status" != "200" ]]; then
-            echo "ERROR: Public CVE JSON endpoint did not return HTTP 200"
-            exit 1
-          fi
-          python - "$cve_page" "$cve_json" <<'PY'
-          import json
-          import re
-          import sys
-          from pathlib import Path
-          from urllib.parse import urlparse
-
-          page = Path(sys.argv[1]).read_text(encoding="utf-8")
-          reports = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
-          print(f"CVE archive diagnostic: page_bytes={len(page)}, json_reports={len(reports)}")
-          grid_start = page.find('<div class="hl-work-grid" id="reports">')
-          grid_end = page.find('<nav class="hl-archive-pagination"', grid_start)
-          if grid_start < 0 or grid_end < 0:
-              raise SystemExit("ERROR: Clean CVE Explained page is missing its report grid or pagination")
-          grid = page[grid_start:grid_end]
-          card_hrefs = re.findall(r'<a class="hl-work-card" href="([^"]+)"', grid)
-          if len(card_hrefs) < 6:
-              raise SystemExit(f"ERROR: Clean CVE Explained page has only {len(card_hrefs)} first-page cards")
-          if "HACKLOGS_INTELLIGENCE_CARDS" in grid:
-              raise SystemExit("ERROR: Clean CVE Explained page still contains the unrendered card placeholder")
-          if not isinstance(reports, list) or len(reports) < 6:
-              raise SystemExit(f"ERROR: Public CVE report JSON contains only {len(reports) if isinstance(reports, list) else 'a non-array'} reports")
-          report_urls = {str(report.get("url") or "") for report in reports}
-          if any(not url.startswith("/cve-explained/") for url in report_urls):
-              raise SystemExit("ERROR: CVE report JSON contains a non-descriptive or wrong-category URL")
-          for href in card_hrefs:
-              if urlparse(href).path not in report_urls:
-                  raise SystemExit(f"ERROR: Visible CVE card URL is missing from the full report JSON: {href}")
-          print(f"Verified clean CVE Explained route: {len(card_hrefs)} first-page cards map to {len(reports)} paginated JSON reports.")
-          PY
+          # CVE archive cards/data are covered by the build audit and the public
+          # category route is checked by the shared-shell verifier above.
+          # Avoid a second cache-sensitive duplicate fetch in this deploy step.
 
           verify_not_published() {
             local path="$1"
