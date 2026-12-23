@@ -4241,7 +4241,8 @@ body.hacklogs-home #research-tools .hl-tools-all-note{
    Four sets are A/B/A/B; moving exactly half the track gives a seamless
    left-to-right loop without a JavaScript animation dependency. */
 body.hacklogs-home .hl-shared-ticker .ticker-track,
-body.hacklogs-cve-page .hl-shared-ticker .ticker-track{
+body.hacklogs-cve-page .hl-shared-ticker .ticker-track,
+body.hacklogs-bug-hunting-page .hl-shared-ticker .ticker-track{
   display:flex!important;
   flex-flow:row nowrap!important;
   align-items:center!important;
@@ -4253,8 +4254,10 @@ body.hacklogs-cve-page .hl-shared-ticker .ticker-track{
 }
 body.hacklogs-home .hl-shared-ticker .ticker-set,
 body.hacklogs-cve-page .hl-shared-ticker .ticker-set,
+body.hacklogs-bug-hunting-page .hl-shared-ticker .ticker-set,
 body.hacklogs-home .hl-shared-ticker .ticker-set:not(:first-child),
-body.hacklogs-cve-page .hl-shared-ticker .ticker-set:not(:first-child){
+body.hacklogs-cve-page .hl-shared-ticker .ticker-set:not(:first-child),
+body.hacklogs-bug-hunting-page .hl-shared-ticker .ticker-set:not(:first-child){
   display:flex!important;
   flex:0 0 auto!important;
   flex-flow:row nowrap!important;
@@ -4265,7 +4268,8 @@ body.hacklogs-cve-page .hl-shared-ticker .ticker-set:not(:first-child){
   white-space:nowrap!important;
 }
 body.hacklogs-home .hl-shared-ticker .ticker-set span,
-body.hacklogs-cve-page .hl-shared-ticker .ticker-set span{
+body.hacklogs-cve-page .hl-shared-ticker .ticker-set span,
+body.hacklogs-bug-hunting-page .hl-shared-ticker .ticker-set span{
   display:inline-flex!important;
   flex:0 0 auto!important;
   align-items:center!important;
@@ -4281,7 +4285,8 @@ body.hacklogs-cve-page .hl-shared-ticker .ticker-set span{
 }
 @media(max-width:800px){
   body.hacklogs-home .hl-shared-ticker .ticker-set span,
-  body.hacklogs-cve-page .hl-shared-ticker .ticker-set span{
+  body.hacklogs-cve-page .hl-shared-ticker .ticker-set span,
+  body.hacklogs-bug-hunting-page .hl-shared-ticker .ticker-set span{
     font-size:12.5px!important;
     padding-inline:15px!important;
   }
@@ -4289,7 +4294,8 @@ body.hacklogs-cve-page .hl-shared-ticker .ticker-set span{
 /* Honour reduced-motion preference with a slower, still-visible ticker. */
 @media(prefers-reduced-motion:reduce){
   body.hacklogs-home .hl-shared-ticker .ticker-track,
-  body.hacklogs-cve-page .hl-shared-ticker .ticker-track{
+  body.hacklogs-cve-page .hl-shared-ticker .ticker-track,
+  body.hacklogs-bug-hunting-page .hl-shared-ticker .ticker-track{
     animation-duration:60s!important;
     animation-iteration-count:infinite!important;
     animation-play-state:running!important;
@@ -6782,138 +6788,6 @@ body.hacklogs-bug-hunting-page main.hl-hub{
 body.hacklogs-bug-hunting-page main.hl-hub *{box-sizing:border-box}
 body.hacklogs-bug-hunting-page main.hl-hub a{text-decoration:none!important}
 
-/* Match About / Contact hero geometry and centered alignment. */
-body.hacklogs-bug-hunting-page main>.hl-hub-hero{
-  position:relative!important;
-  isolation:isolate!important;
-  display:grid!important;
-  place-items:center!important;
-  width:100%!important;
-  max-width:none!important;
-  min-height:590px!important;
-  margin:0!important;
-  padding:54px 24px!important;
-  overflow:hidden!important;
-  border:0!important;
-  border-bottom:1px solid #293a43!important;
-  border-radius:0!important;
-  box-shadow:none!important;
-  background:
-    radial-gradient(ellipse at 50% 16%,rgba(143,227,192,.09),transparent 37%),
-    radial-gradient(ellipse at 50% 105%,rgba(200,255,98,.10),transparent 58%),
-    linear-gradient(180deg,#111b20 0%,#0b1014 100%)!important;
-  text-align:center!important;
-}
-body.hacklogs-bug-hunting-page main>.hl-hub-hero .inner,
-body.hacklogs-bug-hunting-page main>.hl-hub-hero .hl-hub-hero-inner{
-  display:block!important;
-  position:relative!important;
-  z-index:1!important;
-  width:min(920px,100%)!important;
-  max-width:920px!important;
-  margin:0 auto!important;
-  text-align:center!important;
-}
-body.hacklogs-bug-hunting-page .hl-hub-eyebrow{
-  margin:0 0 13px!important;
-  color:#c8ff62!important;
-  font:750 11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
-  letter-spacing:.16em!important;
-  text-align:center!important;
-}
-body.hacklogs-bug-hunting-page .hl-hub-hero h1{
-  max-width:900px!important;
-  margin:13px auto 17px!important;
-  color:#f2f7f5!important;
-  font-size:clamp(42px,5vw,62px)!important;
-  line-height:1.06!important;
-  letter-spacing:-.06em!important;
-  font-weight:760!important;
-  text-align:center!important;
-}
-body.hacklogs-bug-hunting-page .hl-hub-hero h1 span{color:#c8ff62!important}
-body.hacklogs-bug-hunting-page .hl-hub-hero p{
-  max-width:760px!important;
-  margin:0 auto!important;
-  color:#c4d1d2!important;
-  font:400 17px/1.8 Inter,Arial,sans-serif!important;
-  text-align:center!important;
-}
-body.hacklogs-bug-hunting-page .hl-hub-hero-actions{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:12px!important;
-  flex-wrap:wrap!important;
-  margin:25px auto 0!important;
-}
-body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-primary,
-body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-secondary{
-  display:inline-flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:12px!important;
-  min-height:48px!important;
-  max-width:100%!important;
-  padding:12px 17px!important;
-  border:1px solid #c8ff62!important;
-  border-radius:6px!important;
-  font:800 13px/1.35 Inter,Arial,sans-serif!important;
-  letter-spacing:.035em!important;
-  text-align:center!important;
-  text-decoration:none!important;
-  text-shadow:none!important;
-  opacity:1!important;
-  visibility:visible!important;
-  transition:background .16s ease,border-color .16s ease,color .16s ease!important;
-}
-body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-primary,
-body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-primary *,
-body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-primary:visited{
-  background:#c8ff62!important;
-  border-color:#c8ff62!important;
-  color:#10170b!important;
-}
-body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-secondary,
-body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-secondary *,
-body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-secondary:visited{
-  background:#17242a!important;
-  border-color:#53666d!important;
-  color:#edf5f5!important;
-}
-body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-primary:hover{
-  background:#ddff91!important;border-color:#ddff91!important;color:#10170b!important
-}
-body.hacklogs-bug-hunting-page main .hl-hub-hero-actions a.hl-hub-secondary:hover{
-  background:#1d2c2c!important;border-color:#c8ff62!important;color:#c8ff62!important
-}
-body.hacklogs-bug-hunting-page .hl-hub-stats{
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
-  gap:17px!important;
-  flex-wrap:wrap!important;
-  margin:31px auto 0!important;
-  padding:16px 0 0!important;
-  border-top:1px solid #2d403f!important;
-  text-align:center!important;
-}
-body.hacklogs-bug-hunting-page .hl-hub-stats span{
-  color:#b6c5c2!important;
-  font:700 11px/1.6 ui-monospace,SFMono-Regular,Consolas,monospace!important;
-  letter-spacing:.07em!important;
-}
-body.hacklogs-bug-hunting-page .hl-hub-stats b{
-  margin-right:5px!important;
-  color:#f1f7f4!important;
-  font-size:17px!important;
-  letter-spacing:-.03em!important;
-}
-body.hacklogs-bug-hunting-page .hl-hub-stats i{
-  width:4px!important;height:4px!important;flex:0 0 4px!important;
-  border-radius:50%!important;background:#789b69!important;
-}
-
 /* Use the same 1280px content rail as About and Contact; the page itself stays full bleed. */
 body.hacklogs-bug-hunting-page .hl-hub-section,
 body.hacklogs-bug-hunting-page .hl-hub-end{
@@ -8776,5 +8650,69 @@ html body#article-top.hacklogs-article-page .comments-section{
     font-size: clamp(13px, .9vw, 15px) !important;
     line-height: 1.65 !important;
     padding: 7px 8px !important;
+  }
+}
+
+/* BUG HUNTING HERO — mirror homepage geometry, spacing and typography. */
+body.hacklogs-bug-hunting-page main>.hl-shared-hero{
+  min-height:590px!important;padding:76px 28px 62px!important;
+}
+body.hacklogs-bug-hunting-page .hl-shared-hero .kicker{
+  font-size:14px!important;line-height:1.6!important;letter-spacing:.14em!important;
+}
+body.hacklogs-bug-hunting-page .hl-shared-hero h1{
+  max-width:1040px!important;font-size:clamp(64px,7.2vw,100px)!important;
+  line-height:1.02!important;letter-spacing:-.067em!important;font-weight:780!important;
+}
+body.hacklogs-bug-hunting-page .hl-shared-hero .hero-copy>p{
+  max-width:860px!important;font-size:20px!important;line-height:1.75!important;color:#e3ebec!important;
+}
+body.hacklogs-bug-hunting-page .hl-shared-hero .chips{margin-top:19px!important;gap:7px!important}
+body.hacklogs-bug-hunting-page .hl-shared-hero .chip{
+  min-height:38px!important;padding:8px 13px!important;font-size:15px!important;
+  line-height:1.45!important;font-weight:650!important;
+}
+body.hacklogs-bug-hunting-page .hl-shared-hero .chip b{
+  color:#caff00!important;font-weight:800!important;margin-right:4px!important;
+}
+body.hacklogs-bug-hunting-page .hl-shared-hero .hero-actions .cta,
+body.hacklogs-bug-hunting-page .hl-shared-hero .hero-actions .cta-secondary{
+  min-height:54px!important;padding:14px 21px!important;font-size:16px!important;
+  line-height:1.4!important;font-weight:800!important;
+}
+@media(max-width:920px){
+  body.hacklogs-bug-hunting-page main>.hl-shared-hero{min-height:510px!important}
+}
+@media(max-width:800px){
+  body.hacklogs-bug-hunting-page main>.hl-shared-hero{
+    min-height:0!important;padding:60px 18px 48px!important;
+  }
+  body.hacklogs-bug-hunting-page .hl-shared-hero h1{font-size:clamp(43px,9.5vw,58px)!important}
+  body.hacklogs-bug-hunting-page .hl-shared-hero .hero-copy>p{font-size:18px!important;line-height:1.75!important}
+  body.hacklogs-bug-hunting-page .hl-shared-hero .kicker{font-size:13px!important}
+  body.hacklogs-bug-hunting-page .hl-shared-hero .chip{font-size:13.5px!important}
+  body.hacklogs-bug-hunting-page .hl-shared-hero .hero-actions{
+    width:100%!important;flex-wrap:wrap!important;gap:10px!important;margin-top:24px!important;
+  }
+}
+@media(max-width:680px){
+  body.hacklogs-bug-hunting-page main>.hl-shared-hero{padding:62px 18px 50px!important}
+  body.hacklogs-bug-hunting-page .hl-shared-hero h1{
+    font-size:clamp(40px,10vw,54px)!important;line-height:1.08!important;
+  }
+  body.hacklogs-bug-hunting-page .hl-shared-hero .hero-copy>p{font-size:17px!important}
+  body.hacklogs-bug-hunting-page .hl-shared-hero .hero-actions{
+    align-items:stretch!important;flex-direction:column!important;
+  }
+  body.hacklogs-bug-hunting-page .hl-shared-hero .hero-actions a{width:100%!important}
+}
+body.hacklogs-bug-hunting-page .hl-shared-ticker{
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 52px,#000 calc(100% - 52px),transparent 100%)!important;
+  mask-image:linear-gradient(90deg,transparent 0,#000 52px,#000 calc(100% - 52px),transparent 100%)!important;
+}
+@media(max-width:800px){
+  body.hacklogs-bug-hunting-page .hl-shared-ticker{
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)!important;
+    mask-image:linear-gradient(90deg,transparent 0,#000 20px,#000 calc(100% - 20px),transparent 100%)!important;
   }
 }
