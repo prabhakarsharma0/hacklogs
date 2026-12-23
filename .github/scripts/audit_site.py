@@ -1088,9 +1088,15 @@ def main() -> None:
             raise SystemExit(f"ERROR: Generic or missing cover topic for {item.get('title')}")
 
         legacy_svg = re.fullmatch(r"/assets/covers/[a-z0-9-]+-[a-f0-9]{10}\.svg", cover)
-        uploaded_image = (cover.startswith("/images/uploads/") and Path(cover).suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"} and ".." not in Path(cover).parts)
+        fingerprinted_upload = re.fullmatch(r"/assets/covers/[a-z0-9-]+-[a-f0-9]{10}\.png", cover)
+        uploaded_original = (
+            cover.startswith("/images/uploads/")
+            and Path(cover).suffix.lower() in {".png", ".jpg", ".jpeg", ".webp"}
+            and ".." not in Path(cover).parts
+        )
+        uploaded_image = bool(fingerprinted_upload or uploaded_original)
         if not (legacy_svg or uploaded_image):
-            raise SystemExit(f"ERROR: Cover path is neither a versioned legacy SVG nor a CMS-uploaded original image: {item.get('title')} — {cover}")
+            raise SystemExit(f"ERROR: Cover path is neither a versioned legacy SVG nor a fingerprinted CMS upload: {item.get('title')} — {cover}")
         if not cover_file.is_file():
             raise SystemExit(f"ERROR: Missing topic-specific cover image for {item.get('title')}: {cover}")
 
