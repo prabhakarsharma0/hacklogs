@@ -1655,7 +1655,8 @@ jobs:
                   page_name = html_page.as_posix()
                   generated_article = (
                       html_page.name == "index.html"
-                      and len(html_page.parts) == 2
+                      and len(html_page.parts) >= 3
+                      and html_page.parts[0] in {"writeups", "cve-explained", "security-analysis"}
                       and bool(re.search(r"""<article\b[^>]*\bid=["']content["']""", updated_html, re.IGNORECASE))
                   )
                   existing_ad_slot_pattern = re.compile(
