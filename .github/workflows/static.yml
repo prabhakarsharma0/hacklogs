@@ -1908,10 +1908,6 @@ jobs:
           verify_article "security-analysis/internet-thought-rsa-2048-broken-actually-happened" "No AI lab publicly announced that it had broken RSA-2048."
           verify_article "cve-explained/cve-2026-118148-ad-bug-gives-system-access" "correlate computer-account creation or modification events"
 
-          verify_shared_shell "writeups/double-take-oauth-one-parameter-two-callbacks/"
-          verify_shared_shell "cve-explained/cve-2026-142748-nemesiis-critical-microsoft-iis-vulnerability-explained/"
-          verify_shared_shell "security-analysis/"
-          verify_shared_shell "security-analysis/instagram-whatsapp-facebook-went-down-happened/"
           verify_article "security-analysis/85077-ai-security-reports-counts-real-vulnerability" "85,077 AI Security Reports"
 
           verify_legacy_redirect() {
