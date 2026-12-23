@@ -2061,11 +2061,17 @@ jobs:
               raise SystemExit("ERROR: Clean CVE Explained page still contains the unrendered card placeholder")
           if not isinstance(reports, list):
               raise SystemExit("ERROR: Public CVE report endpoint did not return an array")
-          if len(reports) != len(cards):
-              raise SystemExit(f"ERROR: Clean CVE Explained page has {len(cards)} cards but JSON endpoint has {len(reports)} reports")
+          if len(reports) < 6:
+              raise SystemExit(f"ERROR: Public CVE report JSON contains only {len(reports)} reports")
           if any(not str(report.get("url") or "").startswith("/cve-explained/") for report in reports):
               raise SystemExit("ERROR: CVE report JSON contains a non-descriptive or wrong-category URL")
-          print(f"Verified clean CVE Explained route: {len(cards)} server-rendered cards match {len(reports)} public JSON reports.")
+          card_hrefs = re.findall(r'<a class="hl-work-card" href="([^"]+)"', grid)
+          report_urls = {str(report.get("url") or "") for report in reports}
+          from urllib.parse import urlparse
+          for href in card_hrefs:
+              if urlparse(href).path not in report_urls:
+                  raise SystemExit(f"ERROR: Visible CVE card URL is missing from the full report JSON: {href}")
+          print(f"Verified clean CVE Explained route: {len(cards)} first-page cards map to {len(reports)} paginated JSON reports.")
           PY
 
           verify_not_published() {
