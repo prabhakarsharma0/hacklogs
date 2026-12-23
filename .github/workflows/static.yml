@@ -418,7 +418,7 @@ jobs:
               status = (
                   metadata.get("analysis_status") or "CVE Analysis"
                   if metadata.get("cve_id")
-                  else metadata.get("research_status") or metadata.get("report_type") or ("Security Analysis" if is_intelligence else "Research Note")
+                  else metadata.get("research_status") or metadata.get("report_type") or ("Security Analysis" if article_route_group == "security-analysis" else "Research Note")
               )
               page = replace_article_element(page, "span", "research-status", status)
 
