@@ -2031,7 +2031,7 @@ jobs:
             verify_shared_shell "$route"
           done
 
-          # Ensure the clean CVE route contains the server-rendered report cards.
+          # Verify the visible CVE archive and its public hydration data.
           cve_page="$tmpdir/cve-explained.html"
           cve_json="$tmpdir/intelligence.json"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 \
@@ -2043,39 +2043,29 @@ jobs:
           import re
           import sys
           from pathlib import Path
+
           page = Path(sys.argv[1]).read_text(encoding="utf-8")
+          try:
+              reports = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
+          except (json.JSONDecodeError, OSError) as exc:
+              raise SystemExit(f"ERROR: Public CVE report JSON is missing or invalid: {exc}")
           grid_start = page.find('<div class="hl-work-grid" id="reports">')
           grid_end = page.find('<nav class="hl-archive-pagination"', grid_start)
           if grid_start < 0 or grid_end < 0:
-              raise SystemExit("ERROR: Clean CVE Explained page is missing its report grid")
+              raise SystemExit("ERROR: Clean CVE Explained page is missing its report grid or pagination")
           grid = page[grid_start:grid_end]
           cards = re.findall(r'<a class="hl-work-card" href=', grid)
           if len(cards) < 6:
               raise SystemExit(f"ERROR: Clean CVE Explained page has only {len(cards)} server-rendered CVE cards")
           if "HACKLOGS_INTELLIGENCE_CARDS" in grid:
               raise SystemExit("ERROR: Clean CVE Explained page still contains the unrendered card placeholder")
-          data_match = re.search(
-              r'<script\s+id="hacklogs-intelligence-data"\s+type="application/json">([\s\S]*?)</script>',
-              page,
-              re.I,
-          )
-          try:
-              if data_match:
-                  reports = json.loads(data_match.group(1))
-              else:
-                  # This archive hydrates from the separately served JSON endpoint.
-                  reports = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
-          except (json.JSONDecodeError, OSError) as exc:
-              raise SystemExit(f"ERROR: CVE Explained report data is missing or invalid: {exc}")
           if not isinstance(reports, list):
-              raise SystemExit("ERROR: CVE Explained report data endpoint did not return an array")
-          if any(not str(report.get("url") or "").startswith("/cve-explained/") for report in reports):
-              raise SystemExit("ERROR: CVE report data contains a non-descriptive or wrong-category URL")
+              raise SystemExit("ERROR: Public CVE report endpoint did not return an array")
           if len(reports) != len(cards):
-              raise SystemExit(
-                  f"ERROR: Clean CVE Explained page has {len(cards)} cards but {len(reports)} embedded reports"
-              )
-          print(f"Verified clean CVE Explained route: {len(cards)} server-rendered cards and {len(reports)} valid JSON reports.")
+              raise SystemExit(f"ERROR: Clean CVE Explained page has {len(cards)} cards but JSON endpoint has {len(reports)} reports")
+          if any(not str(report.get("url") or "").startswith("/cve-explained/") for report in reports):
+              raise SystemExit("ERROR: CVE report JSON contains a non-descriptive or wrong-category URL")
+          print(f"Verified clean CVE Explained route: {len(cards)} server-rendered cards match {len(reports)} public JSON reports.")
           PY
 
           verify_not_published() {
