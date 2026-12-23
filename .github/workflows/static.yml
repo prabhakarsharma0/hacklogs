@@ -1758,6 +1758,68 @@ jobs:
           verify_article "thought-rsa" "No AI lab publicly announced that it had broken RSA-2048."
           verify_article "cve-2026-118148" "correlate computer-account creation or modification events"
 
+          # Verify the visible cover as well as the HTML page. A 200 response alone
+          # is insufficient: stale CDN placeholders can still return a tiny PNG.
+          latest_cover_html="$tmpdir/85-077-cover.html"
+          curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 \
+            "${PAGES_URL%/}/85-077/?deploy=${GITHUB_SHA}" -o "$latest_cover_html"
+          latest_cover_path="$(python - "$latest_cover_html" <<'PY'
+          import sys
+          from html.parser import HTMLParser
+          from urllib.parse import urlparse
+
+          class CoverParser(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.in_cover = False
+                  self.src = ""
+
+              def handle_starttag(self, tag, attrs):
+                  values = dict(attrs)
+                  if tag == "div" and values.get("id") == "article-cover":
+                      self.in_cover = True
+                  elif self.in_cover and tag == "img":
+                      self.src = values.get("src", "")
+
+              def handle_endtag(self, tag):
+                  if tag == "div" and self.in_cover:
+                      self.in_cover = False
+
+          parser = CoverParser()
+          parser.feed(open(sys.argv[1], encoding="utf-8").read())
+          if not parser.src:
+              raise SystemExit("ERROR: Latest report HTML has no visible article-cover image")
+          path = urlparse(parser.src).path
+          if not path.startswith("/assets/covers/85-077-") or not path.endswith(".png"):
+              raise SystemExit(f"ERROR: Latest report is not using its fingerprinted cover URL: {parser.src}")
+          print(path)
+          PY
+          )"
+          curl --fail --silent --show-error --location \
+            -D "$tmpdir/latest-cover.headers" \
+            "${PAGES_URL%/}${latest_cover_path}" \
+            -o "$tmpdir/latest-cover.png"
+          grep -Eiq '^content-type:[[:space:]]*image/png([;[:space:]]|$)' "$tmpdir/latest-cover.headers" || {
+            echo "ERROR: Latest report cover must be served as image/png"
+            cat "$tmpdir/latest-cover.headers"
+            exit 1
+          }
+          python - "$tmpdir/latest-cover.png" <<'PY'
+          import struct
+          import sys
+          from pathlib import Path
+
+          image = Path(sys.argv[1]).read_bytes()
+          if len(image) < 24 or image[:8] != b"\x89PNG\r\n\x1a\n":
+              raise SystemExit("ERROR: Latest report cover is not a valid PNG")
+          width, height = struct.unpack(">II", image[16:24])
+          if (width, height) != (1200, 630):
+              raise SystemExit(
+                  f"ERROR: Latest report cover has dimensions {width}x{height}; expected 1200x630"
+              )
+          print(f"Verified live latest report cover: {width}x{height}, {len(image)} bytes")
+          PY
+
           tools_url="${PAGES_URL%/}/tools/?deploy=${GITHUB_SHA}"
           tools_html="$tmpdir/tools.html"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$tools_url" --output "$tools_html"
