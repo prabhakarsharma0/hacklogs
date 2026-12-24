@@ -901,6 +901,44 @@ jobs:
           )
           print(f"SUCCESS: Generated complete homepage archive with {len(archive_items)} reports.")
 
+          # Keep every canonical writeup discoverable through ordinary HTML links.
+          # The interactive archive still filters and paginates archive.json, while
+          # this accessible details index is available in the initial HTML response.
+          writeup_index_items = [
+              item for item in archive_items
+              if item.get("content_type") == "writeup" and item.get("url")
+          ]
+          if not writeup_index_items:
+              raise SystemExit("ERROR: No canonical writeups available for the HTML archive index")
+
+          writeup_index_rows = []
+          for item in writeup_index_items:
+              title = html.escape(str(item.get("title") or "Untitled research report"))
+              href = html.escape(str(item.get("url") or ""), quote=True)
+              category = html.escape(str(item.get("category") or "Research").upper())
+              date_value = str(item.get("date") or "").strip()[:10]
+              date_label = html.escape(date_value if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", date_value) else "FIELD REPORT")
+              writeup_index_rows.append(
+                  f'<li><a href="{href}">{title}</a><span>{category} · {date_label}</span></li>'
+              )
+
+          writeup_index_markup = "\\n".join(writeup_index_rows)
+          for archive_page in (Path("writeups.html"), Path("writeups") / "index.html"):
+              if not archive_page.is_file():
+                  raise SystemExit(f"ERROR: Writeups archive page missing: {archive_page}")
+              archive_html = archive_page.read_text(encoding="utf-8")
+              index_placeholder = "<!-- HACKLOGS_WRITEUP_INDEX -->"
+              if index_placeholder not in archive_html:
+                  raise SystemExit(f"ERROR: Writeups index placeholder missing in {archive_page}")
+              archive_html = archive_html.replace(
+                  "Browse all published writeups",
+                  f"Browse all {len(writeup_index_items)} published writeups",
+                  1
+              )
+              archive_html = archive_html.replace(index_placeholder, writeup_index_markup, 1)
+              archive_page.write_text(archive_html, encoding="utf-8")
+          print(f"SUCCESS: Added {len(writeup_index_items)} crawlable canonical links to both writeups archive routes.")
+
           # Embed the completed archive in index.html so the first page render
           # never waits on a separate /archive.json network request.
           archive_payload = json.dumps(archive_items, ensure_ascii=False, separators=(",", ":"))
