@@ -26,7 +26,7 @@ collections:
       - { label: "Research Status", name: "research_status", widget: "select", required: false, default: "Research Note", options: ["Research Note", "Lab Research", "Reproduced", "Disclosure Submitted", "Publicly Disclosed"], hint: "Choose only the status supported by the evidence and disclosure permission. Leave as Research Note if unsure." }
       - { label: "Publish Date", name: "date", widget: "datetime" }
       - { label: "Original Cover Artwork", name: "cover_image", widget: "image", required: true, hint: "Upload a new, topic-specific image created for THIS report. Do not reuse an older cover or only change its colours. Recommended: landscape 1200×630 PNG." }
-      - { label: "Body", name: "body", widget: "markdown" }
+      - { label: "Body", name: "body", widget: "markdown", hint: "Before saving, include a Related HackLogs Research section with at least one genuinely relevant internal link to another published report or the CVE Explained archive. Use the canonical local route (for example /writeups/.../ or /cve-explained/...). Also cite the original source for disclosed findings and clearly distinguish public case studies from your own reproduced research. The build audit requires a contextual internal link inside the article body." }
 
   - name: "intelligence"
     label: "CVE Explained"
@@ -48,4 +48,4 @@ collections:
       - { label: "Exploit Status", name: "exploit_status", widget: "string", required: false }
       - { label: "Analysis Status", name: "analysis_status", widget: "select", required: false, options: ["CVE Analysis", "Vendor Advisory Review", "Technical Analysis"], hint: "Use the label that describes the report; do not imply exploit verification unless supported." }
       - { label: "Official References", name: "references", widget: "list", required: false, field: { label: "URL", name: "url", widget: "string" } }
-      - { label: "Detailed Analysis", name: "body", widget: "markdown" }
+      - { label: "Detailed Analysis", name: "body", widget: "markdown", hint: "Before saving, include a Related HackLogs Research section with at least one genuinely relevant internal link to another published report or archive. Use the canonical local route. Cite official vendor/advisory sources and keep your claims within the verified evidence. The build audit requires a contextual internal link inside the article body." }
