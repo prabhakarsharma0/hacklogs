@@ -917,12 +917,12 @@ jobs:
               href = html.escape(str(item.get("url") or ""), quote=True)
               category = html.escape(str(item.get("category") or "Research").upper())
               date_value = str(item.get("date") or "").strip()[:10]
-              date_label = html.escape(date_value if re.fullmatch(r"\\d{4}-\\d{2}-\\d{2}", date_value) else "FIELD REPORT")
+              date_label = html.escape(date_value if re.fullmatch(r"\d{4}-\d{2}-\d{2}", date_value) else "FIELD REPORT")
               writeup_index_rows.append(
                   f'<li><a href="{href}">{title}</a><span>{category} · {date_label}</span></li>'
               )
 
-          writeup_index_markup = "\\n".join(writeup_index_rows)
+          writeup_index_markup = "\n".join(writeup_index_rows)
           for archive_page in (Path("writeups.html"), Path("writeups") / "index.html"):
               if not archive_page.is_file():
                   raise SystemExit(f"ERROR: Writeups archive page missing: {archive_page}")
