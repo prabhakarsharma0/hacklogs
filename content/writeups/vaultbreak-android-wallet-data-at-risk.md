@@ -279,6 +279,16 @@ Do not stop at `exported=true`. Find the complete trust-boundary failure.
 
 ---
 
+## RELATED MOBILE SECURITY RESEARCH
+
+Vaultbreak focuses on an SDK-added exported activity and unsafe intent handling. For a related Android trust-boundary case involving how an application handles files and content providers, continue with [Dirty Stream: The Android Bug That Lets Any App Overwrite Your File](/writeups/dirty-stream-android-bug-any-app-overwrite-file/).
+
+For a broader, practical Android assessment workflow, see [Android App Security Testing: Find Bugs Without a Decompiler](/writeups/android-app-security-testing-find-bugs-decompiler/).
+
+These are separate research articles; the links are further reading, not claims that the vulnerabilities share the same root cause.
+
+---
+
 ## REFERENCES AND TECHNICAL RESOURCES
 
 1. [Microsoft Defender Security Research — Intent Redirection Vulnerability in Third-Party SDK](https://www.microsoft.com/en-us/security/blog/2026/04/09/intent-redirection-vulnerability-third-party-sdk-android/)
