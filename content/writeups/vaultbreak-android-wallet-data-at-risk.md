@@ -100,19 +100,21 @@ These are installation figures, not confirmed victim or compromise counts.
 
 A researcher should not report every exported activity as a vulnerability.
 
+For the disclosed EngageSDK issue, the target application must integrate an affected SDK release (v5.2.0 or earlier, according to EngageLab), and a potentially malicious application must already be installed on the same Android device. Microsoft first identified the flaw in SDK v4.5.4. Version 5.2.1 and later include the fix.
+
 For a case resembling Vaultbreak, investigate these conditions:
 
 | Condition | What to establish |
 |---|---|
-| SDK presence | Identify the integrated third-party SDK |
-| Affected version | Establish the exact library version |
-| Exported component | Confirm its presence in the final APK |
+| SDK presence | Identify the integrated EngageLab SDK and its exact version |
+| Local attacker prerequisite | Establish whether a separate, potentially malicious app can run on the same device |
+| Exported component | Confirm `MTCommonActivity` in the final merged APK manifest |
 | Untrusted input | Trace whether external intent data is accepted |
 | Intent redirection | Establish whether that data controls a dispatched intent |
-| Permission boundary | Verify whether the application grants unintended access |
-| Security impact | Demonstrate access to a controlled test resource |
+| Permission boundary | Verify whether the application grants unintended URI or component access |
+| Security impact | Demonstrate access only to a controlled test resource |
 
-The finding becomes meaningful when the complete chain is demonstrated, not merely because a manifest contains `android:exported="true"`.
+The finding becomes meaningful when the complete chain and prerequisites are demonstrated, not merely because a manifest contains `android:exported="true"`.
 
 ## 06 / BUG BOUNTY HUNTING WORKFLOW
 
