@@ -4,6 +4,19 @@
 <link rel="stylesheet" href="/assets/hacklogs-motion.css?v=20261216motion1">
 <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261216readable2">
   <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
+<style>
+.hl-full-writeup-index{margin:28px 0 8px;border-top:1px solid rgba(220,230,231,.16)}
+.hl-full-writeup-index>summary{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 0;color:#C8FF62;font:700 12px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;list-style:none}
+.hl-full-writeup-index>summary::-webkit-details-marker{display:none}
+.hl-full-writeup-index>summary::after{content:"+";font-size:18px;line-height:1}
+.hl-full-writeup-index[open]>summary::after{content:"−"}
+.hl-full-writeup-index ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 28px;margin:0;padding:0 0 18px;list-style:none}
+.hl-full-writeup-index li{min-width:0;padding:11px 0;border-top:1px solid rgba(220,230,231,.09)}
+.hl-full-writeup-index li a{display:block;color:#EDF5F5;font-size:14px;font-weight:700;line-height:1.45;text-decoration:none}
+.hl-full-writeup-index li a:hover{color:#C8FF62}
+.hl-full-writeup-index li span{display:block;margin-top:4px;color:#9EAFB4;font:10px/1.5 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.07em;text-transform:uppercase}
+@media(max-width:680px){.hl-full-writeup-index ul{grid-template-columns:1fr}.hl-full-writeup-index>summary{font-size:11px}}
+</style>
 </head><body id="top"><header class="shell">
   <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
   <nav class="nav" id="nav" aria-label="Primary navigation">
@@ -24,6 +37,7 @@
 <div class="hl-archive-controls"><div class="hl-archive-filters" id="writeup-filters"><button type="button" data-filter="all" aria-pressed="true">All</button><button type="button" data-filter="web" aria-pressed="false">Web</button><button type="button" data-filter="mobile" aria-pressed="false">Mobile</button><button type="button" data-filter="cloud" aria-pressed="false">Cloud</button></div><div class="hl-archive-search"><input type="search" id="writeup-search" placeholder="Search writeups…" aria-label="Search writeups"></div></div>
 <div class="hl-work-grid" id="writeup-grid"><div class="hl-no-results">Loading the research archive…</div></div>
 <div class="hl-archive-pagination" id="writeup-pagination"></div>
+<details class="hl-full-writeup-index"><summary>Browse all published writeups</summary><ul><!-- HACKLOGS_WRITEUP_INDEX --></ul></details>
 </section><section class="hl-section"><div class="hl-cta"><div class="eyebrow">NEXT: CVE EXPLAINED</div><h2>Understand the weakness.<br><em>Know what to do next.</em></h2><p>Explore vulnerability explainers grounded in vendor advisories and trusted research.</p><a class="hl-btn" href="/security-intelligence.html">Explore CVE Explained ↗</a>
 <a class="hl-btn secondary" href="/security-analysis/">Explore Security Analysis ↗</a></div></section></div>
 <script>
