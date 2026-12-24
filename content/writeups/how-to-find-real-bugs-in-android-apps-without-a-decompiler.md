@@ -215,3 +215,4 @@ Mobile security has a reputation for needing heavy tools, and that reputation is
 
 - [Dirty Stream: The Android Bug That Lets Any App Overwrite Your File](https://hacklogs.com/dirty-stream/) — A concrete example of unsafe Android component and file-handling behaviour.
 - [OWASP MASTG v2: The Mobile Bug Hunters Still Miss](https://hacklogs.com/owasp-mastg/) — A structured framework for validating mobile weaknesses.
+- [Vaultbreak: Android Wallet Data at Risk](/writeups/vaultbreak-android-sdk-intent-redirection/) — A disclosed case study in SDK-added exported activities and intent redirection.
