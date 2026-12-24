@@ -141,6 +141,7 @@ Next time you test an Android app, decompile the APK. Look for Content Providers
 
 - [Android App Security Testing: Find Bugs Without a Decompiler](https://hacklogs.com/find-real/) — Start with manifest review, exported components and untrusted intent data.
 - [OWASP MASTG v2: The Mobile Bug Hunters Still Miss](https://hacklogs.com/owasp-mastg/) — Turn mobile attack-surface observations into repeatable security tests.
+- [Vaultbreak: Android Wallet Data at Risk](/writeups/vaultbreak-android-sdk-intent-redirection/) — Examine a separate SDK-added exported activity and intent-redirection trust-boundary failure.
 
 ## Responsible Testing
 
