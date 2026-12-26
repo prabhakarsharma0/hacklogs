@@ -1,15 +1,16 @@
 ---
 title: "Team Invitation Vulnerabilities: Role Escalation and Reusable Links"
-description: "Explore common team invitation security flaws, including client-controlled roles and reusable invite links, with a local lab and practical remediation steps."
+seo_title: "Team Invitation Vulnerabilities & Testing"
+description: "Test SaaS team invitations for role escalation, reused invite links and identity mismatches with a local lab, Burp workflow and defensive fixes."
 focus_keyword: "team invitation vulnerabilities"
 category: Web Security
 hub_section: Identity & Sessions
 difficulty: Easy
 date: 2026-12-01T07:16:00.000+05:30
 ---
-Open any SaaS product, Slack, Notion, Trello, a CRM, a project tool, and you'll find the same button: **"Invite a teammate."** Bug hunters love testing login pages and search bars. Almost nobody spends real time on the invite flow. That's exactly why it's worth your attention.
+Team invitation vulnerabilities appear when a SaaS application trusts client-controlled role or identity data, or accepts an invitation token more than once. Two high-value checks are whether the joining request can raise its own role and whether an accepted invite can be reused.
 
-This post has two parts. First, you build a tiny invite system yourself and break it, so you see exactly what the bug looks like. Second, I show you how to test the same thing on a real program, using only your own test accounts.
+Open any SaaS product, CRM or project tool and you will find an **"Invite a teammate"** flow. Bug hunters often test login and search features but overlook this identity boundary. This guide starts with a small local lab, then shows how to test the same behaviour safely with accounts and workspaces you control.
 
 > **Rule:** Part 1 runs entirely on your own computer. Part 2 only uses accounts and workspaces that belong to you. Never use another person's invite link or account.
 
