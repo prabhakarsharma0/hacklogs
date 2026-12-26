@@ -658,7 +658,7 @@ def audit_homepage_typography() -> None:
     tools_hub = (ROOT / "tools" / "index.html").read_text(encoding="utf-8")
     if 'class="hacklogs-tools-page"' not in tools_hub:
         raise SystemExit("ERROR: Tools hub page scope class is missing")
-    if tools_hub.count('class="tool-card"') != 5:
+    if len(re.findall(r'class="tool-card(?: [^"]*)?"', tools_hub)) != 5:
         raise SystemExit("ERROR: Tools hub must render exactly five utility cards")
     if tools_hub.count('class="tool-card-diagram"') != 5 or tools_hub.count('class="tool-card-action"') != 5:
         raise SystemExit("ERROR: Each utility needs one explanatory diagram and one visible action label")
