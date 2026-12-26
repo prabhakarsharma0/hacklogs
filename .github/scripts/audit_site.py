@@ -665,10 +665,9 @@ def audit_homepage_typography() -> None:
     for label in ("HTTP RESPONSE HEADER REVIEW", "JSON WEB TOKEN / LOCAL DECODE", "OBJECT-LEVEL AUTHORIZATION CHECK", "ACCOUNT IDENTITY LIFECYCLE", "XSS EXECUTION PROOF / LOCAL SANDBOX"):
         if label not in tools_hub:
             raise SystemExit(f"ERROR: Tools hub diagram is missing its purpose label: {label}")
-    if ".xss-bench-card{grid-column:1/-1" not in tools_hub:
-        raise SystemExit("ERROR: Featured XSS Proof Bench card must span the full Tools hub width")
     for required in (
         "body.hacklogs-tools-page .tool-card-content p",
+        ".xss-bench-card{grid-column:1/-1",
         "font:400 18px/1.72 Inter,Arial,sans-serif!important",
         "body.hacklogs-tools-page .tool-card-action{",
         "background:#caff00!important",
