@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0B1014">
-<title>Security Headers Checker &amp; Scanner | HackLogs</title>
-<meta name="description" content="Use this free security headers scanner to check CSP, HSTS, clickjacking protection, MIME sniffing, referrer policy and permissions policy on public websites.">
+<title>HTTP Security Headers Checker &amp; Scanner | HackLogs</title>
+<meta name="description" content="Check HTTP security headers on a public website. Review CSP, HSTS, frame protection, X-Content-Type-Options, Referrer-Policy and Permissions-Policy.">
 <link rel="canonical" href="https://hacklogs.com/tools/security-headers-checker/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<meta property="og:type" content="website"><meta property="og:title" content="Security Headers Checker &amp; Scanner | HackLogs">
-<meta property="og:description" content="Use this free security headers scanner to check CSP, HSTS, clickjacking protection, MIME sniffing, referrer policy and permissions policy on public websites.">
+<meta property="og:type" content="website"><meta property="og:title" content="HTTP Security Headers Checker &amp; Scanner | HackLogs">
+<meta property="og:description" content="Check HTTP security headers on a public website. Review CSP, HSTS, frame protection, X-Content-Type-Options, Referrer-Policy and Permissions-Policy.">
 <meta property="og:url" content="https://hacklogs.com/tools/security-headers-checker/">
 <link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=headers-checker-2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HackLogs Security Headers Checker and Scanner","applicationCategory":"SecurityApplication","operatingSystem":"Any device with a modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A free security headers scanner that checks CSP, HSTS, clickjacking protection, MIME sniffing, referrer policy and permissions policy on public websites."}</script>
@@ -188,7 +188,7 @@ html, body{width:100%;max-width:100%;margin:0}
  <section class="shc-hero">
   <div class="shc-eyebrow">WEB SECURITY / HTTP RESPONSE ANALYSIS / TOOL 002</div>
   <h1>HTTP Security<br><span>Headers Checker.</span></h1>
-  <p class="shc-intro">Run a security headers check on a public website. This free scanner reviews CSP, HSTS, clickjacking protection, MIME sniffing, referrer policy and permissions policy.</p>
+  <p class="shc-intro">Use this HTTP security headers checker to inspect a public website’s CSP, HSTS, frame protection, MIME-sniffing control, referrer policy and browser permissions policy. Review the returned values—not just whether a header exists.</p>
 <div class="shc-motion" role="img" aria-label="Illustrative animated HTTP response review showing a status line and Content Security Policy, HSTS, frame and referrer headers being inspected">
  <div class="shc-motion-head"><span>HTTP RESPONSE / TOOL 002</span><span>VISUAL GUIDE · NOT A LIVE SCAN</span></div>
  <div class="shc-motion-board">
@@ -257,8 +257,12 @@ html, body{width:100%;max-width:100%;margin:0}
    <div class="shc-guide-card"><strong>Referrer-Policy</strong><p>Controls how much referrer information is sent when users navigate from your pages to other origins.</p></div>
    <div class="shc-guide-card"><strong>Permissions-Policy</strong><p>Lets a site restrict selected browser features such as camera, microphone and geolocation for the document and embedded content.</p></div>
   </div>
-  <h3>How to use this checker</h3>
-  <ol><li>Enter the HTTPS URL of a site you own or have permission to assess.</li><li>Run the check and review each header's observed value, status and recommendation.</li><li>Use the report as a starting point, then validate the policy against the site's actual application requirements.</li></ol>
+  <h3>How to check HTTP security headers</h3>
+  <ol><li>Enter the HTTPS URL of a website you own or are authorized to assess.</li><li>Run the scan. The checker sends a public HEAD request and uses a body-discarding GET fallback only when HEAD is unsupported.</li><li>Review each observed header value, status and recommendation. A header can be present but still have an overly broad or unsuitable value.</li><li>Validate the result against the site's routes, embedded content and application requirements before changing a policy.</li></ol>
+  <h3>Which HTTP security headers should I check first?</h3>
+  <p>Start with Content-Security-Policy (CSP), Strict-Transport-Security (HSTS), X-Frame-Options or CSP <code>frame-ancestors</code>, X-Content-Type-Options, Referrer-Policy and Permissions-Policy. The right value depends on how the site loads scripts, embeds pages and uses browser features; copying another site's policy is not a safe substitute for review.</p>
+  <h3>Does a security headers scan prove a website is secure?</h3>
+  <p>No. A security headers checker reviews selected HTTP response headers. It does not test authentication, authorization, application logic, server-side vulnerabilities, every route or the full TLS configuration. Treat the result as a focused configuration check, not a penetration test or security certification.</p>
   <h3>Why might a scan fail?</h3>
   <p>A website may block automated requests, require a browser challenge, or reject HEAD requests. The scanner retries with a body-discarding GET only when HEAD is unsupported. It does not follow redirects automatically; submit the final destination URL shown in the result.</p>
  </section>
