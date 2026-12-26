@@ -641,16 +641,28 @@ def audit_homepage_typography() -> None:
     if 'class="hl-tools-all-link" href="/tools/"' not in homepage:
         raise SystemExit("ERROR: View all security tools link is missing from the workbench")
 
+    xss_engine = (ROOT / "tools" / "xss-proof-bench" / "bench-engine.js").read_text(encoding="utf-8")
+    xss_ui = (ROOT / "tools" / "xss-proof-bench" / "bench-ui.js").read_text(encoding="utf-8")
+    if xss_engine.count("expectedVulnerable: true") != 2 or xss_engine.count("expectedVulnerable: false") != 6:
+        raise SystemExit("ERROR: XSS Proof Bench must contain two vulnerable and six safe ground-truth fixtures")
+    for required in ("connect-src 'none'", "default-src 'none'", "parent.postMessage", "createFixtureDocument"):
+        if required not in xss_engine:
+            raise SystemExit(f"ERROR: XSS Proof Bench engine is missing its isolated proof control: {required}")
+    if 'setAttribute("sandbox", "allow-scripts")' not in xss_ui or "allow-same-origin" in xss_ui:
+        raise SystemExit("ERROR: XSS proof frames must enable scripts without same-origin access")
+    if any(forbidden in xss_ui for forbidden in ("fetch(", "XMLHttpRequest", "WebSocket", "EventSource")):
+        raise SystemExit("ERROR: XSS Proof Bench must not make network requests")
+
     # The public Tools hub must remain legible: every card has a clear diagram,
     # supporting copy and a high-contrast OPEN TOOL action.
     tools_hub = (ROOT / "tools" / "index.html").read_text(encoding="utf-8")
     if 'class="hacklogs-tools-page"' not in tools_hub:
         raise SystemExit("ERROR: Tools hub page scope class is missing")
-    if tools_hub.count('class="tool-card"') != 4:
-        raise SystemExit("ERROR: Tools hub must render exactly four utility cards")
-    if tools_hub.count('class="tool-card-diagram"') != 4 or tools_hub.count('class="tool-card-action"') != 4:
+    if tools_hub.count('class="tool-card"') != 5:
+        raise SystemExit("ERROR: Tools hub must render exactly five utility cards")
+    if tools_hub.count('class="tool-card-diagram"') != 5 or tools_hub.count('class="tool-card-action"') != 5:
         raise SystemExit("ERROR: Each utility needs one explanatory diagram and one visible action label")
-    for label in ("HTTP RESPONSE HEADER REVIEW", "JSON WEB TOKEN / LOCAL DECODE", "OBJECT-LEVEL AUTHORIZATION CHECK", "ACCOUNT IDENTITY LIFECYCLE"):
+    for label in ("HTTP RESPONSE HEADER REVIEW", "JSON WEB TOKEN / LOCAL DECODE", "OBJECT-LEVEL AUTHORIZATION CHECK", "ACCOUNT IDENTITY LIFECYCLE", "XSS EXECUTION PROOF / LOCAL SANDBOX"):
         if label not in tools_hub:
             raise SystemExit(f"ERROR: Tools hub diagram is missing its purpose label: {label}")
     for required in (
@@ -661,6 +673,8 @@ def audit_homepage_typography() -> None:
         "color:#101710!important",
         "font:850 14px/1.25 Inter,Arial,sans-serif!important",
         "body.hacklogs-tools-page .diagram-label",
+        ".xss-bench-card{grid-column:1/-1",
+        "XSS EXECUTION PROOF / LOCAL SANDBOX",
         "@media(max-width:760px)",
     ):
         if required not in chrome:
@@ -1335,6 +1349,7 @@ def main() -> None:
         "tools/security-headers-checker/index.html",
         "tools/idor-bola-mapper/index.html",
         "tools/account-lineage/index.html",
+        "tools/xss-proof-bench/index.html",
     ]
     consent_script = (ROOT / "assets" / "hacklogs-consent.js").read_text(encoding="utf-8")
     ads_script = (ROOT / "assets" / "hacklogs-ads.js").read_text(encoding="utf-8")
