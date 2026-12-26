@@ -32,8 +32,13 @@ jobs:
       - name: Install static article renderer
         run: python -m pip install --disable-pip-version-check --no-input Markdown==3.7 bleach==6.2.0 CairoSVG==2.7.1 Pillow tinycss2==1.4.0
 
-      - name: Test AccountLineage local analysis engine
-        run: node --test .github/tests/account-lineage.test.cjs
+      - name: Test local analysis and XSS proof engines
+        run: node --test .github/tests/account-lineage.test.cjs .github/tests/xss-proof-bench.test.cjs
+
+      - name: Check XSS Proof Bench scripts
+        run: |
+          node --check tools/xss-proof-bench/bench-engine.js
+          node --check tools/xss-proof-bench/bench-ui.js
 
       - name: Check consent and advertising scripts
         run: |
@@ -105,6 +110,7 @@ jobs:
               "tools/security-headers-checker/",
               "tools/idor-bola-mapper/",
               "tools/account-lineage/",
+              "tools/xss-proof-bench/",
           ]
 
           if not WRITEUPS.is_dir():
@@ -1622,6 +1628,7 @@ jobs:
               "tools/security-headers-checker/index.html",
               "tools/idor-bola-mapper/index.html",
               "tools/account-lineage/index.html",
+              "tools/xss-proof-bench/index.html",
           }
           bottom_ad_markup = Path("partials/site-bottom-ad.html").read_text(encoding="utf-8").strip()
           footer_anchor_pattern = re.compile(
