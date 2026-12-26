@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0B1014">
+<title>XSS Proof Bench — Local Execution Validation | HackLogs</title>
+<meta name="description" content="Test whether controlled XSS fixtures actually execute. HackLogs XSS Proof Bench compares unsafe and safe browser sinks in a network-blocked local sandbox.">
+<link rel="canonical" href="https://hacklogs.com/tools/xss-proof-bench/">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<meta property="og:type" content="website">
+<meta property="og:title" content="XSS Proof Bench — Local Execution Validation | HackLogs">
+<meta property="og:description" content="An eight-case browser-local XSS proof lab. Verify execution signals without scanning a target or uploading data.">
+<meta property="og:url" content="https://hacklogs.com/tools/xss-proof-bench/">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"HackLogs XSS Proof Bench","applicationCategory":"SecurityApplication","operatingSystem":"Any device with a modern web browser","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"A browser-local benchmark for verifying execution in fixed XSS fixtures using isolated sandboxed iframes. It does not scan live websites."}</script>
+<link rel="stylesheet" href="/assets/hacklogs-chrome.css?v=xss-proof-bench-1">
+<style>
+*,*::before,*::after{box-sizing:border-box}
+html,body{width:100%;max-width:100%;margin:0}
+.xpb-main{width:min(1240px,calc(100% - 64px));max-width:1240px;margin:0 auto;padding:68px 0 92px;min-width:0}
+.xpb-main *{min-width:0}
+.xpb-hero{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);align-items:center;gap:clamp(24px,4vw,54px);padding-bottom:34px}
+.xpb-eyebrow{font:750 11px/1.6 var(--mono);letter-spacing:.16em;color:var(--acid);text-transform:uppercase}
+.xpb-hero h1{font-size:clamp(48px,6.7vw,78px);line-height:1.01;letter-spacing:-.078em;margin:17px 0 18px;color:var(--fg)}
+.xpb-hero h1 span{color:var(--acid)}
+.xpb-hero p{max-width:760px;margin:0;color:#C2D0D3;font-size:18px;line-height:1.8}
+.xpb-chips{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:23px}
+.xpb-chip{display:inline-flex;align-items:center;gap:8px;padding:9px 11px;border:1px solid #455a40;color:#D8E5DC;font:750 10px/1.5 var(--mono);letter-spacing:.08em}
+.xpb-chip i{width:6px;height:6px;border-radius:50%;background:var(--acid);box-shadow:0 0 9px var(--acid)}
+.xpb-hero-art{position:relative;isolation:isolate;overflow:hidden;min-height:265px;padding:17px;border:1px solid #34494a;background:radial-gradient(ellipse at 50% 50%,rgba(200,255,98,.1),transparent 57%),linear-gradient(145deg,#14232a,#0b1419 70%,#121d1c)}
+.xpb-hero-art:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(rgba(143,227,192,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(143,227,192,.05) 1px,transparent 1px);background-size:22px 22px}
+.xpb-art-top,.xpb-art-bottom{display:flex;justify-content:space-between;gap:10px;color:#92A8AA;font:750 9px/1.5 var(--mono);letter-spacing:.1em}
+.xpb-art-top strong{color:var(--acid)}
+.xpb-art-window{margin-top:20px;border:1px solid #42575B;background:rgba(7,15,18,.84)}
+.xpb-art-window-head{display:flex;justify-content:space-between;gap:10px;padding:10px 12px;border-bottom:1px solid #34464A;color:#AABDBB;font:750 9px var(--mono);letter-spacing:.08em}
+.xpb-art-lines{display:grid;gap:8px;padding:13px}
+.xpb-art-line{display:flex;align-items:center;gap:10px;min-height:27px;padding:5px 8px;border:1px solid #2D4146;color:#BCCBC9;font:9px/1.5 var(--mono)}
+.xpb-art-line i{width:6px;height:6px;flex:0 0 6px;border-radius:50%;background:#C8FF62}
+.xpb-art-line:nth-child(2) i{background:#FF9B54}
+.xpb-art-line b{margin-left:auto;color:#C8FF62;font-size:8px;letter-spacing:.08em}
+.xpb-art-line:nth-child(2) b{color:#FFB18F}
+.xpb-art-bottom{padding-top:10px;border-top:1px solid #2b4146}
+.xpb-scope{display:grid;grid-template-columns:8px minmax(0,1fr);gap:13px;margin:10px 0 36px;padding:17px 18px;border:1px solid #536b3e;background:rgba(200,255,98,.045)}
+.xpb-scope>i{width:8px;height:8px;margin-top:7px;border-radius:50%;background:var(--acid);box-shadow:0 0 12px var(--acid)}
+.xpb-scope strong{display:block;color:#E5F0E8;font-size:14px;letter-spacing:.02em}
+.xpb-scope p{margin:5px 0 0;color:#B7C8C6;font-size:14px;line-height:1.75}
+.xpb-section-head{display:flex;align-items:end;justify-content:space-between;gap:20px;padding-bottom:15px;margin:0 0 17px;border-bottom:1px solid #2B3E43}
+.xpb-section-head h2{margin:0;font-size:clamp(23px,3vw,30px);letter-spacing:-.05em}
+.xpb-section-head span{color:#91A6A9;font:750 10px/1.5 var(--mono);letter-spacing:.1em;text-align:right}
+.xpb-case-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.xpb-case{display:flex;flex-direction:column;min-width:0;padding:19px 20px;border:1px solid #2C4147;background:linear-gradient(145deg,#142027,#0D1519 78%)}
+.xpb-case-top{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+.xpb-case-index{color:#91A6A9;font:750 9px/1.5 var(--mono);letter-spacing:.1em}
+.xpb-ground-truth{padding:5px 7px;border:1px solid #46565B;color:#BECBCB;font:750 8px/1.5 var(--mono);letter-spacing:.08em}
+.xpb-ground-truth.is-vulnerable{border-color:#946349;color:#FFC09D;background:rgba(255,155,84,.055)}
+.xpb-ground-truth.is-safe{border-color:#506A48;color:#C8FF62;background:rgba(200,255,98,.04)}
+.xpb-case h3{margin:13px 0 7px;color:#EDF5F5;font-size:18px;line-height:1.35;letter-spacing:-.025em}
+.xpb-case-description{margin:0;color:#B2C3C5;font-size:14px;line-height:1.75}
+.xpb-case-meta{display:flex;flex-wrap:wrap;gap:7px 13px;margin-top:14px;color:#899FA3;font:750 9px/1.5 var(--mono);letter-spacing:.05em}
+.xpb-case-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:auto;padding-top:15px}
+.xpb-result-state{display:inline-flex;padding:6px 8px;border:1px solid #3B4A50;color:#B7C6C7;font:800 9px/1.5 var(--mono);letter-spacing:.04em}
+.xpb-status-idle{border-color:#3B4A50;color:#A8B8BA}
+.xpb-status-good{border-color:#506A48;color:#C8FF62;background:rgba(200,255,98,.045)}
+.xpb-status-warn{border-color:#8A6A42;color:#FFD18C;background:rgba(255,209,140,.05)}
+.xpb-status-bad{border-color:#945448;color:#FFB18F;background:rgba(255,155,84,.06)}
+.xpb-status-error{border-color:#945448;color:#FFB18F}
+.xpb-case-time{color:#879B9F;font:750 9px var(--mono);letter-spacing:.05em}
+.xpb-controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:17px;padding:16px;border:1px solid #2D4046;background:#101A1F}
+.xpb-button{min-height:45px;padding:0 16px;border:1px solid var(--acid);background:var(--acid);color:#0B1014;font:850 10px/1.4 var(--mono);letter-spacing:.08em;cursor:pointer;transition:transform .16s,filter .16s}
+.xpb-button:hover:not(:disabled){filter:brightness(1.08);transform:translateY(-1px)}
+.xpb-button.secondary{border-color:#44585D;background:transparent;color:#D8E4E3}
+.xpb-button:focus-visible{outline:3px solid #EDF5F5;outline-offset:3px}
+.xpb-button:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.xpb-run-status{flex:1 1 220px;color:#A8B9B9;font:750 10px/1.6 var(--mono);letter-spacing:.04em}
+.xpb-summary{margin-top:28px;padding:22px;border:1px solid #435A45;background:linear-gradient(145deg,#142019,#101719)}
+.xpb-summary[hidden]{display:none!important}
+.xpb-summary-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin-bottom:17px}
+.xpb-summary-head h2{margin:0;font-size:26px;letter-spacing:-.05em}
+.xpb-summary-head span{color:#A5B5B3;font:750 9px var(--mono);letter-spacing:.1em}
+.xpb-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.xpb-metric{padding:13px 14px;border:1px solid #34474A;background:#0D1619}
+.xpb-metric small{display:block;color:#97A9AA;font:750 8px/1.5 var(--mono);letter-spacing:.1em}
+.xpb-metric strong{display:block;margin-top:8px;color:#EDF5F5;font:800 26px/1.1 var(--mono)}
+.xpb-metric.accent strong{color:var(--acid)}
+.xpb-rate-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:9px}
+.xpb-summary-note{margin:15px 0 0;color:#A9B8B9;font-size:13px;line-height:1.75}
+.xpb-guide{max-width:920px;padding-top:44px}
+.xpb-guide h2{margin:28px 0 9px;font-size:clamp(23px,3vw,30px);letter-spacing:-.05em}
+.xpb-guide p,.xpb-guide li{color:#B8C7C8;font-size:15px;line-height:1.85}
+.xpb-guide code{color:var(--acid);font-family:var(--mono)}
+.xpb-guide ul{padding-left:20px}
+.xpb-limit{margin-top:19px;padding:15px 17px;border-left:2px solid #FF9B54;background:rgba(255,155,84,.055);color:#D8C0B3;font-size:13px;line-height:1.8}
+@media(max-width:820px){
+ .xpb-hero{grid-template-columns:minmax(0,1fr);gap:23px}
+ .xpb-hero-art{min-height:240px}
+ .xpb-metrics,.xpb-rate-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:640px){
+ .xpb-main{width:calc(100% - 32px);padding:46px 0 66px}
+ .xpb-hero h1{font-size:clamp(45px,11vw,62px)}
+ .xpb-hero p{font-size:16px}
+ .xpb-case-list{grid-template-columns:minmax(0,1fr)}
+ .xpb-section-head{align-items:flex-start;flex-direction:column;gap:7px}
+ .xpb-section-head span{text-align:left}
+ .xpb-case{padding:17px}
+ .xpb-controls{padding:12px}
+ .xpb-button{width:100%}
+ .xpb-run-status{flex-basis:100%;padding:3px 2px}
+ .xpb-summary{padding:16px}
+ .xpb-summary-head h2{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){.xpb-button{transition:none}}
+</style>
+</head>
+<body id="top" class="hacklogs-tool-page xss-proof-bench-page">
+<header class="shell">
+  <a class="brand" href="/" aria-label="HackLogs home"><span class="brandmark">H/</span><span><span class="brandname">HACK<i>LOGS</i></span><span class="brandtag">BUG BOUNTY FIELD DESK</span></span></a>
+  <nav class="nav" id="nav" aria-label="Primary navigation">
+    <a href="/">Home</a>
+    <a href="/services.html">Bug Hunting</a>
+    <a href="/writeups.html">Writeups</a>
+    <a href="/security-intelligence.html">CVE Explained</a>
+    <a href="/tools/">Tools</a>
+    <a href="/about.html">About</a>
+    <a class="mobile-nav-contact" href="/contact.html">Contact Us ↗</a>
+  </nav>
+  <a class="hl-contact-cta" href="/contact.html">Contact Us <span aria-hidden="true">↗</span></a>
+  <button class="menu" id="menu" type="button" aria-expanded="false" aria-controls="nav">MENU +</button>
+</header>
+
+<main class="shell xpb-main">
+  <section class="xpb-hero">
+    <div>
+      <div class="xpb-eyebrow">WEB SECURITY / CROSS-SITE SCRIPTING / TOOL 005</div>
+      <h1>Reflection is not<br><span>execution proof.</span></h1>
+      <p>Run a controlled eight-case XSS benchmark in your browser. Compare deliberately unsafe HTML sinks with safe handling patterns, then measure whether the proof signal matches each fixture's known ground truth.</p>
+      <div class="xpb-chips">
+        <span class="xpb-chip"><i></i> LOCAL BROWSER LAB</span>
+        <span class="xpb-chip">08 FIXED CASES</span>
+        <span class="xpb-chip">NO TARGET SCANNING</span>
+      </div>
+    </div>
+    <div class="xpb-hero-art" role="img" aria-label="Local proof workflow comparing an HTML sink with a sandbox execution signal">
+      <div class="xpb-art-top"><span>HACKLOGS / PROOF BENCH</span><strong>LOCAL ONLY</strong></div>
+      <div class="xpb-art-window">
+        <div class="xpb-art-window-head"><span>FIXTURE / 005</span><span>EXECUTION CHECK</span></div>
+        <div class="xpb-art-lines">
+          <div class="xpb-art-line"><i></i><span>HTML reflection detected</span><b>NOT PROOF</b></div>
+          <div class="xpb-art-line"><i></i><span>Sandbox event signal</span><b>VERIFY</b></div>
+          <div class="xpb-art-line"><i></i><span>Evidence classification</span><b>TP / FP / FN / TN</b></div>
+        </div>
+      </div>
+      <div class="xpb-art-bottom"><span>CONTROLLED INPUT</span><span>ISOLATED FRAME</span><span>PROOF SIGNAL</span></div>
+    </div>
+  </section>
+
+  <aside class="xpb-scope" aria-label="Safety and privacy boundary">
+    <i aria-hidden="true"></i>
+    <div>
+      <strong>Sandboxed execution · no target requests · no uploads</strong>
+      <p>Each fixture runs in an iframe with scripts enabled but same-origin access disabled. Its Content Security Policy blocks network connections and external resources. The only accepted signal is a one-time message from that exact frame.</p>
+    </div>
+  </aside>
+
+  <section aria-labelledby="xpb-corpus-title">
+    <div class="xpb-section-head">
+      <h2 id="xpb-corpus-title">01 / Known fixture corpus</h2>
+      <span>02 INTENTIONALLY VULNERABLE · 06 SAFE</span>
+    </div>
+    <div class="xpb-case-list" id="xpb-case-list" aria-live="polite"></div>
+    <div class="xpb-controls">
+      <button class="xpb-button" id="xpb-run" type="button">RUN THE 8-CASE SUITE ↗</button>
+      <button class="xpb-button secondary" id="xpb-export-json" type="button" disabled>EXPORT JSON</button>
+      <button class="xpb-button secondary" id="xpb-export-md" type="button" disabled>EXPORT MARKDOWN</button>
+      <button class="xpb-button secondary" id="xpb-reset" type="button">RESET</button>
+      <span class="xpb-run-status" id="xpb-run-status" role="status" aria-live="polite">Ready · no fixtures have been executed in this tab.</span>
+    </div>
+  </section>
+
+  <section class="xpb-summary" id="xpb-summary" hidden aria-labelledby="xpb-summary-title">
+    <div class="xpb-summary-head">
+      <h2 id="xpb-summary-title">02 / Benchmark results</h2>
+      <span>CONFUSION MATRIX · FIXED GROUND TRUTH</span>
+    </div>
+    <div class="xpb-metrics">
+      <div class="xpb-metric accent"><small>TRUE POSITIVES</small><strong id="xpb-metric-tp">0</strong></div>
+      <div class="xpb-metric"><small>FALSE POSITIVES</small><strong id="xpb-metric-fp">0</strong></div>
+      <div class="xpb-metric"><small>TRUE NEGATIVES</small><strong id="xpb-metric-tn">0</strong></div>
+      <div class="xpb-metric"><small>FALSE NEGATIVES</small><strong id="xpb-metric-fn">0</strong></div>
+    </div>
+    <div class="xpb-rate-grid">
+      <div class="xpb-metric"><small>PRECISION</small><strong id="xpb-metric-precision">—</strong></div>
+      <div class="xpb-metric"><small>RECALL</small><strong id="xpb-metric-recall">—</strong></div>
+      <div class="xpb-metric"><small>ACCURACY</small><strong id="xpb-metric-accuracy">—</strong></div>
+      <div class="xpb-metric"><small>FIXTURES EVALUATED</small><strong id="xpb-metric-tested">0 / 8</strong></div>
+    </div>
+    <p class="xpb-summary-note">These figures measure this browser harness against the known labels in its own local corpus. They are not scores for Dalfox, XSStrike, an AI agent or any external scanner.</p>
+  </section>
+
+  <section class="xpb-guide">
+    <h2>What counts as execution proof?</h2>
+    <p>A marker appearing in a response is only evidence of reflection. In this lab, a fixture is counted as executed only when its event handler sends a unique token through <code>postMessage</code>. The parent checks both the sending iframe and the per-run token before recording the signal.</p>
+
+    <h2>How to read the benchmark</h2>
+    <ul>
+      <li><strong>True positive:</strong> a deliberately vulnerable fixture emitted the expected execution signal.</li>
+      <li><strong>False positive:</strong> a safe fixture emitted an execution signal unexpectedly.</li>
+      <li><strong>False negative:</strong> a deliberately vulnerable fixture did not emit the signal.</li>
+      <li><strong>True negative:</strong> a safe fixture did not execute the marker.</li>
+    </ul>
+
+    <div class="xpb-limit"><strong>Scope limitation:</strong> this MVP is a deterministic browser-local test harness, not an XSS scanner and not a live-target validator. It does not run Dalfox or XSStrike, accept arbitrary payloads, crawl URLs, replay requests or claim that an external application is secure. A timeout means only that this fixture did not send its proof signal in the current browser.</div>
+    <p>Use the corpus to understand execution proof and verify the harness itself. Any later scanner comparison needs a separately controlled, authorized HTTP lab and recorded results for each known case.</p>
+    <p><a href="/tools/">← Back to HackLogs Tools</a></p>
+  </section>
+</main>
+
+<footer class="site-footer"><div class="shell footer-inner">
+<div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
+<nav class="footer-column"><b>EXPLORE</b><a href="/">Home</a><a href="/services.html">Bug Hunting</a><a href="/writeups.html">Writeups</a><a href="/security-intelligence.html">CVE Explained</a><a href="/tools/">Tools</a><a href="/process.html">Method</a></nav>
+<nav class="footer-column"><b>HACKLOGS</b><a href="/about.html">About</a><a href="/contribute.html">Contribute</a><a href="/contact.html">Contact</a><a href="/editorial-policy.html">Editorial Policy</a></nav>
+<nav class="footer-column"><b>CONNECT</b><a href="https://www.linkedin.com/in/prabhakar-sharmaps/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a><a href="/feed/">RSS Feed ↗</a></nav>
+<div class="footer-legal"><p>HackLogs is an independent publication. Test only systems you are authorized to assess.</p></div>
+<div class="footer-bottom"><span>© <span id="year">2026</span> HACKLOGS</span><span>TEST ONLY WITH AUTHORIZATION.</span><a href="#top">BACK TO TOP ↑</a></div>
+</div></footer>
+
+<script>document.querySelectorAll("#year").forEach(function(node){node.textContent=new Date().getFullYear();});</script>
+<script>
+(function(){
+  var menu=document.querySelector("#menu"),nav=document.querySelector("#nav");
+  if(menu&&nav)menu.addEventListener("click",function(){
+    var open=nav.classList.toggle("open");
+    menu.setAttribute("aria-expanded",String(open));
+    menu.textContent=open?"CLOSE −":"MENU +";
+  });
+})();
+</script>
+<script src="/tools/xss-proof-bench/bench-engine.js?v=1"></script>
+<script src="/tools/xss-proof-bench/bench-ui.js?v=1"></script>
+<script src="/assets/hacklogs-motion.js?v=20261216motion1" defer></script>
+</body>
+</html>
