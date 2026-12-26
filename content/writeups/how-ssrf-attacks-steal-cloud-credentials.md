@@ -7,10 +7,9 @@ category: Cloud Security
 difficulty: Easy
 date: 2026-12-02T09:46:00.000+05:30
 ---
-In 2019, a misconfigured firewall and a "fetch a URL" style feature let an attacker steal temporary AWS credentials from inside Capital One's own servers, and walk away with the data of over 100 million customers. The bug class behind it is called **SSRF**, and it still shows up today in features as ordinary as "preview this link" or "import an image from a URL."
+SSRF (server-side request forgery) occurs when a server fetches a user-controlled URL without properly restricting where the request can go. A vulnerable link-preview, webhook tester or image-import feature may be tricked into reaching internal services that an external user cannot access directly.
 
-This post explains SSRF from zero, using a real-world target that most tutorials skip: **the cloud metadata service**. You'll build a tiny vulnerable feature, steal fake credentials from it yourself, and then see exactly how it's fixed.
-
+This guide focuses on cloud metadata exposure. You will build a local-only vulnerable URL fetcher, use a simulated metadata endpoint with fake credentials, and then apply destination-validation and network-egress defenses. The lab does not access a real cloud account or retrieve real credentials.
 > **Rule:** everything below runs on your own computer. Do not point any of these techniques at a real website unless cloud/infrastructure testing is explicitly allowed by that program's scope.
 
 ## Research brief
