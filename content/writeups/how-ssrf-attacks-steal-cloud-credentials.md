@@ -1,6 +1,7 @@
 ---
 title: "SSRF Attacks: How Cloud Metadata Can Expose Credentials"
-description: "Learn how server-side request forgery can reach cloud metadata services in a controlled lab, why temporary credentials are at risk and how to mitigate SSRF."
+seo_title: "SSRF Cloud Metadata Security Testing"
+description: "Understand SSRF and cloud metadata exposure with a local fake-credential lab, safe URL-fetch testing guidance and defenses against private-network requests."
 focus_keyword: "SSRF cloud metadata credentials"
 category: Cloud Security
 difficulty: Easy
