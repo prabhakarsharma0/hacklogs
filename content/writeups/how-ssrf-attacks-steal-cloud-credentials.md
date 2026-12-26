@@ -10,6 +10,8 @@ date: 2026-12-02T09:46:00.000+05:30
 SSRF (server-side request forgery) occurs when a server fetches a user-controlled URL without properly restricting where the request can go. A vulnerable link-preview, webhook tester or image-import feature may be tricked into reaching internal services that an external user cannot access directly.
 
 This guide focuses on cloud metadata exposure. You will build a local-only vulnerable URL fetcher, use a simulated metadata endpoint with fake credentials, and then apply destination-validation and network-egress defenses. The lab does not access a real cloud account or retrieve real credentials.
+
+Historical context: In the 2019 Capital One intrusion, the U.S. Department of Justice complaint described a misconfigured web application firewall that enabled access to a server and security credentials associated with a cloud role. The case is often discussed alongside SSRF and cloud-metadata risks; this local lab does not recreate that incident. [Read the DOJ case summary](https://www.justice.gov/usao-wdwa/united-states-v-paige-thompson).
 > **Rule:** everything below runs on your own computer. Do not point any of these techniques at a real website unless cloud/infrastructure testing is explicitly allowed by that program's scope.
 
 ## Research brief
