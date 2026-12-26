@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0B1014">
-<meta name="description" content="Free browser-based bug bounty tools from HackLogs: decode JWTs, inspect HTTP security headers, map IDOR/BOLA tests and compare authentication identity flows locally.">
+<meta name="description" content="Free HackLogs tools: decode JWTs, inspect HTTP headers, map IDOR/BOLA tests, compare identity flows and verify XSS execution in a local sandbox.">
 <link rel="canonical" href="https://hacklogs.com/tools/">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta property="og:type" content="website">
 <meta property="og:title" content="HackLogs Tools — Free Browser-Based Security Utilities">
-<meta property="og:description" content="Decode JWTs, inspect public HTTP security headers and map API object-authorization test cases from HAR exports. Free browser-based tools from HackLogs.">
+<meta property="og:description" content="Decode JWTs, inspect HTTP security headers, map API object-authorization tests and verify controlled XSS execution in a local sandbox.">
 <meta property="og:url" content="https://hacklogs.com/tools/">
-<title>Free Cybersecurity Tools | HackLogs</title>
+<title>Free Bug Bounty Tools &amp; Local XSS Lab | HackLogs</title>
 <style id="hacklogs-tools-base">
 
 :root{color-scheme:dark}
@@ -424,6 +424,17 @@ img,svg,video,iframe{max-width:100%}
 <link rel="stylesheet" href="/assets/hacklogs-readable.css?v=20261216readable2">
   <link rel="stylesheet" href="/assets/hacklogs-consent.css?v=20261216-consent1">
 
+<style id="xss-proof-bench-card">
+.xss-bench-card{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:220px}
+.xss-bench-card .tool-card-art{height:100%;min-height:220px;border-right:1px solid #2b3d43;border-bottom:0;display:flex;align-items:center}
+.xss-bench-card .tool-card-content{min-height:220px;justify-content:center}
+.xss-bench-art{background:radial-gradient(ellipse at 50% 50%,rgba(200,255,98,.09),transparent 55%),linear-gradient(120deg,#14272b,#0b151a)}
+@media(max-width:720px){
+ .xss-bench-card{grid-template-columns:minmax(0,1fr)}
+ .xss-bench-card .tool-card-art{height:150px;min-height:150px;border-right:0;border-bottom:1px solid #2b3d43}
+ .xss-bench-card .tool-card-content{min-height:0}
+}
+</style>
 </head>
 <body id="top" class="hacklogs-tools-page">
 <header class="shell">
@@ -444,8 +455,8 @@ img,svg,video,iframe{max-width:100%}
   <div class="tools-hero-copy">
    <div class="tools-eyebrow">HACKLOGS / SECURITY UTILITIES</div>
    <h1>Tools for the<br><span>curious hunter.</span></h1>
-   <p>Small, practical browser tools for bug bounty work. Decode JWTs, inspect HTTP security headers, map IDOR/BOLA checks, and compare identity resolution across registration, recovery and SSO flows. No account required.</p>
-   <div class="tools-status"><i></i> 04 TOOL PAGES · FREE · NO ACCOUNT</div>
+   <p>Practical browser tools for bug bounty research: inspect JWTs and HTTP headers, map IDOR/BOLA checks, compare identity flows, and verify XSS execution in a local sandbox. No account required.</p>
+   <div class="tools-status"><i></i> 05 TOOL PAGES · FREE · NO ACCOUNT</div>
   </div>
   <div class="tools-console" aria-label="Animated illustration of a security analysis console">
    <div class="tools-console-top"><span>FIELD CONSOLE / 002</span><span class="tools-live"><i></i> SYSTEM READY</span></div>
@@ -465,7 +476,7 @@ img,svg,video,iframe{max-width:100%}
    <div class="tools-console-bottom"><span>01 / RECON</span><span>02 / VALIDATE</span><span>03 / UNDERSTAND</span></div>
   </div>
  </section>
- <div class="tools-section-head"><h2>Security utilities</h2><span>FOUR FOCUSED UTILITIES</span></div>
+ <div class="tools-section-head"><h2>Security utilities</h2><span>FIVE FOCUSED UTILITIES</span></div>
  <section class="tools-grid" aria-label="Available cybersecurity tools">
   <a class="tool-card" href="/tools/security-headers-checker/">
    <div class="tool-card-art headers-art" aria-hidden="true">
@@ -524,8 +535,27 @@ img,svg,video,iframe{max-width:100%}
     </div>
    <div class="tool-card-content"><small>AUTHENTICATION · IDENTITY LIFECYCLE</small><h3>AccountLineage</h3><p>Compare account resolution, verification state and recovery destinations across HAR captures and manual authentication-flow evidence.</p><span class="tool-card-action">OPEN TOOL <span aria-hidden="true">↗</span></span></div>
   </a>
+  <a class="tool-card xss-bench-card" href="/tools/xss-proof-bench/">
+   <div class="tool-card-art xss-bench-art" aria-hidden="true">
+      <svg class="tool-card-diagram" viewBox="0 0 640 220">
+        <text x="28" y="31" class="diagram-kicker">XSS EXECUTION PROOF / LOCAL SANDBOX</text>
+        <rect x="28" y="54" width="250" height="112" rx="9" class="diagram-surface"/>
+        <rect x="362" y="54" width="250" height="112" rx="9" class="diagram-surface"/>
+        <text x="48" y="83" class="diagram-secondary">HTML SINK</text>
+        <text x="48" y="115" class="diagram-primary">innerHTML</text>
+        <text x="48" y="143" class="diagram-label">REFLECTION ≠ PROOF</text>
+        <text x="382" y="83" class="diagram-secondary">ISOLATED FRAME</text>
+        <text x="382" y="115" class="diagram-primary">postMessage</text>
+        <text x="382" y="143" class="diagram-label">NONCE VERIFIED</text>
+        <path d="M282 110H357" stroke="#C8FF62" stroke-width="2.5" stroke-linecap="round"/>
+        <path d="m348 102 9 8-9 8" fill="none" stroke="#C8FF62" stroke-width="2"/>
+        <text x="320" y="195" text-anchor="middle" class="diagram-secondary">8 CONTROLLED FIXTURES · NO TARGET REQUESTS</text>
+      </svg>
+    </div>
+   <div class="tool-card-content"><small>WEB SECURITY · XSS VALIDATION</small><h3>XSS Proof Bench</h3><p>Run eight controlled browser fixtures, verify actual execution in an isolated frame, and review false-positive and false-negative classifications.</p><span class="tool-card-action">OPEN TOOL <span aria-hidden="true">↗</span></span></div>
+  </a>
  </section>
- <div class="tools-note">JWT DECODING STAYS LOCAL / HAR ANALYSIS STAYS LOCAL / IDENTITY COMPARISON STAYS LOCAL / TEST ONLY WITH AUTHORIZATION.</div>
+ <div class="tools-note">JWT DECODING STAYS LOCAL / XSS PROOF RUNS IN A NETWORK-BLOCKED FRAME / HAR ANALYSIS STAYS LOCAL / TEST ONLY WITH AUTHORIZATION.</div>
 </main>
 <footer class="site-footer"><div class="shell footer-inner">
 <div class="footer-main"><a class="footer-logo" href="/">HACK<span>LOGS</span></a><p>Independent bug bounty research.<br>Evidence-led. Responsibly disclosed.</p><span class="footer-tag">RECON · VALIDATE · DISCLOSE</span></div>
