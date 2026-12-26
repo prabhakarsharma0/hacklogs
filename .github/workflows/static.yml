@@ -2028,15 +2028,15 @@ jobs:
           tools_url="${PAGES_URL%/}/tools/?deploy=${GITHUB_SHA}"
           tools_html="$tmpdir/tools.html"
           curl --fail --silent --show-error --location --retry 5 --retry-all-errors --retry-delay 2 "$tools_url" --output "$tools_html"
-          for expected in "A PRACTICAL RESEARCH FLOW" "HTTP RESPONSE HEADER REVIEW" "JSON WEB TOKEN / LOCAL DECODE" "OBJECT-LEVEL AUTHORIZATION CHECK" "ACCOUNT IDENTITY LIFECYCLE"; do
+          for expected in "A PRACTICAL RESEARCH FLOW" "HTTP RESPONSE HEADER REVIEW" "JSON WEB TOKEN / LOCAL DECODE" "OBJECT-LEVEL AUTHORIZATION CHECK" "ACCOUNT IDENTITY LIFECYCLE" "XSS EXECUTION PROOF / LOCAL SANDBOX"; do
             grep -Fq "$expected" "$tools_html" || {
               echo "ERROR: Published Tools hub is missing the updated visual label: $expected"
               exit 1
             }
           done
           action_count="$(grep -o 'class="tool-card-action"' "$tools_html" | wc -l | tr -d '[:space:]')"
-          if [[ "$action_count" -ne 4 ]]; then
-            echo "ERROR: Published Tools hub should have four visible OPEN TOOL actions; found $action_count"
+          if [[ "$action_count" -ne 5 ]]; then
+            echo "ERROR: Published Tools hub should have five visible OPEN TOOL actions; found $action_count"
             exit 1
           fi
           curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs-${GITHUB_SHA:0:12}.css" -o "$tmpdir/chrome.css"
@@ -2044,7 +2044,21 @@ jobs:
             echo "ERROR: Published Tools hub action styling is missing from the shared stylesheet"
             exit 1
           }
-          echo "Verified published Tools hub diagrams, four OPEN TOOL actions and scoped readability CSS."
+          echo "Verified published Tools hub diagrams, five OPEN TOOL actions and scoped readability CSS."
+
+          xss_tool_url="${PAGES_URL%/}/tools/xss-proof-bench/?deploy=${GITHUB_SHA}"
+          xss_tool_html="$tmpdir/xss-proof-bench.html"
+          curl --fail --silent --show-error --location "$xss_tool_url" -o "$xss_tool_html"
+          for expected in "Reflection is not" "execution proof." "Known fixture corpus" "RUN THE 8-CASE SUITE"; do
+            grep -Fq "$expected" "$xss_tool_html" || {
+              echo "ERROR: Published XSS Proof Bench is missing expected UI content: $expected"
+              exit 1
+            }
+          done
+          for asset in "tools/xss-proof-bench/bench-engine.js" "tools/xss-proof-bench/bench-ui.js"; do
+            curl --fail --silent --show-error --location "${PAGES_URL%/}/${asset}?v=${GITHUB_SHA:0:12}" -o /dev/null
+          done
+          echo "Verified live XSS Proof Bench HTML and both local JavaScript assets."
 
           unified_css="$tmpdir/hacklogs.css"
           curl --fail --silent --show-error --location "${PAGES_URL%/}/assets/hacklogs-${GITHUB_SHA:0:12}.css" -o "$unified_css"
@@ -2072,7 +2086,7 @@ jobs:
             python -c 'import re,sys; from pathlib import Path; p,c,r=sys.argv[1:]; s=Path(p).read_text(encoding="utf-8"); h=re.search(r"<header\b[^>]*class=\"[^\"]*\bsite-header\b[^\"]*\"[^>]*>[\s\S]*?</header\s*>",s,re.I); f=re.search(r"<footer\b[^>]*class=\"[^\"]*\bsite-footer\b[^\"]*\"[^>]*>[\s\S]*?</footer\s*>",s,re.I); d=re.search(r"<head\b[^>]*>([\s\S]*?)</head\s*>",s,re.I); assert h and f and d, f"{r}: shared header/footer/head missing"; h=h.group(0); f=f.group(0); n=re.search(r"<nav\b[^>]*class=\"[^\"]*\bsite-nav\b[^\"]*\"[^>]*>([\s\S]*?)</nav\s*>",h,re.I); assert n, f"{r}: primary navigation missing"; links=re.findall(r"<a\b[^>]*class=\"[^\"]*\bsite-nav-link\b[^\"]*\"",(n.group(1)),re.I); assert len(links)==6, f"{r}: expected six nav links, got {len(links)}"; assert "href=\"/contact/\"" in h and re.search(r"class=\"[^\"]*\bsite-nav-cta\b[^\"]*\" ",h,re.I), f"{r}: Contact CTA missing from header"; assert "linkedin.com/in/prabhakar-sharmaps/" not in h, f"{r}: unwanted LinkedIn header link"; assert "linkedin.com/in/prabhakar-sharmaps/" in f, f"{r}: LinkedIn footer link missing"; expected=f"/assets/hacklogs-{c[:12]}.css"; styles=[(m.group(1)) for tag in re.findall(r"<link\b[^>]*>",d.group(1),re.I) if re.search(r"\brel=\"stylesheet\"",tag,re.I) for m in [re.search(r"\bhref=\"([^\"]+)\"",tag,re.I)] if m]; assert styles.count(expected)==1 and styles[-1]==expected, f"{r}: shared shell stylesheet must be present once and last"; print(f"Verified shared shell: {r}")' "$output" "$GITHUB_SHA" "$route"
           }
 
-          for route in "/" "about/" "contact/" "bug-hunting/" "writeups/" "cve-explained/" "security-analysis/" "research-method/" "about.html" "services.html" "contact.html" "writeups.html" "security-intelligence.html" "writeups/double-take-oauth-one-parameter-two-callbacks/" "tools/" "tools/jwt-decoder/" "tools/security-headers-checker/" "tools/idor-bola-mapper/" "tools/account-lineage/"; do
+          for route in "/" "about/" "contact/" "bug-hunting/" "writeups/" "cve-explained/" "security-analysis/" "research-method/" "about.html" "services.html" "contact.html" "writeups.html" "security-intelligence.html" "writeups/double-take-oauth-one-parameter-two-callbacks/" "tools/" "tools/jwt-decoder/" "tools/security-headers-checker/" "tools/idor-bola-mapper/" "tools/account-lineage/" "tools/xss-proof-bench/"; do
             verify_shared_shell "$route"
           done
 
