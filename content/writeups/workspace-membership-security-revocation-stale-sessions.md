@@ -7,7 +7,7 @@ category: Web Security
 difficulty: Medium
 research_status: Research Note
 date: 2026-12-29T18:00:00.000+05:30
-cover_image: /assets/covers/workspace-membership-revocation.svg
+cover_image: /images/uploads/workspace-membership-revocation-cover.png
 ---
 
 *You removed a member from the workspace. The dashboard says the change succeeded. But does the API still accept the session they already had? A membership change is not complete until every access path follows the new permission state.*
