@@ -628,14 +628,14 @@ def audit_homepage_typography() -> None:
 
     bug_hunting = (ROOT / "services.html").read_text(encoding="utf-8")
     field_tools_match = re.search(
-        r"""<section\\b(?=[^>]*\\bid=["']field-tools["'])[^>]*>([\\s\\S]*?)</section>""",
+        r"""<section\b(?=[^>]*\bid=["']field-tools["'])[^>]*>([\s\S]*?)</section>""",
         bug_hunting,
         re.IGNORECASE,
     )
     if not field_tools_match:
         raise SystemExit("ERROR: Bug Hunting field-tools workbench section is missing")
     bug_hunting_tool_links = re.findall(
-        r"""<a\\b(?=[^>]*\\bclass=["'][^"']*\\bhl-hub-tool-card\\b[^"']*["'])[^>]*\\bhref=["']([^"']+)["']""",
+        r"""<a\b(?=[^>]*\bclass=["'][^"']*\bhl-hub-tool-card\b[^"']*["'])[^>]*\bhref=["']([^"']+)["']""",
         field_tools_match.group(1),
         re.IGNORECASE,
     )
