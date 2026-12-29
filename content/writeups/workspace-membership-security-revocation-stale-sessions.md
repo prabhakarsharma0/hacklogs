@@ -320,7 +320,7 @@ The lab starts with an administrator and an editor in workspace-a. The editor to
 First, the administrator changes member-2 from editor to viewer:
 
 ~~~powershell
-curl.exe -i -X PATCH "http://127.0.0.1:5000/api/workspaces/workspace-a/members/member-2" -H "Authorization: Bearer admin-demo-token" -H "Content-Type: application/json" --data-binary "{\"role\":\"viewer\"}"
+curl.exe -i -X PATCH "http://127.0.0.1:5000/api/workspaces/workspace-a/members/member-2" -H "Authorization: Bearer admin-demo-token" -H "Content-Type: application/json" --data-binary '{"role":"viewer"}'
 ~~~
 
 The API updates the current membership and returns:
@@ -337,7 +337,7 @@ The API updates the current membership and returns:
 Now reuse the editor's original token to update the note:
 
 ~~~powershell
-curl.exe -i -X PUT "http://127.0.0.1:5000/api/workspaces/workspace-a/notes/note-101" -H "Authorization: Bearer editor-demo-token" -H "Content-Type: application/json" --data-binary "{\"body\":\"Edited with the old editor token after downgrade\"}"
+curl.exe -i -X PUT "http://127.0.0.1:5000/api/workspaces/workspace-a/notes/note-101" -H "Authorization: Bearer editor-demo-token" -H "Content-Type: application/json" --data-binary '{"body":"Edited with the old editor token after downgrade"}'
 ~~~
 
 The vulnerable API still returns a successful update.
