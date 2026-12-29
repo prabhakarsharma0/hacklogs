@@ -1835,6 +1835,9 @@ jobs:
                   print(f"Excluded internal preview page: {preview_name}")
           PY
 
+      - name: Create workspace membership research source artwork
+        run: python .github/scripts/create_workspace_membership_cover.py
+
       - name: Generate unique, topic-specific report cover art
         run: python .github/scripts/generate_report_covers.py
 
