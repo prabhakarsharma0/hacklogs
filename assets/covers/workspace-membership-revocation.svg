@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+<title id="title">Workspace Membership Revocation and Stale Sessions</title>
+<desc id="desc">An active member is removed from a workspace while an old token still points toward protected data.</desc>
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#070c0b"/><stop offset=".55" stop-color="#101a16"/><stop offset="1" stop-color="#080d0b"/></linearGradient>
+<linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#c8ff62"/><stop offset="1" stop-color="#4d9d27"/></linearGradient>
+<linearGradient id="panel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1d2a25"/><stop offset="1" stop-color="#0b1311"/></linearGradient>
+<filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<pattern id="grid" width="42" height="42" patternUnits="userSpaceOnUse"><path d="M42 0H0V42" fill="none" stroke="#88a77a" stroke-opacity=".12"/></pattern>
+</defs>
+<rect width="1200" height="630" fill="url(#bg)"/><rect width="1200" height="630" fill="url(#grid)"/>
+<path d="M0 490H1200M0 140H1200" stroke="#6f9b55" stroke-opacity=".12"/>
+<g transform="translate(88 168)">
+<rect x="0" y="18" width="270" height="250" rx="20" fill="#000" opacity=".36"/>
+<rect width="270" height="250" rx="20" fill="url(#panel)" stroke="#a6e94d" stroke-width="2.5"/>
+<rect x="18" y="18" width="234" height="30" rx="7" fill="#20311c"/>
+<circle cx="34" cy="33" r="5" fill="#c8ff62"/>
+<text x="50" y="38" fill="#c8ff62" font-family="monospace" font-size="13" letter-spacing="2">MEMBER / ACTIVE</text>
+<circle cx="78" cy="112" r="31" fill="#d4e0d3" opacity=".9"/>
+<path d="M31 197c5-35 26-53 47-53s42 18 47 53" fill="#80958b"/>
+<rect x="143" y="91" width="94" height="12" rx="6" fill="#82958a"/><rect x="143" y="117" width="76" height="9" rx="4.5" fill="#596d63"/>
+<rect x="18" y="214" width="234" height="24" rx="6" fill="#31551d"/>
+<text x="135" y="231" text-anchor="middle" fill="#d7ff9a" font-family="monospace" font-size="11" letter-spacing="2">EDITOR ROLE</text>
+<circle cx="252" cy="12" r="19" fill="#0a110d" stroke="#c8ff62" stroke-width="2"/>
+<path d="M243 12l6 6 12-14" fill="none" stroke="#c8ff62" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/>
+</g>
+<g fill="none" stroke="#c8ff62" stroke-width="4" stroke-linecap="round" filter="url(#glow)"><path d="M382 292H485"/><path d="M470 278l15 14-15 14"/></g>
+<text x="432" y="260" text-anchor="middle" fill="#a9c48d" font-family="monospace" font-size="11" letter-spacing="2">REVOKE</text>
+<g transform="translate(510 168)">
+<rect x="0" y="18" width="270" height="250" rx="20" fill="#000" opacity=".36"/>
+<rect width="270" height="250" rx="20" fill="#151d1b" stroke="#65736d" stroke-width="2"/>
+<rect x="18" y="18" width="234" height="30" rx="7" fill="#202724"/>
+<circle cx="34" cy="33" r="5" fill="#f4bd43"/>
+<text x="50" y="38" fill="#c5cfca" font-family="monospace" font-size="13" letter-spacing="2">MEMBER / REMOVED</text>
+<circle cx="78" cy="112" r="31" fill="#9ba7a1" opacity=".7"/>
+<path d="M31 197c5-35 26-53 47-53s42 18 47 53" fill="#69756f"/>
+<rect x="143" y="91" width="94" height="12" rx="6" fill="#68766f"/><rect x="143" y="117" width="76" height="9" rx="4.5" fill="#46534d"/>
+<rect x="18" y="214" width="234" height="24" rx="6" fill="#343c38"/>
+<text x="135" y="231" text-anchor="middle" fill="#c6ceca" font-family="monospace" font-size="11" letter-spacing="2">ACCESS DENIED</text>
+<circle cx="252" cy="12" r="19" fill="#0a110d" stroke="#a8b3ad" stroke-width="2"/>
+<path d="M244 4l16 16m0-16l-16 16" stroke="#d8e0db" stroke-width="3.5" stroke-linecap="round"/>
+</g>
+<g transform="translate(858 142)">
+<rect width="270" height="305" rx="18" fill="url(#panel)" stroke="#566b5d" stroke-width="2"/>
+<path d="M0 52H270" stroke="#526457"/>
+<circle cx="24" cy="26" r="5" fill="#8baa7a"/><circle cx="42" cy="26" r="5" fill="#62756a"/><circle cx="60" cy="26" r="5" fill="#62756a"/>
+<rect x="24" y="82" width="222" height="176" rx="10" fill="#101a14" stroke="#5a7b45"/>
+<path d="M135 105l48 28v57l-48 28-48-28v-57z" fill="url(#green)" opacity=".95"/>
+<path d="M87 133l48 27 48-27M135 160v58" fill="none" stroke="#345d22" stroke-width="3"/>
+<rect x="55" y="230" width="160" height="13" rx="6.5" fill="#526358"/>
+<text x="135" y="286" text-anchor="middle" fill="#d5e4d8" font-family="monospace" font-size="12" letter-spacing="2">PROTECTED DATA</text>
+</g>
+<path d="M778 290C820 290 828 290 858 290" fill="none" stroke="#f4bd43" stroke-width="4" stroke-dasharray="10 10"/>
+<g transform="translate(801 290)"><circle r="30" fill="#161a12" stroke="#f4bd43" stroke-width="2"/><circle r="11" fill="none" stroke="#f4bd43" stroke-width="3"/><path d="M11 0h15m-4-5l4 5-4 5" stroke="#f4bd43" stroke-width="3" fill="none" stroke-linecap="round"/></g>
+<text x="820" y="248" text-anchor="middle" fill="#f4bd43" font-family="monospace" font-size="11" letter-spacing="2">STALE TOKEN</text>
+<g transform="translate(260 516)" fill="none" stroke-width="13" stroke-linecap="round">
+<path d="M0 0h90q28 0 28 28v0q0 28-28 28H52" stroke="#91d93f" filter="url(#glow)"/>
+<path d="M174 28h80" stroke="#91d93f" filter="url(#glow)"/><path d="M307 28h60" stroke="#6a7c70" opacity=".7"/>
+<path d="M390 28h92q28 0 28-28v0q0-28-28-28h-38" stroke="#6a7c70" opacity=".7"/>
+<path d="M264 10l17 18-17 18" stroke="#d0e0d2" stroke-width="4"/>
+</g>
+<text x="600" y="606" text-anchor="middle" fill="#8fa18f" font-family="monospace" font-size="12" letter-spacing="4">IDENTITY / MEMBERSHIP / AUTHORIZATION</text>
+</svg>

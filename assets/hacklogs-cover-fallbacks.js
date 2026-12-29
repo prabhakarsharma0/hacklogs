@@ -81,7 +81,15 @@
     img.alt = title.textContent.trim() + " — HackLogs research cover";
     img.loading = "eager";
     img.decoding = "async";
-    img.src = makeCover(title.textContent, document.querySelector("#category")?.textContent || "Field Report", 1);
+    const metadata = window.HACKLOGS_STATIC_ARTICLE && window.HACKLOGS_STATIC_ARTICLE.meta
+      ? window.HACKLOGS_STATIC_ARTICLE.meta
+      : {};
+    const authoredCover = String(metadata.cover_image || "").trim();
+    if (authoredCover.startsWith("/") && !authoredCover.startsWith("//")) {
+      img.src = authoredCover;
+    } else {
+      img.src = makeCover(title.textContent, document.querySelector("#category")?.textContent || "Field Report", 1);
+    }
     cover.appendChild(img);
     armImage(img);
   }
