@@ -607,6 +607,7 @@ def audit_homepage_typography() -> None:
         "headers": "/tools/security-headers-checker/",
         "idor": "/tools/idor-bola-mapper/",
         "lineage": "/tools/account-lineage/",
+        "xss-proof": "/tools/xss-proof-bench/",
     }
     rendered_tools = {}
     for attributes, card_html in tool_cards:
@@ -624,6 +625,26 @@ def audit_homepage_typography() -> None:
         rendered_tools[key] = href_match.group(1)
     if rendered_tools != expected_tools:
         raise SystemExit(f"ERROR: Research workbench card destinations changed: {rendered_tools!r}")
+
+    bug_hunting = (ROOT / "services.html").read_text(encoding="utf-8")
+    field_tools_match = re.search(
+        r"""<section\b(?=[^>]*\bid=["']field-tools["'])[^>]*>([\s\S]*?)</section>""",
+        bug_hunting,
+        re.IGNORECASE,
+    )
+    if not field_tools_match:
+        raise SystemExit("ERROR: Bug Hunting field-tools workbench section is missing")
+    bug_hunting_tool_links = re.findall(
+        r"""<a\b(?=[^>]*\bclass=["'][^"']*\bhl-hub-tool-card\b[^"']*["'])[^>]*\bhref=["']([^"']+)["']""",
+        field_tools_match.group(1),
+        re.IGNORECASE,
+    )
+    expected_bug_hunting_tools = sorted(expected_tools.values())
+    if sorted(bug_hunting_tool_links) != expected_bug_hunting_tools:
+        raise SystemExit(f"ERROR: Bug Hunting tool destinations changed: {bug_hunting_tool_links!r}")
+    if "Five browser-based utilities" not in bug_hunting or '<span class="chip"><b>5</b> BROWSER TOOLS</span>' not in bug_hunting:
+        raise SystemExit("ERROR: Bug Hunting tool count/description must match the five published tools")
+
     for style_rule in (
         "body.hacklogs-home #research-tools .hl-service-grid .hl-service-tile",
         "body.hacklogs-home #research-tools .hl-service-card-top",
