@@ -178,7 +178,7 @@ jobs:
               if explicit:
                   candidate = re.sub(r"[^a-z0-9]+", "-", explicit.lower()).strip("-")
               else:
-                  title_for_slug = re.sub(re.escape(cve), " ", title, flags=re.IGNORECASE) if is_cve else title
+            location="$(awk 'tolower($1) == "location:" { sub(/^[^:]*:[[:space:]]*/, ""); gsub(/\r/, ""); value=$0 } END { print value }' "$headers")"
                   title_for_slug = re.sub(r"(?<=\d),(?=\d{3}\b)", "", title_for_slug)
                   words = [
                       word for word in make_slug(title_for_slug).split("-")
