@@ -32,7 +32,7 @@ This article uses a deliberately vulnerable local Flask lab to make that mismatc
 
 ## Local Flask lab: first value versus last value
 
-This small Python Flask server has one job: return a user record selected by the §id§ parameter. The intentional flaw is that authorization checks the first value while the data lookup uses the last value.
+This small Python Flask server has one job: return a user record selected by the `id` parameter. The intentional flaw is that authorization checks the first value while the data lookup uses the last value.
 
 Save this as `sspp_lab.py`:
 
@@ -183,7 +183,7 @@ For a report, preserve the redacted raw request, response, authenticated test id
 
 ## The fix
 
-1. **Reject duplicates for scalar security fields.** If an endpoint expects one §id§, §role§, §tenant§ or §redirect_uri§, reject multiple values rather than silently choosing one.
+1. **Reject duplicates for scalar security fields.** If an endpoint expects one `id`, `role`, `tenant` or `redirect_uri`, reject multiple values rather than silently choosing one.
 2. **Parse once and validate once.** Convert the request into a typed, canonical representation, then pass that same value to authorization and data-access code.
 3. **Reject ambiguous JSON.** Configure the JSON layer to reject duplicate object member names for security-sensitive inputs.
 4. **Do not build internal URLs by concatenating raw input.** Use a URL/parameter builder and validate the final destination and parameters.
