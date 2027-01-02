@@ -1,10 +1,9 @@
 ---
 title: "Server-Side Parameter Pollution (SSPP): The Bug Hiding in Duplicate
   Parameters"
-description: Learn how Server-Side Parameter Pollution (SSPP) can bypass
-  authorization and leak data. A hands-on lab with Python Flask, hidden
-  URL-encoding tricks, real attack scenarios, and the exact fix.
-focus_keyword: Server-Side Parameter Pollution
+seo_title: "SSPP Testing: Duplicate Parameters & Parser Bugs"
+description: "Learn how server-side parameter pollution appears when gateways and backends parse duplicate inputs differently. Includes a Flask lab and practical fixes."
+focus_keyword: "Server-Side Parameter Pollution"
 category: Web Security
 difficulty: Medium
 research_status: Lab Research
@@ -12,19 +11,28 @@ date: 2026-12-05T12:54:00.000+05:30
 ---
 ## Introduction
 
-Every bug hunter knows the feeling. You find an API endpoint. You try SQL injection, you try IDOR, you try fuzzing. Nothing works.
+An API receives `?id=1&id=2`. Which value does the application trust?
 
-But what if the flaw isn't in the data you're sending? What if the flaw is in how many times you send it—or how you hide extra parameters inside a single value?
+That depends on how each layer parses the request. A proxy or gateway may validate one value while a backend handler or data-access layer uses another. When those interpretations disagree, authorization can be checked against one input while a different input selects the resource. This class of issue is commonly called **server-side parameter pollution (SSPP)**.
 
-I built a small lab to simulate a real-world API. Within an hour, I found a critical flaw: when I sent the same parameter twice (`?id=1&id=2`), the server got confused. It checked authorization against the first value, but fetched data using the second value.
+The useful bug-hunting question is not simply “does the endpoint accept duplicate parameters?” It is: **does any security decision use a different interpretation of the same request than the operation it is supposed to protect?**
 
-This isn't a theory. This is **Server-Side Parameter Pollution (SSPP)**, and it's hiding in plain sight.
+This article uses a deliberately vulnerable local Flask lab to make that mismatch visible. It is a teaching example, not a report of a live product vulnerability and not evidence that a particular gateway or framework is affected.
+
+## Research brief
+
+- **Problem:** Two components interpret repeated or encoded request parameters differently.
+- **Hypothesis:** A request may pass an authorization check using one value while a later handler uses another value to select an object or action.
+- **Scope:** The demonstration runs on `127.0.0.1` with synthetic records. Real-program testing should use only endpoints and accounts explicitly in scope.
+- **Validation signal:** The local vulnerable handler checks the first `id` value and fetches the last; the response shows the synthetic record selected by the later lookup.
+- **Expected security property:** Every security check and downstream operation must use one canonical, validated representation of each security-relevant input.
+
 
 ---
 
-## The Lab (Build It Yourself)
+## Local Flask lab: first value versus last value
 
-I wrote a tiny Python Flask server that mimics a real user API. It has one job: return user data based on the `id` parameter. It looks secure. It isn't.
+This small Python Flask server has one job: return a user record selected by the §id§ parameter. The intentional flaw is that authorization checks the first value while the data lookup uses the last value.
 
 Save this as `sspp_lab.py`:
 
@@ -71,116 +79,125 @@ python sspp_lab.py
 
 ---
 
-## The Attack (Step-by-Step)
+## Reproduce the mismatch
 
-**Scenario:** You are a normal user (`id=1`). You want admin data (`id=2`). If you send `id=2` directly, the server blocks you with a `403 Unauthorized` error.
+The examples below target only the local server you just created.
 
-**Step 1: Send a normal request:**
-```bash
-curl "[http://127.0.0.1:5000/api/user?id=1](http://127.0.0.1:5000/api/user?id=1)"
-```
-**Response:**
-```json
-{"name": "Alice", "role": "user"}
-```
+**1. Send the normal request**
 
-**Step 2: Try accessing admin directly (Blocked):**
-```bash
-curl "[http://127.0.0.1:5000/api/user?id=2](http://127.0.0.1:5000/api/user?id=2)"
-```
-**Response:**
-```json
-{"error": "Unauthorized"}
-```
+~~~bash
+curl -i "http://127.0.0.1:5000/api/user?id=1"
+~~~
 
-**Step 3: Now send a duplicate parameter:**
-```bash
-curl "[http://127.0.0.1:5000/api/user?id=1&id=2](http://127.0.0.1:5000/api/user?id=1&id=2)"
-```
-**Response:**
-```json
-{"name": "Bob", "role": "admin"}
-```
+The handler checks `id=1` and returns the synthetic Alice record.
 
-**What happened?** The authorization check read the first `id=1` and let the request pass. Then the database query read the last `id=2` and returned Bob's admin profile.
+**2. Request the other record directly**
+
+~~~bash
+curl -i "http://127.0.0.1:5000/api/user?id=2"
+~~~
+
+The authorization check sees `id=2` and returns `403 Unauthorized`.
+
+**3. Send the parameter twice**
+
+~~~bash
+curl -i "http://127.0.0.1:5000/api/user?id=1&id=2"
+~~~
+
+The local code reads `ids[0]` for authorization, so it checks `1`. It then reads `ids[-1]` for the data lookup, so it fetches `2`. The lab therefore returns Bob's synthetic admin record.
+
+**4. Reverse the order**
+
+~~~bash
+curl -i "http://127.0.0.1:5000/api/user?id=2&id=1"
+~~~
+
+This time the first value is `2`, so the local authorization check blocks the request. The order-dependent result is the point of the demonstration.
+
+Do not treat this result as proof that a real target is vulnerable. A real finding requires evidence that two production components parse the same request differently and that the difference crosses an authorization boundary.
 
 ---
 
-## 4 Hidden SSPP Tricks Most Hunters Miss
+## Where parser differentials can appear
 
-Sending `?id=1&id=2` is just the surface. In modern microservices and API gateways, duplicate parameters get filtered—so attackers use these lesser-known bypasses:
+These are **test categories**, not universal bypasses. A payload only matters when the deployed components decode, normalize or select values differently.
 
-### 1. URL-Encoded Parameter Smuggling (`%26` and `%23`)
-When an API gateway forwards user input into an internal backend API request, URL-encoded characters can inject hidden parameters:
-* **Payload:** `GET /api/profile?user=alice%26role=admin`
-* **What the Gateway sees:** One parameter (`user = "alice&role=admin"`).
-* **What the Internal API sees:** Two parameters (`user=alice` and `role=admin`).
-* **Truncating trailing parameters with `%23` (`#`):** If the backend appends `&role=user` at the end of your input, sending `alice%26role=admin%23` turns `&role=user` into a URL fragment so the server ignores it.
+### 1. Duplicate query parameters
 
-### 2. Array Bracket & Dot Notation Confusion
-Even when a framework blocks duplicate keys, parser normalization can overwrite values:
-* `?id=1&id[]=2`
-* `?id=1&id[0]=2`
-* `?user.role=user&user[role]=admin`
-* **Mixed Query + Body Pollution:** Sending `id=1` in the URL query string and `id=2` inside the `POST` body (or JSON payload). Many middlewares validate `request.args` (query) while controllers read `request.values` or `request.json` (body).
+A gateway, framework and downstream service may not agree on how repeated keys are represented. Test both orders, not only `id=1&id=2`. Compare the exact request target with the value used by authorization and the value used by the data lookup.
 
-### 3. Duplicate Keys in JSON Payloads
-Standard JSON parsers don't always reject duplicate keys—they silently overwrite them:
-```json
+### 2. Encoded delimiters
+
+An encoded ampersand (`%26`) is data until a component decodes it. It becomes a parameter separator only if a later component decodes and then reparses that value as a query string.
+
+The same caution applies to an encoded hash (`%23`). A literal `#` starts a URL fragment and is not sent as part of an HTTP request target. An encoded `%23` is not automatically a fragment delimiter on the original request; it can become one only in a later decode-and-reparse step. Do not describe `%23` as a guaranteed way to truncate parameters.
+
+### 3. Array and nested-key conventions
+
+Some parsers or application libraries interpret forms such as `id[]=2`, `id[0]=2` or `user[role]=admin` as structured values. Other stacks keep them as literal key names. Test these only when the target's framework or middleware actually supports that convention.
+
+### 4. Duplicate names in JSON
+
+A JSON body can contain the same member name more than once:
+
+~~~json
 {
   "user_id": 1,
   "user_id": 2
 }
-```
-If a WAF or API gateway inspects the **first** key (`1`) while the backend microservice parses the **last** key (`2`), authorization is completely bypassed.
+~~~
 
-### 4. Path Parameter Truncation (`;`)
-In Java (Spring / Tomcat) and certain reverse proxies, semicolon path parameters can smuggle values past WAF rules:
-* `/api/user;id=2?id=1` — The proxy checks the query string (`id=1`), while the backend servlet reads the matrix parameter (`id=2`).
+RFC 8259 says object member names should be unique. When they are not, receiver behaviour is unpredictable: implementations may keep the last value, reject the document or expose all values. A gateway and backend that choose differently can create a parsing mismatch. Do not assume every JSON parser silently overwrites duplicates.
 
----
+### 5. Query, form body and JSON disagreement
 
-## How Different Frameworks Parse Duplicate Parameters
+A request may contain values in more than one place, for example a query parameter and a form field with the same name. The risk appears when one layer validates the query value while another layer consumes a body value. Keep the input locations separate during testing and record which one the application actually uses.
 
-| Framework / Tech | Default Behavior (`?id=1&id=2`) |
-| :--- | :--- |
-| **PHP / Apache** | Uses the **last** value (`id=2`) |
-| **ASP.NET / IIS** | Joins values with a comma (`"1,2"`) |
-| **Node.js / Express** | Creates an array (`["1", "2"]`) |
-| **Python / Flask** | `args.get()` uses **first** (`id=1`), `args.getlist()` gets all |
-| **Python / Django** | `GET['id']` uses **last** (`id=2`), `GET.getlist()` gets all |
-| **Ruby on Rails** | Uses the **last** value (`id=2`) |
+### 6. Path parameters and normalization
 
-When an architecture mixes two technologies—like a **Node.js API Gateway** sitting in front of a **PHP or Django backend**—this parsing mismatch creates blind spots.
+Semicolon path parameters, encoded slashes and path normalization are framework- and server-specific. They are not automatically SSPP vulnerabilities. Test them only where the application stack uses those conventions, and confirm the downstream route or resource decision changes.
 
----
+## Framework behaviour: verify the exact abstraction
 
-## Why This Matters in Real Programs
+Two documented examples show why a fixed “all frameworks behave this way” table is misleading:
 
-* **Password Reset Poisoning:** `?email=victim@email.com&email=attacker@email.com` — Server validates the first email, but dispatches the reset link to the second.
-* **Privilege Escalation:** `?role=user&role=admin` — Middleware checks `role=user`, database saves `role=admin`.
-* **2FA / OTP Bypass:** Sending `{"otp": "000000", "otp": "123456"}` or duplicating `verified=true` in multi-step checkout/auth flows.
+| Request abstraction | Single-value lookup | Read every value |
+|---|---|---|
+| Werkzeug `MultiDict` used by Flask request parsing | Standard dictionary access returns the first value | `.getlist("id")` |
+| Django `QueryDict` | Key lookup returns the last value | `.getlist("id")` |
 
----
+The local lab deliberately uses Werkzeug's multi-value behaviour. Framework versions, parser settings, middleware and custom normalization can change what the whole application does. Verify the exact deployed stack instead of relying on a generic framework list.
 
-## The Fix
+## A repeatable authorized testing checklist
 
-1. **Reject duplicate parameters at the edge:** If the server receives more than one instance of the same parameter (`len(args.getlist('id')) > 1`), immediately return a `400 Bad Request`.
-2. **Enforce strict JSON schema validation:** Configure JSON parsers to reject duplicate keys rather than silently overwriting them.
-3. **Never re-encode raw input into internal URLs:** Always use proper parameter builders instead of string concatenation when calling internal microservices.
-4. **Single source of truth:** Extract and validate the parameter once into a typed object, and pass that exact object to both the authorization check and the database query.
+1. Capture a known-good request and its expected owner, object and action.
+2. Send the same scalar parameter twice, then reverse the order.
+3. Test encoded delimiters only where a documented decode/reparse boundary exists.
+4. Repeat query, form-body and JSON tests separately; do not mix them until each source is understood.
+5. Compare the authorization decision with the actual resource or state change—not only the HTTP status.
+6. Keep a negative control: a request that should remain denied must still be denied.
+7. Stop if a test would access another user's data or change a real account you do not own.
 
----
+For a report, preserve the redacted raw request, response, authenticated test identity, expected object owner and the observed state difference. A status code on its own is not enough.
+
+## The fix
+
+1. **Reject duplicates for scalar security fields.** If an endpoint expects one §id§, §role§, §tenant§ or §redirect_uri§, reject multiple values rather than silently choosing one.
+2. **Parse once and validate once.** Convert the request into a typed, canonical representation, then pass that same value to authorization and data-access code.
+3. **Reject ambiguous JSON.** Configure the JSON layer to reject duplicate object member names for security-sensitive inputs.
+4. **Do not build internal URLs by concatenating raw input.** Use a URL/parameter builder and validate the final destination and parameters.
+5. **Keep trust boundaries aligned.** A gateway allow-list is not a substitute for backend authorization; each service must enforce the permission required for its own operation.
+6. **Test the deployed chain.** Keep regression tests for duplicate order, encoding, content type and intermediary parsing so a proxy or framework change does not reintroduce the mismatch.
 
 ## Takeaway
 
-SSPP isn't about clever payloads—it's about **parser differentials** between proxies, gateways, and backend code. Next time you test an API parameter, send it twice, hide it with `%26`, or duplicate it in JSON. You might be surprised what slips through.
+SSPP is a disagreement about what a request means. The security failure appears when the system authorizes one interpretation and executes another. Test the full request path, prove the data or action difference, and keep the test inside an explicitly authorized scope.
 
----
 
 ## Related HackLogs Research
 
-SSPP is one example of authorization logic becoming inconsistent across application layers. For another access-control failure involving identity verification and account ownership, read [Account Merging Vulnerabilities: How They Can Break Security](https://hacklogs.com/account-merging/).
+SSPP is one example of authorization logic becoming inconsistent across application layers. For another identity-boundary failure involving target-side approval and entitlement transfer, read [Account Merging Vulnerabilities](/account-merging/).
 
 ## Responsible Testing
 
