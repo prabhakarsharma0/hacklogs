@@ -2044,7 +2044,7 @@ jobs:
             local old_route="$1"
             local new_route="$2"
             local request_path="/${old_route#/}"
-            local safe_name="${old_route//\\//_}"
+            local safe_name="$(printf '%s' "$old_route" | tr '/' '_')"
             local headers="$tmpdir/legacy-${safe_name}.headers"
             if [[ "$request_path" != *.html && "$request_path" != */ ]]; then
               request_path+="/"
