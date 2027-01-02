@@ -186,16 +186,28 @@ function legacyCanonicalTarget(html, requestUrl) {
 }
 
 async function findLegacyRedirectTarget(request, response) {
-  if (request.method !== "GET" || response.status !== 200) return null;
-  if (!(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) return null;
+  if (request.method !== "GET" || response.status !== 200) {
+    return { target: null, body: response.body, inspected: false };
+  }
+  if (!(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) {
+    return { target: null, body: response.body, inspected: false };
+  }
 
   const requestUrl = new URL(request.url);
-  if (!isLegacyCandidatePath(requestUrl.pathname)) return null;
+  if (!isLegacyCandidatePath(requestUrl.pathname)) {
+    return { target: null, body: response.body, inspected: false };
+  }
 
-  // Only the small legacy aliases and old .html content routes are inspected.
-  // Clean archive/article pages and binary/API responses never pay this body-read cost.
-  const html = await response.clone().text();
-  return legacyCanonicalTarget(html, requestUrl);
+  // Buffer only candidate legacy HTML routes. This avoids teeing/cloning a
+  // Response stream and lets us return the exact body bytes if it is not an alias.
+  const body = await response.arrayBuffer();
+  const html = new TextDecoder().decode(body);
+  const target = legacyCanonicalTarget(html, requestUrl);
+  return {
+    target,
+    body: target ? null : body,
+    inspected: true
+  };
 }
 
 export default {
@@ -255,12 +267,19 @@ export default {
     let responseStatusText = response.statusText;
 
     try {
-      const redirectTarget = await findLegacyRedirectTarget(request, response);
-      if (redirectTarget) {
+      const inspection = await findLegacyRedirectTarget(request, response);
+      responseBody = inspection.body;
+      if (inspection.inspected && !inspection.target) {
+        // Fetch exposes the decoded body to Workers; do not forward stale
+        // origin length/encoding headers after reconstructing that byte buffer.
+        headers.delete("Content-Length");
+        headers.delete("Content-Encoding");
+      }
+      if (inspection.target) {
         responseBody = null;
         responseStatus = 301;
         responseStatusText = "Moved Permanently";
-        headers.set("Location", redirectTarget.href);
+        headers.set("Location", inspection.target.href);
         headers.set("Cache-Control", "public, max-age=3600");
         headers.delete("Content-Type");
         headers.delete("Content-Length");
