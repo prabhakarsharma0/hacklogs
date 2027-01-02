@@ -100,6 +100,104 @@ async function receiveCspReport(request) {
   });
 }
 
+const CLEAN_SINGLE_SEGMENT_ROUTES = new Set([
+  "/",
+  "/about/",
+  "/contact/",
+  "/bug-hunting/",
+  "/writeups/",
+  "/cve-explained/",
+  "/security-analysis/",
+  "/research-method/",
+  "/contribute/",
+  "/editorial-policy/",
+  "/privacy/",
+  "/terms/",
+  "/non-affiliation/",
+  "/disclaimer/",
+  "/copyright/",
+  "/tools/",
+  "/feed/"
+]);
+
+function tagAttribute(tag, name) {
+  const match = tag.match(
+    new RegExp("\\b" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", "i")
+  );
+  return match ? (match[1] ?? match[2] ?? match[3] ?? "") : "";
+}
+
+function isLegacyCandidatePath(pathname) {
+  const segments = pathname.split("/").filter(Boolean);
+  const legacyNamespace = /^\/(?:security-intelligence|cve-intelligence|s|r)(?:\/|$)/i.test(pathname);
+  const legacyRootAlias = segments.length === 1
+    && !CLEAN_SINGLE_SEGMENT_ROUTES.has(pathname.endsWith("/") ? pathname : pathname + "/");
+  return pathname.toLowerCase().endsWith(".html") || legacyNamespace || legacyRootAlias;
+}
+
+function legacyCanonicalTarget(html, requestUrl) {
+  const metaTags = html.match(/<meta\b[^>]*>/gi) || [];
+  const linkTags = html.match(/<link\b[^>]*>/gi) || [];
+
+  const canonicalTag = linkTags.find(tag =>
+    tagAttribute(tag, "rel").toLowerCase().split(/\s+/).includes("canonical")
+  );
+  const canonicalHref = canonicalTag && tagAttribute(canonicalTag, "href");
+  if (!canonicalHref) return null;
+
+  let canonicalUrl;
+  try {
+    canonicalUrl = new URL(canonicalHref, requestUrl);
+  } catch {
+    return null;
+  }
+
+  // Only send visitors to a different path on this exact host. Never create an
+  // open redirect from HTML supplied by the origin or from a malformed tag.
+  if (canonicalUrl.origin !== requestUrl.origin || canonicalUrl.pathname === requestUrl.pathname) {
+    return null;
+  }
+
+  const isHtmlAlias = requestUrl.pathname.toLowerCase().endsWith(".html");
+  if (!isHtmlAlias) {
+    const robotsTag = metaTags.find(tag => tagAttribute(tag, "name").toLowerCase() === "robots");
+    const robotsValue = robotsTag ? tagAttribute(robotsTag, "content") : "";
+    const isNoindex = robotsValue.toLowerCase().split(/[,\s]+/).includes("noindex");
+    if (!isNoindex) return null;
+
+    const refreshTag = metaTags.find(tag => tagAttribute(tag, "http-equiv").toLowerCase() === "refresh");
+    const refreshValue = refreshTag ? tagAttribute(refreshTag, "content") : "";
+    const refreshMatch = refreshValue.match(/^\s*0(?:\.0+)?\s*;\s*url\s*=\s*(.*?)\s*$/i);
+    if (!refreshMatch) return null;
+
+    const refreshHref = refreshMatch[1].replace(/^["']|["']$/g, "").replace(/&amp;/gi, "&").trim();
+    let refreshUrl;
+    try {
+      refreshUrl = new URL(refreshHref, requestUrl);
+    } catch {
+      return null;
+    }
+    if (refreshUrl.origin !== requestUrl.origin || refreshUrl.pathname !== canonicalUrl.pathname) {
+      return null;
+    }
+  }
+
+  return canonicalUrl;
+}
+
+async function findLegacyRedirectTarget(request, response) {
+  if (request.method !== "GET" || response.status !== 200) return null;
+  if (!(response.headers.get("content-type") || "").toLowerCase().includes("text/html")) return null;
+
+  const requestUrl = new URL(request.url);
+  if (!isLegacyCandidatePath(requestUrl.pathname)) return null;
+
+  // Only the small legacy aliases and old .html content routes are inspected.
+  // Clean archive/article pages and binary/API responses never pay this body-read cost.
+  const html = await response.clone().text();
+  return legacyCanonicalTarget(html, requestUrl);
+}
+
 export default {
   async fetch(request, env, ctx) {
     // If this Worker has an unexpected code exception, let the origin serve the
@@ -152,6 +250,30 @@ export default {
     }
 
     const headers = new Headers(response.headers);
+    let responseBody = response.body;
+    let responseStatus = response.status;
+    let responseStatusText = response.statusText;
+
+    try {
+      const redirectTarget = await findLegacyRedirectTarget(request, response);
+      if (redirectTarget) {
+        responseBody = null;
+        responseStatus = 301;
+        responseStatusText = "Moved Permanently";
+        headers.set("Location", redirectTarget.href);
+        headers.set("Cache-Control", "public, max-age=3600");
+        headers.delete("Content-Type");
+        headers.delete("Content-Length");
+        headers.delete("Content-Encoding");
+      }
+    } catch (error) {
+      // A redirect-detection failure must never prevent the origin response.
+      console.warn(JSON.stringify({
+        event: "HACKLOGS_LEGACY_REDIRECT_CHECK_FAILED",
+        path: requestUrl.pathname,
+        error: error instanceof Error ? error.name : "Unknown error"
+      }));
+    }
 
     if (requestUrl.protocol === "https:") {
       headers.set("Strict-Transport-Security", "max-age=15552000");
@@ -171,9 +293,9 @@ export default {
       );
     }
 
-    return new Response(response.body, {
-      status: response.status,
-      statusText: response.statusText,
+    return new Response(responseBody, {
+      status: responseStatus,
+      statusText: responseStatusText,
       headers
     });
   }
