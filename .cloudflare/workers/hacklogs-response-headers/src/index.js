@@ -101,7 +101,12 @@ async function receiveCspReport(request) {
 }
 
 export default {
-  async fetch(request) {
+  async fetch(request, env, ctx) {
+    // If this Worker has an unexpected code exception, let the origin serve the
+    // request rather than turning a header-layer bug into a full-site outage.
+    // Origin fetch failures are handled separately below.
+    ctx.passThroughOnException();
+
     const requestUrl = new URL(request.url);
 
     if (requestUrl.pathname === "/csp-report") {
@@ -111,7 +116,41 @@ export default {
       return receiveCspReport(request);
     }
 
-    const response = await fetch(request);
+    let response;
+    try {
+      response = await fetch(request);
+    } catch (error) {
+      // Do not log query strings or request bodies: they may contain tokens.
+      console.error(JSON.stringify({
+        event: "HACKLOGS_ORIGIN_FETCH_FAILED",
+        method: request.method,
+        path: requestUrl.pathname,
+        ray: request.headers.get("cf-ray") || null,
+        error: error instanceof Error
+          ? (error.name + ": " + error.message).slice(0, 240)
+          : "Unknown origin fetch error"
+      }));
+
+      return new Response("Temporary upstream error. Please retry shortly.", {
+        status: 502,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          "Retry-After": "30"
+        }
+      });
+    }
+
+    if (response.status >= 500) {
+      console.error(JSON.stringify({
+        event: "HACKLOGS_ORIGIN_5XX",
+        method: request.method,
+        path: requestUrl.pathname,
+        status: response.status,
+        ray: request.headers.get("cf-ray") || null
+      }));
+    }
+
     const headers = new Headers(response.headers);
 
     if (requestUrl.protocol === "https:") {
