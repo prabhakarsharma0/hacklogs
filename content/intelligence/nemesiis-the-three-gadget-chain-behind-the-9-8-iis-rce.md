@@ -2,9 +2,9 @@
 report_type: CVE Report
 cve_id: CVE-2026-142748
 title: "NemesIIS: The Three-Gadget Chain Behind the 9.8 IIS RCE"
-description: "NemesIIS is not one bug. It is a chain of three logic flaws:
-  legacy path handling, cookieless session confusion, and unescaped VB.NET
-  compilation. Here is the exact mechanics."
+seo_title: "NemesIIS RCE Chain: Three IIS Flaws Explained"
+description: "CVE-2026-142748 (NemesIIS): a technical breakdown of the IIS RCE chain, legacy path handling, cookieless rewriting and ASP.NET compilation."
+focus_keyword: "NemesIIS RCE chain"
 severity: Critical
 cvss: "9.8"
 affected_versions: .NET Framework 3.5 and 4.6.2 to 4.8.1 on IIS servers running
@@ -41,6 +41,8 @@ But ASP.NET has a check called `IsSuspiciousPhysicalPath` that is supposed to bl
 So: a path longer than 259 characters, containing `...` instead of `..`, bypasses the check entirely.
 
 ### Gadget B: Cookieless Session Path Confusion
+
+**Attribution note:** Searchlight Cyber includes this stale-pointer behaviour in its published NemesIIS (CVE-2026-142748) chain. Microsoft’s later guidance also discusses CVE-2026-105519 as a separate IIS issue involving cookieless path/query handling. Keep the CVE identifiers distinct: a cookieless-path indicator by itself does not prove exploitation or attribute activity to either CVE. See [Microsoft’s IIS and ASP.NET guidance](https://www.microsoft.com/en-us/security/blog/2026/12/11/critical-asp-net-iis-vulnerabilities-exploitation-mitigation-microsoft-defender-guidance/).
 
 ASP.NET supports cookieless sessions. The session token is embedded in the URL, like `/(X(A))/`. The `aspnet_filter.dll` component strips this token before the path is processed.
 
@@ -151,7 +153,7 @@ The lesson: **modern vulnerabilities are chains, not single bugs**. Patch manage
 
 ## Related HackLogs Research
 
-- [CVE-2026-142748: NemesIIS — Critical Microsoft IIS Vulnerability Explained](https://hacklogs.com/cve-2026-142748/) — Read the companion vulnerability overview and remediation context.
+- [CVE-2026-142748: NemesIIS — Critical Microsoft IIS Vulnerability Explained](https://hacklogs.com/cve-explained/cve-2026-142748-nemesiis-critical-microsoft-iis-vulnerability-explained/) — Read the companion vulnerability overview and remediation context.
 - [Django4Shell: The GeoDjango Bug That Writes Files and Runs Code](https://hacklogs.com/cve-2026-124827/) — Compare a separate server-side file-processing issue.
 
 ## Responsible Testing
