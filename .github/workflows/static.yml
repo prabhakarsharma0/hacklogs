@@ -1334,6 +1334,7 @@ jobs:
           write_legacy_redirect(Path("cve-intelligence") / "-" / "index.html", BASE + "/cve-explained/")
           print(f"SUCCESS: Generated {len(legacy_redirects)} legacy article redirects, {len(redirect_lines) * 2 + 1} /s/ and /r/ compatibility redirects, and the retired CVE route redirect; canonical reports use descriptive category-based URLs.")
 
+
           print(f"\nSUCCESS: Generated {len(files)} article pages.")
           print(f"SUCCESS: Added {len(STATIC_PAGES)} static pages.")
           print(f"SUCCESS: Sitemap contains {len(sitemap_urls)} URLs.")
@@ -1991,7 +1992,7 @@ jobs:
           verify_legacy_redirect() {
             local old_route="$1"
             local new_route="$2"
-            local safe_name="${old_route//\\//_}"
+            local safe_name="${old_route//\//_}"
             local output="$tmpdir/legacy-${safe_name}.html"
             curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
               "${PAGES_URL%/}/${old_route%/}/?deploy=${GITHUB_SHA}" --output "$output"
