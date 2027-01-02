@@ -1785,6 +1785,52 @@ def main() -> None:
         )
         if any(re.search(r"\bnoindex\b", value, re.IGNORECASE) for value in robots_tags):
             raise SystemExit(f"ERROR: Sitemap page contains a noindex directive: {sitemap_url}")
+
+    # Validate the Cloudflare Pages redirect manifest independently of the deploy test.
+    redirects_path = ROOT / "_redirects"
+    if not redirects_path.is_file():
+        raise SystemExit("ERROR: Cloudflare Pages _redirects manifest was not generated")
+
+    redirect_map = {}
+    redirect_lines = redirects_path.read_text(encoding="utf-8").splitlines()
+    for line_number, raw_line in enumerate(redirect_lines, start=1):
+        stripped = raw_line.strip()
+        if not stripped or stripped.startswith("#"):
+            continue
+        parts = stripped.split()
+        if len(parts) != 3 or parts[2] != "301":
+            raise SystemExit(
+                f"ERROR: _redirects line {line_number} must contain source, destination and 301"
+            )
+        source_path, destination_path, status_code = parts
+        if not source_path.startswith("/") or not destination_path.startswith("/"):
+            raise SystemExit(f"ERROR: _redirects line {line_number} must use root-relative paths")
+        if "?" in source_path or "#" in source_path:
+            raise SystemExit(f"ERROR: _redirects line {line_number} must not embed query strings or fragments")
+        if source_path in redirect_map:
+            raise SystemExit(f"ERROR: Duplicate _redirects source path: {source_path}")
+        redirect_map[source_path] = (destination_path, status_code)
+
+    if len(redirect_map) > 2000:
+        raise SystemExit(f"ERROR: Cloudflare Pages redirect manifest exceeds 2,000 rules: {len(redirect_map)}")
+
+    required_redirects = {
+        "/server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters/":
+            "/writeups/server-side-parameter-pollution-sspp-bug-hiding-duplicate-parameters/",
+        "/security-intelligence/nemesiis-the-three-gadget-chain-behind-the-9-8-iis-rce/":
+            "/cve-explained/cve-2026-142748-nemesiis-three-gadget-chain-behind-9/",
+        "/about.html": "/about/",
+        "/security-intelligence.html": "/cve-explained/",
+    }
+    for source_path, expected_destination in required_redirects.items():
+        actual = redirect_map.get(source_path)
+        if actual != (expected_destination, "301"):
+            raise SystemExit(
+                f"ERROR: Missing or incorrect permanent redirect: {source_path} -> "
+                f"{expected_destination}; got {actual}"
+            )
+
+    print(f"OK: {len(redirect_map)} Cloudflare Pages permanent HTTP 301 redirects validated.")
     feed = ET.parse(ROOT / "feed.xml").getroot()
     feed_items = [n for n in feed.iter() if n.tag.endswith("item")]
     if len(feed_items) != len(archive):
