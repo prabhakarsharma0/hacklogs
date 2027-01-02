@@ -58,8 +58,14 @@ if "function configureAnalyticsIfAllowed" not in consent or "gaScriptLoaded" not
     errors.append("hacklogs-consent.js: delayed analytics loading must re-check the latest consent")
 if "initNativeReveals" not in motion:
     errors.append("hacklogs-motion.js: native scroll reveal fallback missing")
-if "hl-ticker-marquee" not in motion_css:
-    errors.append("homepage CSS: continuous ticker animation missing")
+if (
+    motion_css.count("@keyframes hl-field-notes-loop") != 1
+    or "animation:hl-field-notes-loop 32s linear infinite!important" not in motion_css
+    or "animation-duration:60s!important" not in motion_css
+    or "animation-iteration-count:infinite!important" not in motion_css
+    or "hl-shared-ticker-loop" in motion_css
+):
+    errors.append("homepage CSS: canonical continuous ticker animation missing")
 
 if errors:
     print("\n".join("ERROR: " + e for e in errors))
