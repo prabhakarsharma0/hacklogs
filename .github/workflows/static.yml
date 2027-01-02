@@ -1334,6 +1334,57 @@ jobs:
           write_legacy_redirect(Path("cve-intelligence") / "-" / "index.html", BASE + "/cve-explained/")
           print(f"SUCCESS: Generated {len(legacy_redirects)} legacy article redirects, {len(redirect_lines) * 2 + 1} /s/ and /r/ compatibility redirects, and the retired CVE route redirect; canonical reports use descriptive category-based URLs.")
 
+          # Cloudflare Pages evaluates this manifest before static files. Replace the
+          # legacy HTTP-200/noindex/meta-refresh aliases with real permanent HTTP redirects.
+          # Preserve .html sources exactly; article aliases already use trailing slashes.
+          for page_name, clean_route in CLEAN_ROUTE_PAGES.items():
+              source_path = "/" + page_name
+              destination_path = "/" + clean_route.strip("/") + "/"
+              existing_destination = article_url_redirects.get(source_path)
+              if existing_destination and existing_destination != destination_path:
+                  raise SystemExit(
+                      f"ERROR: Conflicting clean-page redirect for {source_path}: "
+                      f"{existing_destination} vs {destination_path}"
+                  )
+              article_url_redirects[source_path] = destination_path
+
+          for source_path in ("/cve-intelligence.html", "/cve-intelligence/"):
+              existing_destination = article_url_redirects.get(source_path)
+              if existing_destination and existing_destination != "/cve-explained/":
+                  raise SystemExit(f"ERROR: Conflicting retired CVE redirect for {source_path}")
+              article_url_redirects[source_path] = "/cve-explained/"
+
+          redirect_rules = []
+          seen_redirect_sources = {}
+          for source_path, destination_path in sorted(article_url_redirects.items()):
+              source_path = "/" + str(source_path).lstrip("/")
+              destination_path = "/" + str(destination_path).strip("/") + "/"
+              if source_path == destination_path:
+                  continue
+              if any(character.isspace() for character in source_path + destination_path):
+                  raise SystemExit(f"ERROR: Whitespace in Cloudflare redirect rule: {source_path}")
+              previous_destination = seen_redirect_sources.get(source_path)
+              if previous_destination and previous_destination != destination_path:
+                  raise SystemExit(f"ERROR: Duplicate Cloudflare redirect source: {source_path}")
+              seen_redirect_sources[source_path] = destination_path
+              redirect_rules.append(f"{source_path} {destination_path} 301")
+
+          if not redirect_rules:
+              raise SystemExit("ERROR: No Cloudflare Pages redirect rules were generated")
+          if len(redirect_rules) > 2000:
+              raise SystemExit(
+                  f"ERROR: Cloudflare Pages static redirect limit exceeded: {len(redirect_rules)}"
+              )
+
+          Path("_redirects").write_text(
+              "\n".join(redirect_rules) + "\n",
+              encoding="utf-8"
+          )
+          print(
+              f"SUCCESS: Generated {len(redirect_rules)} permanent HTTP 301 rules in _redirects "
+              "for legacy article aliases and retired .html routes."
+          )
+
 
           print(f"\nSUCCESS: Generated {len(files)} article pages.")
           print(f"SUCCESS: Added {len(STATIC_PAGES)} static pages.")
@@ -1992,23 +2043,39 @@ jobs:
           verify_legacy_redirect() {
             local old_route="$1"
             local new_route="$2"
-            local safe_name="${old_route//\//_}"
-            local output="$tmpdir/legacy-${safe_name}.html"
-            curl --fail --silent --show-error --location --retry 3 --retry-all-errors \
-              "${PAGES_URL%/}/${old_route%/}/?deploy=${GITHUB_SHA}" --output "$output"
-            grep -Fq "$new_route" "$output" || {
-              echo "ERROR: Legacy route /${old_route}/ does not redirect to ${new_route}"
+            local request_path="/${old_route#/}"
+            local safe_name="${old_route//\\//_}"
+            local headers="$tmpdir/legacy-${safe_name}.headers"
+            if [[ "$request_path" != *.html && "$request_path" != */ ]]; then
+              request_path+="/"
+            fi
+            curl --silent --show-error --retry 3 --retry-all-errors \
+              -D "$headers" -o /dev/null \
+              "${PAGES_URL%/}${request_path}?deploy=${GITHUB_SHA}"
+            local status location
+            status="$(awk '$1 ~ /^HTTP\// { code=$2 } END { print code }' "$headers")"
+            location="$(awk 'BEGIN { IGNORECASE=1 } /^location:/ { sub(/^[^:]*:[[:space:]]*/, ""); gsub(/\r/, ""); value=$0 } END { print value }' "$headers")"
+            if [[ "$status" != "301" ]]; then
+              echo "ERROR: Expected HTTP 301 for ${request_path}; received ${status:-no status}"
+              cat "$headers"
               exit 1
-            }
-            echo "Verified legacy article URL redirect: /${old_route}/ -> ${new_route}"
+            fi
+            if [[ "$location" != *"$new_route"* ]]; then
+              echo "ERROR: ${request_path} redirected to '$location', expected '$new_route'"
+              cat "$headers"
+              exit 1
+            fi
+            echo "Verified HTTP 301: ${request_path} -> $location"
           }
-
           verify_legacy_redirect "ssrf-attacks" "/writeups/ssrf-attacks-cloud-metadata-expose-credentials/"
           verify_legacy_redirect "two-keys" "/writeups/two-keys-broke-cloud-polymorphic-api-key-confusion/"
           verify_legacy_redirect "open-url" "/writeups/kestra-webhook-enumeration-error-messages-exposed-internal-workflows/"
           verify_legacy_redirect "ai-bounty" "/writeups/ai-bug-bounty-agents-test-false-negatives/"
           verify_legacy_redirect "85-077" "/security-analysis/85077-ai-security-reports-counts-real-vulnerability/"
           verify_legacy_redirect "cve-2026-154269" "/cve-explained/cve-2026-154269-drupal-json-api-data-exposure/"
+          verify_legacy_redirect "server-side-parameter-pollution-sspp-the-bug-hiding-in-duplicate-parameters" "/writeups/server-side-parameter-pollution-sspp-bug-hiding-duplicate-parameters/"
+          verify_legacy_redirect "security-intelligence/nemesiis-the-three-gadget-chain-behind-the-9-8-iis-rce" "/cve-explained/cve-2026-142748-nemesiis-three-gadget-chain-behind-9/"
+          verify_legacy_redirect "about.html" "/about/"
 
           # Verify the visible cover as well as the HTML page. A 200 response alone
           # is insufficient: stale CDN placeholders can still return a tiny PNG.
