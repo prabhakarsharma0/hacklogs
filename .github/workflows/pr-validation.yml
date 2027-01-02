@@ -58,6 +58,28 @@ jobs:
 
       - name: Validate site audit Python syntax
         run: python -m py_compile .github/scripts/audit_site.py
+      - name: Validate embedded static build Python syntax
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          import textwrap
+
+          workflow = Path(".github/workflows/static.yml").read_text(encoding="utf-8")
+          marker = "- name: Generate clean article pages and sitemap"
+          if marker not in workflow:
+              raise SystemExit("ERROR: Static article build step is missing")
+          step = workflow.split(marker, 1)[1].split("\n      - name:", 1)[0]
+          match = re.search(
+              r"(?m)^ {10}python - <<'PY'\n(?P<source>[\s\S]*?)^ {10}PY$",
+              step,
+          )
+          if not match:
+              raise SystemExit("ERROR: Could not extract the embedded static build Python")
+          source = textwrap.dedent(match.group("source"))
+          compile(source, ".github/workflows/static.yml::article-build", "exec")
+          print("PASS: embedded static build Python syntax is valid.")
+          PY
 
       - name: Validate public page consent and ad gates
         run: python .github/scripts/validate_consent.py
