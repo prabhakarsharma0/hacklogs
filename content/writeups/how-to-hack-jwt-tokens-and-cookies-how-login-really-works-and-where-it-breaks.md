@@ -1,6 +1,7 @@
 ---
 title: "JWT and Cookie Security Testing: How Authentication Breaks"
-description: "Understand JWT and cookie security testing through a local authentication lab covering token validation, expiry, signing secrets and cookie protections."
+seo_title: "JWT Security Testing: Tokens & Cookies"
+description: "Test JWT signature, alg:none, weak-secret and expiry flaws in a local lab, then verify HttpOnly, Secure and SameSite cookie protections."
 focus_keyword: "JWT and cookie security testing"
 category: Web Security
 hub_section: Identity & Sessions
@@ -389,5 +390,7 @@ JWT security is not about the token format, it's about whether the server actual
 
 ## Related HackLogs Research
 
-- [Double-Take OAuth: One Parameter, Two Callbacks](https://hacklogs.com/double-take/) — Explore how inconsistent parameter handling can undermine an authentication flow.
-- [Password Reset Vulnerabilities: How Forgot Password Flows Fail](https://hacklogs.com/hack-forgot/) — Follow the account-recovery path beyond login and token validation.
+- [Workspace Membership Security: Revocation and Stale Sessions](https://hacklogs.com/writeups/workspace-membership-security-revocation-stale-sessions/) — Verify that an existing session loses access after a member removal or role downgrade.
+- [Team Invitation Vulnerabilities: Role Escalation and Reusable Links](https://hacklogs.com/writeups/team-invitation-vulnerabilities-role-escalation-reusable-links/) — Test the identity and permission checks that happen before a user joins a workspace.
+- [Double-Take OAuth: One Parameter, Two Callbacks](https://hacklogs.com/writeups/double-take-oauth-one-parameter-two-callbacks/) — Explore how inconsistent parameter handling can undermine an authentication flow.
+- [Password Reset Vulnerabilities: How Forgot Password Flows Fail](https://hacklogs.com/writeups/password-reset-vulnerabilities-forgot-password-flows-fail/) — Follow the account-recovery path beyond login and token validation.
