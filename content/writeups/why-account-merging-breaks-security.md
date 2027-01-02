@@ -192,7 +192,7 @@ curl -i -X POST http://127.0.0.1:8010/merge-account \\
   -d '{"with_email":"victim@lab.test"}'
 ~~~
 
-The vulnerable branch returns §200 OK§ and copies the synthetic premium flag and saved items. This happens because the handler never asks the target account to approve.
+The vulnerable branch returns `200 OK` and copies the synthetic premium flag and saved items. This happens because the handler never asks the target account to approve.
 
 ### Verify the two-sided flow
 
@@ -211,7 +211,7 @@ curl -s -X POST http://127.0.0.1:8010/request-merge \\
   -d '{"with_email":"victim@lab.test"}'
 ~~~
 
-The local lab returns a request ID and a §debug_code_for_lab_only§ value. Save both as §<REQUEST_ID>§ and §<TARGET_CODE>§. The debug value exists only so the local exercise can simulate a code delivered to the target. A production endpoint must send the challenge to the target through a separate trusted channel and **must never return it to the initiating account**.
+The local lab returns a request ID and a `debug_code_for_lab_only` value. Save both as `<REQUEST_ID>` and `<TARGET_CODE>`. The debug value exists only so the local exercise can simulate a code delivered to the target. A production endpoint must send the challenge to the target through a separate trusted channel and **must never return it to the initiating account**.
 
 **2. Try to merge before the target approves**
 
@@ -222,7 +222,7 @@ curl -i -X POST http://127.0.0.1:8010/merge-account \\
   -d '{"with_email":"victim@lab.test","request_id":"<REQUEST_ID>"}'
 ~~~
 
-Expected result: §403 Forbidden§, because the target has not approved.
+Expected result: `403 Forbidden`, because the target has not approved.
 
 **3. Approve from the target account**
 
@@ -233,7 +233,7 @@ curl -i -X POST http://127.0.0.1:8010/approve-merge \\
   -d '{"request_id":"<REQUEST_ID>","confirmation_code":"<TARGET_CODE>"}'
 ~~~
 
-Expected result: §200 OK§ with §Target account approved this merge§.
+Expected result: `200 OK` with `Target account approved this merge`.
 
 **4. The source account completes the same bound request**
 
@@ -244,11 +244,11 @@ curl -i -X POST http://127.0.0.1:8010/merge-account \\
   -d '{"with_email":"victim@lab.test","request_id":"<REQUEST_ID>"}'
 ~~~
 
-Expected result: §200 OK§; the synthetic premium flag and saved items are now shown on the source account.
+Expected result: `200 OK`; the synthetic premium flag and saved items are now shown on the source account.
 
 **5. Replay the same merge request**
 
-Repeat Step 4 without creating a new request. The lab returns §409 Conflict§ because that approval has already been consumed.
+Repeat Step 4 without creating a new request. The lab returns `409 Conflict` because that approval has already been consumed.
 
 The important controls are separate: the target must approve while authenticated as the target; the approval is tied to the exact source and target; it expires; and it cannot be reused. The in-memory example is still not production-ready—see the limitations below.
 
