@@ -1,0 +1,9 @@
+name = "hacklogs-response-headers"
+main = "src/index.js"
+compatibility_date = "2027-01-02"
+account_id = "aec5ad97bdb5dfdc12cc475127d43d1b"
+workers_dev = true
+
+routes = [
+  { pattern = "hacklogs.com/*", zone_name = "hacklogs.com" }
+]
