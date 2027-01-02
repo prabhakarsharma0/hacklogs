@@ -1785,8 +1785,6 @@ def main() -> None:
         )
         if any(re.search(r"\bnoindex\b", value, re.IGNORECASE) for value in robots_tags):
             raise SystemExit(f"ERROR: Sitemap page contains a noindex directive: {sitemap_url}")
-
-
     feed = ET.parse(ROOT / "feed.xml").getroot()
     feed_items = [n for n in feed.iter() if n.tag.endswith("item")]
     if len(feed_items) != len(archive):
