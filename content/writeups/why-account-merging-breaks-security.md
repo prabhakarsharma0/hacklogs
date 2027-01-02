@@ -1,19 +1,16 @@
 ---
 title: "Account Merging Vulnerabilities: How They Can Break Security"
-description: "Understand account merging vulnerabilities, identity verification risks and how weak merge flows can expose accounts. Includes a controlled lab and remediation guidance."
+seo_title: "Account Merge Security & Vulnerability Testing"
+description: "Test account merging for missing second-party approval, account takeover and entitlement transfer with a local lab, replay checks and secure remediation."
 focus_keyword: "account merging vulnerabilities"
 category: Web Security
 hub_section: Identity & Sessions
 difficulty: Easy
 date: 2026-12-03T10:04:00.000+05:30
 ---
-Priya signed up for a project management tool using her personal Gmail. Months later, her company gave her a work email, so she created a second account with that one. Both accounts felt like "her," so one day she clicked a small, friendly link: **"Have a duplicate account? Merge it here."**
+Consider a SaaS product with a merge feature. A signed-in user enters another account's email address, and the application transfers saved data, a subscription flag or other entitlements without proving that the second account owner approved the operation.
 
-She typed in her old Gmail address, hit confirm, and her paid features, saved boards, and history all moved over. Convenient. Nobody thought twice about it.
-
-Somewhere else, a stranger with a free account typed in *Priya's* email into that same box. And got her paid plan.
-
-That's the bug this post is about.
+That is the trust-boundary failure this lab models. The email address identifies a candidate account; it does **not** prove that the person initiating the merge controls that account. The impact depends on what the product transfers and which checks are missing. The example below uses two synthetic accounts and does not describe a confirmed incident in a live service.
 
 ## Research brief
 
@@ -48,19 +45,30 @@ This is the whole bug. Let's build it and see the actual damage.
 
 ## Build it, break it
 
-Save this as `merge_api.py`. It's a tiny version of the same idea: two accounts, one premium with saved private data, one free.
+Save this as `merge_api.py`. It models two synthetic accounts: one free and one with a premium flag and sample saved items. The code below uses `X-User` as a **local stand-in for an authenticated principal**. It is not authentication: a client can choose an HTTP header. A real application must derive the caller from a verified server-side session or credential, never trust a user-supplied identity header.
 
-```python
-import json, os, secrets
+~~~python
+import json
+import os
+import secrets
+import time
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 FIXED = os.environ.get("FIXED") == "1"
 
 USERS = {
-    "attacker@lab.test": {"premium": False, "saved_items": []},
-    "victim@lab.test":   {"premium": True,  "saved_items": ["Victim's private notes", "Saved payment method"]},
+    "attacker@lab.test": {
+        "premium": False,
+        "saved_items": [],
+    },
+    "victim@lab.test": {
+        "premium": True,
+        "saved_items": ["Victim's private notes", "Saved payment method"],
+    },
 }
-PENDING_CODES = {}
+
+# A request is bound to its source, target, challenge and approval state.
+PENDING = {}
 
 class H(BaseHTTPRequestHandler):
     def _send(self, code, obj):
@@ -71,125 +79,195 @@ class H(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def _merge(self, source, target):
+        mine = USERS[source]
+        theirs = USERS[target]
+        mine["premium"] = mine["premium"] or theirs["premium"]
+        mine["saved_items"] += list(theirs["saved_items"])
+
     def do_POST(self):
         n = int(self.headers.get("Content-Length", 0))
         data = json.loads(self.rfile.read(n) or b"{}")
         me = self.headers.get("X-User")
 
-        if self.path == "/request-merge-code":
-            target = data.get("with_email")
-            code = secrets.token_hex(3)
-            PENDING_CODES[target] = code
-            return self._send(200, {"message": f"A confirmation code was sent to {target}'s email.", "debug_code_for_lab_only": code})
+        if me not in USERS:
+            return self._send(401, {"error": "unknown local test identity"})
 
         if self.path == "/merge-account":
             target = data.get("with_email")
-            if me not in USERS or target not in USERS:
-                return self._send(400, {"error": "unknown account"})
+            if target not in USERS or target == me:
+                return self._send(400, {"error": "unknown or identical account"})
 
             if not FIXED:
-                mine = USERS[me]
-                theirs = USERS[target]
-                mine["premium"] = mine["premium"] or theirs["premium"]
-                mine["saved_items"] += theirs["saved_items"]
-                return self._send(200, {"message": f"Merged {target} into {me}", "your_account_now": mine})
-            else:
-                code = data.get("confirmation_code")
-                if target not in PENDING_CODES or PENDING_CODES[target] != code:
-                    return self._send(403, {"error": "missing or incorrect confirmation code from the other account"})
-                mine = USERS[me]
-                theirs = USERS[target]
-                mine["premium"] = mine["premium"] or theirs["premium"]
-                mine["saved_items"] += theirs["saved_items"]
-                PENDING_CODES.pop(target, None)
-                return self._send(200, {"message": f"Merged {target} into {me}", "your_account_now": mine})
+                # INTENTIONAL FLAW: the source account alone can trigger the merge.
+                self._merge(me, target)
+                return self._send(200, {
+                    "message": f"Merged {target} into {me}",
+                    "your_account_now": USERS[me],
+                })
+
+            request_id = data.get("request_id")
+            pending = PENDING.get(request_id)
+            if not pending:
+                return self._send(403, {"error": "merge request not found"})
+            if pending["source"] != me or pending["target"] != target:
+                return self._send(403, {"error": "merge request is bound to different accounts"})
+            if time.time() > pending["expires_at"]:
+                return self._send(410, {"error": "merge approval expired"})
+            if pending["used"]:
+                return self._send(409, {"error": "merge approval has already been used"})
+            if not pending["approved"]:
+                return self._send(403, {"error": "target account has not approved this merge"})
+
+            self._merge(me, target)
+            pending["used"] = True
+            return self._send(200, {
+                "message": f"Merged {target} into {me}",
+                "your_account_now": USERS[me],
+            })
+
+        if self.path == "/request-merge":
+            target = data.get("with_email")
+            if target not in USERS or target == me:
+                return self._send(400, {"error": "unknown or identical account"})
+
+            request_id = secrets.token_hex(8)
+            code = secrets.token_hex(3)
+            PENDING[request_id] = {
+                "source": me,
+                "target": target,
+                "code": code,
+                "approved": False,
+                "used": False,
+                "expires_at": time.time() + 300,
+            }
+
+            # Local teaching shortcut only: the test operator can inspect the
+            # code that would be delivered to the target account out of band.
+            # A production API must never return this value to the initiator.
+            return self._send(200, {
+                "message": "Approval request created for the target account",
+                "request_id": request_id,
+                "debug_code_for_lab_only": code,
+            })
+
+        if self.path == "/approve-merge":
+            request_id = data.get("request_id")
+            pending = PENDING.get(request_id)
+            if not pending:
+                return self._send(403, {"error": "merge request not found"})
+            if pending["target"] != me:
+                return self._send(403, {"error": "only the target account can approve"})
+            if time.time() > pending["expires_at"]:
+                return self._send(410, {"error": "merge approval expired"})
+            if pending["used"]:
+                return self._send(409, {"error": "merge approval has already been used"})
+            if pending["code"] != data.get("confirmation_code"):
+                return self._send(403, {"error": "invalid target confirmation code"})
+
+            pending["approved"] = True
+            return self._send(200, {"message": "Target account approved this merge"})
 
         return self._send(404, {"error": "not found"})
 
-    def log_message(self, *a): pass
+    def log_message(self, *args):
+        pass
 
 HTTPServer(("127.0.0.1", 8010), H).serve_forever()
-```
+~~~
 
-Run it:
 
-```bash
+Run the deliberately vulnerable version:
+
+~~~bash
 python3 merge_api.py
-```
+~~~
 
-Now become the attacker. `X-User` here just stands in for "whoever is currently logged in," the free account:
+In another terminal, act as the free test account and attempt to merge the premium test account:
 
-```bash
-curl -i -X POST http://127.0.0.1:8010/merge-account \
-  -H 'Content-Type: application/json' -H 'X-User: attacker@lab.test' \
+~~~bash
+curl -i -X POST http://127.0.0.1:8010/merge-account \\
+  -H 'Content-Type: application/json' \\
+  -H 'X-User: attacker@lab.test' \\
   -d '{"with_email":"victim@lab.test"}'
-```
+~~~
 
-```text
-HTTP/1.0 200 OK
-{"message": "Merged victim@lab.test into attacker@lab.test", "your_account_now": {"premium": true, "saved_items": ["Victim's private notes", "Saved payment method"]}}
-```
+The vulnerable branch returns `200 OK` and copies the synthetic premium flag and saved items. This happens because the handler never asks the target account to approve.
 
-Read that response slowly. A free account just became premium, and it now holds the victim's private notes and a reference to their saved payment method, by typing one email address into one request. No password. No access to the victim's inbox. Nothing belonging to the victim was ever touched except their data walking straight into someone else's account.
+### Verify the two-sided flow
 
-## The fix: make it a two-way handshake
+Stop the first server and restart it with the guarded branch:
 
-Run the fixed version:
-
-```bash
+~~~bash
 FIXED=1 python3 merge_api.py
-```
+~~~
 
-Try the exact same attack:
+**1. The source account requests a merge**
 
-```bash
-curl -i -X POST http://127.0.0.1:8010/merge-account \
-  -H 'Content-Type: application/json' -H 'X-User: attacker@lab.test' \
+~~~bash
+curl -s -X POST http://127.0.0.1:8010/request-merge \\
+  -H 'Content-Type: application/json' \\
+  -H 'X-User: attacker@lab.test' \\
   -d '{"with_email":"victim@lab.test"}'
-```
+~~~
 
-```text
-HTTP/1.0 403 Forbidden
-{"error": "missing or incorrect confirmation code from the other account"}
-```
+The local lab returns a request ID and a `debug_code_for_lab_only` value. Save both as `<REQUEST_ID>` and `<TARGET_CODE>`. The debug value exists only so the local exercise can simulate a code delivered to the target. A production endpoint must send the challenge to the target through a separate trusted channel and **must never return it to the initiating account**.
 
-Now the real flow: a code must first be generated and (in production) emailed **only to the target account**:
+**2. Try to merge before the target approves**
 
-```bash
-curl -X POST http://127.0.0.1:8010/request-merge-code \
-  -H 'Content-Type: application/json' -d '{"with_email":"victim@lab.test"}'
-```
+~~~bash
+curl -i -X POST http://127.0.0.1:8010/merge-account \\
+  -H 'Content-Type: application/json' \\
+  -H 'X-User: attacker@lab.test' \\
+  -d '{"with_email":"victim@lab.test","request_id":"<REQUEST_ID>"}'
+~~~
 
-```text
-{"message": "A confirmation code was sent to victim@lab.test's email.", "debug_code_for_lab_only": "fc6e97"}
-```
+Expected result: `403 Forbidden`, because the target has not approved.
 
-(The lab prints the code so you can see it; a real app would only send it to the victim's inbox.) A guess still fails:
+**3. Approve from the target account**
 
-```bash
-curl -i -X POST http://127.0.0.1:8010/merge-account \
-  -H 'Content-Type: application/json' -H 'X-User: attacker@lab.test' \
-  -d '{"with_email":"victim@lab.test","confirmation_code":"000000"}'
-```
+~~~bash
+curl -i -X POST http://127.0.0.1:8010/approve-merge \\
+  -H 'Content-Type: application/json' \\
+  -H 'X-User: victim@lab.test' \\
+  -d '{"request_id":"<REQUEST_ID>","confirmation_code":"<TARGET_CODE>"}'
+~~~
 
-```text
-HTTP/1.0 403 Forbidden
-```
+Expected result: `200 OK` with `Target account approved this merge`.
 
-Only the real code, which only the target account's owner ever sees, completes the merge:
+**4. The source account completes the same bound request**
 
-```bash
-curl -i -X POST http://127.0.0.1:8010/merge-account \
-  -H 'Content-Type: application/json' -H 'X-User: attacker@lab.test' \
-  -d '{"with_email":"victim@lab.test","confirmation_code":"fc6e97"}'
-```
+~~~bash
+curl -i -X POST http://127.0.0.1:8010/merge-account \\
+  -H 'Content-Type: application/json' \\
+  -H 'X-User: attacker@lab.test' \\
+  -d '{"with_email":"victim@lab.test","request_id":"<REQUEST_ID>"}'
+~~~
 
-```text
-HTTP/1.0 200 OK
-{"message": "Merged victim@lab.test into attacker@lab.test", "your_account_now": {"premium": true, "saved_items": [...]}}
-```
+Expected result: `200 OK`; the synthetic premium flag and saved items are now shown on the source account.
 
-**The one-line difference that matters:** the unfixed version only ever checks who's asking. The fixed version also checks that the *other side* agreed, which is the entire point of calling it a "merge" instead of a "takeover."
+**5. Replay the same merge request**
+
+Repeat Step 4 without creating a new request. The lab returns `409 Conflict` because that approval has already been consumed.
+
+The important controls are separate: the target must approve while authenticated as the target; the approval is tied to the exact source and target; it expires; and it cannot be reused. The in-memory example is still not production-ready—see the limitations below.
+
+## Merge authorization test matrix
+
+Use two accounts that you control and compare the expected result with the actual server-side state.
+
+| Test | Expected secure result |
+|---|---|
+| Initiator requests merge without target approval | Denied; no data or entitlement changes |
+| Target explicitly denies the request | Denied and recorded; request cannot later be approved |
+| Wrong or missing confirmation code | Denied without revealing which part was correct |
+| Approval token expires | Denied; a fresh request is required |
+| Same approval is replayed | Denied; a successful merge consumes it once |
+| Source or target account is changed after approval | Denied; approval is bound to both account IDs |
+| Merge is submitted twice concurrently | Only one transaction succeeds |
+| Merge completes | Both owners are notified; old sessions and credentials follow the documented account lifecycle |
+
+The visible UI is not the proof. Verify the API response and the resulting account state using only the two accounts and data you own.
 
 ## Try it on a real program, the legal way
 
@@ -230,11 +308,11 @@ Do not publish email addresses, approval codes, session cookies, personal data o
 
 ## Limitations of this demonstration
 
-This is a minimal in-memory teaching example. It does not implement production-grade identity, email delivery, code expiry, rate limiting, replay protection, transaction handling, or audit logging. The confirmation-code branch illustrates the need for target-side approval; it should not be copied into production as-is. A real implementation needs securely generated, short-lived, single-use approval bound to the exact merge request and both accounts.
+This is a minimal in-memory teaching example, not a production identity system. The `X-User` header is a mock identity selector and can be spoofed; production code must derive the principal from a verified session or credential. The `debug_code_for_lab_only` field is deliberately visible so the local exercise can simulate a separate target-side delivery; a production API must never expose an approval code to the initiator. The example also lacks durable storage, rate limiting, atomic database transactions and audit logging. A real implementation must deliver a short-lived, single-use challenge to the target through a trusted channel, bind approval to the exact source account, target account and merge request, consume it atomically, and notify both owners.
 
 ## Related HackLogs Research
 
-Account ownership and membership are only part of the same trust-boundary problem. Continue with [Team Invitation Vulnerabilities](/hackers-abuse/) to compare recipient and role binding, [Beyond IDOR: Finding Hidden Delete Permissions](/beyond-idor/) to examine action-specific API authorization, and [AI Bug Bounty Agents: Test for False Negatives](/ai-bounty/) to measure what an automated workflow can miss. For a separate example of inconsistent request interpretation, see [Server-Side Parameter Pollution (SSPP)](https://hacklogs.com/server-side/).
+Account ownership and membership are part of the same trust-boundary problem. Continue with [Team Invitation Vulnerabilities](/hackers-abuse/) to compare recipient and role binding, [Beyond IDOR: Finding Hidden Delete Permissions](/beyond-idor/) to examine action-specific API authorization, and [Workspace Membership Security: Revocation and Stale Sessions](/workspace-membership-security-revocation-stale-sessions/) to test what happens after a member is removed. For a separate example of inconsistent request interpretation, see [Server-Side Parameter Pollution (SSPP)](/server-side/).
 
 ## The pattern to remember
 
