@@ -178,7 +178,7 @@ jobs:
               if explicit:
                   candidate = re.sub(r"[^a-z0-9]+", "-", explicit.lower()).strip("-")
               else:
-            location="$(awk 'tolower($1) == "location:" { sub(/^[^:]*:[[:space:]]*/, ""); gsub(/\r/, ""); value=$0 } END { print value }' "$headers")"
+                  title_for_slug = re.sub(re.escape(cve), " ", title, flags=re.IGNORECASE) if is_cve else title
                   title_for_slug = re.sub(r"(?<=\d),(?=\d{3}\b)", "", title_for_slug)
                   words = [
                       word for word in make_slug(title_for_slug).split("-")
@@ -2054,7 +2054,7 @@ jobs:
               "${PAGES_URL%/}${request_path}?deploy=${GITHUB_SHA}"
             local status location
             status="$(awk '$1 ~ /^HTTP\// { code=$2 } END { print code }' "$headers")"
-            location="$(awk 'BEGIN { IGNORECASE=1 } /^location:/ { sub(/^[^:]*:[[:space:]]*/, ""); gsub(/\r/, ""); value=$0 } END { print value }' "$headers")"
+            location="$(awk 'tolower($1) == "location:" { sub(/^[^:]*:[[:space:]]*/, ""); gsub(/\r/, ""); value=$0 } END { print value }' "$headers")"
             if [[ "$status" != "301" ]]; then
               echo "ERROR: Expected HTTP 301 for ${request_path}; received ${status:-no status}"
               cat "$headers"
